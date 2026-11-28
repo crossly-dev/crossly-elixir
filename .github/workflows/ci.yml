@@ -1,0 +1,68 @@
+# Build, test and package on every push (any branch) and pull request.
+#
+# Managed by tools/sdk-repo/seed.mjs in the Crossly monorepo: edits here are overwritten on the next seed.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: '25'
+          elixir-version: '1.14'
+      - name: build seller
+        run: bash codegen/ci/check.sh elixir seller
+      - name: build buyer
+        run: bash codegen/ci/check.sh elixir buyer
+      - name: webhook conformance vectors
+        working-directory: codegen/integrations/webhooks/elixir
+        run: elixir check_vectors.exs
+      - name: package
+        run: |
+          V=$(node -p "require('./codegen/state.json').version")
+          mix local.hex --force >/dev/null
+          mix local.rebar --force >/dev/null
+          mkdir -p dist
+          for d in seller buyer; do
+            node codegen/integrations/extras/elixir/patch_generated.mjs "$d/lib"
+          node - "$d/mix.exs" "$V" "$d" <<'JS'
+          const fs = require('fs');
+          const [file, version, api] = process.argv.slice(2);
+          const desc = api === 'buyer'
+            ? 'Official Elixir client for the Crossly buyer API: cart, orders, wishlists, offers, cashback.'
+            : 'Official Elixir client for the Crossly seller API: listings, crossposting, orders, analytics, signed webhooks.';
+          let s = fs.readFileSync(file, 'utf8');
+          s = s.replace(/version: "[^"]*"/, 'version: "' + version + '"');
+          s = s.replace(/description: "[^"]*"/, 'description: "' + desc + '"');
+          // The verifier calls :crypto; declaring it keeps a consumer's build free of the undeclared-app warning.
+          if (api === 'seller') s = s.replace('extra_applications: [:logger]', 'extra_applications: [:logger, :crypto]');
+          s = s.replace('licenses: [""]', 'licenses: ["MIT"],' + String.fromCharCode(10) +
+            '      links: %{"GitHub" => "https://github.com/crossly-dev/crossly-elixir", "Docs" => "https://crossly.net/docs"}');
+          if (!s.includes('licenses: ["MIT"]') || !s.includes('version: "' + version + '"')) {
+            console.error('could not set the package metadata in ' + file);
+            process.exit(1);
+          }
+          fs.writeFileSync(file, s);
+          JS
+            cp LICENSE "$d/LICENSE"
+            tmp=$(mktemp -d)
+            cp -R "$d/." "$tmp/"
+            (cd "$tmp" && mix deps.get >/dev/null && mix hex.build)
+            mv "$tmp"/*.tar dist/
+            rm -rf "$tmp"
+          done
+          ls -l dist

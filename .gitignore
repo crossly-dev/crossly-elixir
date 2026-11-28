@@ -1,0 +1,14 @@
+codegen/specs/
+codegen/sdks/
+codegen/.tools/
+codegen/release-notes.md
+dist/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+target/
+obj/
+.gradle/
+.dart_tool/
+_build/

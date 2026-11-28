@@ -1,0 +1,21 @@
+{
+  "lang": "elixir",
+  "vendor": [
+    {
+      "from": "webhooks/elixir/crossly_webhooks.ex",
+      "to": "seller/lib/crossly_webhooks.ex"
+    },
+    {
+      "from": "extras/elixir/crossly.ex",
+      "to": "seller/lib/crossly.ex"
+    },
+    {
+      "from": "extras/elixir/crossly_adapter.ex",
+      "to": "seller/lib/crossly_adapter.ex"
+    },
+    {
+      "from": "extras/elixir/crossly_webhook_plug.ex",
+      "to": "seller/lib/crossly_webhook_plug.ex"
+    }
+  ]
+}
