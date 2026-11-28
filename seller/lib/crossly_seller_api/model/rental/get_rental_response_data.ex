@@ -24,6 +24,8 @@ defmodule CrosslySellerAPI.Model.GetRentalResponseData do
     :"inspection",
     :"checklist",
     :"returnPolicy",
+    :"policy",
+    :"claimWindowDays",
     :"cancellation",
     :"claimWindowEndsAt",
     :"daysLeft",
@@ -91,9 +93,11 @@ defmodule CrosslySellerAPI.Model.GetRentalResponseData do
     :"extensions" => [CrosslySellerAPI.Model.GetRentalResponseDataExtensions.t],
     :"extension" => CrosslySellerAPI.Model.GetRentalResponseDataExtension.t,
     :"buyout" => CrosslySellerAPI.Model.GetRentalResponseDataBuyout.t,
-    :"inspection" => [CrosslySellerAPI.Model.RentalResponseDataInspection.t],
+    :"inspection" => [CrosslySellerAPI.Model.ItemOk.t],
     :"checklist" => [String.t],
     :"returnPolicy" => String.t | nil,
+    :"policy" => %{optional(String.t) => AnyType} | nil,
+    :"claimWindowDays" => float(),
     :"cancellation" => CrosslySellerAPI.Model.GetRentalResponseDataCancellation.t,
     :"claimWindowEndsAt" => String.t | nil,
     :"daysLeft" => float() | nil,
@@ -159,7 +163,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetRentalResponseData do
     |> deserialize(:"extensions", :list, CrosslySellerAPI.Model.GetRentalResponseDataExtensions, options)
     |> deserialize(:"extension", :struct, CrosslySellerAPI.Model.GetRentalResponseDataExtension, options)
     |> deserialize(:"buyout", :struct, CrosslySellerAPI.Model.GetRentalResponseDataBuyout, options)
-    |> deserialize(:"inspection", :list, CrosslySellerAPI.Model.RentalResponseDataInspection, options)
+    |> deserialize(:"inspection", :list, CrosslySellerAPI.Model.ItemOk, options)
     |> deserialize(:"cancellation", :struct, CrosslySellerAPI.Model.GetRentalResponseDataCancellation, options)
     |> deserialize(:"payments", :struct, CrosslySellerAPI.Model.GetRentalResponseDataPayments, options)
   end

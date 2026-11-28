@@ -12,7 +12,7 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
 
 
   @doc """
-  Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+  Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
 
   ## Parameters
 
@@ -20,14 +20,114 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
+  {:ok, CrosslySellerAPI.Model.CreatorCardGameResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_creator_card_game(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreatorCardGameResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_creator_card_game(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/creator/cards/games")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatorCardGameResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreatorCardGameResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_creator_card_game_check(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreatorCardGameResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_creator_card_game_check(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/creator/cards/games/#{id}/check")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatorCardGameResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateCreatorCardGamePublishResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_creator_card_game_publish(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCreatorCardGamePublishResponse.t} | {:error, Tesla.Env.t}
+  def create_creator_card_game_publish(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/creator/cards/games/#{id}/publish")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateCreatorCardGamePublishResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorCardSetRequest): 
+  ## Returns
+
   {:ok, CrosslySellerAPI.Model.CreatorCardSetResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_card_set(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatorCardSetResponse.t} | {:error, Tesla.Env.t}
-  def create_creator_card_set(connection, _opts \\ []) do
+  def create_creator_card_set(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/cards/sets")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -51,16 +151,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   - id (String.t): 
   - slug (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorCardSetArtRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatorCardSetResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_card_set_art(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatorCardSetResponse.t} | {:error, Tesla.Env.t}
-  def create_creator_card_set_art(connection, id, slug, _opts \\ []) do
+  def create_creator_card_set_art(connection, id, slug, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/cards/sets/#{id}/art/#{slug}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -148,16 +253,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   - format (String.t): 
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorCreationSubmitRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCreatorCreationSubmitResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_creation_submit(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCreatorCreationSubmitResponse.t} | {:error, Tesla.Env.t}
-  def create_creator_creation_submit(connection, format, id, _opts \\ []) do
+  def create_creator_creation_submit(connection, format, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/creations/#{format}/#{id}/submit")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -179,16 +289,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorImportRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetCreatorImportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_import(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetCreatorImportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_creator_import(connection, _opts \\ []) do
+  def create_creator_import(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/imports")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -242,16 +357,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorItemModelRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatorItemModelResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_item_model(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreatorItemModelResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_creator_item_model(connection, _opts \\ []) do
+  def create_creator_item_model(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/items/models")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -273,16 +393,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorItemModelCheckRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCreatorItemModelCheckResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_item_model_check(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCreatorItemModelCheckResponse.t} | {:error, Tesla.Env.t}
-  def create_creator_item_model_check(connection, _opts \\ []) do
+  def create_creator_item_model_check(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/items/models/check")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -336,16 +461,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorCardSetArtRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCreatorItemPreviewResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_item_preview(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCreatorItemPreviewResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_creator_item_preview(connection, _opts \\ []) do
+  def create_creator_item_preview(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/items/previews")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -367,16 +497,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorItemWearableRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatorItemWearableResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_item_wearable(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreatorItemWearableResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_creator_item_wearable(connection, _opts \\ []) do
+  def create_creator_item_wearable(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/items/wearables")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -399,16 +534,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorItemWearableSubmitRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatorItemWearableResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_item_wearable_submit(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreatorItemWearableResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_creator_item_wearable_submit(connection, id, _opts \\ []) do
+  def create_creator_item_wearable_submit(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/items/wearables/#{id}/submit")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -431,16 +571,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - review_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (ReasonRequest2): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatorReviewResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_review_hide(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatorReviewResponse.t} | {:error, Tesla.Env.t}
-  def create_creator_review_hide(connection, review_id, _opts \\ []) do
+  def create_creator_review_hide(connection, review_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/reviews/#{review_id}/hide")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -463,16 +608,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - review_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorReviewReplyRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatorReviewResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_review_reply(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatorReviewResponse.t} | {:error, Tesla.Env.t}
-  def create_creator_review_reply(connection, review_id, _opts \\ []) do
+  def create_creator_review_reply(connection, review_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/reviews/#{review_id}/reply")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -495,16 +645,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - review_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (ReasonRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatorReviewResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_review_report(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatorReviewResponse.t} | {:error, Tesla.Env.t}
-  def create_creator_review_report(connection, review_id, _opts \\ []) do
+  def create_creator_review_report(connection, review_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/reviews/#{review_id}/report")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -542,6 +697,37 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreatorReviewResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Delete a composed card game that was never published.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, nil} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_creator_card_game(Tesla.Env.client, String.t, keyword()) :: {:ok, nil} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def delete_creator_card_game(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/creator/cards/games/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 204, false},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -635,6 +821,37 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 204, false},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One composed card game with its check: issues by field and conformance problems.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreatorCardGameResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_creator_card_game(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreatorCardGameResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_creator_card_game(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/creator/cards/games/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatorCardGameResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1157,6 +1374,36 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   end
 
   @doc """
+  Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListCreatorCardGamesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_creator_card_games(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListCreatorCardGamesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_creator_card_games(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/creator/cards/games")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListCreatorCardGamesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
 
   ## Parameters
@@ -1195,16 +1442,23 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   - format (String.t): 
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :cursor (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCreatorCreationReviewsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_creator_creation_reviews(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListCreatorCreationReviewsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_creator_creation_reviews(connection, format, id, _opts \\ []) do
+  def list_creator_creation_reviews(connection, format, id, opts \\ []) do
+    optional_params = %{
+      :"cursor" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/creator/creations/#{format}/#{id}/reviews")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1225,16 +1479,29 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :kind (String.t): 
+    - :format (String.t): 
+    - :status (String.t): 
+    - :collection (String.t): 
+    - :q (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCreatorCreationsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_creator_creations(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCreatorCreationsResponse.t} | {:error, Tesla.Env.t}
-  def list_creator_creations(connection, _opts \\ []) do
+  def list_creator_creations(connection, opts \\ []) do
+    optional_params = %{
+      :"kind" => :query,
+      :"format" => :query,
+      :"status" => :query,
+      :"collection" => :query,
+      :"q" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/creator/creations")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1483,6 +1750,38 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   end
 
   @doc """
+  Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreatorCardGameResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_creator_card_game(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreatorCardGameResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_creator_card_game(connection, id, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/creator/cards/games/#{id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatorCardGameResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without `art` (or with art as read) keeps its stored art, `art: null` clears it; only the art upload sets art. Answers the check.
 
   ## Parameters
@@ -1554,16 +1853,21 @@ defmodule CrosslySellerAPI.Api.CreatorStudio do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateCreatorItemWearableRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatorItemWearableResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_creator_item_wearable(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreatorItemWearableResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_creator_item_wearable(connection, id, _opts \\ []) do
+  def update_creator_item_wearable(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/creator/items/wearables/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

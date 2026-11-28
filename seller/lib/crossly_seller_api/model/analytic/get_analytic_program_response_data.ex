@@ -23,7 +23,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticProgramResponseData do
   @type t :: %__MODULE__{
     :"program" => String.t,
     :"label" => String.t,
-    :"range" => CrosslySellerAPI.Model.FromTo2.t,
+    :"range" => CrosslySellerAPI.Model.CreateListingTagRenameRequest.t,
     :"kpis" => [CrosslySellerAPI.Model.GetAnalyticProgramResponseDataKpis.t],
     :"trend" => CrosslySellerAPI.Model.GetAnalyticProgramResponseDataTrend.t,
     :"breakdown" => CrosslySellerAPI.Model.GetAnalyticProgramResponseDataBreakdown.t,
@@ -37,7 +37,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAnalyticProgramResponseDa
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.FromTo2, options)
+    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.CreateListingTagRenameRequest, options)
     |> deserialize(:"kpis", :list, CrosslySellerAPI.Model.GetAnalyticProgramResponseDataKpis, options)
     |> deserialize(:"trend", :struct, CrosslySellerAPI.Model.GetAnalyticProgramResponseDataTrend, options)
     |> deserialize(:"breakdown", :struct, CrosslySellerAPI.Model.GetAnalyticProgramResponseDataBreakdown, options)

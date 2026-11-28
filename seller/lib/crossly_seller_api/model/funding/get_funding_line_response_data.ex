@@ -20,7 +20,8 @@ defmodule CrosslySellerAPI.Model.GetFundingLineResponseData do
     :"nextDue",
     :"overdue",
     :"schedule",
-    :"autorepayPct"
+    :"autorepayPct",
+    :"lateRules"
   ]
 
   @type t :: %__MODULE__{
@@ -35,7 +36,8 @@ defmodule CrosslySellerAPI.Model.GetFundingLineResponseData do
     :"nextDue" => CrosslySellerAPI.Model.GetFundingLineResponseDataNextDue.t | nil,
     :"overdue" => CrosslySellerAPI.Model.GetFundingLineResponseDataOverdue.t | nil,
     :"schedule" => [CrosslySellerAPI.Model.GetFundingLineResponseDataSchedule.t],
-    :"autorepayPct" => float()
+    :"autorepayPct" => float(),
+    :"lateRules" => CrosslySellerAPI.Model.GetFundingLineResponseDataLateRules.t
   }
 end
 
@@ -47,6 +49,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetFundingLineResponseData d
     |> deserialize(:"nextDue", :struct, CrosslySellerAPI.Model.GetFundingLineResponseDataNextDue, options)
     |> deserialize(:"overdue", :struct, CrosslySellerAPI.Model.GetFundingLineResponseDataOverdue, options)
     |> deserialize(:"schedule", :list, CrosslySellerAPI.Model.GetFundingLineResponseDataSchedule, options)
+    |> deserialize(:"lateRules", :struct, CrosslySellerAPI.Model.GetFundingLineResponseDataLateRules, options)
   end
 end
 

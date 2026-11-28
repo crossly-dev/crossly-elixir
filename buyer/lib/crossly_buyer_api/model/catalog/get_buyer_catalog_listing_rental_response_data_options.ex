@@ -45,6 +45,7 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptions 
     :"photosOut",
     :"photosArrival",
     :"photosReturn",
+    :"photosBack",
     :"checklist",
     :"extensions",
     :"buyout",
@@ -90,6 +91,7 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptions 
     :"photosOut" => CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut.t,
     :"photosArrival" => boolean(),
     :"photosReturn" => boolean(),
+    :"photosBack" => CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack.t,
     :"checklist" => [String.t],
     :"extensions" => CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptionsExtensions.t,
     :"buyout" => CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseDataBuyout.t,
@@ -111,6 +113,7 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalR
     |> deserialize(:"blackouts", :list, CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataBooked, options)
     |> deserialize(:"pickup", :struct, CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptionsPickup, options)
     |> deserialize(:"photosOut", :struct, CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut, options)
+    |> deserialize(:"photosBack", :struct, CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack, options)
     |> deserialize(:"extensions", :struct, CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptionsExtensions, options)
     |> deserialize(:"buyout", :struct, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseDataBuyout, options)
     |> deserialize(:"cancellation", :struct, CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptionsCancellation, options)

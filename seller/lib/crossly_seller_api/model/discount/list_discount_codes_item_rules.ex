@@ -27,8 +27,8 @@ defmodule CrosslySellerAPI.Model.ListDiscountCodesItemRules do
   @type t :: %__MODULE__{
     :"value" => CrosslySellerAPI.Model.ListDiscountCodesItemRulesValue.t,
     :"bxgy" => CrosslySellerAPI.Model.ListDiscountCodesItemRulesBxgy.t | nil,
-    :"spendTiers" => [CrosslySellerAPI.Model.ListDiscountCodesItemRulesSpendTiers.t],
-    :"fixedPriceSet" => CrosslySellerAPI.Model.ListDiscountCodesItemRulesFixedPriceSet.t | nil,
+    :"spendTiers" => [CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesSpendTiers.t],
+    :"fixedPriceSet" => CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesFixedPriceSet.t | nil,
     :"requirements" => CrosslySellerAPI.Model.ListDiscountCodesItemRulesRequirements.t,
     :"appliesTo" => CrosslySellerAPI.Model.ListAutomaticDiscountsItemAppliesTo.t,
     :"exclusions" => CrosslySellerAPI.Model.ListAutomaticDiscountsItemExclusions.t,
@@ -47,8 +47,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListDiscountCodesItemRules d
     value
     |> deserialize(:"value", :struct, CrosslySellerAPI.Model.ListDiscountCodesItemRulesValue, options)
     |> deserialize(:"bxgy", :struct, CrosslySellerAPI.Model.ListDiscountCodesItemRulesBxgy, options)
-    |> deserialize(:"spendTiers", :list, CrosslySellerAPI.Model.ListDiscountCodesItemRulesSpendTiers, options)
-    |> deserialize(:"fixedPriceSet", :struct, CrosslySellerAPI.Model.ListDiscountCodesItemRulesFixedPriceSet, options)
+    |> deserialize(:"spendTiers", :list, CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesSpendTiers, options)
+    |> deserialize(:"fixedPriceSet", :struct, CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesFixedPriceSet, options)
     |> deserialize(:"requirements", :struct, CrosslySellerAPI.Model.ListDiscountCodesItemRulesRequirements, options)
     |> deserialize(:"appliesTo", :struct, CrosslySellerAPI.Model.ListAutomaticDiscountsItemAppliesTo, options)
     |> deserialize(:"exclusions", :struct, CrosslySellerAPI.Model.ListAutomaticDiscountsItemExclusions, options)

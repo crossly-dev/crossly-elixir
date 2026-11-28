@@ -19,16 +19,21 @@ defmodule CrosslySellerAPI.Api.WorldsGallery do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperienceGalleryRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WorldExperienceGalleryResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_gallery(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorldExperienceGalleryResponse.t} | {:error, Tesla.Env.t}
-  def create_world_experience_gallery(connection, experience_id, _opts \\ []) do
+  def create_world_experience_gallery(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/gallery")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -51,16 +56,21 @@ defmodule CrosslySellerAPI.Api.WorldsGallery do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperienceGalleryUploadUrlRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperienceGalleryUploadUrlResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_gallery_upload_url(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorldExperienceGalleryUploadUrlResponse.t} | {:error, Tesla.Env.t}
-  def create_world_experience_gallery_upload_url(connection, experience_id, _opts \\ []) do
+  def create_world_experience_gallery_upload_url(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/gallery/upload-url")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -147,16 +157,21 @@ defmodule CrosslySellerAPI.Api.WorldsGallery do
   - experience_id (String.t): 
   - media_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperienceGalleryRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WorldExperienceGalleryResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_gallery(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorldExperienceGalleryResponse.t} | {:error, Tesla.Env.t}
-  def update_world_experience_gallery(connection, experience_id, media_id, _opts \\ []) do
+  def update_world_experience_gallery(connection, experience_id, media_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/worlds/experiences/#{experience_id}/gallery/#{media_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -179,16 +194,21 @@ defmodule CrosslySellerAPI.Api.WorldsGallery do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateListingByIdRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceGalleryRoleResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_gallery_order(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceGalleryRoleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_world_experience_gallery_order(connection, experience_id, _opts \\ []) do
+  def update_world_experience_gallery_order(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/worlds/experiences/#{experience_id}/gallery/order")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -212,16 +232,21 @@ defmodule CrosslySellerAPI.Api.WorldsGallery do
   - experience_id (String.t): 
   - media_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperienceGalleryRoleRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceGalleryRoleResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_gallery_role(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceGalleryRoleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_world_experience_gallery_role(connection, experience_id, media_id, _opts \\ []) do
+  def update_world_experience_gallery_role(connection, experience_id, media_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/worlds/experiences/#{experience_id}/gallery/#{media_id}/role")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -244,16 +269,21 @@ defmodule CrosslySellerAPI.Api.WorldsGallery do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperienceGalleryTrailerUrlRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WorldExperienceGalleryResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_gallery_trailer_url(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorldExperienceGalleryResponse.t} | {:error, Tesla.Env.t}
-  def update_world_experience_gallery_trailer_url(connection, experience_id, _opts \\ []) do
+  def update_world_experience_gallery_trailer_url(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/worlds/experiences/#{experience_id}/gallery/trailer-url")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

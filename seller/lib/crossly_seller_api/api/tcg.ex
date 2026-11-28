@@ -19,16 +19,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - game (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (DeckIdRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.TcgResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_challenge(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TcgResponse.t} | {:error, Tesla.Env.t}
-  def create_tcg_challenge(connection, game, _opts \\ []) do
+  def create_tcg_challenge(connection, game, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/#{game}/challenges")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -51,16 +56,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - game (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateTcgDeckRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateTcgDeckResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_deck(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTcgDeckResponse.t} | {:error, Tesla.Env.t}
-  def create_tcg_deck(connection, game, _opts \\ []) do
+  def create_tcg_deck(connection, game, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/#{game}/decks")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -83,16 +93,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateTcgMatchActRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.TcgResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_match_act(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TcgResponse.t} | {:error, Tesla.Env.t}
-  def create_tcg_match_act(connection, id, _opts \\ []) do
+  def create_tcg_match_act(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/matches/#{id}/act")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -115,16 +130,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (DeckIdRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.TcgResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_match_join(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TcgResponse.t} | {:error, Tesla.Env.t}
-  def create_tcg_match_join(connection, id, _opts \\ []) do
+  def create_tcg_match_join(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/matches/#{id}/join")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -179,16 +199,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - game (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (DeckIdRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.TcgResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_practice(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TcgResponse.t} | {:error, Tesla.Env.t}
-  def create_tcg_practice(connection, game, _opts \\ []) do
+  def create_tcg_practice(connection, game, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/#{game}/practice")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -211,16 +236,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - game (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (DeckIdRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateTcgQueueResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_queue(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateTcgQueueResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_tcg_queue(connection, game, _opts \\ []) do
+  def create_tcg_queue(connection, game, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/#{game}/queue")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -243,16 +273,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - game (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateTcgStarterRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateTcgStarterResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_starter(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTcgStarterResponse.t} | {:error, Tesla.Env.t}
-  def create_tcg_starter(connection, game, _opts \\ []) do
+  def create_tcg_starter(connection, game, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/#{game}/starter")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -275,16 +310,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - game (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateTcgTableRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.TcgResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_table(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TcgResponse.t} | {:error, Tesla.Env.t}
-  def create_tcg_table(connection, game, _opts \\ []) do
+  def create_tcg_table(connection, game, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/#{game}/table")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -307,16 +347,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - game (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateTcgTournamentRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateTcgTournamentResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_tournament(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateTcgTournamentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_tcg_tournament(connection, game, _opts \\ []) do
+  def create_tcg_tournament(connection, game, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/#{game}/tournaments")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -371,16 +416,21 @@ defmodule CrosslySellerAPI.Api.TCG do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (DeckIdRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.TcgTournamentResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_tcg_tournament_register(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TcgTournamentResponse.t} | {:error, Tesla.Env.t}
-  def create_tcg_tournament_register(connection, id, _opts \\ []) do
+  def create_tcg_tournament_register(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/tcg/tournaments/#{id}/register")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

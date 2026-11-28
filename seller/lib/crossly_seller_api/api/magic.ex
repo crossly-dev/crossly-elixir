@@ -49,18 +49,19 @@ defmodule CrosslySellerAPI.Api.Magic do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_magic_auto_item_request (CreateMagicAutoItemRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateMagicAutoItemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_magic_auto_item(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMagicAutoItemResponse.t} | {:error, Tesla.Env.t}
-  def create_magic_auto_item(connection, _opts \\ []) do
+  @spec create_magic_auto_item(Tesla.Env.client, CrosslySellerAPI.Model.CreateMagicAutoItemRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMagicAutoItemResponse.t} | {:error, Tesla.Env.t}
+  def create_magic_auto_item(connection, create_magic_auto_item_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/magic/auto/items")
-    |> ensure_body()
+    |> add_param(:body, :body, create_magic_auto_item_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -82,16 +83,21 @@ defmodule CrosslySellerAPI.Api.Magic do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - run_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateMagicAutoRunRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateMagicAutoRunResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_magic_auto_run(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateMagicAutoRunResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_magic_auto_run(connection, run_id, _opts \\ []) do
+  def create_magic_auto_run(connection, run_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/magic/auto/runs/#{run_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -114,16 +120,21 @@ defmodule CrosslySellerAPI.Api.Magic do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - run_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateMagicAutoRunSwipeRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateMagicAutoRunSwipeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_magic_auto_run_swipe(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateMagicAutoRunSwipeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_magic_auto_run_swipe(connection, run_id, _opts \\ []) do
+  def create_magic_auto_run_swipe(connection, run_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/magic/auto/runs/#{run_id}/swipes")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -139,23 +150,24 @@ defmodule CrosslySellerAPI.Api.Magic do
   end
 
   @doc """
-  Run a Magic List image scan.
+  Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_magic_scan_request (CreateMagicScanRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateMagicScanResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_magic_scan(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMagicScanResponse.t} | {:error, Tesla.Env.t}
-  def create_magic_scan(connection, _opts \\ []) do
+  @spec create_magic_scan(Tesla.Env.client, CrosslySellerAPI.Model.CreateMagicScanRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMagicScanResponse.t} | {:error, Tesla.Env.t}
+  def create_magic_scan(connection, create_magic_scan_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/magic/scan")
-    |> ensure_body()
+    |> add_param(:body, :body, create_magic_scan_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -176,18 +188,19 @@ defmodule CrosslySellerAPI.Api.Magic do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - run_id (String.t): 
+  - create_magic_scan_synthesize_request (CreateMagicScanSynthesizeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_magic_scan_synthesize(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponse.t} | {:error, Tesla.Env.t}
-  def create_magic_scan_synthesize(connection, run_id, _opts \\ []) do
+  @spec create_magic_scan_synthesize(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateMagicScanSynthesizeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponse.t} | {:error, Tesla.Env.t}
+  def create_magic_scan_synthesize(connection, run_id, create_magic_scan_synthesize_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/magic/scan/#{run_id}/synthesize")
-    |> ensure_body()
+    |> add_param(:body, :body, create_magic_scan_synthesize_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

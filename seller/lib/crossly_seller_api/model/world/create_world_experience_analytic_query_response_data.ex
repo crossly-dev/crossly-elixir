@@ -18,7 +18,7 @@ defmodule CrosslySellerAPI.Model.CreateWorldExperienceAnalyticQueryResponseData 
   ]
 
   @type t :: %__MODULE__{
-    :"range" => CrosslySellerAPI.Model.FromTo2.t,
+    :"range" => CrosslySellerAPI.Model.CreateListingTagRenameRequest.t,
     :"name" => String.t,
     :"agg" => String.t,
     :"interval" => String.t,
@@ -31,7 +31,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWorldExperienceAnalyti
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.FromTo2, options)
+    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.CreateListingTagRenameRequest, options)
     |> deserialize(:"series", :list, CrosslySellerAPI.Model.CreateWorldExperienceAnalyticQueryResponseDataSeries, options)
   end
 end

@@ -17,7 +17,8 @@ defmodule CrosslySellerAPI.Model.ListWeb3StoreWalletsItem do
     :"linkedAt",
     :"linkedByUserId",
     :"isDefault",
-    :"autoImport"
+    :"autoImport",
+    :"marketplaces"
   ]
 
   @type t :: %__MODULE__{
@@ -29,13 +30,16 @@ defmodule CrosslySellerAPI.Model.ListWeb3StoreWalletsItem do
     :"linkedAt" => String.t,
     :"linkedByUserId" => String.t | nil,
     :"isDefault" => boolean(),
-    :"autoImport" => boolean()
+    :"autoImport" => boolean(),
+    :"marketplaces" => [CrosslySellerAPI.Model.ListWeb3StoreWalletsItemMarketplacesItem.t]
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWeb3StoreWalletsItem do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"marketplaces", :list, CrosslySellerAPI.Model.ListWeb3StoreWalletsItemMarketplacesItem, options)
   end
 end
 

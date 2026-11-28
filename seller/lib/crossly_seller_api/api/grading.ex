@@ -19,16 +19,21 @@ defmodule CrosslySellerAPI.Api.Grading do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateGradingRunReserveRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.IdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_grading_run_reserve(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
-  def create_grading_run_reserve(connection, id, _opts \\ []) do
+  def create_grading_run_reserve(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/grading/runs/#{id}/reserve")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -83,16 +88,21 @@ defmodule CrosslySellerAPI.Api.Grading do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateGradingSubmissionShippedRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_grading_submission_shipped(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_grading_submission_shipped(connection, id, _opts \\ []) do
+  def create_grading_submission_shipped(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/grading/submissions/#{id}/shipped")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -114,16 +124,21 @@ defmodule CrosslySellerAPI.Api.Grading do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateGradingVerifyCertRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateGradingVerifyCertResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_grading_verify_cert(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateGradingVerifyCertResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_grading_verify_cert(connection, _opts \\ []) do
+  def create_grading_verify_cert(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/grading/verify-cert")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -145,16 +160,21 @@ defmodule CrosslySellerAPI.Api.Grading do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketGradingOrderRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketGradingOrderResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_grading_order(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketGradingOrderResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_grading_order(connection, _opts \\ []) do
+  def create_vault_market_grading_order(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/grading/orders")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -209,16 +229,21 @@ defmodule CrosslySellerAPI.Api.Grading do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketGradingOrderPayRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketGradingOrderPayResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_grading_order_pay(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketGradingOrderPayResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_grading_order_pay(connection, id, _opts \\ []) do
+  def create_vault_market_grading_order_pay(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/grading/orders/#{id}/pay")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -241,16 +266,21 @@ defmodule CrosslySellerAPI.Api.Grading do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketGradingOrderPayConfirmRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.StatusResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_grading_order_pay_confirm(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StatusResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_grading_order_pay_confirm(connection, id, _opts \\ []) do
+  def create_vault_market_grading_order_pay_confirm(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/grading/orders/#{id}/pay/confirm")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -286,6 +316,36 @@ defmodule CrosslySellerAPI.Api.Grading do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetGradingPriceBookResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetGradingSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_grading_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetGradingSettingResponse.t} | {:error, Tesla.Env.t}
+  def get_grading_setting(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/grading/settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetGradingSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -459,16 +519,21 @@ defmodule CrosslySellerAPI.Api.Grading do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketGradingCandidatesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_vault_market_grading_candidates(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListVaultMarketGradingCandidatesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_vault_market_grading_candidates(connection, _opts \\ []) do
+  def list_vault_market_grading_candidates(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/grading/candidates")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -489,20 +554,77 @@ defmodule CrosslySellerAPI.Api.Grading do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :active (String.t): 
+    - :grader (String.t): 
+    - :tier (String.t): 
+    - :q (String.t): 
+    - :from (String.t): 
+    - :to (String.t): 
+    - :limit (float()): 
+    - :offset (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketGradingOrdersResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_vault_market_grading_orders(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketGradingOrdersResponse.t} | {:error, Tesla.Env.t}
-  def list_vault_market_grading_orders(connection, _opts \\ []) do
+  def list_vault_market_grading_orders(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"active" => :query,
+      :"grader" => :query,
+      :"tier" => :query,
+      :"q" => :query,
+      :"from" => :query,
+      :"to" => :query,
+      :"limit" => :query,
+      :"offset" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/grading/orders")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListVaultMarketGradingOrdersResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateGradingSettingRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetGradingSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_grading_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetGradingSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_grading_setting(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/grading/settings")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetGradingSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

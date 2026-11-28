@@ -12,23 +12,24 @@ defmodule CrosslySellerAPI.Api.Webhooks do
 
 
   @doc """
-  Register a webhook endpoint (returns the signing secret once).
+  Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_webhook_request (CreateWebhookRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWebhookResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_webhook(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWebhookResponse.t} | {:error, Tesla.Env.t}
-  def create_webhook(connection, _opts \\ []) do
+  @spec create_webhook(Tesla.Env.client, CrosslySellerAPI.Model.CreateWebhookRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWebhookResponse.t} | {:error, Tesla.Env.t}
+  def create_webhook(connection, create_webhook_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/webhooks")
-    |> ensure_body()
+    |> add_param(:body, :body, create_webhook_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -76,7 +77,8 @@ defmodule CrosslySellerAPI.Api.Webhooks do
   end
 
   @doc """
-  Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+  Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+  Returns the new `secret` once. Every delivery from this moment on, retries of earlier deliveries included, is signed with it: update the receiver as soon as you have it. Only signed (json) webhooks have a secret; other types answer 400.
 
   ## Parameters
 
@@ -85,14 +87,51 @@ defmodule CrosslySellerAPI.Api.Webhooks do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
+  {:ok, CrosslySellerAPI.Model.CreateWebhookRotateSecretResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_webhook_rotate_secret(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWebhookRotateSecretResponse.t} | {:error, Tesla.Env.t}
+  def create_webhook_rotate_secret(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/webhooks/#{id}/rotate-secret")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWebhookRotateSecretResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWebhookTestRequest): 
+  ## Returns
+
   {:ok, CrosslySellerAPI.Model.CreateWebhookTestResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_webhook_test(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWebhookTestResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_webhook_test(connection, id, _opts \\ []) do
+  def create_webhook_test(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/webhooks/#{id}/test")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -208,7 +247,67 @@ defmodule CrosslySellerAPI.Api.Webhooks do
   end
 
   @doc """
-  List your registered webhook endpoints.
+  List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWebhookEventsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_webhook_events(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWebhookEventsResponse.t} | {:error, Tesla.Env.t}
+  def list_webhook_events(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/webhooks/events")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWebhookEventsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWebhookTypesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_webhook_types(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWebhookTypesResponse.t} | {:error, Tesla.Env.t}
+  def list_webhook_types(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/webhooks/types")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWebhookTypesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
 
   ## Parameters
 
@@ -228,6 +327,43 @@ defmodule CrosslySellerAPI.Api.Webhooks do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListWebhooksResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWebhookRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateWebhookResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_webhook(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWebhookResponse.t} | {:error, Tesla.Env.t}
+  def update_webhook(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/webhooks/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateWebhookResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

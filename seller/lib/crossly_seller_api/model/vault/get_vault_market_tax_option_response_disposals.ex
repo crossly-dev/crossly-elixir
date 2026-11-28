@@ -16,8 +16,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketTaxOptionResponseDisposals do
     :"contractId",
     :"proceedsCents",
     :"how",
-    :"gainCents",
     :"term",
+    :"gainCents",
     :"section1256",
     :"openedAt",
     :"closedAt"
@@ -31,8 +31,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketTaxOptionResponseDisposals do
     :"contractId" => String.t,
     :"proceedsCents" => float(),
     :"how" => String.t,
-    :"gainCents" => float(),
     :"term" => String.t,
+    :"gainCents" => float(),
     :"section1256" => boolean(),
     :"openedAt" => String.t,
     :"closedAt" => String.t

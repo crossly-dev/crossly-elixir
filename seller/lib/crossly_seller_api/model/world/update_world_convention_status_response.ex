@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.UpdateWorldConventionStatusResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"data" => CrosslySellerAPI.Model.UpdateWorldConventionStatusResponseData.t
+    :"data" => CrosslySellerAPI.Model.UpdateWorldConventionStatusRequest.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateWorldConventionStatusR
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.UpdateWorldConventionStatusResponseData, options)
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.UpdateWorldConventionStatusRequest, options)
   end
 end
 

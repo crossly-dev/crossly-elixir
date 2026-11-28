@@ -19,16 +19,21 @@ defmodule CrosslySellerAPI.Api.WorldsHttp do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperienceHttpDomainRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperienceHttpDomainResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_http_domain(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorldExperienceHttpDomainResponse.t} | {:error, Tesla.Env.t}
-  def create_world_experience_http_domain(connection, experience_id, _opts \\ []) do
+  def create_world_experience_http_domain(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/http/domains")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -147,16 +152,21 @@ defmodule CrosslySellerAPI.Api.WorldsHttp do
   - experience_id (String.t): 
   - name (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperienceHttpSecretRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceHttpSecretResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_http_secret(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceHttpSecretResponse.t} | {:error, Tesla.Env.t}
-  def update_world_experience_http_secret(connection, experience_id, name, _opts \\ []) do
+  def update_world_experience_http_secret(connection, experience_id, name, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/worlds/experiences/#{experience_id}/http/secrets/#{name}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

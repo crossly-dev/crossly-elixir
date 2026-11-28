@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Sales do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_by_id_request (CreateListingByIdRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateSaleBulkDeleteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_sale_bulk_delete(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSaleBulkDeleteResponse.t} | {:error, Tesla.Env.t}
-  def create_sale_bulk_delete(connection, _opts \\ []) do
+  @spec create_sale_bulk_delete(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingByIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSaleBulkDeleteResponse.t} | {:error, Tesla.Env.t}
+  def create_sale_bulk_delete(connection, create_listing_by_id_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/sales/bulk-delete")
-    |> ensure_body()
+    |> add_param(:body, :body, create_listing_by_id_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -49,16 +50,23 @@ defmodule CrosslySellerAPI.Api.Sales do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :page (integer()): 
+    - :limit (integer()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListSalesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_sales(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListSalesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_sales(connection, _opts \\ []) do
+  def list_sales(connection, opts \\ []) do
+    optional_params = %{
+      :"page" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/sales")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

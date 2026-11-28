@@ -12,7 +12,104 @@ defmodule CrosslySellerAPI.Api.Profile do
 
 
   @doc """
-  Update the authenticated user's profile (display name, etc).
+  Celebrate an earned milestone with a storefront code: percentOff (default 10) off, ending hours (default 48) from now, with a storefront banner (bannerText, default like \"We just hit 1,000 sales\"). One code per milestone: a second call returns the same code (200, existing: true). A milestone you have not earned is a 404.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - key (String.t): 
+  - create_profile_milestone_celebrate_request (CreateProfileMilestoneCelebrateRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateProfileMilestoneCelebrateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_profile_milestone_celebrate(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateProfileMilestoneCelebrateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateProfileMilestoneCelebrateResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_profile_milestone_celebrate(connection, key, create_profile_milestone_celebrate_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/profile/milestones/#{key}/celebrate")
+    |> add_param(:body, :body, create_profile_milestone_celebrate_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateProfileMilestoneCelebrateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Publish the draft: crossly.net/seller/<handle>, its share cards and link previews switch to it, and a version is kept (label optional, up to 80 characters).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_profile_publish_request (CreateProfilePublishRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateProfilePublishResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_profile_publish(Tesla.Env.client, CrosslySellerAPI.Model.CreateProfilePublishRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProfilePublishResponse.t} | {:error, Tesla.Env.t}
+  def create_profile_publish(connection, create_profile_publish_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/profile/publish")
+    |> add_param(:body, :body, create_profile_publish_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateProfilePublishResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Make a share card for your profile, one stat (ref.key + ref.timeframe) or one earned milestone (ref.key). Returns pageUrl (the link to post: Discord, X and iMessage unfurl it with the card), imageUrl (the 1200x630 PNG) and discordText (a ready line ending in the link). A stat you do not show, or a milestone you have not earned, is a 404. settings overrides the card design (template, background, accent…).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_profile_share_card_request (CreateProfileShareCardRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateProfileShareCardResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_profile_share_card(Tesla.Env.client, CrosslySellerAPI.Model.CreateProfileShareCardRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProfileShareCardResponse.t} | {:error, Tesla.Env.t}
+  def create_profile_share_card(connection, create_profile_share_card_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/profile/share-cards")
+    |> add_param(:body, :body, create_profile_share_card_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateProfileShareCardResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your seller profile: the @handle, the PUBLISHED document (what crossly.net/seller/<handle> shows), the DRAFT the editor is working on, when it was last published and whether the draft has unpublished changes. A profile never edited reads as the default profile built from your account.
 
   ## Parameters
 
@@ -20,19 +117,214 @@ defmodule CrosslySellerAPI.Api.Profile do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
+  {:ok, CrosslySellerAPI.Model.GetProfileResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_profile(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetProfileResponse.t} | {:error, Tesla.Env.t}
+  def get_profile(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/profile")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetProfileResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Any seller's public profile: the person, the published document, resolved stats (a rounded or tier stat never carries its exact value), shown marketplaces, stores, milestones and the share card URLs. 404 when the handle does not exist or the profile is private.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - handle (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetSellerProfileResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_seller_profile(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetSellerProfileResponse.t} | {:error, Tesla.Env.t}
+  def get_seller_profile(connection, handle, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/sellers/#{handle}/profile")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetSellerProfileResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Milestones you earned (first sale, $100k verified sales, 1-year streak, 10 countries…) with when, and whether each is verified. Earned only from verified data; each has its own share page and card.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListProfileMilestonesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_profile_milestones(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProfileMilestonesResponse.t} | {:error, Tesla.Env.t}
+  def list_profile_milestones(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/profile/milestones")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListProfileMilestonesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The accounts, stores and marketplace connections your profile may show: your own account, plus every team you belong to whose owner granted you profile:showcase. Toggle them in document.sources.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListProfileSourcesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_profile_sources(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProfileSourcesResponse.t} | {:error, Tesla.Env.t}
+  def list_profile_sources(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/profile/sources")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListProfileSourcesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Profile stats in the OWNER view: exact values and coverage, whatever display mode the public page uses. keys is a comma list (gmv, items_sold, orders, avg_sale_price, best_sale, sell_through_rate, median_days_to_sale, rating, vault_value, …); timeframe is a rolling token (7d 30d 90d 6mo 12mo ytd all) or a custom range cYYYYMMDD-YYYYMMDD in your time zone. Money is USD cents, rates bps, durations days. verified is true only for numbers backed by marketplace-reported or Crossly-checkout sales.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - keys (String.t): Comma-separated stat keys, at most 30.
+  - opts (KeywordList): [optional] Optional parameters
+    - :timeframe (String.t): 
+    - :display (String.t): 
+    - :basis (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListProfileStatsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_profile_stats(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProfileStatsResponse.t} | {:error, Tesla.Env.t}
+  def list_profile_stats(connection, keys, opts \\ []) do
+    optional_params = %{
+      :"timeframe" => :query,
+      :"display" => :query,
+      :"basis" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/profile/stats")
+    |> add_param(:query, :"keys", keys)
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListProfileStatsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Update the authenticated user's profile (display name, etc).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_me_request (UpdateMeRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_me(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_me(connection, _opts \\ []) do
+  @spec update_me(Tesla.Env.client, CrosslySellerAPI.Model.UpdateMeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_me(connection, update_me_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/me")
-    |> ensure_body()
+    |> add_param(:body, :body, update_me_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.OkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Replace your profile DRAFT with a whole ProfileDocument (theme, hero, ordered sections, socials, sources, share card, privacy). Nothing public changes until you publish. Read the current draft from GET /v1/profile, change it, and send it back. A 400 lists every invalid field.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_profile_document_request (UpdateProfileDocumentRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateProfileDocumentResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_profile_document(Tesla.Env.client, CrosslySellerAPI.Model.UpdateProfileDocumentRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateProfileDocumentResponse.t} | {:error, Tesla.Env.t}
+  def update_profile_document(connection, update_profile_document_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/profile/document")
+    |> add_param(:body, :body, update_profile_document_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateProfileDocumentResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

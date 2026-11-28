@@ -15,7 +15,7 @@ defmodule CrosslySellerAPI.Model.UpdateAiImageConfigResponse do
 
   @type t :: %__MODULE__{
     :"success" => boolean(),
-    :"image" => CrosslySellerAPI.Model.GetAiStatusResponseImage.t
+    :"image" => CrosslySellerAPI.Model.GetAiRoutingResponseImage.t
   }
 end
 
@@ -23,7 +23,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateAiImageConfigResponse 
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"image", :struct, CrosslySellerAPI.Model.GetAiStatusResponseImage, options)
+    |> deserialize(:"image", :struct, CrosslySellerAPI.Model.GetAiRoutingResponseImage, options)
   end
 end
 

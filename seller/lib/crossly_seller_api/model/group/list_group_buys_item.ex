@@ -50,8 +50,8 @@ defmodule CrosslySellerAPI.Model.ListGroupBuysItem do
   ]
 
   @type t :: %__MODULE__{
-    :"qtyTiers" => [CrosslySellerAPI.Model.GetGroupBuyResponseDataTiers.t],
-    :"tiers" => [CrosslySellerAPI.Model.ListGroupBuysItemTiers.t],
+    :"qtyTiers" => [CrosslySellerAPI.Model.MinQtyPriceCents.t],
+    :"tiers" => [CrosslySellerAPI.Model.CreateGroupBuyRequestTiers.t],
     :"minBuyers" => float(),
     :"maxBuyers" => float(),
     :"joined" => float(),
@@ -95,8 +95,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListGroupBuysItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"qtyTiers", :list, CrosslySellerAPI.Model.GetGroupBuyResponseDataTiers, options)
-    |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.ListGroupBuysItemTiers, options)
+    |> deserialize(:"qtyTiers", :list, CrosslySellerAPI.Model.MinQtyPriceCents, options)
+    |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.CreateGroupBuyRequestTiers, options)
     |> deserialize(:"progress", :list, CrosslySellerAPI.Model.GetGroupBuyResponseDataProgress, options)
     |> deserialize(:"placement", :struct, CrosslySellerAPI.Model.GetGroupBuyResponseDataPlacement, options)
     |> deserialize(:"next", :struct, CrosslySellerAPI.Model.GetGroupBuyResponseDataNext, options)

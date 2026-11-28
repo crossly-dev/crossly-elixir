@@ -13,7 +13,9 @@ defmodule CrosslySellerAPI.Model.ListWorldDecorStreetsItem do
     :"name",
     :"platform",
     :"canEdit",
-    :"decor"
+    :"decor",
+    :"storeId",
+    :"store"
   ]
 
   @type t :: %__MODULE__{
@@ -21,7 +23,9 @@ defmodule CrosslySellerAPI.Model.ListWorldDecorStreetsItem do
     :"name" => String.t,
     :"platform" => boolean(),
     :"canEdit" => boolean(),
-    :"decor" => CrosslySellerAPI.Model.ListWorldDecorStreetsItemDecor.t
+    :"decor" => CrosslySellerAPI.Model.ListWorldDecorStreetsItemDecor.t,
+    :"storeId" => String.t | nil,
+    :"store" => CrosslySellerAPI.Model.IdName2.t | nil
   }
 end
 
@@ -30,6 +34,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWorldDecorStreetsItem do
   def decode(value, options) do
     value
     |> deserialize(:"decor", :struct, CrosslySellerAPI.Model.ListWorldDecorStreetsItemDecor, options)
+    |> deserialize(:"store", :struct, CrosslySellerAPI.Model.IdName2, options)
   end
 end
 

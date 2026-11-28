@@ -19,16 +19,21 @@ defmodule CrosslySellerAPI.Api.WorldsBadges do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperienceBadgeRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperienceBadgeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_badge(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorldExperienceBadgeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_world_experience_badge(connection, experience_id, _opts \\ []) do
+  def create_world_experience_badge(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/badges")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -173,16 +178,21 @@ defmodule CrosslySellerAPI.Api.WorldsBadges do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldBadgeProfileRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWorldBadgeProfileResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_badge_profile(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWorldBadgeProfileResponse.t} | {:error, Tesla.Env.t}
-  def update_world_badge_profile(connection, _opts \\ []) do
+  def update_world_badge_profile(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/worlds/badges/profile")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -206,16 +216,21 @@ defmodule CrosslySellerAPI.Api.WorldsBadges do
   - experience_id (String.t): 
   - badge_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperienceBadgeRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperienceBadgeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_badge(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorldExperienceBadgeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_world_experience_badge(connection, experience_id, badge_id, _opts \\ []) do
+  def update_world_experience_badge(connection, experience_id, badge_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/worlds/experiences/#{experience_id}/badges/#{badge_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

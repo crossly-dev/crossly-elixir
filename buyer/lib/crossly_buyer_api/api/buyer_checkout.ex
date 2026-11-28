@@ -18,18 +18,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerCheckout do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - create_buyer_checkout_request (CreateBuyerCheckoutRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerCheckoutResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_checkout(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerCheckoutResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_checkout(connection, _opts \\ []) do
+  @spec create_buyer_checkout(Tesla.Env.client, CrosslyBuyerAPI.Model.CreateBuyerCheckoutRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerCheckoutResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_checkout(connection, create_buyer_checkout_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/checkout")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_checkout_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -81,18 +82,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerCheckout do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - update_buyer_checkout_control_request (UpdateBuyerCheckoutControlRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.GetBuyerCheckoutControlResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_buyer_checkout_control(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.GetBuyerCheckoutControlResponse.t} | {:error, Tesla.Env.t}
-  def update_buyer_checkout_control(connection, _opts \\ []) do
+  @spec update_buyer_checkout_control(Tesla.Env.client, CrosslyBuyerAPI.Model.UpdateBuyerCheckoutControlRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.GetBuyerCheckoutControlResponse.t} | {:error, Tesla.Env.t}
+  def update_buyer_checkout_control(connection, update_buyer_checkout_control_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/buyer/checkout/controls")
-    |> ensure_body()
+    |> add_param(:body, :body, update_buyer_checkout_control_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

@@ -21,6 +21,10 @@ defmodule CrosslySellerAPI.Model.CreateBookExpenseResponseData do
     :"recurring",
     :"recurringUntil",
     :"source",
+    :"sourceRef",
+    :"sourceLabel",
+    :"crossly",
+    :"possibleDuplicateOf",
     :"createdAt",
     :"updatedAt",
     :"occurrences",
@@ -40,6 +44,10 @@ defmodule CrosslySellerAPI.Model.CreateBookExpenseResponseData do
     :"recurring" => String.t | nil,
     :"recurringUntil" => String.t | nil,
     :"source" => String.t,
+    :"sourceRef" => String.t | nil,
+    :"sourceLabel" => String.t,
+    :"crossly" => boolean(),
+    :"possibleDuplicateOf" => CrosslySellerAPI.Model.CreateBookExpenseResponseDataPossibleDuplicateOf.t | nil,
     :"createdAt" => String.t | nil,
     :"updatedAt" => String.t | nil,
     :"occurrences" => float() | nil,
@@ -48,8 +56,10 @@ defmodule CrosslySellerAPI.Model.CreateBookExpenseResponseData do
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateBookExpenseResponseData do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"possibleDuplicateOf", :struct, CrosslySellerAPI.Model.CreateBookExpenseResponseDataPossibleDuplicateOf, options)
   end
 end
 

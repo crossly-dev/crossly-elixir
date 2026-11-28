@@ -12,27 +12,32 @@ defmodule CrosslySellerAPI.Api.Integrations do
 
 
   @doc """
-  Add a Slack/Discord/Webhook destination.
+  Connect a custom webhook CRM or Mailchimp. HubSpot, Salesforce, Pipedrive and Zoho connect by signing in from the dashboard.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCrmIntegrationRequest): 
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.IdResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.CreateCrmIntegrationResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_notification_integration(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
-  def create_notification_integration(connection, _opts \\ []) do
+  @spec create_crm_integration(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCrmIntegrationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_crm_integration(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
-    |> url("/v1/notification-integrations")
+    |> url("/v1/crm/integrations")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.IdResponse{}},
+      { 200, %CrosslySellerAPI.Model.CreateCrmIntegrationResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -43,7 +48,212 @@ defmodule CrosslySellerAPI.Api.Integrations do
   end
 
   @doc """
-  Fire a canned test message to a notification destination.
+  Send a sample buyer to the CRM and report whether it arrived, in one sanitized line.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateCrmIntegrationTestResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_crm_integration_test(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCrmIntegrationTestResponse.t} | {:error, Tesla.Env.t}
+  def create_crm_integration_test(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/crm/integrations/#{id}/test")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateCrmIntegrationTestResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Import Figma frames or Canva pages as images on the Crossly CDN, for the site editor, share cards, ad creatives, Branding drops or lookbooks.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateDesignToolImportRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDesignToolImportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_design_tool_import(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDesignToolImportResponse.t} | {:error, Tesla.Env.t}
+  def create_design_tool_import(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/design-tools/import")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDesignToolImportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Connect an email sender (16 providers). The key is encrypted; the event webhook URL is returned once.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateEmailProviderRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateEmailProviderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_email_provider(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateEmailProviderResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_email_provider(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/email-providers")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateEmailProviderResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Send a real test email through the sender; the result is one sanitized line.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateEmailProviderTestRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateEmailProviderTestResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_email_provider_test(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateEmailProviderTestResponse.t} | {:error, Tesla.Env.t}
+  def create_email_provider_test(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/email-providers/#{id}/test")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateEmailProviderTestResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Make a new event webhook URL for the sender (the old one stops working). It is returned once.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateEmailProviderWebhookUrlResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_email_provider_webhook_url(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateEmailProviderWebhookUrlResponse.t} | {:error, Tesla.Env.t}
+  def create_email_provider_webhook_url(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/email-providers/#{id}/webhook-url")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateEmailProviderWebhookUrlResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Deprecated alias: add a Slack/Discord/JSON webhook for automations. Use POST /api/v1/webhooks with kind.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_notification_integration_request (CreateNotificationIntegrationRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateNotificationIntegrationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_notification_integration(Tesla.Env.client, CrosslySellerAPI.Model.CreateNotificationIntegrationRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateNotificationIntegrationResponse.t} | {:error, Tesla.Env.t}
+  def create_notification_integration(connection, create_notification_integration_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/notification-integrations")
+    |> add_param(:body, :body, create_notification_integration_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateNotificationIntegrationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Deprecated alias: send a test message to a destination. Use POST /api/v1/webhooks/{id}/test.
 
   ## Parameters
 
@@ -75,7 +285,236 @@ defmodule CrosslySellerAPI.Api.Integrations do
   end
 
   @doc """
-  Delete a notification destination.
+  Decide a notification action from its signed token (an offer, a reprice, a label buy, a workflow approval). Single use; the token must be your own. Errors: expired (410), already decided (409).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - token_object (TokenObject): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateNotifyActionResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_notify_action(Tesla.Env.client, CrosslySellerAPI.Model.TokenObject.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateNotifyActionResponse.t} | {:error, Tesla.Env.t}
+  def create_notify_action(connection, token_object, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/notify/actions")
+    |> add_param(:body, :body, token_object)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateNotifyActionResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Save a Lob or PostGrid key (tested against the provider first), with the return address and your per-piece prices.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreatePrintMailCredentialRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreatePrintMailCredentialResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_print_mail_credential(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePrintMailCredentialResponse.t} | {:error, Tesla.Env.t}
+  def create_print_mail_credential(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/print-mail/credentials")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatePrintMailCredentialResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Check a Lob or PostGrid key with the provider before saving it. Saves nothing, mails nothing.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreatePrintMailCredentialTestRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreatePrintMailCredentialTestResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_print_mail_credential_test(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePrintMailCredentialTestResponse.t} | {:error, Tesla.Env.t}
+  def create_print_mail_credential_test(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/print-mail/credentials/test")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatePrintMailCredentialTestResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Re-check a saved Lob or PostGrid key; the result is one sanitized line.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreatePrintMailCredentialTestByIdResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_print_mail_credential_test_by_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePrintMailCredentialTestByIdResponse.t} | {:error, Tesla.Env.t}
+  def create_print_mail_credential_test_by_id(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/print-mail/credentials/#{id}/test")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatePrintMailCredentialTestByIdResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_crm_integration(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  def delete_crm_integration(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/crm/integrations/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Disconnect Figma or Canva for the store.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - tool (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_design_tool(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  def delete_design_tool(connection, tool, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/design-tools/#{tool}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Disconnect an email sender. The next newest becomes the default.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_email_provider(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  def delete_email_provider(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/email-providers/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Deprecated alias: delete a notification destination. Use DELETE /api/v1/webhooks/{id}.
 
   ## Parameters
 
@@ -106,7 +545,210 @@ defmodule CrosslySellerAPI.Api.Integrations do
   end
 
   @doc """
-  List Slack/Discord/Webhook destinations for notify.* automation actions.
+  Remove a print and mail account.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_print_mail_credential(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  def delete_print_mail_credential(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/print-mail/credentials/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Whether Figma or Canva is connected for the store, and as whom. Never the token.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - tool (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetDesignToolResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_design_tool(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetDesignToolResponse.t} | {:error, Tesla.Env.t}
+  def get_design_tool(connection, tool, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/design-tools/#{tool}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetDesignToolResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Every connected integration of the store (AI, CRM, email senders, design apps) as uniform rows.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetIntegrationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_integration(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetIntegrationResponse.t} | {:error, Tesla.Env.t}
+  def get_integration(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/integrations")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetIntegrationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Estimate a printed lookbook send: pieces × the seller's own per-piece price, per format the account's provider prints.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - lookbook_id (String.t): 
+  - count (float()): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :credential_id (String.t): 
+    - :format (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetPrintMailEstimateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_print_mail_estimate(Tesla.Env.client, String.t, float(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetPrintMailEstimateResponse.t} | {:error, Tesla.Env.t}
+  def get_print_mail_estimate(connection, lookbook_id, count, opts \\ []) do
+    optional_params = %{
+      :"credentialId" => :query,
+      :"format" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/print-mail/estimate")
+    |> add_param(:query, :"lookbookId", lookbook_id)
+    |> add_param(:query, :"count", count)
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetPrintMailEstimateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A CRM connection's delivery log, newest first, paged; filter by status.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :page (float()): 
+    - :page_size (float()): 
+    - :status (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListCrmIntegrationLogsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_crm_integration_logs(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListCrmIntegrationLogsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_crm_integration_logs(connection, id, opts \\ []) do
+    optional_params = %{
+      :"page" => :query,
+      :"pageSize" => :query,
+      :"status" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/crm/integrations/#{id}/logs")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListCrmIntegrationLogsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The store's CRM connections: provider, name, sync settings, health. Secrets are redacted.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListCrmIntegrationsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_crm_integrations(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCrmIntegrationsResponse.t} | {:error, Tesla.Env.t}
+  def list_crm_integrations(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/crm/integrations")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListCrmIntegrationsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Deprecated (one release; use GET /api/v1/webhooks): every webhook of the seller as an old-style notification destination (provider slack/discord/webhook, plus kind), and any destination not yet copied to webhooks.
 
   ## Parameters
 
@@ -136,28 +778,207 @@ defmodule CrosslySellerAPI.Api.Integrations do
   end
 
   @doc """
-  Edit a notification destination.
+  The store's Lob and PostGrid accounts: mode, key as last 4, return address, per-piece prices.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListPrintMailCredentialsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_print_mail_credentials(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListPrintMailCredentialsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_print_mail_credentials(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/print-mail/credentials")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListPrintMailCredentialsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Rename, pause, re-key or change what a CRM receives (sources, opted-in only, field mapping). Blank secrets keep the stored ones.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateCrmIntegrationRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateCrmIntegrationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_crm_integration(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCrmIntegrationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_crm_integration(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/crm/integrations/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateCrmIntegrationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Connect Figma with a personal access token, or save your own Canva Connect app (client id + secret; finish the Canva sign-in in the dashboard).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - tool (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (TokenObject): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateDesignToolResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_design_tool(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateDesignToolResponse.t} | {:error, Tesla.Env.t}
+  def update_design_tool(connection, tool, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/design-tools/#{tool}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateDesignToolResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Edit an email sender: label, from address, reply-to, default, settings. Blank secrets keep the stored ones.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateEmailProviderRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateEmailProviderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_email_provider(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateEmailProviderResponse.t} | {:error, Tesla.Env.t}
+  def update_email_provider(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/email-providers/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateEmailProviderResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Deprecated alias: edit a notification destination. Use PATCH /api/v1/webhooks/{id}.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_notification_integration_request (UpdateNotificationIntegrationRequest): 
+  - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_notification_integration(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_notification_integration(connection, id, _opts \\ []) do
+  @spec update_notification_integration(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateNotificationIntegrationRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_notification_integration(connection, id, update_notification_integration_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/notification-integrations/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_notification_integration_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.OkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change a print and mail account: label, return address, per-piece prices (cents per format).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdatePrintMailCredentialRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreatePrintMailCredentialResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_print_mail_credential(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePrintMailCredentialResponse.t} | {:error, Tesla.Env.t}
+  def update_print_mail_credential(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/print-mail/credentials/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatePrintMailCredentialResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

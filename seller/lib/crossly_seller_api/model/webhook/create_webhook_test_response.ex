@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.CreateWebhookTestResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"ok",
-    :"deliveryId"
+    :"deliveryId",
+    :"message"
   ]
 
   @type t :: %__MODULE__{
     :"ok" => boolean(),
-    :"deliveryId" => String.t
+    :"deliveryId" => String.t | nil,
+    :"message" => String.t | nil
   }
 end
 

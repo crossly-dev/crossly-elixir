@@ -69,7 +69,7 @@ defmodule CrosslySellerAPI.Model.GetGroupBuyResponseData do
     :"msLeft" => float(),
     :"opensToAllAt" => String.t | nil,
     :"basePriceCents" => float(),
-    :"tiers" => [CrosslySellerAPI.Model.GetGroupBuyResponseDataTiers.t],
+    :"tiers" => [CrosslySellerAPI.Model.MinQtyPriceCents.t],
     :"progress" => [CrosslySellerAPI.Model.GetGroupBuyResponseDataProgress.t],
     :"goalQty" => float(),
     :"minQtyToProceed" => float(),
@@ -99,7 +99,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetGroupBuyResponseData do
     value
     |> deserialize(:"participants", :list, CrosslySellerAPI.Model.GetGroupBuyResponseDataParticipants, options)
     |> deserialize(:"events", :list, CrosslySellerAPI.Model.GetGroupBuyResponseDataEvents, options)
-    |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.GetGroupBuyResponseDataTiers, options)
+    |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.MinQtyPriceCents, options)
     |> deserialize(:"progress", :list, CrosslySellerAPI.Model.GetGroupBuyResponseDataProgress, options)
     |> deserialize(:"placement", :struct, CrosslySellerAPI.Model.GetGroupBuyResponseDataPlacement, options)
     |> deserialize(:"next", :struct, CrosslySellerAPI.Model.GetGroupBuyResponseDataNext, options)

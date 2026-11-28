@@ -21,6 +21,10 @@ defmodule CrosslySellerAPI.Model.ListDetectedEventEventsItem do
     :"canUndo",
     :"candidateTitles",
     :"title",
+    :"legacy",
+    :"dismissedAt",
+    :"orderId",
+    :"listingId",
     :"createdAt"
   ]
 
@@ -37,6 +41,10 @@ defmodule CrosslySellerAPI.Model.ListDetectedEventEventsItem do
     :"canUndo" => boolean(),
     :"candidateTitles" => %{optional(String.t) => AnyType} | nil,
     :"title" => String.t | nil,
+    :"legacy" => boolean() | nil,
+    :"dismissedAt" => String.t | nil,
+    :"orderId" => String.t | nil,
+    :"listingId" => String.t | nil,
     :"createdAt" => String.t
   }
 end

@@ -11,10 +11,10 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPositionResponseAuctionsItem do
   defstruct [
     :"id",
     :"status",
+    :"kind",
     :"endsAt",
     :"reason",
     :"startedAt",
-    :"kind",
     :"priceCents",
     :"tradeId",
     :"bidId",
@@ -29,10 +29,10 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPositionResponseAuctionsItem do
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"status" => String.t,
+    :"kind" => String.t,
     :"endsAt" => DateTime.t,
     :"reason" => String.t,
     :"startedAt" => DateTime.t,
-    :"kind" => String.t,
     :"priceCents" => AnyType | nil,
     :"tradeId" => String.t | nil,
     :"bidId" => String.t | nil,

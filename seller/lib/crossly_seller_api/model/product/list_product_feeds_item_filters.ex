@@ -13,11 +13,19 @@ defmodule CrosslySellerAPI.Model.ListProductFeedsItemFilters do
     :"excludeCategories",
     :"includeBrands",
     :"excludeBrands",
+    :"includeTags",
+    :"excludeTags",
     :"includeListingIds",
     :"excludeListingIds",
     :"minPrice",
     :"maxPrice",
-    :"includeOutOfStock"
+    :"includeOutOfStock",
+    :"minQuantity",
+    :"statuses",
+    :"conditions",
+    :"onPlatforms",
+    :"notOnPlatforms",
+    :"listedWithinDays"
   ]
 
   @type t :: %__MODULE__{
@@ -25,17 +33,28 @@ defmodule CrosslySellerAPI.Model.ListProductFeedsItemFilters do
     :"excludeCategories" => [String.t] | nil,
     :"includeBrands" => [String.t] | nil,
     :"excludeBrands" => [String.t] | nil,
+    :"includeTags" => [String.t] | nil,
+    :"excludeTags" => [String.t] | nil,
     :"includeListingIds" => [String.t] | nil,
     :"excludeListingIds" => [String.t] | nil,
     :"minPrice" => float() | nil,
     :"maxPrice" => float() | nil,
-    :"includeOutOfStock" => boolean() | nil
+    :"includeOutOfStock" => boolean() | nil,
+    :"minQuantity" => float() | nil,
+    :"statuses" => [CrosslySellerAPI.Model.ListProductFeedsItemFiltersStatusesItem.t] | nil,
+    :"conditions" => [CrosslySellerAPI.Model.ListProductFeedsItemFiltersConditionsItem.t] | nil,
+    :"onPlatforms" => [String.t] | nil,
+    :"notOnPlatforms" => [String.t] | nil,
+    :"listedWithinDays" => float() | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListProductFeedsItemFilters do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"statuses", :list, CrosslySellerAPI.Model.ListProductFeedsItemFiltersStatusesItem, options)
+    |> deserialize(:"conditions", :list, CrosslySellerAPI.Model.ListProductFeedsItemFiltersConditionsItem, options)
   end
 end
 

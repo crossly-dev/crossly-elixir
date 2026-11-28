@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.GroupBuys do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_group_buy_request (CreateGroupBuyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBreakResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_group_buy(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBreakResponse.t} | {:error, Tesla.Env.t}
-  def create_group_buy(connection, _opts \\ []) do
+  @spec create_group_buy(Tesla.Env.client, CrosslySellerAPI.Model.CreateGroupBuyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBreakResponse.t} | {:error, Tesla.Env.t}
+  def create_group_buy(connection, create_group_buy_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/group-buys")
-    |> ensure_body()
+    |> add_param(:body, :body, create_group_buy_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -114,16 +115,21 @@ defmodule CrosslySellerAPI.Api.GroupBuys do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateGroupBuyExtendRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateGroupBuyExtendResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_group_buy_extend(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateGroupBuyExtendResponse.t} | {:error, Tesla.Env.t}
-  def create_group_buy_extend(connection, id, _opts \\ []) do
+  def create_group_buy_extend(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/group-buys/#{id}/extend")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -146,16 +152,21 @@ defmodule CrosslySellerAPI.Api.GroupBuys do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateGroupBuyMessageRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateGroupBuyMessageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_group_buy_message(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateGroupBuyMessageResponse.t} | {:error, Tesla.Env.t}
-  def create_group_buy_message(connection, id, _opts \\ []) do
+  def create_group_buy_message(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/group-buys/#{id}/message")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -270,16 +281,21 @@ defmodule CrosslySellerAPI.Api.GroupBuys do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateGroupBuyRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_group_buy(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
-  def update_group_buy(connection, id, _opts \\ []) do
+  def update_group_buy(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/group-buys/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

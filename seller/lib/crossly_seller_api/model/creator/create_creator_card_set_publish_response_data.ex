@@ -28,7 +28,7 @@ defmodule CrosslySellerAPI.Model.CreateCreatorCardSetPublishResponseData do
     :"updatedAt" => String.t,
     :"check" => CrosslySellerAPI.Model.CreatorCardSetResponseDataCheck.t,
     :"publishedAt" => String.t | nil,
-    :"submitted" => CrosslySellerAPI.Model.CreateCreatorCardSetPublishResponseDataSubmitted.t,
+    :"submitted" => CrosslySellerAPI.Model.CreateCreatorCardGamePublishResponseDataSubmitted.t,
     :"gameId" => String.t,
     :"setCode" => String.t,
     :"publishedVersion" => float() | nil,
@@ -42,7 +42,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateCreatorCardSetPublishR
   def decode(value, options) do
     value
     |> deserialize(:"check", :struct, CrosslySellerAPI.Model.CreatorCardSetResponseDataCheck, options)
-    |> deserialize(:"submitted", :struct, CrosslySellerAPI.Model.CreateCreatorCardSetPublishResponseDataSubmitted, options)
+    |> deserialize(:"submitted", :struct, CrosslySellerAPI.Model.CreateCreatorCardGamePublishResponseDataSubmitted, options)
     |> deserialize(:"draft", :struct, CrosslySellerAPI.Model.CreatorCardSetResponseDataDraft, options)
   end
 end

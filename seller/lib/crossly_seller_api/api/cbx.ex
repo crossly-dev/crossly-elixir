@@ -18,18 +18,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_accrual_request (CreateCbxAccrualRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxAccrualResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_accrual(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxAccrualResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cbx_accrual(connection, _opts \\ []) do
+  @spec create_cbx_accrual(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxAccrualRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxAccrualResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cbx_accrual(connection, create_cbx_accrual_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/accruals")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_accrual_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -50,18 +51,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_accrual_purchase_request (CreateCbxAccrualPurchaseRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxAccrualPurchaseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_accrual_purchase(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxAccrualPurchaseResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_accrual_purchase(connection, _opts \\ []) do
+  @spec create_cbx_accrual_purchase(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxAccrualPurchaseRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxAccrualPurchaseResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_accrual_purchase(connection, create_cbx_accrual_purchase_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/accruals/purchase")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_accrual_purchase_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -83,18 +85,19 @@ defmodule CrosslySellerAPI.Api.CBX do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - accrual_id (String.t): 
+  - reason_request (ReasonRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxSpendReverseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_accrual_reverse(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSpendReverseResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_accrual_reverse(connection, accrual_id, _opts \\ []) do
+  @spec create_cbx_accrual_reverse(Tesla.Env.client, String.t, CrosslySellerAPI.Model.ReasonRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSpendReverseResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_accrual_reverse(connection, accrual_id, reason_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/accruals/#{accrual_id}/reverse")
-    |> ensure_body()
+    |> add_param(:body, :body, reason_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -115,18 +118,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_ad_credit_purchase_request (CreateCbxAdCreditPurchaseRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxAdCreditPurchaseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_ad_credit_purchase(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxAdCreditPurchaseResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cbx_ad_credit_purchase(connection, _opts \\ []) do
+  @spec create_cbx_ad_credit_purchase(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxAdCreditPurchaseRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxAdCreditPurchaseResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cbx_ad_credit_purchase(connection, create_cbx_ad_credit_purchase_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/ad-credit/purchase")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_ad_credit_purchase_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -147,18 +151,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_subject_stake_request (CreateCbxSubjectStakeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxAdCreditQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_ad_credit_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxAdCreditQuoteResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_ad_credit_quote(connection, _opts \\ []) do
+  @spec create_cbx_ad_credit_quote(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxSubjectStakeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxAdCreditQuoteResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_ad_credit_quote(connection, create_cbx_subject_stake_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/ad-credit/quote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_subject_stake_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -179,18 +184,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_ad_credit_spend_request (CreateCbxAdCreditSpendRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxAdCreditSpendResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_ad_credit_spend(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxAdCreditSpendResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_ad_credit_spend(connection, _opts \\ []) do
+  @spec create_cbx_ad_credit_spend(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxAdCreditSpendRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxAdCreditSpendResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_ad_credit_spend(connection, create_cbx_ad_credit_spend_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/ad-credit/spend")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_ad_credit_spend_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -211,18 +217,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_boost_request (CreateCbxBoostRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxBoostResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_boost(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxBoostResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_boost(connection, _opts \\ []) do
+  @spec create_cbx_boost(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxBoostRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxBoostResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_boost(connection, create_cbx_boost_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/boosts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_boost_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -276,18 +283,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_campaign_request (CreateCbxCampaignRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxCampaignResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_campaign(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxCampaignResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cbx_campaign(connection, _opts \\ []) do
+  @spec create_cbx_campaign(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxCampaignRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxCampaignResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cbx_campaign(connection, create_cbx_campaign_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/campaigns")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_campaign_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -341,18 +349,19 @@ defmodule CrosslySellerAPI.Api.CBX do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - campaign_id (String.t): 
+  - create_cbx_campaign_execute_by_campaign_id_request (CreateCbxCampaignExecuteByCampaignIdRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxCampaignExecuteByCampaignIdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_campaign_execute_by_campaign_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxCampaignExecuteByCampaignIdResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_campaign_execute_by_campaign_id(connection, campaign_id, _opts \\ []) do
+  @spec create_cbx_campaign_execute_by_campaign_id(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateCbxCampaignExecuteByCampaignIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxCampaignExecuteByCampaignIdResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_campaign_execute_by_campaign_id(connection, campaign_id, create_cbx_campaign_execute_by_campaign_id_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/campaigns/#{campaign_id}/execute")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_campaign_execute_by_campaign_id_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -406,18 +415,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_claim_request (CreateCbxClaimRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxClaimResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_claim(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxClaimResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_claim(connection, _opts \\ []) do
+  @spec create_cbx_claim(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxClaimRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxClaimResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_claim(connection, create_cbx_claim_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/claims")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_claim_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -438,18 +448,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_claim_quote_request (CreateCbxClaimQuoteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxClaimQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_claim_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxClaimQuoteResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_claim_quote(connection, _opts \\ []) do
+  @spec create_cbx_claim_quote(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxClaimQuoteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxClaimQuoteResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_claim_quote(connection, create_cbx_claim_quote_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/claims/quote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_claim_quote_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -503,18 +514,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_credit_draw_request (CreateCbxCreditDrawRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxCreditDrawResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_credit_draw(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxCreditDrawResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_credit_draw(connection, _opts \\ []) do
+  @spec create_cbx_credit_draw(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxCreditDrawRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxCreditDrawResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_credit_draw(connection, create_cbx_credit_draw_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/credit/draw")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_credit_draw_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -535,18 +547,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_credit_freeze_request (CreateCbxCreditFreezeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxCreditFreezeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_credit_freeze(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxCreditFreezeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cbx_credit_freeze(connection, _opts \\ []) do
+  @spec create_cbx_credit_freeze(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxCreditFreezeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxCreditFreezeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cbx_credit_freeze(connection, create_cbx_credit_freeze_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/credit/freeze")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_credit_freeze_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -599,18 +612,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_credit_repay_request (CreateCbxCreditRepayRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxCreditRepayResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_credit_repay(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxCreditRepayResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_credit_repay(connection, _opts \\ []) do
+  @spec create_cbx_credit_repay(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxCreditRepayRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxCreditRepayResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_credit_repay(connection, create_cbx_credit_repay_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/credit/repay")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_credit_repay_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -631,18 +645,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_disbursement_rule_request (CreateCbxDisbursementRuleRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxDisbursementRuleResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_disbursement_rule(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxDisbursementRuleResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_disbursement_rule(connection, _opts \\ []) do
+  @spec create_cbx_disbursement_rule(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxDisbursementRuleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxDisbursementRuleResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_disbursement_rule(connection, create_cbx_disbursement_rule_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/disbursement-rules")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_disbursement_rule_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -728,18 +743,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_earn_tier_request (CreateCbxEarnTierRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxEarnTierResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_earn_tier(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxEarnTierResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_earn_tier(connection, _opts \\ []) do
+  @spec create_cbx_earn_tier(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxEarnTierRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxEarnTierResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_earn_tier(connection, create_cbx_earn_tier_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/earn-tiers")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_earn_tier_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -760,18 +776,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_rate_quote_request (CreateCbxRateQuoteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxRateQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_rate_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxRateQuoteResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cbx_rate_quote(connection, _opts \\ []) do
+  @spec create_cbx_rate_quote(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxRateQuoteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxRateQuoteResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cbx_rate_quote(connection, create_cbx_rate_quote_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/rates/quote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_rate_quote_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -792,18 +809,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_redemption_request (CreateCbxRedemptionRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxRedemptionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_redemption(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxRedemptionResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_redemption(connection, _opts \\ []) do
+  @spec create_cbx_redemption(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxRedemptionRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxRedemptionResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_redemption(connection, create_cbx_redemption_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/redemptions")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_redemption_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -824,18 +842,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_redemption_quote_request (CreateCbxRedemptionQuoteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxRedemptionQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_redemption_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxRedemptionQuoteResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_redemption_quote(connection, _opts \\ []) do
+  @spec create_cbx_redemption_quote(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxRedemptionQuoteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxRedemptionQuoteResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_redemption_quote(connection, create_cbx_redemption_quote_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/redemptions/quote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_redemption_quote_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -855,18 +874,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_reserve_request (CreateCbxReserveRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxReserveResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_reserve(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxReserveResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_reserve(connection, _opts \\ []) do
+  @spec create_cbx_reserve(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxReserveRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxReserveResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_reserve(connection, create_cbx_reserve_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/reserve")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_reserve_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -888,16 +908,21 @@ defmodule CrosslySellerAPI.Api.CBX do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCbxRevenueSweepRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxRevenueSweepResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_cbx_revenue_sweep(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxRevenueSweepResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cbx_revenue_sweep(connection, _opts \\ []) do
+  def create_cbx_revenue_sweep(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/cbx/revenue/sweep")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -919,18 +944,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_spend_request (CreateCbxSpendRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxSpendResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_spend(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSpendResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_spend(connection, _opts \\ []) do
+  @spec create_cbx_spend(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxSpendRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSpendResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_spend(connection, create_cbx_spend_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/spends")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_spend_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -952,18 +978,19 @@ defmodule CrosslySellerAPI.Api.CBX do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - external_id (String.t): 
+  - reason_request (ReasonRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxSpendReverseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_spend_reverse(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSpendReverseResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_spend_reverse(connection, external_id, _opts \\ []) do
+  @spec create_cbx_spend_reverse(Tesla.Env.client, String.t, CrosslySellerAPI.Model.ReasonRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSpendReverseResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_spend_reverse(connection, external_id, reason_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/spends/#{external_id}/reverse")
-    |> ensure_body()
+    |> add_param(:body, :body, reason_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -984,18 +1011,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_stake_tier_request (CreateCbxStakeTierRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxStakeTierResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_stake_tier(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxStakeTierResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cbx_stake_tier(connection, _opts \\ []) do
+  @spec create_cbx_stake_tier(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxStakeTierRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxStakeTierResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cbx_stake_tier(connection, create_cbx_stake_tier_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/stake-tiers")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_stake_tier_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1016,18 +1044,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_subject_request (CreateCbxSubjectRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxSubjectResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_subject(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSubjectResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_subject(connection, _opts \\ []) do
+  @spec create_cbx_subject(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxSubjectRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSubjectResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_subject(connection, create_cbx_subject_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/subjects")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_subject_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1049,18 +1078,19 @@ defmodule CrosslySellerAPI.Api.CBX do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - subject_id (String.t): 
+  - create_cbx_subject_grant_request (CreateCbxSubjectGrantRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxSubjectGrantResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_subject_grant(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSubjectGrantResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_subject_grant(connection, subject_id, _opts \\ []) do
+  @spec create_cbx_subject_grant(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateCbxSubjectGrantRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxSubjectGrantResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_subject_grant(connection, subject_id, create_cbx_subject_grant_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/subjects/#{subject_id}/grants")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_subject_grant_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1082,18 +1112,19 @@ defmodule CrosslySellerAPI.Api.CBX do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - subject_id (String.t): 
+  - create_cbx_subject_spend_plan_request (CreateCbxSubjectSpendPlanRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxSubjectSpendPlanResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_subject_spend_plan(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxSubjectSpendPlanResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cbx_subject_spend_plan(connection, subject_id, _opts \\ []) do
+  @spec create_cbx_subject_spend_plan(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateCbxSubjectSpendPlanRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxSubjectSpendPlanResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cbx_subject_spend_plan(connection, subject_id, create_cbx_subject_spend_plan_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/subjects/#{subject_id}/spend-plan")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_subject_spend_plan_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1115,18 +1146,19 @@ defmodule CrosslySellerAPI.Api.CBX do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - subject_id (String.t): 
+  - create_cbx_subject_stake_request (CreateCbxSubjectStakeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxSubjectStakeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_subject_stake(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxSubjectStakeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cbx_subject_stake(connection, subject_id, _opts \\ []) do
+  @spec create_cbx_subject_stake(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateCbxSubjectStakeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCbxSubjectStakeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cbx_subject_stake(connection, subject_id, create_cbx_subject_stake_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/subjects/#{subject_id}/stake")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_subject_stake_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1180,18 +1212,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_wallet_challenge_request (CreateCbxWalletChallengeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxWalletChallengeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_wallet_challenge(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletChallengeResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_wallet_challenge(connection, _opts \\ []) do
+  @spec create_cbx_wallet_challenge(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxWalletChallengeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletChallengeResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_wallet_challenge(connection, create_cbx_wallet_challenge_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/wallets/challenge")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_wallet_challenge_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1212,18 +1245,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_wallet_payment_confirm_request (CreateCbxWalletPaymentConfirmRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxWalletPaymentConfirmResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_wallet_payment_confirm(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletPaymentConfirmResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_wallet_payment_confirm(connection, _opts \\ []) do
+  @spec create_cbx_wallet_payment_confirm(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxWalletPaymentConfirmRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletPaymentConfirmResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_wallet_payment_confirm(connection, create_cbx_wallet_payment_confirm_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/wallet-payments/confirm")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_wallet_payment_confirm_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1244,18 +1278,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_wallet_payment_quote_request (CreateCbxWalletPaymentQuoteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxWalletPaymentQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_wallet_payment_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletPaymentQuoteResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_wallet_payment_quote(connection, _opts \\ []) do
+  @spec create_cbx_wallet_payment_quote(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxWalletPaymentQuoteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletPaymentQuoteResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_wallet_payment_quote(connection, create_cbx_wallet_payment_quote_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/wallet-payments/quote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_wallet_payment_quote_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1277,18 +1312,19 @@ defmodule CrosslySellerAPI.Api.CBX do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - payment_id (String.t): 
+  - create_cbx_wallet_payment_resolve_request (CreateCbxWalletPaymentResolveRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxWalletPaymentResolveResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_wallet_payment_resolve(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletPaymentResolveResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_wallet_payment_resolve(connection, payment_id, _opts \\ []) do
+  @spec create_cbx_wallet_payment_resolve(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateCbxWalletPaymentResolveRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletPaymentResolveResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_wallet_payment_resolve(connection, payment_id, create_cbx_wallet_payment_resolve_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/wallet-payments/#{payment_id}/resolve")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_wallet_payment_resolve_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1309,18 +1345,19 @@ defmodule CrosslySellerAPI.Api.CBX do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cbx_wallet_verify_request (CreateCbxWalletVerifyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCbxWalletVerifyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cbx_wallet_verify(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletVerifyResponse.t} | {:error, Tesla.Env.t}
-  def create_cbx_wallet_verify(connection, _opts \\ []) do
+  @spec create_cbx_wallet_verify(Tesla.Env.client, CrosslySellerAPI.Model.CreateCbxWalletVerifyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCbxWalletVerifyResponse.t} | {:error, Tesla.Env.t}
+  def create_cbx_wallet_verify(connection, create_cbx_wallet_verify_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cbx/wallets/verify")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cbx_wallet_verify_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

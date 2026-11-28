@@ -9,16 +9,16 @@ defmodule CrosslySellerAPI.Model.GetCreatorImportResponseDataResult do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"ok",
     :"format",
     :"issues",
-    :"ok",
     :"preview"
   ]
 
   @type t :: %__MODULE__{
+    :"ok" => boolean(),
     :"format" => String.t | nil,
     :"issues" => [CrosslySellerAPI.Model.GetCreatorImportResponseDataResultIssues.t],
-    :"ok" => boolean(),
     :"preview" => [CrosslySellerAPI.Model.GetCreatorImportResponseDataResultPreview.t]
   }
 end

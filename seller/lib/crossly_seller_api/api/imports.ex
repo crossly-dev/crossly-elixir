@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Imports do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_import_request (CreateImportRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateImportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_import(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateImportResponse.t} | {:error, Tesla.Env.t}
-  def create_import(connection, _opts \\ []) do
+  @spec create_import(Tesla.Env.client, CrosslySellerAPI.Model.CreateImportRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateImportResponse.t} | {:error, Tesla.Env.t}
+  def create_import(connection, create_import_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/imports")
-    |> ensure_body()
+    |> add_param(:body, :body, create_import_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

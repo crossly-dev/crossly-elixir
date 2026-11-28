@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.UpdateWorldPropertyRentingResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"data" => CrosslySellerAPI.Model.UpdateWorldPropertyRentingResponseData.t
+    :"data" => CrosslySellerAPI.Model.UpdateWorldPropertyRentingRequest.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateWorldPropertyRentingRe
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.UpdateWorldPropertyRentingResponseData, options)
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.UpdateWorldPropertyRentingRequest, options)
   end
 end
 

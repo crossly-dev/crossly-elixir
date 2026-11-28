@@ -17,22 +17,55 @@ defmodule CrosslySellerAPI.Api.Team do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - token_object (TokenObject): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateTeamAcceptResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_team_accept(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTeamAcceptResponse.t} | {:error, Tesla.Env.t}
-  def create_team_accept(connection, _opts \\ []) do
+  @spec create_team_accept(Tesla.Env.client, CrosslySellerAPI.Model.TokenObject.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTeamAcceptResponse.t} | {:error, Tesla.Env.t}
+  def create_team_accept(connection, token_object, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/team/accept")
-    |> ensure_body()
+    |> add_param(:body, :body, token_object)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateTeamAcceptResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Invite someone to one or more stores, each with its permissions; returns the one-time accept URL.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_team_invite_request (CreateTeamInviteRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateTeamInviteResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_team_invite(Tesla.Env.client, CrosslySellerAPI.Model.CreateTeamInviteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTeamInviteResponse.t} | {:error, Tesla.Env.t}
+  def create_team_invite(connection, create_team_invite_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/team/invites")
+    |> add_param(:body, :body, create_team_invite_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateTeamInviteResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -48,22 +81,23 @@ defmodule CrosslySellerAPI.Api.Team do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_team_invite2_request (CreateTeamInvite2Request): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateTeamInviteResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.CreateTeamInvite2Response.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_team_invite(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTeamInviteResponse.t} | {:error, Tesla.Env.t}
-  def create_team_invite(connection, _opts \\ []) do
+  @spec create_team_invite2(Tesla.Env.client, CrosslySellerAPI.Model.CreateTeamInvite2Request.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTeamInvite2Response.t} | {:error, Tesla.Env.t}
+  def create_team_invite2(connection, create_team_invite2_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/team/invite")
-    |> ensure_body()
+    |> add_param(:body, :body, create_team_invite2_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateTeamInviteResponse{}},
+      { 200, %CrosslySellerAPI.Model.CreateTeamInvite2Response{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -105,7 +139,104 @@ defmodule CrosslySellerAPI.Api.Team do
   end
 
   @doc """
+  Add a team member to a store with its permissions.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_team_member_store_request (CreateTeamMemberStoreRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.TeamMemberStoreResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_team_member_store(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateTeamMemberStoreRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TeamMemberStoreResponse.t} | {:error, Tesla.Env.t}
+  def create_team_member_store(connection, id, create_team_member_store_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/team/members/#{id}/stores")
+    |> add_param(:body, :body, create_team_member_store_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.TeamMemberStoreResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Revoke a pending invite OR an active team member.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_team_revoke_request (CreateTeamRevokeRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateTeamRevokeResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_team_revoke(Tesla.Env.client, CrosslySellerAPI.Model.CreateTeamRevokeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTeamRevokeResponse.t} | {:error, Tesla.Env.t}
+  def create_team_revoke(connection, create_team_revoke_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/team/revoke")
+    |> add_param(:body, :body, create_team_revoke_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateTeamRevokeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Remove a team member from one store (their other stores stay).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - store (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_team_member_store(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  def delete_team_member_store(connection, id, store, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/team/members/#{id}/stores/#{store}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The teammates work can be assigned to (active seats; isMe marks yours).
 
   ## Parameters
 
@@ -113,19 +244,18 @@ defmodule CrosslySellerAPI.Api.Team do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateTeamRevokeResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.GetAssigneeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_team_revoke(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTeamRevokeResponse.t} | {:error, Tesla.Env.t}
-  def create_team_revoke(connection, _opts \\ []) do
+  @spec get_assignee(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAssigneeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_assignee(connection, _opts \\ []) do
     %{}
-    |> method(:post)
-    |> url("/v1/team/revoke")
-    |> ensure_body()
+    |> method(:get)
+    |> url("/v1/assignees")
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateTeamRevokeResponse{}},
+      { 200, %CrosslySellerAPI.Model.GetAssigneeResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -166,28 +296,252 @@ defmodule CrosslySellerAPI.Api.Team do
   end
 
   @doc """
+  One team member: added, last active and the stores they staff.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetTeamMemberResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_team_member(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetTeamMemberResponse.t} | {:error, Tesla.Env.t}
+  def get_team_member(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/team/members/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetTeamMemberResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A member's permissions and limits in one store (`all` = all current and future stores).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - store (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.TeamMemberStoreResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_team_member_store(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TeamMemberStoreResponse.t} | {:error, Tesla.Env.t}
+  def get_team_member_store(connection, id, store, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/team/members/#{id}/stores/#{store}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.TeamMemberStoreResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List team invitations with the stores each adds the person to.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :store (String.t): 
+    - :status (String.t): 
+    - :sort (String.t): 
+    - :q (String.t): 
+    - :page (float()): 
+    - :page_size (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListTeamInvitesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_team_invites(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListTeamInvitesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_team_invites(connection, opts \\ []) do
+    optional_params = %{
+      :"store" => :query,
+      :"status" => :query,
+      :"sort" => :query,
+      :"q" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/team/invites")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListTeamInvitesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List team members with the stores each staffs (search, store, preset, permission, status, last active).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :store (String.t): A store id, or 'all' (members holding the all-stores entry).
+    - :role (String.t): A preset id (viewer…admin), 'custom', or the account role 'account_admin'.
+    - :permission (String.t): 
+    - :status (String.t): active = reaches at least one store; no_stores = a seat with no store yet.
+    - :last_active (String.t): 
+    - :sort (String.t): 
+    - :q (String.t): 
+    - :page (float()): 
+    - :page_size (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListTeamMembersResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_team_members(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListTeamMembersResponse.t} | {:error, Tesla.Env.t}
+  def list_team_members(connection, opts \\ []) do
+    optional_params = %{
+      :"store" => :query,
+      :"role" => :query,
+      :"permission" => :query,
+      :"status" => :query,
+      :"lastActive" => :query,
+      :"sort" => :query,
+      :"q" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/team/members")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListTeamMembersResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The stores whose team you may see, invite to and manage.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListTeamStoresResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_team_stores(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListTeamStoresResponse.t} | {:error, Tesla.Env.t}
+  def list_team_stores(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/team/stores")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListTeamStoresResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Update a team member's scopes (owner only).
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - member_id (String.t): 
+  - update_team_request (UpdateTeamRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_team(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_team(connection, member_id, _opts \\ []) do
+  @spec update_team(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateTeamRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_team(connection, member_id, update_team_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/team/#{member_id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_team_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.OkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set a member's permissions and limits in one store.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - store (String.t): 
+  - update_team_member_store_request (UpdateTeamMemberStoreRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.TeamMemberStoreResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_team_member_store(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.UpdateTeamMemberStoreRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TeamMemberStoreResponse.t} | {:error, Tesla.Env.t}
+  def update_team_member_store(connection, id, store, update_team_member_store_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/team/members/#{id}/stores/#{store}")
+    |> add_param(:body, :body, update_team_member_store_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.TeamMemberStoreResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

@@ -16,6 +16,7 @@ defmodule CrosslySellerAPI.Model.GetAppEarningResponseLedger do
     :"bps",
     :"status",
     :"saleId",
+    :"storefrontId",
     :"createdAt"
   ]
 
@@ -27,6 +28,7 @@ defmodule CrosslySellerAPI.Model.GetAppEarningResponseLedger do
     :"bps" => float() | nil,
     :"status" => String.t,
     :"saleId" => String.t | nil,
+    :"storefrontId" => String.t | nil,
     :"createdAt" => DateTime.t
   }
 end

@@ -32,7 +32,8 @@ defmodule CrosslySellerAPI.Model.CreateLoyaltyTierResponseDataPerksItem do
     :"minutes",
     :"itemId",
     :"eventId",
-    :"bonusBps"
+    :"bonusBps",
+    :"days"
   ]
 
   @type t :: %__MODULE__{
@@ -59,7 +60,8 @@ defmodule CrosslySellerAPI.Model.CreateLoyaltyTierResponseDataPerksItem do
     :"minutes" => float() | nil,
     :"itemId" => String.t | nil,
     :"eventId" => String.t | nil,
-    :"bonusBps" => float() | nil
+    :"bonusBps" => float() | nil,
+    :"days" => float() | nil
   }
 end
 

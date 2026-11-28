@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Branding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_branding_drop_request (CreateBrandingDropRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBrandingDropResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_branding_drop(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateBrandingDropResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_branding_drop(connection, _opts \\ []) do
+  @spec create_branding_drop(Tesla.Env.client, CrosslySellerAPI.Model.CreateBrandingDropRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateBrandingDropResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_branding_drop(connection, create_branding_drop_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/branding/drops")
-    |> ensure_body()
+    |> add_param(:body, :body, create_branding_drop_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -51,16 +52,21 @@ defmodule CrosslySellerAPI.Api.Branding do
   - id (String.t): 
   - control (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBrandingDropControlRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetBrandingDropResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_branding_drop_control(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBrandingDropResponse.t} | {:error, Tesla.Env.t}
-  def create_branding_drop_control(connection, id, control, _opts \\ []) do
+  def create_branding_drop_control(connection, id, control, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/branding/drops/#{id}/controls/#{control}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -108,24 +114,62 @@ defmodule CrosslySellerAPI.Api.Branding do
   end
 
   @doc """
-  Cancel a published event with the reason attendees see.
+  Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBrandingDropRestockRunRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateBrandingDropRestockRunResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_branding_drop_restock_run(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBrandingDropRestockRunResponse.t} | {:error, Tesla.Env.t}
+  def create_branding_drop_restock_run(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/branding/drops/#{id}/restock-run")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateBrandingDropRestockRunResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Cancel a published event with the reason attendees see.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - reason_request (ReasonRequest): 
+  - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBrandingEventCancelResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_branding_event_cancel(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBrandingEventCancelResponse.t} | {:error, Tesla.Env.t}
-  def create_branding_event_cancel(connection, id, _opts \\ []) do
+  @spec create_branding_event_cancel(Tesla.Env.client, String.t, CrosslySellerAPI.Model.ReasonRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBrandingEventCancelResponse.t} | {:error, Tesla.Env.t}
+  def create_branding_event_cancel(connection, id, reason_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/branding/events/#{id}/cancel")
-    |> ensure_body()
+    |> add_param(:body, :body, reason_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -146,18 +190,19 @@ defmodule CrosslySellerAPI.Api.Branding do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_branding_event_check_in_request (CreateBrandingEventCheckInRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBrandingEventCheckInResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_branding_event_check_in(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBrandingEventCheckInResponse.t} | {:error, Tesla.Env.t}
-  def create_branding_event_check_in(connection, id, _opts \\ []) do
+  @spec create_branding_event_check_in(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateBrandingEventCheckInRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBrandingEventCheckInResponse.t} | {:error, Tesla.Env.t}
+  def create_branding_event_check_in(connection, id, create_branding_event_check_in_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/branding/events/#{id}/check-in")
-    |> ensure_body()
+    |> add_param(:body, :body, create_branding_event_check_in_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -178,18 +223,19 @@ defmodule CrosslySellerAPI.Api.Branding do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_branding_event_message_request (CreateBrandingEventMessageRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBrandingEventMessageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_branding_event_message(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBrandingEventMessageResponse.t} | {:error, Tesla.Env.t}
-  def create_branding_event_message(connection, id, _opts \\ []) do
+  @spec create_branding_event_message(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateBrandingEventMessageRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBrandingEventMessageResponse.t} | {:error, Tesla.Env.t}
+  def create_branding_event_message(connection, id, create_branding_event_message_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/branding/events/#{id}/messages")
-    |> ensure_body()
+    |> add_param(:body, :body, create_branding_event_message_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -255,6 +301,36 @@ defmodule CrosslySellerAPI.Api.Branding do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetBrandingBrandResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month's drop usage and the terms history.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetBrandingBrandTermResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_branding_brand_term(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetBrandingBrandTermResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_branding_brand_term(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/branding/brand/terms")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetBrandingBrandTermResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -332,16 +408,21 @@ defmodule CrosslySellerAPI.Api.Branding do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :scope (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetBrandingEventResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_branding_event(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBrandingEventResponse.t} | {:error, Tesla.Env.t}
-  def get_branding_event(connection, _opts \\ []) do
+  def get_branding_event(connection, opts \\ []) do
+    optional_params = %{
+      :"scope" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/branding/events")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -386,7 +467,42 @@ defmodule CrosslySellerAPI.Api.Branding do
   end
 
   @doc """
-  Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
+  Find a store to authorise by its name or slug (?q=, at least 2 characters).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListBrandingBrandSellerSearchResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_branding_brand_seller_search(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListBrandingBrandSellerSearchResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_branding_brand_seller_search(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/branding/brand/sellers/search")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListBrandingBrandSellerSearchResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your authorised sellers (approved brand partners), each with its store name and status.
 
   ## Parameters
 
@@ -394,14 +510,84 @@ defmodule CrosslySellerAPI.Api.Branding do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
+  {:ok, CrosslySellerAPI.Model.ListBrandingBrandSellersResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_branding_brand_sellers(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListBrandingBrandSellersResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_branding_brand_sellers(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/branding/brand/sellers")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListBrandingBrandSellersResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A drop's buyers: public username, units claimed, order id and when, oldest first.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListBrandingDropBuyersResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_branding_drop_buyers(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListBrandingDropBuyersResponse.t} | {:error, Tesla.Env.t}
+  def list_branding_drop_buyers(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/branding/drops/#{id}/buyers")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListBrandingDropBuyersResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :scope (String.t): 
+    - :limit (float()): 
+    - :cursor (String.t): 
+  ## Returns
+
   {:ok, CrosslySellerAPI.Model.ListBrandingDropsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_branding_drops(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListBrandingDropsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_branding_drops(connection, _opts \\ []) do
+  def list_branding_drops(connection, opts \\ []) do
+    optional_params = %{
+      :"scope" => :query,
+      :"limit" => :query,
+      :"cursor" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/branding/drops")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -447,24 +633,57 @@ defmodule CrosslySellerAPI.Api.Branding do
   end
 
   @doc """
+  Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_branding_brand_seller_request (UpdateBrandingBrandSellerRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateBrandingBrandSellerResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_branding_brand_seller(Tesla.Env.client, CrosslySellerAPI.Model.UpdateBrandingBrandSellerRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateBrandingBrandSellerResponse.t} | {:error, Tesla.Env.t}
+  def update_branding_brand_seller(connection, update_branding_brand_seller_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/branding/brand/sellers")
+    |> add_param(:body, :body, update_branding_brand_seller_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateBrandingBrandSellerResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_branding_drop_request (UpdateBrandingDropRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBrandingDropResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_branding_drop(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateBrandingDropResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_branding_drop(connection, id, _opts \\ []) do
+  @spec update_branding_drop(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateBrandingDropRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateBrandingDropResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_branding_drop(connection, id, update_branding_drop_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/branding/drops/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_branding_drop_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -485,18 +704,19 @@ defmodule CrosslySellerAPI.Api.Branding do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_branding_event_setting_request (UpdateBrandingEventSettingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateBrandingEventSettingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_branding_event_setting(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateBrandingEventSettingResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_branding_event_setting(connection, id, _opts \\ []) do
+  @spec update_branding_event_setting(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateBrandingEventSettingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateBrandingEventSettingResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_branding_event_setting(connection, id, update_branding_event_setting_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/branding/events/#{id}/settings")
-    |> ensure_body()
+    |> add_param(:body, :body, update_branding_event_setting_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -517,16 +737,21 @@ defmodule CrosslySellerAPI.Api.Branding do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateBrandingSettingRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetBrandingSettingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_branding_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBrandingSettingResponse.t} | {:error, Tesla.Env.t}
-  def update_branding_setting(connection, _opts \\ []) do
+  def update_branding_setting(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/branding/settings")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

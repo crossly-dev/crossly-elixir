@@ -17,18 +17,18 @@ defmodule CrosslySellerAPI.Model.GetWorldWorkMineResponseDataOpenJobs do
     :"createdAt",
     :"description",
     :"status",
-    :"title",
     :"storefrontId",
-    :"endsAt",
     :"role",
+    :"title",
+    :"endsAt",
     :"target",
     :"startsAt",
     :"timezone",
     :"visibility",
     :"recurrence",
+    :"checkIn",
     :"breaks",
     :"pay",
-    :"checkIn",
     :"noShow",
     :"minWorkerRep",
     :"requiredBadges",
@@ -44,18 +44,18 @@ defmodule CrosslySellerAPI.Model.GetWorldWorkMineResponseDataOpenJobs do
     :"createdAt" => String.t,
     :"description" => String.t | nil,
     :"status" => String.t,
-    :"title" => String.t,
     :"storefrontId" => String.t | nil,
-    :"endsAt" => String.t,
     :"role" => String.t,
+    :"title" => String.t,
+    :"endsAt" => String.t,
     :"target" => CrosslySellerAPI.Model.WorldStaffPostingResponseDataTarget.t,
     :"startsAt" => String.t,
     :"timezone" => String.t,
     :"visibility" => String.t,
     :"recurrence" => CrosslySellerAPI.Model.WorldStaffPostingResponseDataRecurrence.t,
+    :"checkIn" => CrosslySellerAPI.Model.WorldStaffPostingResponseDataCheckIn.t,
     :"breaks" => CrosslySellerAPI.Model.WorldStaffPostingResponseDataBreaks.t | nil,
     :"pay" => CrosslySellerAPI.Model.WorldStaffPostingResponseDataPay.t,
-    :"checkIn" => CrosslySellerAPI.Model.WorldStaffPostingResponseDataCheckIn.t,
     :"noShow" => CrosslySellerAPI.Model.PenaltyRepStrikesToBlock.t,
     :"minWorkerRep" => float() | nil,
     :"requiredBadges" => [String.t],
@@ -72,9 +72,9 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldWorkMineResponseData
     |> deserialize(:"myApplication", :struct, CrosslySellerAPI.Model.GetWorldWorkMineResponseDataOpenJobsMyApplication, options)
     |> deserialize(:"target", :struct, CrosslySellerAPI.Model.WorldStaffPostingResponseDataTarget, options)
     |> deserialize(:"recurrence", :struct, CrosslySellerAPI.Model.WorldStaffPostingResponseDataRecurrence, options)
+    |> deserialize(:"checkIn", :struct, CrosslySellerAPI.Model.WorldStaffPostingResponseDataCheckIn, options)
     |> deserialize(:"breaks", :struct, CrosslySellerAPI.Model.WorldStaffPostingResponseDataBreaks, options)
     |> deserialize(:"pay", :struct, CrosslySellerAPI.Model.WorldStaffPostingResponseDataPay, options)
-    |> deserialize(:"checkIn", :struct, CrosslySellerAPI.Model.WorldStaffPostingResponseDataCheckIn, options)
     |> deserialize(:"noShow", :struct, CrosslySellerAPI.Model.PenaltyRepStrikesToBlock, options)
   end
 end

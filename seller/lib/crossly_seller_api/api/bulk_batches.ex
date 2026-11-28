@@ -50,16 +50,21 @@ defmodule CrosslySellerAPI.Api.BulkBatches do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBulkBatchIdentifyRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBulkBatchIdentifyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_bulk_batch_identify(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBulkBatchIdentifyResponse.t} | {:error, Tesla.Env.t}
-  def create_bulk_batch_identify(connection, id, _opts \\ []) do
+  def create_bulk_batch_identify(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/bulk-batches/#{id}/identify")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -81,18 +86,19 @@ defmodule CrosslySellerAPI.Api.BulkBatches do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_bulk_batch_item_request (CreateBulkBatchItemRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBulkBatchItemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_bulk_batch_item(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBulkBatchItemResponse.t} | {:error, Tesla.Env.t}
-  def create_bulk_batch_item(connection, id, _opts \\ []) do
+  @spec create_bulk_batch_item(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateBulkBatchItemRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBulkBatchItemResponse.t} | {:error, Tesla.Env.t}
+  def create_bulk_batch_item(connection, id, create_bulk_batch_item_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/bulk-batches/#{id}/items")
-    |> ensure_body()
+    |> add_param(:body, :body, create_bulk_batch_item_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -113,18 +119,19 @@ defmodule CrosslySellerAPI.Api.BulkBatches do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_bulk_batch_item_bulk_request (CreateBulkBatchItemBulkRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdatedResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_bulk_batch_item_bulk(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdatedResponse.t} | {:error, Tesla.Env.t}
-  def create_bulk_batch_item_bulk(connection, id, _opts \\ []) do
+  @spec create_bulk_batch_item_bulk(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateBulkBatchItemBulkRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdatedResponse.t} | {:error, Tesla.Env.t}
+  def create_bulk_batch_item_bulk(connection, id, create_bulk_batch_item_bulk_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/bulk-batches/#{id}/items/bulk")
-    |> ensure_body()
+    |> add_param(:body, :body, create_bulk_batch_item_bulk_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -146,16 +153,21 @@ defmodule CrosslySellerAPI.Api.BulkBatches do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBulkBatchPublishRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBulkBatchPublishResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_bulk_batch_publish(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBulkBatchPublishResponse.t} | {:error, Tesla.Env.t}
-  def create_bulk_batch_publish(connection, id, _opts \\ []) do
+  def create_bulk_batch_publish(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/bulk-batches/#{id}/publish")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -305,18 +317,19 @@ defmodule CrosslySellerAPI.Api.BulkBatches do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_bulk_batch_request (UpdateBulkBatchRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListBulkBatchesItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_bulk_batch(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListBulkBatchesItem.t} | {:error, Tesla.Env.t}
-  def update_bulk_batch(connection, id, _opts \\ []) do
+  @spec update_bulk_batch(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateBulkBatchRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListBulkBatchesItem.t} | {:error, Tesla.Env.t}
+  def update_bulk_batch(connection, id, update_bulk_batch_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/bulk-batches/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_bulk_batch_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -337,18 +350,19 @@ defmodule CrosslySellerAPI.Api.BulkBatches do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_bulk_batch_item_request (UpdateBulkBatchItemRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBulkBatchItemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_bulk_batch_item(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBulkBatchItemResponse.t} | {:error, Tesla.Env.t}
-  def update_bulk_batch_item(connection, id, _opts \\ []) do
+  @spec update_bulk_batch_item(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateBulkBatchItemRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBulkBatchItemResponse.t} | {:error, Tesla.Env.t}
+  def update_bulk_batch_item(connection, id, update_bulk_batch_item_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/bulk-batches/items/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_bulk_batch_item_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

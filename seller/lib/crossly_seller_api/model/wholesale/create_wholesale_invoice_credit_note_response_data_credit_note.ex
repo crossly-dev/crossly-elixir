@@ -12,28 +12,28 @@ defmodule CrosslySellerAPI.Model.CreateWholesaleInvoiceCreditNoteResponseDataCre
     :"number",
     :"id",
     :"createdAt",
+    :"kind",
     :"invoiceId",
+    :"note",
+    :"createdByUserId",
     :"buyerUserId",
     :"reason",
-    :"kind",
     :"amountCents",
-    :"sellerUserId",
-    :"note",
-    :"createdByUserId"
+    :"sellerUserId"
   ]
 
   @type t :: %__MODULE__{
     :"number" => String.t | nil,
     :"id" => String.t,
     :"createdAt" => DateTime.t,
+    :"kind" => String.t,
     :"invoiceId" => String.t,
+    :"note" => String.t | nil,
+    :"createdByUserId" => String.t | nil,
     :"buyerUserId" => String.t,
     :"reason" => String.t | nil,
-    :"kind" => String.t,
     :"amountCents" => float(),
-    :"sellerUserId" => String.t,
-    :"note" => String.t | nil,
-    :"createdByUserId" => String.t | nil
+    :"sellerUserId" => String.t
   }
 end
 

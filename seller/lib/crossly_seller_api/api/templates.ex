@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Templates do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_me_template_request (CreateMeTemplateRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListMeTemplatesItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_me_template(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMeTemplatesItem.t} | {:error, Tesla.Env.t}
-  def create_me_template(connection, _opts \\ []) do
+  @spec create_me_template(Tesla.Env.client, CrosslySellerAPI.Model.CreateMeTemplateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMeTemplatesItem.t} | {:error, Tesla.Env.t}
+  def create_me_template(connection, create_me_template_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/me/templates")
-    |> ensure_body()
+    |> add_param(:body, :body, create_me_template_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -82,16 +83,21 @@ defmodule CrosslySellerAPI.Api.Templates do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateMeTemplateRenderRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateMeTemplateRenderResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_me_template_render(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMeTemplateRenderResponse.t} | {:error, Tesla.Env.t}
-  def create_me_template_render(connection, id, _opts \\ []) do
+  def create_me_template_render(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/me/templates/#{id}/render")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -116,10 +122,10 @@ defmodule CrosslySellerAPI.Api.Templates do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateMeTemplateShareResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.TokenObject.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_me_template_share(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateMeTemplateShareResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  @spec create_me_template_share(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.TokenObject.t} | {:error, Tesla.Env.t}
   def create_me_template_share(connection, id, _opts \\ []) do
     %{}
     |> method(:post)
@@ -128,7 +134,7 @@ defmodule CrosslySellerAPI.Api.Templates do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateMeTemplateShareResponse{}},
+      { 200, %CrosslySellerAPI.Model.TokenObject{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -301,16 +307,23 @@ defmodule CrosslySellerAPI.Api.Templates do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :scope (String.t): 
+    - :category (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListMeTemplatesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_me_templates(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListMeTemplatesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_me_templates(connection, _opts \\ []) do
+  def list_me_templates(connection, opts \\ []) do
+    optional_params = %{
+      :"scope" => :query,
+      :"category" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/me/templates")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -331,18 +344,19 @@ defmodule CrosslySellerAPI.Api.Templates do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_me_template_request (CreateMeTemplateRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListMeTemplatesItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_me_template(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMeTemplatesItem.t} | {:error, Tesla.Env.t}
-  def update_me_template(connection, id, _opts \\ []) do
+  @spec update_me_template(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateMeTemplateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMeTemplatesItem.t} | {:error, Tesla.Env.t}
+  def update_me_template(connection, id, create_me_template_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/me/templates/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, create_me_template_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

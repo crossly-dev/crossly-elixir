@@ -14,8 +14,8 @@ defmodule CrosslySellerAPI.Model.GetWorldContestMineResponseDataPrizes do
     :"createdAt",
     :"userId",
     :"status",
-    :"amount",
     :"kind",
+    :"amount",
     :"note",
     :"place",
     :"contestId"
@@ -27,8 +27,8 @@ defmodule CrosslySellerAPI.Model.GetWorldContestMineResponseDataPrizes do
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
     :"status" => String.t,
-    :"amount" => float(),
     :"kind" => String.t,
+    :"amount" => float(),
     :"note" => String.t | nil,
     :"place" => float(),
     :"contestId" => String.t

@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_apply_request (CreateFundingApplyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingApplyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_apply(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingApplyResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_apply(connection, _opts \\ []) do
+  @spec create_funding_apply(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingApplyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingApplyResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_apply(connection, create_funding_apply_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/apply")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_apply_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -48,18 +49,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_draw_request (CreateFundingDrawRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingDrawResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_draw(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateFundingDrawResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_funding_draw(connection, _opts \\ []) do
+  @spec create_funding_draw(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingDrawRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateFundingDrawResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_funding_draw(connection, create_funding_draw_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/draws")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_draw_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -81,16 +83,21 @@ defmodule CrosslySellerAPI.Api.Funding do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (NoteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingDrawRejectResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_funding_draw_approve(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingDrawRejectResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_draw_approve(connection, id, _opts \\ []) do
+  def create_funding_draw_approve(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/funding/draws/#{id}/approve")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -111,18 +118,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_draw_quote_request (CreateFundingDrawQuoteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingDrawQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_draw_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingDrawQuoteResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_draw_quote(connection, _opts \\ []) do
+  @spec create_funding_draw_quote(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingDrawQuoteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingDrawQuoteResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_draw_quote(connection, create_funding_draw_quote_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/draws/quote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_draw_quote_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -144,16 +152,21 @@ defmodule CrosslySellerAPI.Api.Funding do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (NoteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingDrawRejectResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_funding_draw_reject(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingDrawRejectResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_draw_reject(connection, id, _opts \\ []) do
+  def create_funding_draw_reject(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/funding/draws/#{id}/reject")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -174,18 +187,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_draw_use_request (CreateFundingDrawUseRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingDrawUseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_draw_use(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingDrawUseResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_draw_use(connection, _opts \\ []) do
+  @spec create_funding_draw_use(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingDrawUseRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingDrawUseResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_draw_use(connection, create_funding_draw_use_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/draws/use")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_draw_use_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -205,18 +219,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_invoice_file_request (CreateFundingInvoiceFileRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingInvoiceFileResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_invoice_file(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingInvoiceFileResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_invoice_file(connection, _opts \\ []) do
+  @spec create_funding_invoice_file(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingInvoiceFileRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingInvoiceFileResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_invoice_file(connection, create_funding_invoice_file_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/invoice-files")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_invoice_file_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -236,18 +251,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_pay_crossly_fee_request (CreateFundingPayCrosslyFeeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingPayCrosslyFeeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_pay_crossly_fee(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingPayCrosslyFeeResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_pay_crossly_fee(connection, _opts \\ []) do
+  @spec create_funding_pay_crossly_fee(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingPayCrosslyFeeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingPayCrosslyFeeResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_pay_crossly_fee(connection, create_funding_pay_crossly_fee_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/pay/crossly-fees")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_pay_crossly_fee_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -267,18 +283,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_pay_shipping_label_request (CreateFundingPayShippingLabelRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingPayShippingLabelResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_pay_shipping_label(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingPayShippingLabelResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_pay_shipping_label(connection, _opts \\ []) do
+  @spec create_funding_pay_shipping_label(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingPayShippingLabelRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingPayShippingLabelResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_pay_shipping_label(connection, create_funding_pay_shipping_label_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/pay/shipping-labels")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_pay_shipping_label_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -298,18 +315,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_pay_vault_fee_request (CreateFundingPayVaultFeeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingPayVaultFeeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_pay_vault_fee(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingPayVaultFeeResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_pay_vault_fee(connection, _opts \\ []) do
+  @spec create_funding_pay_vault_fee(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingPayVaultFeeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingPayVaultFeeResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_pay_vault_fee(connection, create_funding_pay_vault_fee_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/pay/vault-fees")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_pay_vault_fee_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -329,18 +347,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_pool_stake_request (CreateFundingPoolStakeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingPoolStakeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_pool_stake(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingPoolStakeResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_pool_stake(connection, _opts \\ []) do
+  @spec create_funding_pool_stake(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingPoolStakeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingPoolStakeResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_pool_stake(connection, create_funding_pool_stake_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/pool/stake")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_pool_stake_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -360,18 +379,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_pool_unstake_request (CreateFundingPoolUnstakeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.FundingPoolResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_pool_unstake(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.FundingPoolResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_pool_unstake(connection, _opts \\ []) do
+  @spec create_funding_pool_unstake(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingPoolUnstakeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.FundingPoolResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_pool_unstake(connection, create_funding_pool_unstake_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/pool/unstake")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_pool_unstake_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -454,18 +474,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_repay_request (CreateFundingRepayRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFundingRepayResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_funding_repay(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingRepayResponse.t} | {:error, Tesla.Env.t}
-  def create_funding_repay(connection, _opts \\ []) do
+  @spec create_funding_repay(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingRepayRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingRepayResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_repay(connection, create_funding_repay_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/funding/repay")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_repay_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -593,6 +614,36 @@ defmodule CrosslySellerAPI.Api.Funding do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetFundingDrawInvoiceResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetFundingInvoiceAdvanceEligibilityResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_funding_invoice_advance_eligibility(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetFundingInvoiceAdvanceEligibilityResponse.t} | {:error, Tesla.Env.t}
+  def get_funding_invoice_advance_eligibility(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/funding/invoice-advance-eligibility")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetFundingInvoiceAdvanceEligibilityResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -849,16 +900,21 @@ defmodule CrosslySellerAPI.Api.Funding do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListFundingReceiptsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_funding_receipts(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListFundingReceiptsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_funding_receipts(connection, _opts \\ []) do
+  def list_funding_receipts(connection, opts \\ []) do
+    optional_params = %{
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/funding/receipts")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -908,18 +964,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_funding_autorepay_request (UpdateFundingAutorepayRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateFundingAutorepayResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_funding_autorepay(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateFundingAutorepayResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_funding_autorepay(connection, _opts \\ []) do
+  @spec update_funding_autorepay(Tesla.Env.client, CrosslySellerAPI.Model.UpdateFundingAutorepayRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateFundingAutorepayResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_funding_autorepay(connection, update_funding_autorepay_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/funding/autorepay")
-    |> ensure_body()
+    |> add_param(:body, :body, update_funding_autorepay_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -939,18 +996,19 @@ defmodule CrosslySellerAPI.Api.Funding do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_funding_control_request (UpdateFundingControlRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateFundingControlResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_funding_control(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateFundingControlResponse.t} | {:error, Tesla.Env.t}
-  def update_funding_control(connection, _opts \\ []) do
+  @spec update_funding_control(Tesla.Env.client, CrosslySellerAPI.Model.UpdateFundingControlRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateFundingControlResponse.t} | {:error, Tesla.Env.t}
+  def update_funding_control(connection, update_funding_control_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/funding/controls")
-    |> ensure_body()
+    |> add_param(:body, :body, update_funding_control_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -971,18 +1029,19 @@ defmodule CrosslySellerAPI.Api.Funding do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - member_user_id (String.t): 
+  - update_funding_member_request (UpdateFundingMemberRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateFundingMemberResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_funding_member(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateFundingMemberResponse.t} | {:error, Tesla.Env.t}
-  def update_funding_member(connection, member_user_id, _opts \\ []) do
+  @spec update_funding_member(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateFundingMemberRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateFundingMemberResponse.t} | {:error, Tesla.Env.t}
+  def update_funding_member(connection, member_user_id, update_funding_member_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/funding/members/#{member_user_id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_funding_member_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

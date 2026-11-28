@@ -35,7 +35,7 @@ defmodule CrosslySellerAPI.Model.UpdateWorldAttendantResponseData do
     :"enabled" => boolean(),
     :"appearance" => CrosslySellerAPI.Model.GetWorldAttendantResponseDataAttendantAppearance.t,
     :"personality" => CrosslySellerAPI.Model.GetWorldAttendantResponseDataAttendantPersonality.t,
-    :"knowledge" => CrosslySellerAPI.Model.UpdateWorldAttendantResponseDataKnowledge.t,
+    :"knowledge" => CrosslySellerAPI.Model.UpdateWorldAttendantRequestKnowledge.t,
     :"languages" => [CrosslySellerAPI.Model.UpdateWorldAttendantResponseDataLanguagesItem.t],
     :"hours" => CrosslySellerAPI.Model.UpdateWorldAttendantResponseDataHours.t | nil,
     :"allowedActions" => CrosslySellerAPI.Model.GetWorldAttendantResponseDataAttendantAllowedActions.t,
@@ -49,7 +49,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateWorldAttendantResponse
     value
     |> deserialize(:"appearance", :struct, CrosslySellerAPI.Model.GetWorldAttendantResponseDataAttendantAppearance, options)
     |> deserialize(:"personality", :struct, CrosslySellerAPI.Model.GetWorldAttendantResponseDataAttendantPersonality, options)
-    |> deserialize(:"knowledge", :struct, CrosslySellerAPI.Model.UpdateWorldAttendantResponseDataKnowledge, options)
+    |> deserialize(:"knowledge", :struct, CrosslySellerAPI.Model.UpdateWorldAttendantRequestKnowledge, options)
     |> deserialize(:"languages", :list, CrosslySellerAPI.Model.UpdateWorldAttendantResponseDataLanguagesItem, options)
     |> deserialize(:"hours", :struct, CrosslySellerAPI.Model.UpdateWorldAttendantResponseDataHours, options)
     |> deserialize(:"allowedActions", :struct, CrosslySellerAPI.Model.GetWorldAttendantResponseDataAttendantAllowedActions, options)

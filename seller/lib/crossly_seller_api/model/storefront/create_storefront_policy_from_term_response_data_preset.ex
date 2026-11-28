@@ -15,6 +15,7 @@ defmodule CrosslySellerAPI.Model.CreateStorefrontPolicyFromTermResponseDataPrese
     :"updatedAt",
     :"userId",
     :"isDefault",
+    :"storefrontId",
     :"kind",
     :"revision",
     :"hasDomesticRules"
@@ -27,6 +28,7 @@ defmodule CrosslySellerAPI.Model.CreateStorefrontPolicyFromTermResponseDataPrese
     :"updatedAt" => DateTime.t,
     :"userId" => String.t,
     :"isDefault" => boolean(),
+    :"storefrontId" => String.t | nil,
     :"kind" => String.t,
     :"revision" => float(),
     :"hasDomesticRules" => boolean()

@@ -14,9 +14,9 @@ defmodule CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipe do
     :"active",
     :"createdAt",
     :"updatedAt",
+    :"note",
     :"version",
     :"reviewedAt",
-    :"note",
     :"members",
     :"merchantId",
     :"creatorSubjectId",
@@ -30,10 +30,10 @@ defmodule CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipe do
     :"active" => boolean(),
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
+    :"note" => String.t | nil,
     :"version" => float(),
     :"reviewedAt" => DateTime.t | nil,
-    :"note" => String.t | nil,
-    :"members" => [CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipeMembers.t],
+    :"members" => [CrosslySellerAPI.Model.CreateTradeBlockEvolutionRecipeRequestInputA.t],
     :"merchantId" => String.t,
     :"creatorSubjectId" => String.t,
     :"outputCosmeticId" => String.t,
@@ -45,7 +45,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateTradeBlockSetRecipeRes
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"members", :list, CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipeMembers, options)
+    |> deserialize(:"members", :list, CrosslySellerAPI.Model.CreateTradeBlockEvolutionRecipeRequestInputA, options)
   end
 end
 

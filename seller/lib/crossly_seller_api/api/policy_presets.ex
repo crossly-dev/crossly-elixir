@@ -18,18 +18,19 @@ defmodule CrosslySellerAPI.Api.PolicyPresets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_geo_location_check_request (CreateGeoLocationCheckRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateGeoLocationCheckResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_geo_location_check(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateGeoLocationCheckResponse.t} | {:error, Tesla.Env.t}
-  def create_geo_location_check(connection, _opts \\ []) do
+  @spec create_geo_location_check(Tesla.Env.client, CrosslySellerAPI.Model.CreateGeoLocationCheckRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateGeoLocationCheckResponse.t} | {:error, Tesla.Env.t}
+  def create_geo_location_check(connection, create_geo_location_check_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/geo/location-check")
-    |> ensure_body()
+    |> add_param(:body, :body, create_geo_location_check_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -44,27 +45,60 @@ defmodule CrosslySellerAPI.Api.PolicyPresets do
   end
 
   @doc """
-  Create a return / shipping / payment policy preset.
+  Create a return / shipping / payment / pricing policy preset.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_policy_preset_request (CreatePolicyPresetRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatePolicyPresetResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_policy_preset(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePolicyPresetResponse.t} | {:error, Tesla.Env.t}
-  def create_policy_preset(connection, _opts \\ []) do
+  @spec create_policy_preset(Tesla.Env.client, CrosslySellerAPI.Model.CreatePolicyPresetRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePolicyPresetResponse.t} | {:error, Tesla.Env.t}
+  def create_policy_preset(connection, create_policy_preset_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/policy-presets")
-    |> ensure_body()
+    |> add_param(:body, :body, create_policy_preset_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreatePolicyPresetResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Copy a policy preset (\"<name> (copy)\", never the default; a pricing copy applies nowhere yet).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListPolicyPresetsItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_policy_preset_duplicate(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListPolicyPresetsItem.t} | {:error, Tesla.Env.t}
+  def create_policy_preset_duplicate(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/policy-presets/#{id}/duplicate")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListPolicyPresetsItem{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -106,7 +140,7 @@ defmodule CrosslySellerAPI.Api.PolicyPresets do
   end
 
   @doc """
-  The seller's shipping / return / payment policy presets by kind, with each kind's default.
+  The store's shipping / return / payment policy presets by kind, with each kind's default (X-Storefront-Id, else the default store).
   Pass a preset `id` as `policies.shippingPresetId` / `returnPresetId` / `paymentPresetId` on POST or PATCH /v1/listings (null = the marketplace's own default). A kind you omit uses `defaultPresetId`.
 
   ## Parameters
@@ -137,7 +171,98 @@ defmodule CrosslySellerAPI.Api.PolicyPresets do
   end
 
   @doc """
-  List the seller's return / shipping / payment policy presets. meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
+  Settings that fit no policy kind: vacation mode (schedule, scope, message, auto-actions).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetPolicyGeneralResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_policy_general(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetPolicyGeneralResponse.t} | {:error, Tesla.Env.t}
+  def get_policy_general(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/policies/general")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetPolicyGeneralResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One policy: its fields, how many listings use it, where it applies per platform account (use this policy / the marketplace's own setting / default for that marketplace) with what each marketplace receives, and its history.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetPolicyPresetResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_policy_preset(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetPolicyPresetResponse.t} | {:error, Tesla.Env.t}
+  def get_policy_preset(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/policy-presets/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetPolicyPresetResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The connected platform accounts a policy can apply to (\"Where this applies\").
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListPolicyPresetAccountsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_policy_preset_accounts(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListPolicyPresetAccountsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_policy_preset_accounts(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/policy-presets/accounts")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListPolicyPresetAccountsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List the seller's return / shipping / payment / pricing policy presets (no kind = the three listing kinds). meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
 
   ## Parameters
 
@@ -172,28 +297,94 @@ defmodule CrosslySellerAPI.Api.PolicyPresets do
   end
 
   @doc """
+  Save vacation mode: on now or scheduled, everywhere or chosen accounts, message, auto-actions.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_policy_general_request (UpdatePolicyGeneralRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdatePolicyGeneralResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_policy_general(Tesla.Env.client, CrosslySellerAPI.Model.UpdatePolicyGeneralRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdatePolicyGeneralResponse.t} | {:error, Tesla.Env.t}
+  def update_policy_general(connection, update_policy_general_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/policies/general")
+    |> add_param(:body, :body, update_policy_general_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdatePolicyGeneralResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Update a policy preset.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_policy_preset_request (UpdatePolicyPresetRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatePolicyPresetResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_policy_preset(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePolicyPresetResponse.t} | {:error, Tesla.Env.t}
-  def update_policy_preset(connection, id, _opts \\ []) do
+  @spec update_policy_preset(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdatePolicyPresetRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePolicyPresetResponse.t} | {:error, Tesla.Env.t}
+  def update_policy_preset(connection, id, update_policy_preset_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/policy-presets/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_policy_preset_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreatePolicyPresetResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Replace where a policy applies: per platform account, push (use this policy), marketplace (the marketplace's own setting, optionally an eBay business policy id) or off (pricing), and isDefault (default for that marketplace).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_policy_preset_application_request (UpdatePolicyPresetApplicationRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdatePolicyPresetApplicationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_policy_preset_application(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdatePolicyPresetApplicationRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdatePolicyPresetApplicationResponse.t} | {:error, Tesla.Env.t}
+  def update_policy_preset_application(connection, id, update_policy_preset_application_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/policy-presets/#{id}/applications")
+    |> add_param(:body, :body, update_policy_preset_application_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdatePolicyPresetApplicationResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_inbox_ai_suggest_request (CreateInboxAiSuggestRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateInboxAiSuggestResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inbox_ai_suggest(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxAiSuggestResponse.t} | {:error, Tesla.Env.t}
-  def create_inbox_ai_suggest(connection, _opts \\ []) do
+  @spec create_inbox_ai_suggest(Tesla.Env.client, CrosslySellerAPI.Model.CreateInboxAiSuggestRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxAiSuggestResponse.t} | {:error, Tesla.Env.t}
+  def create_inbox_ai_suggest(connection, create_inbox_ai_suggest_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/inbox/ai-suggest")
-    |> ensure_body()
+    |> add_param(:body, :body, create_inbox_ai_suggest_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -48,18 +49,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_inbox_canned_response_request (CreateInboxCannedResponseRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateInboxCannedResponseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inbox_canned_response(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxCannedResponseResponse.t} | {:error, Tesla.Env.t}
-  def create_inbox_canned_response(connection, _opts \\ []) do
+  @spec create_inbox_canned_response(Tesla.Env.client, CrosslySellerAPI.Model.CreateInboxCannedResponseRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxCannedResponseResponse.t} | {:error, Tesla.Env.t}
+  def create_inbox_canned_response(connection, create_inbox_canned_response_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/inbox/canned-responses")
-    |> ensure_body()
+    |> add_param(:body, :body, create_inbox_canned_response_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -79,18 +81,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_inbox_conversation_bulk_request (CreateInboxConversationBulkRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateInboxConversationBulkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inbox_conversation_bulk(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxConversationBulkResponse.t} | {:error, Tesla.Env.t}
-  def create_inbox_conversation_bulk(connection, _opts \\ []) do
+  @spec create_inbox_conversation_bulk(Tesla.Env.client, CrosslySellerAPI.Model.CreateInboxConversationBulkRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxConversationBulkResponse.t} | {:error, Tesla.Env.t}
+  def create_inbox_conversation_bulk(connection, create_inbox_conversation_bulk_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/inbox/conversations/bulk")
-    |> ensure_body()
+    |> add_param(:body, :body, create_inbox_conversation_bulk_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -110,18 +113,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_inbox_conversation_bulk_ai_respond_request (CreateInboxConversationBulkAiRespondRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateInboxConversationBulkAiRespondResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inbox_conversation_bulk_ai_respond(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxConversationBulkAiRespondResponse.t} | {:error, Tesla.Env.t}
-  def create_inbox_conversation_bulk_ai_respond(connection, _opts \\ []) do
+  @spec create_inbox_conversation_bulk_ai_respond(Tesla.Env.client, CrosslySellerAPI.Model.CreateInboxConversationBulkAiRespondRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxConversationBulkAiRespondResponse.t} | {:error, Tesla.Env.t}
+  def create_inbox_conversation_bulk_ai_respond(connection, create_inbox_conversation_bulk_ai_respond_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/inbox/conversations/bulk-ai-respond")
-    |> ensure_body()
+    |> add_param(:body, :body, create_inbox_conversation_bulk_ai_respond_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -142,18 +146,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_inbox_conversation_offer_action_request (CreateInboxConversationOfferActionRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateInboxConversationResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inbox_conversation_offer_action(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateInboxConversationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_inbox_conversation_offer_action(connection, id, _opts \\ []) do
+  @spec create_inbox_conversation_offer_action(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateInboxConversationOfferActionRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateInboxConversationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_inbox_conversation_offer_action(connection, id, create_inbox_conversation_offer_action_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/inbox/conversations/#{id}/offer-action")
-    |> ensure_body()
+    |> add_param(:body, :body, create_inbox_conversation_offer_action_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -206,18 +211,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_inbox_offer_request (CreateInboxOfferRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateInboxOfferResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inbox_offer(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxOfferResponse.t} | {:error, Tesla.Env.t}
-  def create_inbox_offer(connection, id, _opts \\ []) do
+  @spec create_inbox_offer(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateInboxOfferRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxOfferResponse.t} | {:error, Tesla.Env.t}
+  def create_inbox_offer(connection, id, create_inbox_offer_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/inbox/#{id}/offer")
-    |> ensure_body()
+    |> add_param(:body, :body, create_inbox_offer_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -238,18 +244,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - body_request (BodyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateInboxReplyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inbox_reply(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxReplyResponse.t} | {:error, Tesla.Env.t}
-  def create_inbox_reply(connection, id, _opts \\ []) do
+  @spec create_inbox_reply(Tesla.Env.client, String.t, CrosslySellerAPI.Model.BodyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxReplyResponse.t} | {:error, Tesla.Env.t}
+  def create_inbox_reply(connection, id, body_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/inbox/#{id}/reply")
-    |> ensure_body()
+    |> add_param(:body, :body, body_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -303,18 +310,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_video_request_answer_request (CreateVideoRequestAnswerRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVideoRequestAnswerResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_video_request_answer(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVideoRequestAnswerResponse.t} | {:error, Tesla.Env.t}
-  def create_video_request_answer(connection, id, _opts \\ []) do
+  @spec create_video_request_answer(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVideoRequestAnswerRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVideoRequestAnswerResponse.t} | {:error, Tesla.Env.t}
+  def create_video_request_answer(connection, id, create_video_request_answer_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/video-requests/#{id}/answer")
-    |> ensure_body()
+    |> add_param(:body, :body, create_video_request_answer_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -336,16 +344,21 @@ defmodule CrosslySellerAPI.Api.Inbox do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVideoRequestDeclineRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVideoRequestAnswerResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_video_request_decline(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVideoRequestAnswerResponse.t} | {:error, Tesla.Env.t}
-  def create_video_request_decline(connection, id, _opts \\ []) do
+  def create_video_request_decline(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/video-requests/#{id}/decline")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -366,18 +379,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_funding_invoice_file_request (CreateFundingInvoiceFileRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVideoRequestUploadUrlResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_video_request_upload_url(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVideoRequestUploadUrlResponse.t} | {:error, Tesla.Env.t}
-  def create_video_request_upload_url(connection, _opts \\ []) do
+  @spec create_video_request_upload_url(Tesla.Env.client, CrosslySellerAPI.Model.CreateFundingInvoiceFileRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVideoRequestUploadUrlResponse.t} | {:error, Tesla.Env.t}
+  def create_video_request_upload_url(connection, create_funding_invoice_file_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/video-requests/upload-url")
-    |> ensure_body()
+    |> add_param(:body, :body, create_funding_invoice_file_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -620,16 +634,21 @@ defmodule CrosslySellerAPI.Api.Inbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVideoRequestsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_video_requests(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListVideoRequestsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_video_requests(connection, _opts \\ []) do
+  def list_video_requests(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/video-requests")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -650,18 +669,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_inbox_canned_response_request (UpdateInboxCannedResponseRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateInboxCannedResponseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_inbox_canned_response(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxCannedResponseResponse.t} | {:error, Tesla.Env.t}
-  def update_inbox_canned_response(connection, id, _opts \\ []) do
+  @spec update_inbox_canned_response(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateInboxCannedResponseRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxCannedResponseResponse.t} | {:error, Tesla.Env.t}
+  def update_inbox_canned_response(connection, id, update_inbox_canned_response_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/inbox/canned-responses/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_inbox_canned_response_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -715,18 +735,19 @@ defmodule CrosslySellerAPI.Api.Inbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_inbox_conversation_request (UpdateInboxConversationRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateInboxConversationResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_inbox_conversation(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateInboxConversationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_inbox_conversation(connection, id, _opts \\ []) do
+  @spec update_inbox_conversation(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateInboxConversationRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateInboxConversationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_inbox_conversation(connection, id, update_inbox_conversation_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/inbox/conversations/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_inbox_conversation_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

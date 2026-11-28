@@ -9,10 +9,11 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrix do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"fill",
     :"account",
     :"price",
-    :"fill",
     :"auction",
+    :"follow",
     :"prediction",
     :"option_expiry",
     :"margin_call",
@@ -21,7 +22,6 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrix do
     :"market_open",
     :"receipt_token",
     :"set_goal",
-    :"follow",
     :"share_offering",
     :"share_vote",
     :"option_settlement",
@@ -29,23 +29,23 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrix do
   ]
 
   @type t :: %__MODULE__{
-    :"account" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"price" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"fill" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"auction" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"prediction" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"option_expiry" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"margin_call" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"adl" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"p2p_loan" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"market_open" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"receipt_token" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"set_goal" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"follow" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"share_offering" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"share_vote" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"option_settlement" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t,
-    :"prediction_odds" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount.t
+    :"fill" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"account" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"price" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"auction" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"follow" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"prediction" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"option_expiry" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"margin_call" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"adl" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"p2p_loan" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"market_open" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"receipt_token" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"set_goal" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"share_offering" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"share_vote" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"option_settlement" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"prediction_odds" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t
   }
 end
 
@@ -53,23 +53,23 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketAlertPrefRespo
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"account", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"price", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"fill", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"auction", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"prediction", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"option_expiry", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"margin_call", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"adl", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"p2p_loan", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"market_open", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"receipt_token", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"set_goal", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"follow", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"share_offering", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"share_vote", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"option_settlement", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
-    |> deserialize(:"prediction_odds", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixAccount, options)
+    |> deserialize(:"fill", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"account", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"price", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"auction", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"follow", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"prediction", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"option_expiry", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"margin_call", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"adl", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"p2p_loan", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"market_open", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"receipt_token", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"set_goal", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"share_offering", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"share_vote", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"option_settlement", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"prediction_odds", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
   end
 end
 

@@ -10,15 +10,19 @@ defmodule CrosslySellerAPI.Model.CreatePlatformAccountHistoryImportResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"pendingAccounts",
+    :"accountIds",
     :"ledgerFired",
     :"listingsFired",
+    :"messagesFired",
     :"ok"
   ]
 
   @type t :: %__MODULE__{
     :"pendingAccounts" => float(),
+    :"accountIds" => [String.t] | nil,
     :"ledgerFired" => boolean(),
     :"listingsFired" => boolean(),
+    :"messagesFired" => boolean() | nil,
     :"ok" => boolean()
   }
 end

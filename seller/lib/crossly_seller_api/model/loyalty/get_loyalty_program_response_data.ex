@@ -20,6 +20,8 @@ defmodule CrosslySellerAPI.Model.GetLoyaltyProgramResponseData do
     :"downgrade",
     :"graceDays",
     :"paidMembership",
+    :"earnRules",
+    :"rewards",
     :"evaluatedAt",
     :"memberCount",
     :"tiers"
@@ -37,6 +39,8 @@ defmodule CrosslySellerAPI.Model.GetLoyaltyProgramResponseData do
     :"downgrade" => String.t,
     :"graceDays" => float(),
     :"paidMembership" => CrosslySellerAPI.Model.GetLoyaltyProgramResponseDataPaidMembership.t,
+    :"earnRules" => CrosslySellerAPI.Model.GetLoyaltyProgramResponseDataEarnRules.t,
+    :"rewards" => [CrosslySellerAPI.Model.GetLoyaltyProgramResponseDataRewards.t],
     :"evaluatedAt" => String.t | nil,
     :"memberCount" => float(),
     :"tiers" => [CrosslySellerAPI.Model.GetLoyaltyProgramResponseDataTiers.t]
@@ -48,6 +52,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetLoyaltyProgramResponseDat
   def decode(value, options) do
     value
     |> deserialize(:"paidMembership", :struct, CrosslySellerAPI.Model.GetLoyaltyProgramResponseDataPaidMembership, options)
+    |> deserialize(:"earnRules", :struct, CrosslySellerAPI.Model.GetLoyaltyProgramResponseDataEarnRules, options)
+    |> deserialize(:"rewards", :list, CrosslySellerAPI.Model.GetLoyaltyProgramResponseDataRewards, options)
     |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.GetLoyaltyProgramResponseDataTiers, options)
   end
 end

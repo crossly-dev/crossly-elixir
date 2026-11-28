@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.CreateOrderDisputeResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"error" => CrosslySellerAPI.Model.CreateOrderDisputeResponseError.t
+    :"error" => CrosslySellerAPI.Model.CreateOrderPackScanRequest.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateOrderDisputeResponse d
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"error", :struct, CrosslySellerAPI.Model.CreateOrderDisputeResponseError, options)
+    |> deserialize(:"error", :struct, CrosslySellerAPI.Model.CreateOrderPackScanRequest, options)
   end
 end
 

@@ -18,7 +18,8 @@ defmodule CrosslySellerAPI.Model.ListStorefrontsItem do
     :"ownerUserId",
     :"slug",
     :"nameAuto",
-    :"onboardedAt"
+    :"onboardedAt",
+    :"currency"
   ]
 
   @type t :: %__MODULE__{
@@ -31,7 +32,8 @@ defmodule CrosslySellerAPI.Model.ListStorefrontsItem do
     :"ownerUserId" => String.t,
     :"slug" => String.t,
     :"nameAuto" => boolean(),
-    :"onboardedAt" => DateTime.t | nil
+    :"onboardedAt" => DateTime.t | nil,
+    :"currency" => String.t | nil
   }
 end
 

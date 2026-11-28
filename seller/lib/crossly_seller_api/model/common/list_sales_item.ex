@@ -13,14 +13,15 @@ defmodule CrosslySellerAPI.Model.ListSalesItem do
     :"id",
     :"userId",
     :"platform",
+    :"currency",
+    :"storefrontId",
+    :"variantId",
     :"netProfit",
     :"shippingCost",
     :"shippingCharged",
     :"inventoryItemId",
-    :"currency",
     :"listingId",
     :"platformListingId",
-    :"storefrontId",
     :"platformOrderId",
     :"costOfGoods",
     :"cancelledAt",
@@ -35,8 +36,7 @@ defmodule CrosslySellerAPI.Model.ListSalesItem do
     :"documents",
     :"refundedAmount",
     :"detailsPending",
-    :"variantSku",
-    :"variantId"
+    :"variantSku"
   ]
 
   @type t :: %__MODULE__{
@@ -44,14 +44,15 @@ defmodule CrosslySellerAPI.Model.ListSalesItem do
     :"id" => String.t,
     :"userId" => String.t,
     :"platform" => String.t,
+    :"currency" => String.t | nil,
+    :"storefrontId" => String.t | nil,
+    :"variantId" => String.t | nil,
     :"netProfit" => String.t | nil,
     :"shippingCost" => String.t | nil,
     :"shippingCharged" => String.t | nil,
     :"inventoryItemId" => String.t | nil,
-    :"currency" => String.t | nil,
     :"listingId" => String.t | nil,
     :"platformListingId" => String.t | nil,
-    :"storefrontId" => String.t | nil,
     :"platformOrderId" => String.t | nil,
     :"costOfGoods" => String.t | nil,
     :"cancelledAt" => DateTime.t | nil,
@@ -66,8 +67,7 @@ defmodule CrosslySellerAPI.Model.ListSalesItem do
     :"documents" => [CrosslySellerAPI.Model.ListSalesItemDocuments.t] | nil,
     :"refundedAmount" => String.t | nil,
     :"detailsPending" => boolean(),
-    :"variantSku" => String.t | nil,
-    :"variantId" => String.t | nil
+    :"variantSku" => String.t | nil
   }
 end
 

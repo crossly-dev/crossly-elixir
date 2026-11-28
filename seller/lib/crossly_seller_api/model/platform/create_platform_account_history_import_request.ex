@@ -9,11 +9,13 @@ defmodule CrosslySellerAPI.Model.CreatePlatformAccountHistoryImportRequest do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"days"
+    :"days",
+    :"accountId"
   ]
 
   @type t :: %__MODULE__{
-    :"days" => integer() | nil
+    :"days" => integer() | nil,
+    :"accountId" => String.t | nil
   }
 end
 

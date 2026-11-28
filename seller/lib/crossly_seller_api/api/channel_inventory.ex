@@ -12,7 +12,38 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
 
 
   @doc """
-  Reset a channel's inventory controls to the default (no cap, no buffer, sync on, end on sell-out).
+  Reset a platform account's settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - account_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_channel_account_setting(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} | {:error, Tesla.Env.t}
+  def delete_channel_account_setting(connection, account_id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/channel-accounts/#{account_id}/settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListChannelAccountsItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).
 
   ## Parameters
 
@@ -22,10 +53,10 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.ListChannelInventoryItem.t} on success
+  {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec delete_channel_inventory(Tesla.Env.client, String.t, integer(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelInventoryItem.t} | {:error, Tesla.Env.t}
+  @spec delete_channel_inventory(Tesla.Env.client, String.t, integer(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} | {:error, Tesla.Env.t}
   def delete_channel_inventory(connection, platform, slot, _opts \\ []) do
     %{}
     |> method(:delete)
@@ -33,7 +64,7 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.ListChannelInventoryItem{}},
+      { 200, %CrosslySellerAPI.Model.ListChannelAccountsItem{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -44,7 +75,38 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
   end
 
   @doc """
-  Get one channel's inventory controls.
+  Get one platform account's inventory and restock settings in the store.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - account_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_channel_account_setting(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} | {:error, Tesla.Env.t}
+  def get_channel_account_setting(connection, account_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/channel-accounts/#{account_id}/settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListChannelAccountsItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).
 
   ## Parameters
 
@@ -54,10 +116,10 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.ListChannelInventoryItem.t} on success
+  {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_channel_inventory(Tesla.Env.client, String.t, integer(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelInventoryItem.t} | {:error, Tesla.Env.t}
+  @spec get_channel_inventory(Tesla.Env.client, String.t, integer(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} | {:error, Tesla.Env.t}
   def get_channel_inventory(connection, platform, slot, _opts \\ []) do
     %{}
     |> method(:get)
@@ -65,7 +127,7 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.ListChannelInventoryItem{}},
+      { 200, %CrosslySellerAPI.Model.ListChannelAccountsItem{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -76,7 +138,7 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
   end
 
   @doc """
-  List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions).
+  List every platform account of the store with its inventory and restock settings.
 
   ## Parameters
 
@@ -84,10 +146,40 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.ListChannelInventoryResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.ListChannelAccountsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec list_channel_inventory(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelInventoryResponse.t} | {:error, Tesla.Env.t}
+  @spec list_channel_accounts(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelAccountsResponse.t} | {:error, Tesla.Env.t}
+  def list_channel_accounts(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/channel-accounts")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListChannelAccountsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Deprecated alias of GET /api/v1/channel-accounts (removed next release).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListChannelAccountsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_channel_inventory(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelAccountsResponse.t} | {:error, Tesla.Env.t}
   def list_channel_inventory(connection, _opts \\ []) do
     %{}
     |> method(:get)
@@ -95,7 +187,7 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.ListChannelInventoryResponse{}},
+      { 200, %CrosslySellerAPI.Model.ListChannelAccountsResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -106,29 +198,63 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
   end
 
   @doc """
-  Set a channel's quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write).
+  Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - account_id (String.t): 
+  - update_channel_inventory_request (UpdateChannelInventoryRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_channel_account_setting(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateChannelInventoryRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} | {:error, Tesla.Env.t}
+  def update_channel_account_setting(connection, account_id, update_channel_inventory_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/channel-accounts/#{account_id}/settings")
+    |> add_param(:body, :body, update_channel_inventory_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListChannelAccountsItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
   - slot (integer()): 
+  - update_channel_inventory_request (UpdateChannelInventoryRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.ListChannelInventoryItem.t} on success
+  {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_channel_inventory(Tesla.Env.client, String.t, integer(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelInventoryItem.t} | {:error, Tesla.Env.t}
-  def update_channel_inventory(connection, platform, slot, _opts \\ []) do
+  @spec update_channel_inventory(Tesla.Env.client, String.t, integer(), CrosslySellerAPI.Model.UpdateChannelInventoryRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListChannelAccountsItem.t} | {:error, Tesla.Env.t}
+  def update_channel_inventory(connection, platform, slot, update_channel_inventory_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/channel-inventory/#{platform}/#{slot}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_channel_inventory_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.ListChannelInventoryItem{}},
+      { 200, %CrosslySellerAPI.Model.ListChannelAccountsItem{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

@@ -16,16 +16,15 @@ defmodule CrosslySellerAPI.Model.CreateActionLogSearchTranslateResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"q" => AnyType | nil,
+    :"q" => String.t | nil,
     :"explanation" => String.t,
     :"assumptions" => [String.t],
-    :"error" => AnyType | nil
+    :"error" => String.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateActionLogSearchTranslateResponse do
-  import CrosslySellerAPI.Deserializer
-  def decode(value, options) do
+  def decode(value, _options) do
     value
   end
 end

@@ -36,6 +36,8 @@ defmodule CrosslySellerAPI.Model.ListBrandingDropsItem do
     :"unitsAvailable",
     :"currentPriceCents",
     :"href",
+    :"linkedGroupBuy",
+    :"restockListings",
     :"createdAt",
     :"updatedAt"
   ]
@@ -68,6 +70,8 @@ defmodule CrosslySellerAPI.Model.ListBrandingDropsItem do
     :"unitsAvailable" => float() | nil,
     :"currentPriceCents" => float() | nil,
     :"href" => String.t,
+    :"linkedGroupBuy" => CrosslySellerAPI.Model.ListBrandingDropsItemLinkedGroupBuy.t | nil,
+    :"restockListings" => [CrosslySellerAPI.Model.ListBrandingDropsItemRestockListings.t] | nil,
     :"createdAt" => String.t,
     :"updatedAt" => String.t
   }
@@ -80,6 +84,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListBrandingDropsItem do
     |> deserialize(:"config", :struct, CrosslySellerAPI.Model.ListBrandingDropsItemConfig, options)
     |> deserialize(:"waves", :list, CrosslySellerAPI.Model.ListBrandingDropsItemWaves, options)
     |> deserialize(:"counts", :struct, CrosslySellerAPI.Model.ListBrandingDropsItemCounts, options)
+    |> deserialize(:"linkedGroupBuy", :struct, CrosslySellerAPI.Model.ListBrandingDropsItemLinkedGroupBuy, options)
+    |> deserialize(:"restockListings", :list, CrosslySellerAPI.Model.ListBrandingDropsItemRestockListings, options)
   end
 end
 

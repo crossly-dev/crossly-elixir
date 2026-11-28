@@ -12,6 +12,37 @@ defmodule CrosslySellerAPI.Api.Connections do
 
 
   @doc """
+  Unpair a machine. Its access ends at once and any waiting print job is cancelled.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteDeviceResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_device(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteDeviceResponse.t} | {:error, Tesla.Env.t}
+  def delete_device(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/devices/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteDeviceResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Health of each connected marketplace account, with a plain-English diagnosis.
   One entry per ACCOUNT, not per platform — a healthy slot 1 must not speak for a dead slot 2. States that were never measured are reported as \"unknown\" rather than as failures.
 
@@ -69,6 +100,39 @@ defmodule CrosslySellerAPI.Api.Connections do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListDevicesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Rename a paired machine.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_device_request (UpdateDeviceRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateDeviceResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_device(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateDeviceRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateDeviceResponse.t} | {:error, Tesla.Env.t}
+  def update_device(connection, id, update_device_request, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/devices/#{id}")
+    |> add_param(:body, :body, update_device_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateDeviceResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

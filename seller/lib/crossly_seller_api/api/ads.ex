@@ -18,18 +18,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ad_offsite_campaign_request (CreateAdOffsiteCampaignRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAdOffsiteCampaignResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ad_offsite_campaign(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAdOffsiteCampaignResponse.t} | {:error, Tesla.Env.t}
-  def create_ad_offsite_campaign(connection, _opts \\ []) do
+  @spec create_ad_offsite_campaign(Tesla.Env.client, CrosslySellerAPI.Model.CreateAdOffsiteCampaignRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAdOffsiteCampaignResponse.t} | {:error, Tesla.Env.t}
+  def create_ad_offsite_campaign(connection, create_ad_offsite_campaign_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ads/offsite/campaigns")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ad_offsite_campaign_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -81,18 +82,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_ad_bulk_add_request (CreateListingAdBulkAddRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingAdBulkAddResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_ad_bulk_add(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdBulkAddResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_ad_bulk_add(connection, _opts \\ []) do
+  @spec create_listing_ad_bulk_add(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingAdBulkAddRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdBulkAddResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_ad_bulk_add(connection, create_listing_ad_bulk_add_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listing-ads/bulk-add")
-    |> ensure_body()
+    |> add_param(:body, :body, create_listing_ad_bulk_add_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -113,18 +115,19 @@ defmodule CrosslySellerAPI.Api.Ads do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
+  - create_listing_ad_campaign_request (CreateListingAdCampaignRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_ad_campaign(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_ad_campaign(connection, platform, _opts \\ []) do
+  @spec create_listing_ad_campaign(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateListingAdCampaignRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_ad_campaign(connection, platform, create_listing_ad_campaign_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listing-ads/#{platform}/campaigns")
-    |> ensure_body()
+    |> add_param(:body, :body, create_listing_ad_campaign_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -146,18 +149,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
   - campaign_id (String.t): 
+  - create_listing_ad_campaign_listing_request (CreateListingAdCampaignListingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_ad_campaign_listing(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_ad_campaign_listing(connection, platform, campaign_id, _opts \\ []) do
+  @spec create_listing_ad_campaign_listing(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.CreateListingAdCampaignListingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_ad_campaign_listing(connection, platform, campaign_id, create_listing_ad_campaign_listing_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listing-ads/#{platform}/campaigns/#{campaign_id}/listings")
-    |> ensure_body()
+    |> add_param(:body, :body, create_listing_ad_campaign_listing_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -179,18 +183,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
   - campaign_id (String.t): 
+  - update_live_stream_lineup_request (UpdateLiveStreamLineupRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_ad_campaign_listing_remove(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_ad_campaign_listing_remove(connection, platform, campaign_id, _opts \\ []) do
+  @spec create_listing_ad_campaign_listing_remove(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.UpdateLiveStreamLineupRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_ad_campaign_listing_remove(connection, platform, campaign_id, update_live_stream_lineup_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listing-ads/#{platform}/campaigns/#{campaign_id}/listings/remove")
-    |> ensure_body()
+    |> add_param(:body, :body, update_live_stream_lineup_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -210,18 +215,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_sponsored_ad_billing_topup_link_request (CreateSponsoredAdBillingTopupLinkRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateSponsoredAdBillingTopupLinkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_sponsored_ad_billing_topup_link(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSponsoredAdBillingTopupLinkResponse.t} | {:error, Tesla.Env.t}
-  def create_sponsored_ad_billing_topup_link(connection, _opts \\ []) do
+  @spec create_sponsored_ad_billing_topup_link(Tesla.Env.client, CrosslySellerAPI.Model.CreateSponsoredAdBillingTopupLinkRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSponsoredAdBillingTopupLinkResponse.t} | {:error, Tesla.Env.t}
+  def create_sponsored_ad_billing_topup_link(connection, create_sponsored_ad_billing_topup_link_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/sponsored-ads/billing/topup-link")
-    |> ensure_body()
+    |> add_param(:body, :body, create_sponsored_ad_billing_topup_link_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -241,18 +247,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_live_stream_lineup_request (UpdateLiveStreamLineupRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateSponsoredAdBoostRemoveResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_sponsored_ad_boost_remove(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateSponsoredAdBoostRemoveResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_sponsored_ad_boost_remove(connection, _opts \\ []) do
+  @spec create_sponsored_ad_boost_remove(Tesla.Env.client, CrosslySellerAPI.Model.UpdateLiveStreamLineupRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateSponsoredAdBoostRemoveResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_sponsored_ad_boost_remove(connection, update_live_stream_lineup_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/sponsored-ads/boosts/remove")
-    |> ensure_body()
+    |> add_param(:body, :body, update_live_stream_lineup_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -399,17 +406,21 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - network (String.t): 
+  - category (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetAdOffsiteEligibilityResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_ad_offsite_eligibility(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAdOffsiteEligibilityResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_ad_offsite_eligibility(connection, _opts \\ []) do
+  @spec get_ad_offsite_eligibility(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAdOffsiteEligibilityResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_ad_offsite_eligibility(connection, network, category, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/ads/offsite/eligibility")
+    |> add_param(:query, :"network", network)
+    |> add_param(:query, :"category", category)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -492,16 +503,21 @@ defmodule CrosslySellerAPI.Api.Ads do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :refresh (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetSponsoredAdBillingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_sponsored_ad_billing(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetSponsoredAdBillingResponse.t} | {:error, Tesla.Env.t}
-  def get_sponsored_ad_billing(connection, _opts \\ []) do
+  def get_sponsored_ad_billing(connection, opts \\ []) do
+    optional_params = %{
+      :"refresh" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/sponsored-ads/billing")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -616,16 +632,23 @@ defmodule CrosslySellerAPI.Api.Ads do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :from (String.t): 
+    - :to (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.SponsoredAdCampaignResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_sponsored_ad_campaign(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SponsoredAdCampaignResponse.t} | {:error, Tesla.Env.t}
-  def get_sponsored_ad_campaign(connection, id, _opts \\ []) do
+  def get_sponsored_ad_campaign(connection, id, opts \\ []) do
+    optional_params = %{
+      :"from" => :query,
+      :"to" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/sponsored-ads/campaigns/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -646,16 +669,21 @@ defmodule CrosslySellerAPI.Api.Ads do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :refresh (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetSponsoredAdFundResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_sponsored_ad_fund(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetSponsoredAdFundResponse.t} | {:error, Tesla.Env.t}
-  def get_sponsored_ad_fund(connection, _opts \\ []) do
+  def get_sponsored_ad_fund(connection, opts \\ []) do
+    optional_params = %{
+      :"refresh" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/sponsored-ads/funds")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -676,16 +704,23 @@ defmodule CrosslySellerAPI.Api.Ads do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :from (String.t): 
+    - :to (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetSponsoredAdReportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_sponsored_ad_report(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetSponsoredAdReportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_sponsored_ad_report(connection, _opts \\ []) do
+  def get_sponsored_ad_report(connection, opts \\ []) do
+    optional_params = %{
+      :"from" => :query,
+      :"to" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/sponsored-ads/report")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -737,16 +772,21 @@ defmodule CrosslySellerAPI.Api.Ads do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :refresh (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListListingAdCampaignsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_listing_ad_campaigns(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingAdCampaignsResponse.t} | {:error, Tesla.Env.t}
-  def list_listing_ad_campaigns(connection, platform, _opts \\ []) do
+  def list_listing_ad_campaigns(connection, platform, opts \\ []) do
+    optional_params = %{
+      :"refresh" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/listing-ads/#{platform}/campaigns")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -797,16 +837,25 @@ defmodule CrosslySellerAPI.Api.Ads do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :kind (String.t): 
+    - :before (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListSponsoredAdBillingHistoryResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_sponsored_ad_billing_history(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListSponsoredAdBillingHistoryResponse.t} | {:error, Tesla.Env.t}
-  def list_sponsored_ad_billing_history(connection, _opts \\ []) do
+  def list_sponsored_ad_billing_history(connection, opts \\ []) do
+    optional_params = %{
+      :"kind" => :query,
+      :"before" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/sponsored-ads/billing/history")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -887,16 +936,23 @@ defmodule CrosslySellerAPI.Api.Ads do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :from (String.t): 
+    - :to (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListSponsoredAdCampaignsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_sponsored_ad_campaigns(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListSponsoredAdCampaignsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_sponsored_ad_campaigns(connection, _opts \\ []) do
+  def list_sponsored_ad_campaigns(connection, opts \\ []) do
+    optional_params = %{
+      :"from" => :query,
+      :"to" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/sponsored-ads/campaigns")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -917,16 +973,23 @@ defmodule CrosslySellerAPI.Api.Ads do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :from (String.t): 
+    - :to (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListSponsoredAdListingsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_sponsored_ad_listings(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListSponsoredAdListingsResponse.t} | {:error, Tesla.Env.t}
-  def list_sponsored_ad_listings(connection, _opts \\ []) do
+  def list_sponsored_ad_listings(connection, opts \\ []) do
+    optional_params = %{
+      :"from" => :query,
+      :"to" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/sponsored-ads/listings")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -947,18 +1010,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_ad_offsite_request (UpdateAdOffsiteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateAdOffsiteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_ad_offsite(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateAdOffsiteResponse.t} | {:error, Tesla.Env.t}
-  def update_ad_offsite(connection, _opts \\ []) do
+  @spec update_ad_offsite(Tesla.Env.client, CrosslySellerAPI.Model.UpdateAdOffsiteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateAdOffsiteResponse.t} | {:error, Tesla.Env.t}
+  def update_ad_offsite(connection, update_ad_offsite_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/ads/offsite")
-    |> ensure_body()
+    |> add_param(:body, :body, update_ad_offsite_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -980,18 +1044,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
   - campaign_id (String.t): 
+  - update_listing_ad_campaign_request (UpdateListingAdCampaignRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_listing_ad_campaign(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignResponse.t} | {:error, Tesla.Env.t}
-  def update_listing_ad_campaign(connection, platform, campaign_id, _opts \\ []) do
+  @spec update_listing_ad_campaign(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.UpdateListingAdCampaignRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignResponse.t} | {:error, Tesla.Env.t}
+  def update_listing_ad_campaign(connection, platform, campaign_id, update_listing_ad_campaign_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/listing-ads/#{platform}/campaigns/#{campaign_id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_listing_ad_campaign_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1013,18 +1078,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
   - platform_listing_id (String.t): 
+  - update_listing_ad_listing_rate_request (UpdateListingAdListingRateRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateListingAdListingRateResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_listing_ad_listing_rate(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateListingAdListingRateResponse.t} | {:error, Tesla.Env.t}
-  def update_listing_ad_listing_rate(connection, platform, platform_listing_id, _opts \\ []) do
+  @spec update_listing_ad_listing_rate(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.UpdateListingAdListingRateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateListingAdListingRateResponse.t} | {:error, Tesla.Env.t}
+  def update_listing_ad_listing_rate(connection, platform, platform_listing_id, update_listing_ad_listing_rate_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/listing-ads/#{platform}/listings/#{platform_listing_id}/rate")
-    |> ensure_body()
+    |> add_param(:body, :body, update_listing_ad_listing_rate_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1044,18 +1110,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_sponsored_ad_billing_auto_topup_request (UpdateSponsoredAdBillingAutoTopupRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.SponsoredAdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_sponsored_ad_billing_auto_topup(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.SponsoredAdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_sponsored_ad_billing_auto_topup(connection, _opts \\ []) do
+  @spec update_sponsored_ad_billing_auto_topup(Tesla.Env.client, CrosslySellerAPI.Model.UpdateSponsoredAdBillingAutoTopupRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.SponsoredAdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_sponsored_ad_billing_auto_topup(connection, update_sponsored_ad_billing_auto_topup_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/sponsored-ads/billing/auto-topup")
-    |> ensure_body()
+    |> add_param(:body, :body, update_sponsored_ad_billing_auto_topup_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1075,18 +1142,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_sponsored_ad_boost_request (UpdateSponsoredAdBoostRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateSponsoredAdBoostResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_sponsored_ad_boost(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateSponsoredAdBoostResponse.t} | {:error, Tesla.Env.t}
-  def update_sponsored_ad_boost(connection, _opts \\ []) do
+  @spec update_sponsored_ad_boost(Tesla.Env.client, CrosslySellerAPI.Model.UpdateSponsoredAdBoostRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateSponsoredAdBoostResponse.t} | {:error, Tesla.Env.t}
+  def update_sponsored_ad_boost(connection, update_sponsored_ad_boost_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/sponsored-ads/boosts")
-    |> ensure_body()
+    |> add_param(:body, :body, update_sponsored_ad_boost_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

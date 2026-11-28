@@ -9,6 +9,7 @@ defmodule CrosslySellerAPI.Model.ListRentalOffersItem do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"policy",
     :"slug",
     :"listingId",
     :"title",
@@ -16,9 +17,9 @@ defmodule CrosslySellerAPI.Model.ListRentalOffersItem do
     :"createdAt",
     :"updatedAt",
     :"active",
+    :"storefrontId",
     :"quantity",
     :"platformListingId",
-    :"storefrontId",
     :"options",
     :"sellerUserId",
     :"depositCents",
@@ -34,6 +35,7 @@ defmodule CrosslySellerAPI.Model.ListRentalOffersItem do
   ]
 
   @type t :: %__MODULE__{
+    :"policy" => CrosslySellerAPI.Model.GetRentalPolicyResponseData.t | nil,
     :"slug" => String.t,
     :"listingId" => String.t,
     :"title" => String.t,
@@ -41,9 +43,9 @@ defmodule CrosslySellerAPI.Model.ListRentalOffersItem do
     :"createdAt" => String.t,
     :"updatedAt" => String.t,
     :"active" => boolean(),
+    :"storefrontId" => String.t | nil,
     :"quantity" => float(),
     :"platformListingId" => String.t,
-    :"storefrontId" => String.t | nil,
     :"options" => %{optional(String.t) => AnyType},
     :"sellerUserId" => String.t,
     :"depositCents" => float(),
@@ -63,6 +65,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListRentalOffersItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
+    |> deserialize(:"policy", :struct, CrosslySellerAPI.Model.GetRentalPolicyResponseData, options)
     |> deserialize(:"blackoutRanges", :list, CrosslySellerAPI.Model.StartEnd, options)
   end
 end

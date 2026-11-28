@@ -12,14 +12,18 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerRentalExtensionResponseData do
     :"extensionId",
     :"status",
     :"cents",
-    :"clientSecret"
+    :"freeDays",
+    :"clientSecret",
+    :"note"
   ]
 
   @type t :: %__MODULE__{
     :"extensionId" => String.t,
     :"status" => String.t,
     :"cents" => float(),
-    :"clientSecret" => AnyType | nil
+    :"freeDays" => float(),
+    :"clientSecret" => AnyType | nil,
+    :"note" => String.t | nil
   }
 end
 

@@ -19,13 +19,13 @@ defmodule CrosslySellerAPI.Model.UpdateWorldAttendantResponseDataHoursDays do
   ]
 
   @type t :: %__MODULE__{
-    :"0" => CrosslySellerAPI.Model.OpenClose.t | nil,
-    :"1" => CrosslySellerAPI.Model.OpenClose.t | nil,
-    :"2" => CrosslySellerAPI.Model.OpenClose.t | nil,
-    :"3" => CrosslySellerAPI.Model.OpenClose.t | nil,
-    :"4" => CrosslySellerAPI.Model.OpenClose.t | nil,
-    :"5" => CrosslySellerAPI.Model.OpenClose.t | nil,
-    :"6" => CrosslySellerAPI.Model.OpenClose.t | nil
+    :"0" => CrosslySellerAPI.Model.OpenClose2.t | nil,
+    :"1" => CrosslySellerAPI.Model.OpenClose2.t | nil,
+    :"2" => CrosslySellerAPI.Model.OpenClose2.t | nil,
+    :"3" => CrosslySellerAPI.Model.OpenClose2.t | nil,
+    :"4" => CrosslySellerAPI.Model.OpenClose2.t | nil,
+    :"5" => CrosslySellerAPI.Model.OpenClose2.t | nil,
+    :"6" => CrosslySellerAPI.Model.OpenClose2.t | nil
   }
 end
 
@@ -33,13 +33,13 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateWorldAttendantResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"0", :struct, CrosslySellerAPI.Model.OpenClose, options)
-    |> deserialize(:"1", :struct, CrosslySellerAPI.Model.OpenClose, options)
-    |> deserialize(:"2", :struct, CrosslySellerAPI.Model.OpenClose, options)
-    |> deserialize(:"3", :struct, CrosslySellerAPI.Model.OpenClose, options)
-    |> deserialize(:"4", :struct, CrosslySellerAPI.Model.OpenClose, options)
-    |> deserialize(:"5", :struct, CrosslySellerAPI.Model.OpenClose, options)
-    |> deserialize(:"6", :struct, CrosslySellerAPI.Model.OpenClose, options)
+    |> deserialize(:"0", :struct, CrosslySellerAPI.Model.OpenClose2, options)
+    |> deserialize(:"1", :struct, CrosslySellerAPI.Model.OpenClose2, options)
+    |> deserialize(:"2", :struct, CrosslySellerAPI.Model.OpenClose2, options)
+    |> deserialize(:"3", :struct, CrosslySellerAPI.Model.OpenClose2, options)
+    |> deserialize(:"4", :struct, CrosslySellerAPI.Model.OpenClose2, options)
+    |> deserialize(:"5", :struct, CrosslySellerAPI.Model.OpenClose2, options)
+    |> deserialize(:"6", :struct, CrosslySellerAPI.Model.OpenClose2, options)
   end
 end
 

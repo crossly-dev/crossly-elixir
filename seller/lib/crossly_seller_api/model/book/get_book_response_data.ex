@@ -31,7 +31,7 @@ defmodule CrosslySellerAPI.Model.GetBookResponseData do
     :"firstSaleYear" => float() | nil,
     :"period" => String.t,
     :"range" => CrosslySellerAPI.Model.GetBookExpenseResponseDataRange.t,
-    :"prevRange" => CrosslySellerAPI.Model.FromTo2.t,
+    :"prevRange" => CrosslySellerAPI.Model.CreateListingTagRenameRequest.t,
     :"kpis" => CrosslySellerAPI.Model.GetBookResponseDataKpis.t,
     :"pnl" => CrosslySellerAPI.Model.GetBookResponseDataPnl.t,
     :"monthly" => [CrosslySellerAPI.Model.GetBookResponseDataMonthly.t],
@@ -50,7 +50,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetBookResponseData do
   def decode(value, options) do
     value
     |> deserialize(:"range", :struct, CrosslySellerAPI.Model.GetBookExpenseResponseDataRange, options)
-    |> deserialize(:"prevRange", :struct, CrosslySellerAPI.Model.FromTo2, options)
+    |> deserialize(:"prevRange", :struct, CrosslySellerAPI.Model.CreateListingTagRenameRequest, options)
     |> deserialize(:"kpis", :struct, CrosslySellerAPI.Model.GetBookResponseDataKpis, options)
     |> deserialize(:"pnl", :struct, CrosslySellerAPI.Model.GetBookResponseDataPnl, options)
     |> deserialize(:"monthly", :list, CrosslySellerAPI.Model.GetBookResponseDataMonthly, options)

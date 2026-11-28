@@ -9,21 +9,21 @@ defmodule CrosslySellerAPI.Model.GetStorefrontResponseDataSocialLinks do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"facebook",
     :"website",
     :"x",
-    :"facebook",
-    :"tiktok",
     :"instagram",
+    :"tiktok",
     :"youtube",
     :"pinterest"
   ]
 
   @type t :: %__MODULE__{
+    :"facebook" => String.t | nil,
     :"website" => String.t | nil,
     :"x" => String.t | nil,
-    :"facebook" => String.t | nil,
-    :"tiktok" => String.t | nil,
     :"instagram" => String.t | nil,
+    :"tiktok" => String.t | nil,
     :"youtube" => String.t | nil,
     :"pinterest" => String.t | nil
   }

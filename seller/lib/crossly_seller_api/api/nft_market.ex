@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.NFTMarket do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_nft_market_external_resale_request (CreateNftMarketExternalResaleRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateNftMarketExternalResaleResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_nft_market_external_resale(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateNftMarketExternalResaleResponse.t} | {:error, Tesla.Env.t}
-  def create_nft_market_external_resale(connection, _opts \\ []) do
+  @spec create_nft_market_external_resale(Tesla.Env.client, CrosslySellerAPI.Model.CreateNftMarketExternalResaleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateNftMarketExternalResaleResponse.t} | {:error, Tesla.Env.t}
+  def create_nft_market_external_resale(connection, create_nft_market_external_resale_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/nft-market/external-resale")
-    |> ensure_body()
+    |> add_param(:body, :body, create_nft_market_external_resale_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -48,18 +49,19 @@ defmodule CrosslySellerAPI.Api.NFTMarket do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_nft_market_listing_request (CreateNftMarketListingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateNftMarketListingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_nft_market_listing(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateNftMarketListingResponse.t} | {:error, Tesla.Env.t}
-  def create_nft_market_listing(connection, _opts \\ []) do
+  @spec create_nft_market_listing(Tesla.Env.client, CrosslySellerAPI.Model.CreateNftMarketListingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateNftMarketListingResponse.t} | {:error, Tesla.Env.t}
+  def create_nft_market_listing(connection, create_nft_market_listing_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/nft-market/listings")
-    |> ensure_body()
+    |> add_param(:body, :body, create_nft_market_listing_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -112,18 +114,19 @@ defmodule CrosslySellerAPI.Api.NFTMarket do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_nft_market_listing_confirm_sale_request (CreateNftMarketListingConfirmSaleRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_nft_market_listing_confirm_sale(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_nft_market_listing_confirm_sale(connection, id, _opts \\ []) do
+  @spec create_nft_market_listing_confirm_sale(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateNftMarketListingConfirmSaleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_nft_market_listing_confirm_sale(connection, id, create_nft_market_listing_confirm_sale_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/nft-market/listings/#{id}/confirm-sale")
-    |> ensure_body()
+    |> add_param(:body, :body, create_nft_market_listing_confirm_sale_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

@@ -11,13 +11,15 @@ defmodule CrosslySellerAPI.Model.GetLoyaltyProgramMemberResponseDataStanding do
   defstruct [
     :"spendCents",
     :"orders",
-    :"points"
+    :"points",
+    :"balance"
   ]
 
   @type t :: %__MODULE__{
     :"spendCents" => float(),
     :"orders" => float(),
-    :"points" => float()
+    :"points" => float(),
+    :"balance" => float()
   }
 end
 

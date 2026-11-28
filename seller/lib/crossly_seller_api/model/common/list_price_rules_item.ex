@@ -10,6 +10,7 @@ defmodule CrosslySellerAPI.Model.ListPriceRulesItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
+    :"name",
     :"createdAt",
     :"updatedAt",
     :"platform",
@@ -27,6 +28,7 @@ defmodule CrosslySellerAPI.Model.ListPriceRulesItem do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
+    :"name" => String.t | nil,
     :"createdAt" => String.t,
     :"updatedAt" => String.t,
     :"platform" => String.t,

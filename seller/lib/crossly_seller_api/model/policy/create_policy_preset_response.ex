@@ -19,6 +19,7 @@ defmodule CrosslySellerAPI.Model.CreatePolicyPresetResponse do
     :"updatedAt",
     :"userId",
     :"isDefault",
+    :"storefrontId",
     :"kind",
     :"revision",
     :"hasDomesticRules"
@@ -35,6 +36,7 @@ defmodule CrosslySellerAPI.Model.CreatePolicyPresetResponse do
     :"updatedAt" => DateTime.t,
     :"userId" => String.t,
     :"isDefault" => boolean(),
+    :"storefrontId" => String.t | nil,
     :"kind" => String.t,
     :"revision" => float(),
     :"hasDomesticRules" => boolean()

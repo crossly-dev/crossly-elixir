@@ -12,8 +12,10 @@ defmodule CrosslySellerAPI.Model.GetAiStatusResponse do
     :"hasKey",
     :"aiEnabled",
     :"activeProvider",
-    :"providers",
     :"capabilities",
+    :"actions",
+    :"limited",
+    :"providers",
     :"customConfig",
     :"image"
   ]
@@ -21,11 +23,13 @@ defmodule CrosslySellerAPI.Model.GetAiStatusResponse do
   @type t :: %__MODULE__{
     :"hasKey" => boolean(),
     :"aiEnabled" => boolean(),
-    :"activeProvider" => String.t,
-    :"providers" => %{optional(String.t) => AnyType},
-    :"capabilities" => CrosslySellerAPI.Model.GetAiStatusResponseCapabilities.t,
-    :"customConfig" => CrosslySellerAPI.Model.GetAiStatusResponseCustomConfig.t | nil,
-    :"image" => CrosslySellerAPI.Model.GetAiStatusResponseImage.t
+    :"activeProvider" => String.t | nil,
+    :"capabilities" => CrosslySellerAPI.Model.GetAiStatusResponseOneOfCapabilities.t,
+    :"actions" => AnyType | nil,
+    :"limited" => boolean() | nil,
+    :"providers" => %{optional(String.t) => AnyType} | nil,
+    :"customConfig" => CrosslySellerAPI.Model.CreateAiKeyResponseKeyCustomConfig.t | nil,
+    :"image" => CrosslySellerAPI.Model.GetAiRoutingResponseImage.t | nil
   }
 end
 
@@ -33,9 +37,9 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAiStatusResponse do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"capabilities", :struct, CrosslySellerAPI.Model.GetAiStatusResponseCapabilities, options)
-    |> deserialize(:"customConfig", :struct, CrosslySellerAPI.Model.GetAiStatusResponseCustomConfig, options)
-    |> deserialize(:"image", :struct, CrosslySellerAPI.Model.GetAiStatusResponseImage, options)
+    |> deserialize(:"capabilities", :struct, CrosslySellerAPI.Model.GetAiStatusResponseOneOfCapabilities, options)
+    |> deserialize(:"customConfig", :struct, CrosslySellerAPI.Model.CreateAiKeyResponseKeyCustomConfig, options)
+    |> deserialize(:"image", :struct, CrosslySellerAPI.Model.GetAiRoutingResponseImage, options)
   end
 end
 

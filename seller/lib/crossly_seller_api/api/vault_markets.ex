@@ -456,18 +456,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_block_request (CreateVaultMarketBlockRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketBlocksItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_block(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketBlocksItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_block(connection, _opts \\ []) do
+  @spec create_vault_market_block(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketBlockRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketBlocksItem.t} | {:error, Tesla.Env.t}
+  def create_vault_market_block(connection, create_vault_market_block_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/blocks")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_block_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -707,18 +708,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_dcm_link_request (CreateVaultMarketDcmLinkRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketDcmLinkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_dcm_link(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketDcmLinkResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_dcm_link(connection, _opts \\ []) do
+  @spec create_vault_market_dcm_link(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketDcmLinkRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketDcmLinkResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_dcm_link(connection, create_vault_market_dcm_link_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/dcm/link")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_dcm_link_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -739,16 +741,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketDcmUnlinkRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketDcmUnlinkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_dcm_unlink(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketDcmUnlinkResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_dcm_unlink(connection, _opts \\ []) do
+  def create_vault_market_dcm_unlink(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/dcm/unlink")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -987,18 +994,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_entity_request (CreateVaultMarketEntityRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketEntityResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_entity(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketEntityResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_entity(connection, _opts \\ []) do
+  @spec create_vault_market_entity(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketEntityRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketEntityResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_entity(connection, create_vault_market_entity_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/entities")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_entity_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1051,18 +1059,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_entity_halt_request (CreateVaultMarketEntityHaltRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketEntityHaltResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_entity_halt(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketEntityHaltResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_entity_halt(connection, id, _opts \\ []) do
+  @spec create_vault_market_entity_halt(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketEntityHaltRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketEntityHaltResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_entity_halt(connection, id, create_vault_market_entity_halt_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/entities/#{id}/halts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_entity_halt_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1116,18 +1125,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_world_space_request_by_user_id_request (CreateWorldSpaceRequestByUserIdRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_entity_invitation(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_entity_invitation(connection, id, _opts \\ []) do
+  @spec create_vault_market_entity_invitation(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWorldSpaceRequestByUserIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_entity_invitation(connection, id, create_world_space_request_by_user_id_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/entities/#{id}/invitation")
-    |> ensure_body()
+    |> add_param(:body, :body, create_world_space_request_by_user_id_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1180,18 +1190,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_entity_member_request (CreateVaultMarketEntityMemberRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_entity_member(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_entity_member(connection, id, _opts \\ []) do
+  @spec create_vault_market_entity_member(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketEntityMemberRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_entity_member(connection, id, create_vault_market_entity_member_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/entities/#{id}/members")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_entity_member_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1212,18 +1223,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_entity_subaccount_request (CreateVaultMarketEntitySubaccountRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_entity_subaccount(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_entity_subaccount(connection, id, _opts \\ []) do
+  @spec create_vault_market_entity_subaccount(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketEntitySubaccountRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_entity_subaccount(connection, id, create_vault_market_entity_subaccount_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/entities/#{id}/subaccounts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_entity_subaccount_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1435,16 +1447,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketGradeToVaultRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_grade_to_vault(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_grade_to_vault(connection, _opts \\ []) do
+  def create_vault_market_grade_to_vault(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/grade-to-vault")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1467,16 +1484,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketGradeToVaultBookRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_grade_to_vault_book(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_grade_to_vault_book(connection, id, _opts \\ []) do
+  def create_vault_market_grade_to_vault_book(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/grade-to-vault/#{id}/book")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1563,16 +1585,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketGradeToVaultListRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_grade_to_vault_list(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_grade_to_vault_list(connection, id, _opts \\ []) do
+  def create_vault_market_grade_to_vault_list(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/grade-to-vault/#{id}/list")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1595,16 +1622,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateGradingSubmissionShippedRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_grade_to_vault_shipped(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_grade_to_vault_shipped(connection, id, _opts \\ []) do
+  def create_vault_market_grade_to_vault_shipped(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/grade-to-vault/#{id}/shipped")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -2895,18 +2927,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_option_combo_request (CreateVaultMarketOptionComboRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionComboResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_option_combo(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionComboResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_option_combo(connection, _opts \\ []) do
+  @spec create_vault_market_option_combo(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketOptionComboRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionComboResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_option_combo(connection, create_vault_market_option_combo_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/options/combos")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_option_combo_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3117,18 +3150,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_option_covered_call_request (CreateVaultMarketOptionCoveredCallRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionCoveredCallResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_option_covered_call(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionCoveredCallResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_option_covered_call(connection, _opts \\ []) do
+  @spec create_vault_market_option_covered_call(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketOptionCoveredCallRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionCoveredCallResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_option_covered_call(connection, create_vault_market_option_covered_call_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/options/covered-calls")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_option_covered_call_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3273,18 +3307,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_option_order_request (CreateVaultMarketOptionOrderRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionOrderResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_option_order(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionOrderResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_option_order(connection, _opts \\ []) do
+  @spec create_vault_market_option_order(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketOptionOrderRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionOrderResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_option_order(connection, create_vault_market_option_order_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/options/orders")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_option_order_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3461,18 +3496,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_option_quote_request (CreateVaultMarketOptionQuoteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_option_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionQuoteResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_option_quote(connection, _opts \\ []) do
+  @spec create_vault_market_option_quote(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketOptionQuoteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionQuoteResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_option_quote(connection, create_vault_market_option_quote_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/options/quote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_option_quote_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3651,18 +3687,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_option_roll_request (CreateVaultMarketOptionRollRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionRollResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_option_roll(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionRollResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_option_roll(connection, _opts \\ []) do
+  @spec create_vault_market_option_roll(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketOptionRollRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketOptionRollResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_option_roll(connection, create_vault_market_option_roll_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/options/roll")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_option_roll_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3779,16 +3816,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketP2pLoanRefiAuctionRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketP2pLoanResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_p2p_loan_refi_auction(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketP2pLoanResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_p2p_loan_refi_auction(connection, id, _opts \\ []) do
+  def create_vault_market_p2p_loan_refi_auction(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/p2p/loans/#{id}/refi-auction")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -3843,16 +3885,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketP2pLoanRefinanceRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketP2pLoanResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_p2p_loan_refinance(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketP2pLoanResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_p2p_loan_refinance(connection, id, _opts \\ []) do
+  def create_vault_market_p2p_loan_refinance(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/p2p/loans/#{id}/refinance")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -3875,16 +3922,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketP2pLoanRepayRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketP2pLoanResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_p2p_loan_repay(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketP2pLoanResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_p2p_loan_repay(connection, id, _opts \\ []) do
+  def create_vault_market_p2p_loan_repay(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/p2p/loans/#{id}/repay")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -3905,18 +3957,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_p2p_offer_request (CreateVaultMarketP2pOfferRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketP2pOffersItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_p2p_offer(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketP2pOffersItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_p2p_offer(connection, _opts \\ []) do
+  @spec create_vault_market_p2p_offer(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketP2pOfferRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketP2pOffersItem.t} | {:error, Tesla.Env.t}
+  def create_vault_market_p2p_offer(connection, create_vault_market_p2p_offer_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/p2p/offers")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_p2p_offer_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3969,18 +4022,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_p2p_offer_take_request (CreateVaultMarketP2pOfferTakeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketP2pLoanResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_p2p_offer_take(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketP2pLoanResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_p2p_offer_take(connection, id, _opts \\ []) do
+  @spec create_vault_market_p2p_offer_take(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketP2pOfferTakeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketP2pLoanResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_p2p_offer_take(connection, id, create_vault_market_p2p_offer_take_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/p2p/offers/#{id}/take")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_p2p_offer_take_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -4250,18 +4304,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_portfolio_margin_leave_request (CreateVaultMarketPortfolioMarginLeaveRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginEnrollResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_portfolio_margin_enroll(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginEnrollResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_portfolio_margin_enroll(connection, _opts \\ []) do
+  @spec create_vault_market_portfolio_margin_enroll(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginLeaveRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginEnrollResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_portfolio_margin_enroll(connection, create_vault_market_portfolio_margin_leave_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/portfolio-margin/enroll")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_portfolio_margin_leave_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -4281,18 +4336,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_portfolio_margin_leave_request (CreateVaultMarketPortfolioMarginLeaveRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginLeaveResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_portfolio_margin_leave(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginLeaveResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_portfolio_margin_leave(connection, _opts \\ []) do
+  @spec create_vault_market_portfolio_margin_leave(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginLeaveRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginLeaveResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_portfolio_margin_leave(connection, create_vault_market_portfolio_margin_leave_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/portfolio-margin/leave")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_portfolio_margin_leave_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -5504,18 +5560,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_pro_order_request (CreateVaultMarketProOrderRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketProOrderResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_pro_order(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketProOrderResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_pro_order(connection, _opts \\ []) do
+  @spec create_vault_market_pro_order(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketProOrderRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketProOrderResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_pro_order(connection, create_vault_market_pro_order_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/pro/orders")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_pro_order_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -5568,16 +5625,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketProOrderCancelAllRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketProOrderCancelAllResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_pro_order_cancel_all(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketProOrderCancelAllResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_pro_order_cancel_all(connection, _opts \\ []) do
+  def create_vault_market_pro_order_cancel_all(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/pro/orders/cancel-all")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -6040,18 +6102,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_share_auto_invest_request (CreateVaultMarketShareAutoInvestRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketShareAutoInvestItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_auto_invest(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketShareAutoInvestItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_auto_invest(connection, _opts \\ []) do
+  @spec create_vault_market_share_auto_invest(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketShareAutoInvestRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketShareAutoInvestItem.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_auto_invest(connection, create_vault_market_share_auto_invest_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/auto-invest")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_auto_invest_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6104,18 +6167,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_auto_invest_update_request (CreateVaultMarketShareAutoInvestUpdateRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketShareAutoInvestItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_auto_invest_update(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketShareAutoInvestItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_auto_invest_update(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_auto_invest_update(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareAutoInvestUpdateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketShareAutoInvestItem.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_auto_invest_update(connection, id, create_vault_market_share_auto_invest_update_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/auto-invest/#{id}/update")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_auto_invest_update_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6136,18 +6200,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_basket_buy_request (CreateVaultMarketShareBasketBuyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareBasketBuyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_basket_buy(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareBasketBuyResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_basket_buy(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_basket_buy(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareBasketBuyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareBasketBuyResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_basket_buy(connection, id, create_vault_market_share_basket_buy_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/baskets/#{id}/buy")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_basket_buy_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6200,18 +6265,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_buyout_vote_request (CreateVaultMarketShareBuyoutVoteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareBuyoutFundResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_buyout_vote(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareBuyoutFundResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_buyout_vote(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_buyout_vote(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareBuyoutVoteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareBuyoutFundResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_buyout_vote(connection, id, create_vault_market_share_buyout_vote_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/buyouts/#{id}/vote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_buyout_vote_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6390,18 +6456,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_share_investor_request (CreateVaultMarketShareInvestorRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketShareInvestorResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_investor(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketShareInvestorResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_investor(connection, _opts \\ []) do
+  @spec create_vault_market_share_investor(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketShareInvestorRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketShareInvestorResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_investor(connection, create_vault_market_share_investor_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/investor")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_investor_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6517,18 +6584,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_sery_order_request (CreateVaultMarketShareSeryOrderRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketSharePaperSeryOrderResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_paper_sery_order(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketSharePaperSeryOrderResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_paper_sery_order(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_paper_sery_order(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareSeryOrderRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketSharePaperSeryOrderResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_paper_sery_order(connection, id, create_vault_market_share_sery_order_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/paper/series/#{id}/orders")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_sery_order_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6549,18 +6617,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_paper_sery_subscribe_request (CreateVaultMarketSharePaperSerySubscribeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketSharePaperResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_paper_sery_subscribe(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketSharePaperResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_paper_sery_subscribe(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_paper_sery_subscribe(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketSharePaperSerySubscribeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketSharePaperResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_paper_sery_subscribe(connection, id, create_vault_market_share_paper_sery_subscribe_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/paper/series/#{id}/subscribe")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_paper_sery_subscribe_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6581,18 +6650,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - reason_request (ReasonRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareRoomHideResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_room_hide(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareRoomHideResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_room_hide(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_room_hide(Tesla.Env.client, String.t, CrosslySellerAPI.Model.ReasonRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareRoomHideResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_room_hide(connection, id, reason_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/room/#{id}/hide")
-    |> ensure_body()
+    |> add_param(:body, :body, reason_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6612,18 +6682,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_share_sery_request (CreateVaultMarketShareSeryRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketShareSeriesItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_sery(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketShareSeriesItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery(connection, _opts \\ []) do
+  @spec create_vault_market_share_sery(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketShareSeryRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketShareSeriesItem.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_sery(connection, create_vault_market_share_sery_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_sery_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6644,18 +6715,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_sery_buyout_request (CreateVaultMarketShareSeryBuyoutRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareBuyoutFundResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_sery_buyout(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareBuyoutFundResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery_buyout(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_sery_buyout(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareSeryBuyoutRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareBuyoutFundResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_sery_buyout(connection, id, create_vault_market_share_sery_buyout_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series/#{id}/buyouts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_sery_buyout_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6676,18 +6748,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_sery_gift_request (CreateVaultMarketShareSeryGiftRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketShareGiftsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_sery_gift(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListVaultMarketShareGiftsItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery_gift(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_sery_gift(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareSeryGiftRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListVaultMarketShareGiftsItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_sery_gift(connection, id, create_vault_market_share_sery_gift_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series/#{id}/gifts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_sery_gift_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6708,18 +6781,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_sery_order_request (CreateVaultMarketShareSeryOrderRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketShareOrdersItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_sery_order(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListVaultMarketShareOrdersItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery_order(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_sery_order(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareSeryOrderRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListVaultMarketShareOrdersItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_sery_order(connection, id, create_vault_market_share_sery_order_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series/#{id}/orders")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_sery_order_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6741,16 +6815,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketShareSeryRecombineRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryRecombineResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_share_sery_recombine(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryRecombineResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery_recombine(connection, id, _opts \\ []) do
+  def create_vault_market_share_sery_recombine(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series/#{id}/recombine")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -6772,18 +6851,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - body_request (BodyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryRoomResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_sery_room(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryRoomResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery_room(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_sery_room(Tesla.Env.client, String.t, CrosslySellerAPI.Model.BodyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryRoomResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_sery_room(connection, id, body_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series/#{id}/room")
-    |> ensure_body()
+    |> add_param(:body, :body, body_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6804,18 +6884,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_sery_subscribe_request (CreateVaultMarketShareSerySubscribeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketShareSubscriptionsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_sery_subscribe(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketShareSubscriptionsItem.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery_subscribe(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_sery_subscribe(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareSerySubscribeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketShareSubscriptionsItem.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_sery_subscribe(connection, id, create_vault_market_share_sery_subscribe_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series/#{id}/subscribe")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_sery_subscribe_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6837,16 +6918,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketShareSeryUnwatchRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryWatchResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_share_sery_unwatch(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryWatchResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery_unwatch(connection, id, _opts \\ []) do
+  def create_vault_market_share_sery_unwatch(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series/#{id}/unwatch")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -6868,18 +6954,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_sery_update_request (CreateVaultMarketShareSeryUpdateRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.IdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_sery_update(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery_update(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_sery_update(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareSeryUpdateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_sery_update(connection, id, create_vault_market_share_sery_update_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series/#{id}/updates")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_sery_update_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6900,18 +6987,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_market_share_sery_watch_request (CreateVaultMarketShareSeryWatchRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryWatchResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_share_sery_watch(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryWatchResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_sery_watch(connection, id, _opts \\ []) do
+  @spec create_vault_market_share_sery_watch(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultMarketShareSeryWatchRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareSeryWatchResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_share_sery_watch(connection, id, create_vault_market_share_sery_watch_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/series/#{id}/watch")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_share_sery_watch_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -6997,16 +7085,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketShareViewingBookRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareViewingBookResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_share_viewing_book(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketShareViewingBookResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_share_viewing_book(connection, id, _opts \\ []) do
+  def create_vault_market_share_viewing_book(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/shares/viewings/#{id}/book")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -7092,16 +7185,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketSupplyBatchLabelRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketSupplyBatchResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_supply_batch_label(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketSupplyBatchResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_supply_batch_label(connection, id, _opts \\ []) do
+  def create_vault_market_supply_batch_label(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/supply/batches/#{id}/label")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -7154,18 +7252,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_supply_send_request (CreateVaultMarketSupplySendRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketSupplySendResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_supply_send(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketSupplySendResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_supply_send(connection, _opts \\ []) do
+  @spec create_vault_market_supply_send(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketSupplySendRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketSupplySendResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_supply_send(connection, create_vault_market_supply_send_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/supply/send")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_supply_send_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -7185,18 +7284,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_supply_send_in_request (CreateVaultMarketSupplySendInRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketSupplySendInResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_supply_send_in(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketSupplySendInResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_supply_send_in(connection, _opts \\ []) do
+  @spec create_vault_market_supply_send_in(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketSupplySendInRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketSupplySendInResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_supply_send_in(connection, create_vault_market_supply_send_in_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/supply/send-in")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_supply_send_in_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -7501,18 +7601,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_market_valuation_statement_request (CreateVaultMarketValuationStatementRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketValuationStatementResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_market_valuation_statement(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketValuationStatementResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_market_valuation_statement(connection, _opts \\ []) do
+  @spec create_vault_market_valuation_statement(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultMarketValuationStatementRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketValuationStatementResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_valuation_statement(connection, create_vault_market_valuation_statement_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/valuation-statements")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_market_valuation_statement_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -7564,16 +7665,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultMarketWidgetTokenRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultMarketWidgetTokenResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_market_widget_token(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketWidgetTokenResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_market_widget_token(connection, _opts \\ []) do
+  def create_vault_market_widget_token(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault-markets/widget/tokens")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -7596,16 +7702,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultReceiptTokenConfirmRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenConfirmResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_receipt_token_confirm(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenConfirmResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_receipt_token_confirm(connection, id, _opts \\ []) do
+  def create_vault_receipt_token_confirm(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault/receipt-tokens/#{id}/confirm")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -7626,18 +7737,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_receipt_token_export_request (CreateVaultReceiptTokenExportRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenExportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_receipt_token_export(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenExportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_receipt_token_export(connection, _opts \\ []) do
+  @spec create_vault_receipt_token_export(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultReceiptTokenExportRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenExportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_receipt_token_export(connection, create_vault_receipt_token_export_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault/receipt-tokens/export")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_receipt_token_export_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -7658,18 +7770,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_vault_receipt_token_redeem_request (CreateVaultReceiptTokenRedeemRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenRedeemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_receipt_token_redeem(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenRedeemResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_vault_receipt_token_redeem(connection, id, _opts \\ []) do
+  @spec create_vault_receipt_token_redeem(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateVaultReceiptTokenRedeemRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenRedeemResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_receipt_token_redeem(connection, id, create_vault_receipt_token_redeem_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault/receipt-tokens/#{id}/redeem")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_receipt_token_redeem_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -7691,16 +7804,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateVaultReceiptTokenConfirmRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenRedeemConfirmResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_vault_receipt_token_redeem_confirm(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenRedeemConfirmResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_receipt_token_redeem_confirm(connection, id, _opts \\ []) do
+  def create_vault_receipt_token_redeem_confirm(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/vault/receipt-tokens/#{id}/redeem/confirm")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -7721,18 +7839,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_vault_receipt_token_redeem_request (CreateVaultReceiptTokenRedeemRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenWalletAllowResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_vault_receipt_token_wallet_allow(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenWalletAllowResponse.t} | {:error, Tesla.Env.t}
-  def create_vault_receipt_token_wallet_allow(connection, _opts \\ []) do
+  @spec create_vault_receipt_token_wallet_allow(Tesla.Env.client, CrosslySellerAPI.Model.CreateVaultReceiptTokenRedeemRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultReceiptTokenWalletAllowResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_receipt_token_wallet_allow(connection, create_vault_receipt_token_redeem_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/vault/receipt-tokens/wallets/allow")
-    |> ensure_body()
+    |> add_param(:body, :body, create_vault_receipt_token_redeem_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -10231,17 +10350,24 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - slug (String.t): 
+  - premium_bps (float()): 
   - opts (KeywordList): [optional] Optional parameters
+    - :interest_bps (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketIndexFeedFundingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_vault_market_index_feed_funding(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketIndexFeedFundingResponse.t} | {:error, Tesla.Env.t}
-  def get_vault_market_index_feed_funding(connection, slug, _opts \\ []) do
+  @spec get_vault_market_index_feed_funding(Tesla.Env.client, String.t, float(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketIndexFeedFundingResponse.t} | {:error, Tesla.Env.t}
+  def get_vault_market_index_feed_funding(connection, slug, premium_bps, opts \\ []) do
+    optional_params = %{
+      :"interestBps" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/index-feed/#{slug}/funding")
+    |> add_param(:query, :"premiumBps", premium_bps)
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -10263,16 +10389,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - slug (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :days (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketIndexFeedSettlementResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_vault_market_index_feed_settlement(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketIndexFeedSettlementResponse.t} | {:error, Tesla.Env.t}
-  def get_vault_market_index_feed_settlement(connection, slug, _opts \\ []) do
+  def get_vault_market_index_feed_settlement(connection, slug, opts \\ []) do
+    optional_params = %{
+      :"days" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/index-feed/#{slug}/settlement")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -12758,17 +12889,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - markets (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, String.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_vault_market_prediction_stream(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, String.t} | {:error, Tesla.Env.t}
-  def get_vault_market_prediction_stream(connection, _opts \\ []) do
+  @spec get_vault_market_prediction_stream(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, String.t} | {:error, Tesla.Env.t}
+  def get_vault_market_prediction_stream(connection, markets, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/predictions/stream")
+    |> add_param(:query, :"markets", markets)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -13030,17 +13163,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - book_key (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, String.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_vault_market_pro_stream(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, String.t} | {:error, Tesla.Env.t}
-  def get_vault_market_pro_stream(connection, _opts \\ []) do
+  @spec get_vault_market_pro_stream(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, String.t} | {:error, Tesla.Env.t}
+  def get_vault_market_pro_stream(connection, book_key, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/pro/stream")
+    |> add_param(:query, :"bookKey", book_key)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -16038,16 +16173,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :live (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_vault_market_grade_to_vault(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultResponse.t} | {:error, Tesla.Env.t}
-  def list_vault_market_grade_to_vault(connection, _opts \\ []) do
+  def list_vault_market_grade_to_vault(connection, opts \\ []) do
+    optional_params = %{
+      :"live" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/grade-to-vault")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -17635,16 +17775,23 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :postal_code (String.t): 
+    - :service (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketPartnerFinderResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_vault_market_partner_finder(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketPartnerFinderResponse.t} | {:error, Tesla.Env.t}
-  def list_vault_market_partner_finder(connection, _opts \\ []) do
+  def list_vault_market_partner_finder(connection, opts \\ []) do
+    optional_params = %{
+      :"postalCode" => :query,
+      :"service" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/partners/finder")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -19173,16 +19320,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :inventory_item_ids (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketSupplyDeclaredValuesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_vault_market_supply_declared_values(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketSupplyDeclaredValuesResponse.t} | {:error, Tesla.Env.t}
-  def list_vault_market_supply_declared_values(connection, _opts \\ []) do
+  def list_vault_market_supply_declared_values(connection, opts \\ []) do
+    optional_params = %{
+      :"inventoryItemIds" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/supply/declared-values")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -19203,16 +19355,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :inventory_item_ids (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketSupplyDepositsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_vault_market_supply_deposits(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketSupplyDepositsResponse.t} | {:error, Tesla.Env.t}
-  def list_vault_market_supply_deposits(connection, _opts \\ []) do
+  def list_vault_market_supply_deposits(connection, opts \\ []) do
+    optional_params = %{
+      :"inventoryItemIds" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/supply/deposits")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -19233,16 +19390,23 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :inventory_item_ids (String.t): 
+    - :listing_id (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketSupplyEligibilityResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_vault_market_supply_eligibility(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketSupplyEligibilityResponse.t} | {:error, Tesla.Env.t}
-  def list_vault_market_supply_eligibility(connection, _opts \\ []) do
+  def list_vault_market_supply_eligibility(connection, opts \\ []) do
+    optional_params = %{
+      :"inventoryItemIds" => :query,
+      :"listingId" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/vault-markets/supply/eligibility")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -19683,18 +19847,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_vault_market_auto_buy_request (UpdateVaultMarketAutoBuyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateVaultMarketAutoBuyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_vault_market_auto_buy(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateVaultMarketAutoBuyResponse.t} | {:error, Tesla.Env.t}
-  def update_vault_market_auto_buy(connection, _opts \\ []) do
+  @spec update_vault_market_auto_buy(Tesla.Env.client, CrosslySellerAPI.Model.UpdateVaultMarketAutoBuyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateVaultMarketAutoBuyResponse.t} | {:error, Tesla.Env.t}
+  def update_vault_market_auto_buy(connection, update_vault_market_auto_buy_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/vault-markets/auto-buy")
-    |> ensure_body()
+    |> add_param(:body, :body, update_vault_market_auto_buy_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -19715,18 +19880,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - order_id (String.t): 
+  - update_vault_market_block_allocation_request (UpdateVaultMarketBlockAllocationRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListVaultMarketBlocksItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_vault_market_block_allocation(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketBlocksItem.t} | {:error, Tesla.Env.t}
-  def update_vault_market_block_allocation(connection, order_id, _opts \\ []) do
+  @spec update_vault_market_block_allocation(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateVaultMarketBlockAllocationRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketBlocksItem.t} | {:error, Tesla.Env.t}
+  def update_vault_market_block_allocation(connection, order_id, update_vault_market_block_allocation_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/vault-markets/blocks/#{order_id}/allocation")
-    |> ensure_body()
+    |> add_param(:body, :body, update_vault_market_block_allocation_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -19843,16 +20009,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - id (String.t): 
   - member_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateVaultMarketEntityMemberRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_vault_market_entity_member(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_vault_market_entity_member(connection, id, member_id, _opts \\ []) do
+  def update_vault_market_entity_member(connection, id, member_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/vault-markets/entities/#{id}/members/#{member_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -19875,18 +20046,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - sub_id (String.t): 
+  - update_vault_market_entity_subaccount_limit_request (UpdateVaultMarketEntitySubaccountLimitRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_vault_market_entity_subaccount_limit(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_vault_market_entity_subaccount_limit(connection, id, sub_id, _opts \\ []) do
+  @spec update_vault_market_entity_subaccount_limit(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.UpdateVaultMarketEntitySubaccountLimitRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_vault_market_entity_subaccount_limit(connection, id, sub_id, update_vault_market_entity_subaccount_limit_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/vault-markets/entities/#{id}/subaccounts/#{sub_id}/limits")
-    |> ensure_body()
+    |> add_param(:body, :body, update_vault_market_entity_subaccount_limit_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -19907,18 +20079,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_vault_market_entity_usd_election_request (UpdateVaultMarketEntityUsdElectionRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_vault_market_entity_usd_election(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_vault_market_entity_usd_election(connection, id, _opts \\ []) do
+  @spec update_vault_market_entity_usd_election(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateVaultMarketEntityUsdElectionRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetVaultMarketEntityByIdResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_vault_market_entity_usd_election(connection, id, update_vault_market_entity_usd_election_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/vault-markets/entities/#{id}/usd-election")
-    |> ensure_body()
+    |> add_param(:body, :body, update_vault_market_entity_usd_election_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -20065,18 +20238,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - inventory_item_id (String.t): 
+  - update_vault_market_item_sell_from_request (UpdateVaultMarketItemSellFromRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketItemLocationResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_vault_market_item_sell_from(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketItemLocationResponse.t} | {:error, Tesla.Env.t}
-  def update_vault_market_item_sell_from(connection, inventory_item_id, _opts \\ []) do
+  @spec update_vault_market_item_sell_from(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateVaultMarketItemSellFromRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketItemLocationResponse.t} | {:error, Tesla.Env.t}
+  def update_vault_market_item_sell_from(connection, inventory_item_id, update_vault_market_item_sell_from_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/vault-markets/items/#{inventory_item_id}/sell-from")
-    |> ensure_body()
+    |> add_param(:body, :body, update_vault_market_item_sell_from_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -20283,16 +20457,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateVaultMarketPartnerMeRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateVaultMarketPartnerMeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_vault_market_partner_me(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateVaultMarketPartnerMeResponse.t} | {:error, Tesla.Env.t}
-  def update_vault_market_partner_me(connection, _opts \\ []) do
+  def update_vault_market_partner_me(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/vault-markets/partners/me")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -20567,16 +20746,21 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateVaultMarketSettingRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetVaultMarketSettingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_vault_market_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketSettingResponse.t} | {:error, Tesla.Env.t}
-  def update_vault_market_setting(connection, _opts \\ []) do
+  def update_vault_market_setting(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/vault-markets/settings")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -20630,18 +20814,19 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_vault_market_supply_deposit_request (UpdateVaultMarketSupplyDepositRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateVaultMarketSupplyDepositResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_vault_market_supply_deposit(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateVaultMarketSupplyDepositResponse.t} | {:error, Tesla.Env.t}
-  def update_vault_market_supply_deposit(connection, id, _opts \\ []) do
+  @spec update_vault_market_supply_deposit(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateVaultMarketSupplyDepositRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateVaultMarketSupplyDepositResponse.t} | {:error, Tesla.Env.t}
+  def update_vault_market_supply_deposit(connection, id, update_vault_market_supply_deposit_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/vault-markets/supply/deposits/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_vault_market_supply_deposit_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

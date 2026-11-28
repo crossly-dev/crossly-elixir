@@ -18,18 +18,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerMonitors do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - create_buyer_monitor_request (CreateBuyerMonitorRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.ListBuyerMonitorsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_monitor(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.ListBuyerMonitorsItem.t} | {:error, Tesla.Env.t}
-  def create_buyer_monitor(connection, _opts \\ []) do
+  @spec create_buyer_monitor(Tesla.Env.client, CrosslyBuyerAPI.Model.CreateBuyerMonitorRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.ListBuyerMonitorsItem.t} | {:error, Tesla.Env.t}
+  def create_buyer_monitor(connection, create_buyer_monitor_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/monitors")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_monitor_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -144,16 +145,21 @@ defmodule CrosslyBuyerAPI.Api.BuyerMonitors do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateBuyerMonitorRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.ListBuyerMonitorsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_buyer_monitor(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.ListBuyerMonitorsItem.t} | {:error, Tesla.Env.t}
-  def update_buyer_monitor(connection, id, _opts \\ []) do
+  def update_buyer_monitor(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/buyer/monitors/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

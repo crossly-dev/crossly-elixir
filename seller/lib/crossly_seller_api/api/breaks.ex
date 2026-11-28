@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Breaks do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_break_request (CreateBreakRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBreakResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_break(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBreakResponse.t} | {:error, Tesla.Env.t}
-  def create_break(connection, _opts \\ []) do
+  @spec create_break(Tesla.Env.client, CrosslySellerAPI.Model.CreateBreakRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBreakResponse.t} | {:error, Tesla.Env.t}
+  def create_break(connection, create_break_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/breaks")
-    |> ensure_body()
+    |> add_param(:body, :body, create_break_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -146,18 +147,19 @@ defmodule CrosslySellerAPI.Api.Breaks do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - spot_id (String.t): 
+  - create_break_spot_hit_request (CreateBreakSpotHitRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_break_spot_hit(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
-  def create_break_spot_hit(connection, id, spot_id, _opts \\ []) do
+  @spec create_break_spot_hit(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.CreateBreakSpotHitRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  def create_break_spot_hit(connection, id, spot_id, create_break_spot_hit_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/breaks/#{id}/spots/#{spot_id}/hits")
-    |> ensure_body()
+    |> add_param(:body, :body, create_break_spot_hit_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

@@ -33,7 +33,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketShareAutoInvestItem do
     :"practice" => boolean(),
     :"targetKind" => String.t,
     :"basketId" => String.t | nil,
-    :"targets" => [CrosslySellerAPI.Model.ListVaultMarketShareAutoInvestItemTargets.t],
+    :"targets" => [CrosslySellerAPI.Model.SeriesIdWeightBps.t],
     :"amountCents" => float(),
     :"every" => String.t,
     :"carryCents" => float(),
@@ -51,7 +51,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketShareAutoInve
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"targets", :list, CrosslySellerAPI.Model.ListVaultMarketShareAutoInvestItemTargets, options)
+    |> deserialize(:"targets", :list, CrosslySellerAPI.Model.SeriesIdWeightBps, options)
   end
 end
 

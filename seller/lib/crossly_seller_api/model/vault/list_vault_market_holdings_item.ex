@@ -36,6 +36,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketHoldingsItem do
     :"createdAt",
     :"updatedAt",
     :"deposit",
+    :"inventoryItemId",
     :"actions"
   ]
 
@@ -67,6 +68,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketHoldingsItem do
     :"createdAt" => String.t,
     :"updatedAt" => String.t,
     :"deposit" => CrosslySellerAPI.Model.ListVaultMarketHoldingsItemDeposit.t | nil,
+    :"inventoryItemId" => String.t | nil,
     :"actions" => CrosslySellerAPI.Model.ListVaultMarketHoldingsItemActions.t
   }
 end

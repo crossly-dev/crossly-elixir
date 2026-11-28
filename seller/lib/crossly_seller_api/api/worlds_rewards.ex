@@ -51,16 +51,21 @@ defmodule CrosslySellerAPI.Api.WorldsRewards do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperienceRewardDefinitionRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperienceRewardDefinitionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_reward_definition(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorldExperienceRewardDefinitionResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_world_experience_reward_definition(connection, experience_id, _opts \\ []) do
+  def create_world_experience_reward_definition(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/rewards/definitions")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -83,16 +88,21 @@ defmodule CrosslySellerAPI.Api.WorldsRewards do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperienceRewardDepositRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperienceRewardDepositResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_reward_deposit(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorldExperienceRewardDepositResponse.t} | {:error, Tesla.Env.t}
-  def create_world_experience_reward_deposit(connection, experience_id, _opts \\ []) do
+  def create_world_experience_reward_deposit(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/rewards/deposits")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -115,16 +125,21 @@ defmodule CrosslySellerAPI.Api.WorldsRewards do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateFundingDrawQuoteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperienceRewardTopupResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_reward_topup(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorldExperienceRewardTopupResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_world_experience_reward_topup(connection, experience_id, _opts \\ []) do
+  def create_world_experience_reward_topup(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/rewards/topups")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -241,16 +256,25 @@ defmodule CrosslySellerAPI.Api.WorldsRewards do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :cursor (String.t): 
+    - :limit (float()): 
+    - :sub (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWorldExperienceRewardGrantsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_world_experience_reward_grants(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWorldExperienceRewardGrantsResponse.t} | {:error, Tesla.Env.t}
-  def list_world_experience_reward_grants(connection, experience_id, _opts \\ []) do
+  def list_world_experience_reward_grants(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :"cursor" => :query,
+      :"limit" => :query,
+      :"sub" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/worlds/experiences/#{experience_id}/rewards/grants")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -272,16 +296,23 @@ defmodule CrosslySellerAPI.Api.WorldsRewards do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :cursor (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWorldExperienceRewardLedgerResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_world_experience_reward_ledger(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWorldExperienceRewardLedgerResponse.t} | {:error, Tesla.Env.t}
-  def list_world_experience_reward_ledger(connection, experience_id, _opts \\ []) do
+  def list_world_experience_reward_ledger(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :"cursor" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/worlds/experiences/#{experience_id}/rewards/ledger")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -335,16 +366,21 @@ defmodule CrosslySellerAPI.Api.WorldsRewards do
   - experience_id (String.t): 
   - reward_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperienceRewardDefinitionRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperienceRewardDefinitionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_reward_definition(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorldExperienceRewardDefinitionResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_world_experience_reward_definition(connection, experience_id, reward_id, _opts \\ []) do
+  def update_world_experience_reward_definition(connection, experience_id, reward_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/worlds/experiences/#{experience_id}/rewards/definitions/#{reward_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -367,16 +403,21 @@ defmodule CrosslySellerAPI.Api.WorldsRewards do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperienceRewardPoolRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceRewardPoolResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_reward_pool(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceRewardPoolResponse.t} | {:error, Tesla.Env.t}
-  def update_world_experience_reward_pool(connection, experience_id, _opts \\ []) do
+  def update_world_experience_reward_pool(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/worlds/experiences/#{experience_id}/rewards/pool")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

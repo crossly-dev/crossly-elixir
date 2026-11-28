@@ -46,6 +46,7 @@ defmodule CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaults do
     :"photosOut",
     :"photosArrival",
     :"photosReturn",
+    :"photosBack",
     :"checklist",
     :"extensions",
     :"buyout",
@@ -92,6 +93,7 @@ defmodule CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaults do
     :"photosOut" => CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsPhotosOut.t | nil,
     :"photosArrival" => boolean() | nil,
     :"photosReturn" => boolean() | nil,
+    :"photosBack" => CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsPhotosBack.t | nil,
     :"checklist" => [String.t] | nil,
     :"extensions" => CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsExtensions.t | nil,
     :"buyout" => CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsBuyout.t | nil,
@@ -113,6 +115,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetRentalSettingResponseData
     |> deserialize(:"blackouts", :list, CrosslySellerAPI.Model.StartEnd, options)
     |> deserialize(:"pickup", :struct, CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsPickup, options)
     |> deserialize(:"photosOut", :struct, CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsPhotosOut, options)
+    |> deserialize(:"photosBack", :struct, CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsPhotosBack, options)
     |> deserialize(:"extensions", :struct, CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsExtensions, options)
     |> deserialize(:"buyout", :struct, CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsBuyout, options)
     |> deserialize(:"cancellation", :struct, CrosslySellerAPI.Model.GetRentalSettingResponseDataDefaultsCancellation, options)

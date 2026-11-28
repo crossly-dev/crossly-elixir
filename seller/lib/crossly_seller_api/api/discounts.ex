@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Discounts do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_automatic_discount_request (CreateAutomaticDiscountRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAutomaticDiscountResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_automatic_discount(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAutomaticDiscountResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_automatic_discount(connection, _opts \\ []) do
+  @spec create_automatic_discount(Tesla.Env.client, CrosslySellerAPI.Model.CreateAutomaticDiscountRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAutomaticDiscountResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_automatic_discount(connection, create_automatic_discount_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/automatic-discounts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_automatic_discount_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -48,18 +49,19 @@ defmodule CrosslySellerAPI.Api.Discounts do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_automatic_discount_preview_request (CreateAutomaticDiscountPreviewRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAutomaticDiscountPreviewResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_automatic_discount_preview(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAutomaticDiscountPreviewResponse.t} | {:error, Tesla.Env.t}
-  def create_automatic_discount_preview(connection, _opts \\ []) do
+  @spec create_automatic_discount_preview(Tesla.Env.client, CrosslySellerAPI.Model.CreateAutomaticDiscountPreviewRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAutomaticDiscountPreviewResponse.t} | {:error, Tesla.Env.t}
+  def create_automatic_discount_preview(connection, create_automatic_discount_preview_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/automatic-discounts/preview")
-    |> ensure_body()
+    |> add_param(:body, :body, create_automatic_discount_preview_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -79,18 +81,19 @@ defmodule CrosslySellerAPI.Api.Discounts do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_discount_code_request (CreateDiscountCodeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.DiscountCodeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_discount_code(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DiscountCodeResponse.t} | {:error, Tesla.Env.t}
-  def create_discount_code(connection, _opts \\ []) do
+  @spec create_discount_code(Tesla.Env.client, CrosslySellerAPI.Model.CreateDiscountCodeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DiscountCodeResponse.t} | {:error, Tesla.Env.t}
+  def create_discount_code(connection, create_discount_code_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/discount-codes")
-    |> ensure_body()
+    |> add_param(:body, :body, create_discount_code_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -111,22 +114,55 @@ defmodule CrosslySellerAPI.Api.Discounts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_discount_code_generate_request (CreateDiscountCodeGenerateRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateDiscountCodeGenerateResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_discount_code_generate(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDiscountCodeGenerateResponse.t} | {:error, Tesla.Env.t}
-  def create_discount_code_generate(connection, id, _opts \\ []) do
+  @spec create_discount_code_generate(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateDiscountCodeGenerateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDiscountCodeGenerateResponse.t} | {:error, Tesla.Env.t}
+  def create_discount_code_generate(connection, id, create_discount_code_generate_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/discount-codes/#{id}/generate")
-    |> ensure_body()
+    |> add_param(:body, :body, create_discount_code_generate_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateDiscountCodeGenerateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_discount_code_pause_all_request (CreateDiscountCodePauseAllRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDiscountCodePauseAllResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_discount_code_pause_all(Tesla.Env.client, CrosslySellerAPI.Model.CreateDiscountCodePauseAllRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateDiscountCodePauseAllResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_discount_code_pause_all(connection, create_discount_code_pause_all_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/discount-codes/pause-all")
+    |> add_param(:body, :body, create_discount_code_pause_all_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDiscountCodePauseAllResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -143,18 +179,19 @@ defmodule CrosslySellerAPI.Api.Discounts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_discount_code_status_request (CreateDiscountCodeStatusRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.DiscountCodeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_discount_code_status(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DiscountCodeResponse.t} | {:error, Tesla.Env.t}
-  def create_discount_code_status(connection, id, _opts \\ []) do
+  @spec create_discount_code_status(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateDiscountCodeStatusRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DiscountCodeResponse.t} | {:error, Tesla.Env.t}
+  def create_discount_code_status(connection, id, create_discount_code_status_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/discount-codes/#{id}/status")
-    |> ensure_body()
+    |> add_param(:body, :body, create_discount_code_status_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -392,16 +429,23 @@ defmodule CrosslySellerAPI.Api.Discounts do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :limit (float()): 
+    - :offset (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListDiscountCodeRedemptionsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_discount_code_redemptions(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListDiscountCodeRedemptionsResponse.t} | {:error, Tesla.Env.t}
-  def list_discount_code_redemptions(connection, id, _opts \\ []) do
+  def list_discount_code_redemptions(connection, id, opts \\ []) do
+    optional_params = %{
+      :"limit" => :query,
+      :"offset" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/discount-codes/#{id}/redemptions")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -422,16 +466,21 @@ defmodule CrosslySellerAPI.Api.Discounts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :archived (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListDiscountCodesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_discount_codes(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListDiscountCodesResponse.t} | {:error, Tesla.Env.t}
-  def list_discount_codes(connection, _opts \\ []) do
+  def list_discount_codes(connection, opts \\ []) do
+    optional_params = %{
+      :"archived" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/discount-codes")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -482,18 +531,19 @@ defmodule CrosslySellerAPI.Api.Discounts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_automatic_discount_request (CreateAutomaticDiscountRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAutomaticDiscountResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_automatic_discount(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAutomaticDiscountResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_automatic_discount(connection, id, _opts \\ []) do
+  @spec update_automatic_discount(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateAutomaticDiscountRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAutomaticDiscountResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_automatic_discount(connection, id, create_automatic_discount_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/automatic-discounts/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, create_automatic_discount_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -514,18 +564,19 @@ defmodule CrosslySellerAPI.Api.Discounts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_discount_code_request (UpdateDiscountCodeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.DiscountCodeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_discount_code(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DiscountCodeResponse.t} | {:error, Tesla.Env.t}
-  def update_discount_code(connection, id, _opts \\ []) do
+  @spec update_discount_code(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateDiscountCodeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DiscountCodeResponse.t} | {:error, Tesla.Env.t}
+  def update_discount_code(connection, id, update_discount_code_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/discount-codes/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_discount_code_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

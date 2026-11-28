@@ -12,16 +12,16 @@ defmodule CrosslySellerAPI.Model.RentalResponseData do
     :"id",
     :"createdAt",
     :"status",
+    :"storefrontId",
     :"days",
     :"platformListingId",
-    :"storefrontId",
     :"shippedAt",
     :"deliveredAt",
     :"cancelledAt",
     :"orderId",
     :"inspectedAt",
-    :"stripePaymentIntentId",
     :"sellerUserId",
+    :"stripePaymentIntentId",
     :"payoutAccountId",
     :"crosslyFeeCents",
     :"shippingCents",
@@ -71,16 +71,16 @@ defmodule CrosslySellerAPI.Model.RentalResponseData do
     :"id" => String.t,
     :"createdAt" => DateTime.t,
     :"status" => String.t,
+    :"storefrontId" => String.t | nil,
     :"days" => float(),
     :"platformListingId" => String.t,
-    :"storefrontId" => String.t | nil,
     :"shippedAt" => DateTime.t | nil,
     :"deliveredAt" => DateTime.t | nil,
     :"cancelledAt" => DateTime.t | nil,
     :"orderId" => String.t | nil,
     :"inspectedAt" => DateTime.t | nil,
-    :"stripePaymentIntentId" => String.t | nil,
     :"sellerUserId" => String.t,
+    :"stripePaymentIntentId" => String.t | nil,
     :"payoutAccountId" => String.t | nil,
     :"crosslyFeeCents" => float(),
     :"shippingCents" => float(),
@@ -120,7 +120,7 @@ defmodule CrosslySellerAPI.Model.RentalResponseData do
     :"payoutReleasedAt" => DateTime.t | nil,
     :"returnShippedAt" => DateTime.t | nil,
     :"conditionPhotosReturn" => [String.t],
-    :"inspection" => [CrosslySellerAPI.Model.RentalResponseDataInspection.t],
+    :"inspection" => [CrosslySellerAPI.Model.ItemOk.t],
     :"boughtOutAt" => DateTime.t | nil,
     :"buyoutCents" => float() | nil,
     :"notReturnedAt" => DateTime.t | nil
@@ -131,7 +131,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.RentalResponseData do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"inspection", :list, CrosslySellerAPI.Model.RentalResponseDataInspection, options)
+    |> deserialize(:"inspection", :list, CrosslySellerAPI.Model.ItemOk, options)
   end
 end
 

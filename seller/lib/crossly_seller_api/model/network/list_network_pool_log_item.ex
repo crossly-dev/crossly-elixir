@@ -13,10 +13,10 @@ defmodule CrosslySellerAPI.Model.ListNetworkPoolLogItem do
     :"platform",
     :"actionType",
     :"targetUserId",
-    :"ruleId",
     :"engagerUserId",
     :"targetListingId",
     :"targetPlatformListingId",
+    :"ruleId",
     :"performedAt"
   ]
 
@@ -25,10 +25,10 @@ defmodule CrosslySellerAPI.Model.ListNetworkPoolLogItem do
     :"platform" => String.t,
     :"actionType" => String.t,
     :"targetUserId" => String.t,
-    :"ruleId" => String.t | nil,
     :"engagerUserId" => String.t,
     :"targetListingId" => String.t | nil,
     :"targetPlatformListingId" => String.t | nil,
+    :"ruleId" => String.t | nil,
     :"performedAt" => DateTime.t
   }
 end

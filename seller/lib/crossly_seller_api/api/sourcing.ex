@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Sourcing do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_sourcing_receipt_request (CreateSourcingReceiptRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateSourcingReceiptResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_sourcing_receipt(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateSourcingReceiptResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_sourcing_receipt(connection, _opts \\ []) do
+  @spec create_sourcing_receipt(Tesla.Env.client, CrosslySellerAPI.Model.CreateSourcingReceiptRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateSourcingReceiptResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_sourcing_receipt(connection, create_sourcing_receipt_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/sourcing/receipts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_sourcing_receipt_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

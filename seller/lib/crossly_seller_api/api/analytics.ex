@@ -144,16 +144,21 @@ defmodule CrosslySellerAPI.Api.Analytics do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :year (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetAnalyticBookkeepingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_analytic_bookkeeping(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAnalyticBookkeepingResponse.t} | {:error, Tesla.Env.t}
-  def get_analytic_bookkeeping(connection, _opts \\ []) do
+  def get_analytic_bookkeeping(connection, opts \\ []) do
+    optional_params = %{
+      :"year" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/analytics/bookkeeping")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -252,16 +257,29 @@ defmodule CrosslySellerAPI.Api.Analytics do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :range (String.t): 
+    - :start_date (String.t): 
+    - :end_date (String.t): 
+    - :labels (String.t): 
+    - :tz (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetAnalyticDashboardResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_analytic_dashboard(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAnalyticDashboardResponse.t} | {:error, Tesla.Env.t}
-  def get_analytic_dashboard(connection, _opts \\ []) do
+  def get_analytic_dashboard(connection, opts \\ []) do
+    optional_params = %{
+      :"range" => :query,
+      :"startDate" => :query,
+      :"endDate" => :query,
+      :"labels" => :query,
+      :"tz" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/analytics/dashboard")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -409,16 +427,27 @@ defmodule CrosslySellerAPI.Api.Analytics do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :page (float()): 
+    - :limit (float()): 
+    - :sort_by (String.t): 
+    - :sort_order (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetAnalyticItemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_analytic_item(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAnalyticItemResponse.t} | {:error, Tesla.Env.t}
-  def get_analytic_item(connection, _opts \\ []) do
+  def get_analytic_item(connection, opts \\ []) do
+    optional_params = %{
+      :"page" => :query,
+      :"limit" => :query,
+      :"sortBy" => :query,
+      :"sortOrder" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/analytics/items")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

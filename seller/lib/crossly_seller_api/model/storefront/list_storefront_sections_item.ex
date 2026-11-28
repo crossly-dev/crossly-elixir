@@ -13,11 +13,11 @@ defmodule CrosslySellerAPI.Model.ListStorefrontSectionsItem do
     :"createdAt",
     :"updatedAt",
     :"userId",
-    :"title",
     :"storefrontId",
+    :"kind",
+    :"title",
     :"visible",
     :"position",
-    :"kind",
     :"listingIds"
   ]
 
@@ -26,11 +26,11 @@ defmodule CrosslySellerAPI.Model.ListStorefrontSectionsItem do
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
     :"userId" => String.t,
-    :"title" => String.t,
     :"storefrontId" => String.t | nil,
+    :"kind" => String.t,
+    :"title" => String.t,
     :"visible" => boolean(),
     :"position" => float(),
-    :"kind" => String.t,
     :"listingIds" => [String.t]
   }
 end

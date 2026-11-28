@@ -15,7 +15,9 @@ defmodule CrosslySellerAPI.Model.ListBillingPlansItemLimits do
     :"emailSaleDetection",
     :"aiEnhancements",
     :"bulkActions",
-    :"teamMode"
+    :"teamMode",
+    :"visionCallsPerMonth",
+    :"includedAccounts"
   ]
 
   @type t :: %__MODULE__{
@@ -25,7 +27,9 @@ defmodule CrosslySellerAPI.Model.ListBillingPlansItemLimits do
     :"emailSaleDetection" => boolean(),
     :"aiEnhancements" => float() | nil,
     :"bulkActions" => boolean(),
-    :"teamMode" => boolean()
+    :"teamMode" => boolean(),
+    :"visionCallsPerMonth" => float() | nil,
+    :"includedAccounts" => float()
   }
 end
 

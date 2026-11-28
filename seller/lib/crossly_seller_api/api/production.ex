@@ -18,18 +18,19 @@ defmodule CrosslySellerAPI.Api.Production do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_production_candidate_accept_request (CreateProductionCandidateAcceptRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateProductionCandidateAcceptResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_production_candidate_accept(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionCandidateAcceptResponse.t} | {:error, Tesla.Env.t}
-  def create_production_candidate_accept(connection, id, _opts \\ []) do
+  @spec create_production_candidate_accept(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateProductionCandidateAcceptRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionCandidateAcceptResponse.t} | {:error, Tesla.Env.t}
+  def create_production_candidate_accept(connection, id, create_production_candidate_accept_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/production/candidates/#{id}/accept")
-    |> ensure_body()
+    |> add_param(:body, :body, create_production_candidate_accept_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -83,16 +84,21 @@ defmodule CrosslySellerAPI.Api.Production do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateProductionCandidateVoteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateProductionCandidateVoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_production_candidate_vote(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionCandidateVoteResponse.t} | {:error, Tesla.Env.t}
-  def create_production_candidate_vote(connection, id, _opts \\ []) do
+  def create_production_candidate_vote(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/production/candidates/#{id}/vote")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -114,18 +120,19 @@ defmodule CrosslySellerAPI.Api.Production do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - cosmetic_id (String.t): 
+  - create_production_design_brief_request (CreateProductionDesignBriefRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateProductionDesignSpecResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_production_design_brief(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionDesignSpecResponse.t} | {:error, Tesla.Env.t}
-  def create_production_design_brief(connection, cosmetic_id, _opts \\ []) do
+  @spec create_production_design_brief(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateProductionDesignBriefRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionDesignSpecResponse.t} | {:error, Tesla.Env.t}
+  def create_production_design_brief(connection, cosmetic_id, create_production_design_brief_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/production/designs/#{cosmetic_id}/brief")
-    |> ensure_body()
+    |> add_param(:body, :body, create_production_design_brief_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -146,18 +153,19 @@ defmodule CrosslySellerAPI.Api.Production do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - cosmetic_id (String.t): 
+  - create_production_design_consent_request (CreateProductionDesignConsentRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateProductionDesignSpecResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_production_design_consent(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionDesignSpecResponse.t} | {:error, Tesla.Env.t}
-  def create_production_design_consent(connection, cosmetic_id, _opts \\ []) do
+  @spec create_production_design_consent(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateProductionDesignConsentRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionDesignSpecResponse.t} | {:error, Tesla.Env.t}
+  def create_production_design_consent(connection, cosmetic_id, create_production_design_consent_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/production/designs/#{cosmetic_id}/consent")
-    |> ensure_body()
+    |> add_param(:body, :body, create_production_design_consent_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -178,18 +186,19 @@ defmodule CrosslySellerAPI.Api.Production do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - cosmetic_id (String.t): 
+  - create_production_design_spec_request (CreateProductionDesignSpecRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateProductionDesignSpecResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_production_design_spec(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionDesignSpecResponse.t} | {:error, Tesla.Env.t}
-  def create_production_design_spec(connection, cosmetic_id, _opts \\ []) do
+  @spec create_production_design_spec(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateProductionDesignSpecRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionDesignSpecResponse.t} | {:error, Tesla.Env.t}
+  def create_production_design_spec(connection, cosmetic_id, create_production_design_spec_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/production/designs/#{cosmetic_id}/spec")
-    |> ensure_body()
+    |> add_param(:body, :body, create_production_design_spec_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -209,18 +218,19 @@ defmodule CrosslySellerAPI.Api.Production do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_production_estimate_request (CreateProductionEstimateRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateProductionEstimateResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_production_estimate(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateProductionEstimateResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_production_estimate(connection, _opts \\ []) do
+  @spec create_production_estimate(Tesla.Env.client, CrosslySellerAPI.Model.CreateProductionEstimateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateProductionEstimateResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_production_estimate(connection, create_production_estimate_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/production/estimate")
-    |> ensure_body()
+    |> add_param(:body, :body, create_production_estimate_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -242,16 +252,21 @@ defmodule CrosslySellerAPI.Api.Production do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateProductionRunPurchaseRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateProductionRunPurchaseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_production_run_purchase(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductionRunPurchaseResponse.t} | {:error, Tesla.Env.t}
-  def create_production_run_purchase(connection, id, _opts \\ []) do
+  def create_production_run_purchase(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/production/runs/#{id}/purchase")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -613,18 +628,19 @@ defmodule CrosslySellerAPI.Api.Production do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - po_id (String.t): 
+  - update_production_po_request (UpdateProductionPoRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateProductionPoResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_production_po(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateProductionPoResponse.t} | {:error, Tesla.Env.t}
-  def update_production_po(connection, po_id, _opts \\ []) do
+  @spec update_production_po(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateProductionPoRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateProductionPoResponse.t} | {:error, Tesla.Env.t}
+  def update_production_po(connection, po_id, update_production_po_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/production/pos/#{po_id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_production_po_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

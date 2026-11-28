@@ -62,7 +62,7 @@ defmodule CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayload do
     :"size" => String.t | nil,
     :"sizeSystem" => String.t | nil,
     :"weightOz" => float() | nil,
-    :"dimensions" => CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadDimensions.t | nil,
+    :"dimensions" => CrosslySellerAPI.Model.CreateMeTemplateRequestDimensions.t | nil,
     :"priceCents" => float() | nil,
     :"sellerNote" => String.t | nil,
     :"priceLowCents" => float() | nil,
@@ -73,9 +73,9 @@ defmodule CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayload do
     :"inventoryQuantity" => float() | nil,
     :"unitsPerListing" => float() | nil,
     :"costBasisCents" => float() | nil,
-    :"chosenDimensions" => CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadDimensions.t | nil,
+    :"chosenDimensions" => CrosslySellerAPI.Model.CreateMeTemplateRequestDimensions.t | nil,
     :"imageUrls" => [String.t] | nil,
-    :"category" => CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadCategory.t | nil,
+    :"category" => CrosslySellerAPI.Model.CreateMeTemplateRequestCategoryPath.t | nil,
     :"department" => String.t | nil,
     :"gender" => String.t | nil,
     :"style" => String.t | nil,
@@ -100,9 +100,9 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateMagicScanSynthesizeRes
   def decode(value, options) do
     value
     |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading, options)
-    |> deserialize(:"dimensions", :struct, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadDimensions, options)
-    |> deserialize(:"chosenDimensions", :struct, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadDimensions, options)
-    |> deserialize(:"category", :struct, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadCategory, options)
+    |> deserialize(:"dimensions", :struct, CrosslySellerAPI.Model.CreateMeTemplateRequestDimensions, options)
+    |> deserialize(:"chosenDimensions", :struct, CrosslySellerAPI.Model.CreateMeTemplateRequestDimensions, options)
+    |> deserialize(:"category", :struct, CrosslySellerAPI.Model.CreateMeTemplateRequestCategoryPath, options)
     |> deserialize(:"sectionApplicability", :struct, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadSectionApplicability, options)
   end
 end

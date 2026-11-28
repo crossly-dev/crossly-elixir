@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.CompWatchlists do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_comp_watchlist_request (CreateCompWatchlistRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCompWatchlistsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_comp_watchlist(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCompWatchlistsItem.t} | {:error, Tesla.Env.t}
-  def create_comp_watchlist(connection, _opts \\ []) do
+  @spec create_comp_watchlist(Tesla.Env.client, CrosslySellerAPI.Model.CreateCompWatchlistRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCompWatchlistsItem.t} | {:error, Tesla.Env.t}
+  def create_comp_watchlist(connection, create_comp_watchlist_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/comp-watchlists")
-    |> ensure_body()
+    |> add_param(:body, :body, create_comp_watchlist_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

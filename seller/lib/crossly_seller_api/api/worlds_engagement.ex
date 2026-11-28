@@ -19,16 +19,21 @@ defmodule CrosslySellerAPI.Api.WorldsEngagement do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperienceExperienceEventRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WorldExperienceExperienceEventResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_experience_event(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorldExperienceExperienceEventResponse.t} | {:error, Tesla.Env.t}
-  def create_world_experience_experience_event(connection, experience_id, _opts \\ []) do
+  def create_world_experience_experience_event(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/experience-events")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -85,16 +90,21 @@ defmodule CrosslySellerAPI.Api.WorldsEngagement do
   - experience_id (String.t): 
   - event_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperienceExperienceEventRsvpRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WorldExperienceExperienceEventResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_experience_event_rsvp(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorldExperienceExperienceEventResponse.t} | {:error, Tesla.Env.t}
-  def create_world_experience_experience_event_rsvp(connection, experience_id, event_id, _opts \\ []) do
+  def create_world_experience_experience_event_rsvp(connection, experience_id, event_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/experience-events/#{event_id}/rsvp")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -117,16 +127,21 @@ defmodule CrosslySellerAPI.Api.WorldsEngagement do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperienceNotificationRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperienceNotificationResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_notification(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorldExperienceNotificationResponse.t} | {:error, Tesla.Env.t}
-  def create_world_experience_notification(connection, experience_id, _opts \\ []) do
+  def create_world_experience_notification(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/notifications")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -213,16 +228,21 @@ defmodule CrosslySellerAPI.Api.WorldsEngagement do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :days (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWorldExperienceNotificationReportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_world_experience_notification_report(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWorldExperienceNotificationReportResponse.t} | {:error, Tesla.Env.t}
-  def get_world_experience_notification_report(connection, experience_id, _opts \\ []) do
+  def get_world_experience_notification_report(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :"days" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/worlds/experiences/#{experience_id}/notifications/report")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -243,16 +263,21 @@ defmodule CrosslySellerAPI.Api.WorldsEngagement do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWorldExperienceEventUpcomingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_world_experience_event_upcoming(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWorldExperienceEventUpcomingResponse.t} | {:error, Tesla.Env.t}
-  def list_world_experience_event_upcoming(connection, _opts \\ []) do
+  def list_world_experience_event_upcoming(connection, opts \\ []) do
+    optional_params = %{
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/worlds/experience-events/upcoming")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -428,16 +453,21 @@ defmodule CrosslySellerAPI.Api.WorldsEngagement do
   - experience_id (String.t): 
   - event_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperienceExperienceEventRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WorldExperienceExperienceEventResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_experience_event(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorldExperienceExperienceEventResponse.t} | {:error, Tesla.Env.t}
-  def update_world_experience_experience_event(connection, experience_id, event_id, _opts \\ []) do
+  def update_world_experience_experience_event(connection, experience_id, event_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/worlds/experiences/#{experience_id}/experience-events/#{event_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -460,16 +490,21 @@ defmodule CrosslySellerAPI.Api.WorldsEngagement do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperienceNotificationOptInRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWorldExperienceNotificationOptInResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_notification_opt_in(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWorldExperienceNotificationOptInResponse.t} | {:error, Tesla.Env.t}
-  def update_world_experience_notification_opt_in(connection, experience_id, _opts \\ []) do
+  def update_world_experience_notification_opt_in(connection, experience_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/worlds/experiences/#{experience_id}/notifications/opt-in")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -493,16 +528,21 @@ defmodule CrosslySellerAPI.Api.WorldsEngagement do
   - experience_id (String.t): 
   - key (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateGroupBuyMessageRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceNotificationTemplateResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_notification_template(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceNotificationTemplateResponse.t} | {:error, Tesla.Env.t}
-  def update_world_experience_notification_template(connection, experience_id, key, _opts \\ []) do
+  def update_world_experience_notification_template(connection, experience_id, key, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/worlds/experiences/#{experience_id}/notification-templates/#{key}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

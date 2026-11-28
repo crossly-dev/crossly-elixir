@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_alert_request (CreateWeb3AlertRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.IdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_alert(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_alert(connection, _opts \\ []) do
+  @spec create_web3_alert(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3AlertRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_alert(connection, create_web3_alert_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/alerts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_alert_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -48,18 +49,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_auction_request (CreateWeb3AuctionRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3AuctionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_auction(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3AuctionResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_auction(connection, _opts \\ []) do
+  @spec create_web3_auction(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3AuctionRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3AuctionResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_auction(connection, create_web3_auction_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/auctions")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_auction_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -111,18 +113,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_creator_claim_request (CreateWeb3CreatorClaimRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3CreatorClaimResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_creator_claim(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWeb3CreatorClaimResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_web3_creator_claim(connection, _opts \\ []) do
+  @spec create_web3_creator_claim(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3CreatorClaimRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWeb3CreatorClaimResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_web3_creator_claim(connection, create_web3_creator_claim_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/creator/claims")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_creator_claim_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -142,18 +145,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_crosslist_request (CreateWeb3CrosslistRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3CrosslistResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_crosslist(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3CrosslistResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_crosslist(connection, _opts \\ []) do
+  @spec create_web3_crosslist(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3CrosslistRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3CrosslistResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_crosslist(connection, create_web3_crosslist_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/crosslist")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_crosslist_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -205,18 +209,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_favorite_request (CreateWeb3FavoriteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3FavoriteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_favorite(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3FavoriteResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_favorite(connection, _opts \\ []) do
+  @spec create_web3_favorite(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3FavoriteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3FavoriteResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_favorite(connection, create_web3_favorite_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/favorites")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_favorite_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -236,18 +241,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_launch_request (CreateWeb3LaunchRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3LaunchesItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_launch(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3LaunchesItem.t} | {:error, Tesla.Env.t}
-  def create_web3_launch(connection, _opts \\ []) do
+  @spec create_web3_launch(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3LaunchRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3LaunchesItem.t} | {:error, Tesla.Env.t}
+  def create_web3_launch(connection, create_web3_launch_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/launches")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_launch_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -427,18 +433,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_order_request (CreateWeb3OrderRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3OrderResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_order(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWeb3OrderResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_web3_order(connection, _opts \\ []) do
+  @spec create_web3_order(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3OrderRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWeb3OrderResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_web3_order(connection, create_web3_order_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/orders")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_order_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -491,18 +498,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_order_fulfillment_batch_request (CreateWeb3OrderFulfillmentBatchRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3OrderFulfillmentBatchResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_order_fulfillment_batch(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3OrderFulfillmentBatchResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_order_fulfillment_batch(connection, _opts \\ []) do
+  @spec create_web3_order_fulfillment_batch(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3OrderFulfillmentBatchRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3OrderFulfillmentBatchResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_order_fulfillment_batch(connection, create_web3_order_fulfillment_batch_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/orders/fulfillment-batch")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_order_fulfillment_batch_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -522,18 +530,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_phygital_request (CreateWeb3PhygitalRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3PhygitalResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_phygital(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3PhygitalResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_phygital(connection, _opts \\ []) do
+  @spec create_web3_phygital(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3PhygitalRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3PhygitalResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_phygital(connection, create_web3_phygital_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/phygitals")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_phygital_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -554,18 +563,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_web3_phygital_redeem_request (CreateWeb3PhygitalRedeemRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3PhygitalRedeemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_phygital_redeem(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3PhygitalRedeemResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_phygital_redeem(connection, id, _opts \\ []) do
+  @spec create_web3_phygital_redeem(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3PhygitalRedeemRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3PhygitalRedeemResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_phygital_redeem(connection, id, create_web3_phygital_redeem_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/phygitals/#{id}/redeem")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_phygital_redeem_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -586,18 +596,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_web3_phygital_redemption_ship_request (CreateWeb3PhygitalRedemptionShipRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_phygital_redemption_ship(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_web3_phygital_redemption_ship(connection, id, _opts \\ []) do
+  @spec create_web3_phygital_redemption_ship(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3PhygitalRedemptionShipRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_web3_phygital_redemption_ship(connection, id, create_web3_phygital_redemption_ship_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/phygitals/redemptions/#{id}/ship")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_phygital_redemption_ship_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -617,18 +628,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_rarible_draft_request (CreateWeb3RaribleDraftRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3RaribleDraftResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_rarible_draft(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3RaribleDraftResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_rarible_draft(connection, _opts \\ []) do
+  @spec create_web3_rarible_draft(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3RaribleDraftRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3RaribleDraftResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_rarible_draft(connection, create_web3_rarible_draft_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/rarible/draft")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_rarible_draft_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -648,18 +660,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_rarible_listing_request (CreateWeb3RaribleListingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OrderHashResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_rarible_listing(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.OrderHashResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_web3_rarible_listing(connection, _opts \\ []) do
+  @spec create_web3_rarible_listing(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3RaribleListingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OrderHashResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_web3_rarible_listing(connection, create_web3_rarible_listing_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/rarible/listings")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_rarible_listing_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -680,18 +693,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - marketplace (String.t): 
+  - create_web3_solana_list_tx_request (CreateWeb3SolanaListTxRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_list_tx(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_list_tx(connection, marketplace, _opts \\ []) do
+  @spec create_web3_solana_list_tx(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3SolanaListTxRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_list_tx(connection, marketplace, create_web3_solana_list_tx_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/#{marketplace}/list-tx")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_list_tx_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -712,18 +726,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - marketplace (String.t): 
+  - create_web3_solana_listing_request (CreateWeb3SolanaListingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OrderHashResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_listing(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OrderHashResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_listing(connection, marketplace, _opts \\ []) do
+  @spec create_web3_solana_listing(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3SolanaListingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OrderHashResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_listing(connection, marketplace, create_web3_solana_listing_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/#{marketplace}/listings")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_listing_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -743,18 +758,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_solana_offer_request (CreateWeb3SolanaOfferRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OrderHashResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_offer(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.OrderHashResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_offer(connection, _opts \\ []) do
+  @spec create_web3_solana_offer(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3SolanaOfferRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OrderHashResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_offer(connection, create_web3_solana_offer_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/offers")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_offer_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -775,18 +791,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - hash (String.t): 
+  - create_web3_solana_offer_accept_tx_request (CreateWeb3SolanaOfferAcceptTxRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_offer_accept_tx(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_offer_accept_tx(connection, hash, _opts \\ []) do
+  @spec create_web3_solana_offer_accept_tx(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3SolanaOfferAcceptTxRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_offer_accept_tx(connection, hash, create_web3_solana_offer_accept_tx_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/offers/#{hash}/accept-tx")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_offer_accept_tx_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -807,18 +824,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - hash (String.t): 
+  - create_web3_solana_offer_cancel_tx_request (CreateWeb3SolanaOfferCancelTxRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_offer_cancel_tx(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_offer_cancel_tx(connection, hash, _opts \\ []) do
+  @spec create_web3_solana_offer_cancel_tx(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3SolanaOfferCancelTxRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_offer_cancel_tx(connection, hash, create_web3_solana_offer_cancel_tx_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/offers/#{hash}/cancel-tx")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_offer_cancel_tx_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -839,18 +857,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - hash (String.t): 
+  - create_web3_solana_offer_confirm_request (CreateWeb3SolanaOfferConfirmRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOfferConfirmResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_offer_confirm(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOfferConfirmResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_offer_confirm(connection, hash, _opts \\ []) do
+  @spec create_web3_solana_offer_confirm(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3SolanaOfferConfirmRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOfferConfirmResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_offer_confirm(connection, hash, create_web3_solana_offer_confirm_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/offers/#{hash}/confirm")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_offer_confirm_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -870,18 +889,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_solana_offer_tx_request (CreateWeb3SolanaOfferTxRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOfferTxResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_offer_tx(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOfferTxResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_offer_tx(connection, _opts \\ []) do
+  @spec create_web3_solana_offer_tx(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3SolanaOfferTxRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOfferTxResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_offer_tx(connection, create_web3_solana_offer_tx_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/offers/tx")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_offer_tx_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -902,18 +922,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - hash (String.t): 
+  - create_web3_solana_order_buy_tx_request (CreateWeb3SolanaOrderBuyTxRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOrderBuyTxResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_order_buy_tx(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOrderBuyTxResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_order_buy_tx(connection, hash, _opts \\ []) do
+  @spec create_web3_solana_order_buy_tx(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3SolanaOrderBuyTxRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOrderBuyTxResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_order_buy_tx(connection, hash, create_web3_solana_order_buy_tx_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/orders/#{hash}/buy-tx")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_order_buy_tx_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -934,18 +955,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - hash (String.t): 
+  - create_web3_solana_order_confirm_request (CreateWeb3SolanaOrderConfirmRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOfferConfirmResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_order_confirm(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOfferConfirmResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_order_confirm(connection, hash, _opts \\ []) do
+  @spec create_web3_solana_order_confirm(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3SolanaOrderConfirmRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaOfferConfirmResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_order_confirm(connection, hash, create_web3_solana_order_confirm_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/orders/#{hash}/confirm")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_order_confirm_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -966,18 +988,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - hash (String.t): 
+  - create_web3_solana_offer_cancel_tx_request (CreateWeb3SolanaOfferCancelTxRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_solana_order_delist_tx(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_solana_order_delist_tx(connection, hash, _opts \\ []) do
+  @spec create_web3_solana_order_delist_tx(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3SolanaOfferCancelTxRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaListTxResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_order_delist_tx(connection, hash, create_web3_solana_offer_cancel_tx_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/solana/orders/#{hash}/delist-tx")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_solana_offer_cancel_tx_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1183,18 +1206,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_store_wallet_request (CreateWeb3StoreWalletRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_store_wallet(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_store_wallet(connection, _opts \\ []) do
+  @spec create_web3_store_wallet(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3StoreWalletRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_store_wallet(connection, create_web3_store_wallet_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/store-wallets")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_store_wallet_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1214,18 +1238,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_wallet_challenge_request (CreateWeb3WalletChallengeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3WalletChallengeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_store_wallet_challenge(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3WalletChallengeResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_store_wallet_challenge(connection, _opts \\ []) do
+  @spec create_web3_store_wallet_challenge(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3WalletChallengeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3WalletChallengeResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_store_wallet_challenge(connection, create_web3_wallet_challenge_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/store-wallets/challenge")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_wallet_challenge_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1246,18 +1271,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - wallet_id (String.t): 
+  - create_web3_store_wallet_import_request (CreateWeb3StoreWalletImportRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3WalletImportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_store_wallet_import(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWeb3WalletImportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_web3_store_wallet_import(connection, wallet_id, _opts \\ []) do
+  @spec create_web3_store_wallet_import(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWeb3StoreWalletImportRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWeb3WalletImportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_web3_store_wallet_import(connection, wallet_id, create_web3_store_wallet_import_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/store-wallets/#{wallet_id}/import")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_store_wallet_import_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1309,18 +1335,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_store_wallet_verify_request (CreateWeb3StoreWalletVerifyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_store_wallet_verify(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_store_wallet_verify(connection, _opts \\ []) do
+  @spec create_web3_store_wallet_verify(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3StoreWalletVerifyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_store_wallet_verify(connection, create_web3_store_wallet_verify_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/store-wallets/verify")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_store_wallet_verify_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1374,18 +1401,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_transaction_request (CreateWeb3TransactionRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3TransactionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_transaction(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3TransactionResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_transaction(connection, _opts \\ []) do
+  @spec create_web3_transaction(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3TransactionRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3TransactionResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_transaction(connection, create_web3_transaction_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/transactions")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_transaction_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1405,18 +1433,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_wallet_challenge_request (CreateWeb3WalletChallengeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3WalletChallengeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_wallet_challenge(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3WalletChallengeResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_wallet_challenge(connection, _opts \\ []) do
+  @spec create_web3_wallet_challenge(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3WalletChallengeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3WalletChallengeResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_wallet_challenge(connection, create_web3_wallet_challenge_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/wallets/challenge")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_wallet_challenge_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1500,18 +1529,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_web3_wallet_verify_request (CreateWeb3WalletVerifyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWeb3WalletVerifyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_web3_wallet_verify(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3WalletVerifyResponse.t} | {:error, Tesla.Env.t}
-  def create_web3_wallet_verify(connection, _opts \\ []) do
+  @spec create_web3_wallet_verify(Tesla.Env.client, CrosslySellerAPI.Model.CreateWeb3WalletVerifyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3WalletVerifyResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_wallet_verify(connection, create_web3_wallet_verify_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/web3/wallets/verify")
-    |> ensure_body()
+    |> add_param(:body, :body, create_web3_wallet_verify_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1844,16 +1874,23 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :chain (String.t): 
+    - :category (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWeb3BrowseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_web3_browse(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3BrowseResponse.t} | {:error, Tesla.Env.t}
-  def get_web3_browse(connection, _opts \\ []) do
+  def get_web3_browse(connection, opts \\ []) do
+    optional_params = %{
+      :"chain" => :query,
+      :"category" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/browse")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1972,16 +2009,33 @@ defmodule CrosslySellerAPI.Api.Web3 do
   - chain (String.t): 
   - contract (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :offset (float()): 
+    - :limit (float()): 
+    - :q (String.t): 
+    - :sort (String.t): 
+    - :trait (String.t): 
+    - :listed (boolean()): 
+    - :page_key (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWeb3CollectionItemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_web3_collection_item(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3CollectionItemResponse.t} | {:error, Tesla.Env.t}
-  def get_web3_collection_item(connection, chain, contract, _opts \\ []) do
+  def get_web3_collection_item(connection, chain, contract, opts \\ []) do
+    optional_params = %{
+      :"offset" => :query,
+      :"limit" => :query,
+      :"q" => :query,
+      :"sort" => :query,
+      :"trait" => :query,
+      :"listed" => :query,
+      :"pageKey" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/collections/#{chain}/#{contract}/items")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2035,17 +2089,21 @@ defmodule CrosslySellerAPI.Api.Web3 do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - chain (String.t): 
   - contract (String.t): 
+  - type (String.t): 
+  - value (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWeb3CollectionTraitTokenResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_web3_collection_trait_token(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3CollectionTraitTokenResponse.t} | {:error, Tesla.Env.t}
-  def get_web3_collection_trait_token(connection, chain, contract, _opts \\ []) do
+  @spec get_web3_collection_trait_token(Tesla.Env.client, String.t, String.t, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3CollectionTraitTokenResponse.t} | {:error, Tesla.Env.t}
+  def get_web3_collection_trait_token(connection, chain, contract, type, value, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/web3/collections/#{chain}/#{contract}/trait-tokens")
+    |> add_param(:query, :"type", type)
+    |> add_param(:query, :"value", value)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2127,17 +2185,23 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - chain (String.t): 
+  - contract (String.t): 
+  - token_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWeb3CrosslistQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_web3_crosslist_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3CrosslistQuoteResponse.t} | {:error, Tesla.Env.t}
-  def get_web3_crosslist_quote(connection, _opts \\ []) do
+  @spec get_web3_crosslist_quote(Tesla.Env.client, String.t, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3CrosslistQuoteResponse.t} | {:error, Tesla.Env.t}
+  def get_web3_crosslist_quote(connection, chain, contract, token_id, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/web3/crosslist/quote")
+    |> add_param(:query, :"chain", chain)
+    |> add_param(:query, :"contract", contract)
+    |> add_param(:query, :"tokenId", token_id)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2345,16 +2409,21 @@ defmodule CrosslySellerAPI.Api.Web3 do
   - chain (String.t): 
   - hash (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :token_id (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWeb3OrderFulfillmentResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_web3_order_fulfillment(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetWeb3OrderFulfillmentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_web3_order_fulfillment(connection, chain, hash, _opts \\ []) do
+  def get_web3_order_fulfillment(connection, chain, hash, opts \\ []) do
+    optional_params = %{
+      :"tokenId" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/orders/#{chain}/#{hash}/fulfillment")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2467,17 +2536,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - year (float()): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWeb3PortfolioTaxResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_web3_portfolio_tax(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3PortfolioTaxResponse.t} | {:error, Tesla.Env.t}
-  def get_web3_portfolio_tax(connection, _opts \\ []) do
+  @spec get_web3_portfolio_tax(Tesla.Env.client, float(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3PortfolioTaxResponse.t} | {:error, Tesla.Env.t}
+  def get_web3_portfolio_tax(connection, year, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/web3/portfolio/tax")
+    |> add_param(:query, :"year", year)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2748,16 +2819,27 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :chain (String.t): 
+    - :contract (String.t): 
+    - :token_id (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3ActivityResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_activity(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWeb3ActivityResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_web3_activity(connection, _opts \\ []) do
+  def list_web3_activity(connection, opts \\ []) do
+    optional_params = %{
+      :"chain" => :query,
+      :"contract" => :query,
+      :"tokenId" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/activity")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2838,16 +2920,23 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :chain (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3AuctionsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_auctions(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3AuctionsResponse.t} | {:error, Tesla.Env.t}
-  def list_web3_auctions(connection, _opts \\ []) do
+  def list_web3_auctions(connection, opts \\ []) do
+    optional_params = %{
+      :"chain" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/auctions")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2868,16 +2957,39 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :chain (String.t): 
+    - :category (String.t): 
+    - :q (String.t): 
+    - :sort (String.t): 
+    - :listed (boolean()): 
+    - :verified (boolean()): 
+    - :floor_min (String.t): Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain.
+    - :floor_max (String.t): 
+    - :limit (float()): 
+    - :offset (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3BrowseCollectionsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_browse_collections(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWeb3BrowseCollectionsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_web3_browse_collections(connection, _opts \\ []) do
+  def list_web3_browse_collections(connection, opts \\ []) do
+    optional_params = %{
+      :"chain" => :query,
+      :"category" => :query,
+      :"q" => :query,
+      :"sort" => :query,
+      :"listed" => :query,
+      :"verified" => :query,
+      :"floorMin" => :query,
+      :"floorMax" => :query,
+      :"limit" => :query,
+      :"offset" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/browse/collections")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2898,16 +3010,25 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :chain (String.t): 
+    - :category (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3BrowseTokensResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_browse_tokens(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3BrowseTokensResponse.t} | {:error, Tesla.Env.t}
-  def list_web3_browse_tokens(connection, _opts \\ []) do
+  def list_web3_browse_tokens(connection, opts \\ []) do
+    optional_params = %{
+      :"chain" => :query,
+      :"category" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/browse/tokens")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2928,16 +3049,25 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :chain (String.t): 
+    - :contract (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3BundlesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_bundles(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3BundlesResponse.t} | {:error, Tesla.Env.t}
-  def list_web3_bundles(connection, _opts \\ []) do
+  def list_web3_bundles(connection, opts \\ []) do
+    optional_params = %{
+      :"chain" => :query,
+      :"contract" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/bundles")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2960,16 +3090,21 @@ defmodule CrosslySellerAPI.Api.Web3 do
   - chain (String.t): 
   - contract (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :days (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3CollectionHistoryResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_collection_history(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3CollectionHistoryResponse.t} | {:error, Tesla.Env.t}
-  def list_web3_collection_history(connection, chain, contract, _opts \\ []) do
+  def list_web3_collection_history(connection, chain, contract, opts \\ []) do
+    optional_params = %{
+      :"days" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/collections/#{chain}/#{contract}/history")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2990,16 +3125,23 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :chain (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3CollectionsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_collections(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3CollectionsResponse.t} | {:error, Tesla.Env.t}
-  def list_web3_collections(connection, _opts \\ []) do
+  def list_web3_collections(connection, opts \\ []) do
+    optional_params = %{
+      :"chain" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/collections")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3171,16 +3313,29 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :chain (String.t): 
+    - :contract (String.t): 
+    - :sort (String.t): 
+    - :page (float()): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3ListingsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_listings(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3ListingsResponse.t} | {:error, Tesla.Env.t}
-  def list_web3_listings(connection, _opts \\ []) do
+  def list_web3_listings(connection, opts \\ []) do
+    optional_params = %{
+      :"chain" => :query,
+      :"contract" => :query,
+      :"sort" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/listings")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3332,16 +3487,27 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :window (String.t): 
+    - :chain (String.t): 
+    - :category (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3RankingsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_rankings(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3RankingsResponse.t} | {:error, Tesla.Env.t}
-  def list_web3_rankings(connection, _opts \\ []) do
+  def list_web3_rankings(connection, opts \\ []) do
+    optional_params = %{
+      :"window" => :query,
+      :"chain" => :query,
+      :"category" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/rankings")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3392,16 +3558,27 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :chain (String.t): 
+    - :category (String.t): 
+    - :limit (float()): 
+    - :before (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3SalesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_web3_sales(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWeb3SalesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_web3_sales(connection, _opts \\ []) do
+  def list_web3_sales(connection, opts \\ []) do
+    optional_params = %{
+      :"chain" => :query,
+      :"category" => :query,
+      :"limit" => :query,
+      :"before" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/web3/sales")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3421,17 +3598,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - q (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3SearchResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec list_web3_search(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3SearchResponse.t} | {:error, Tesla.Env.t}
-  def list_web3_search(connection, _opts \\ []) do
+  @spec list_web3_search(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3SearchResponse.t} | {:error, Tesla.Env.t}
+  def list_web3_search(connection, q, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/web3/search")
+    |> add_param(:query, :"q", q)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3451,17 +3630,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - q (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3SearchTokensResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec list_web3_search_tokens(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3SearchTokensResponse.t} | {:error, Tesla.Env.t}
-  def list_web3_search_tokens(connection, _opts \\ []) do
+  @spec list_web3_search_tokens(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3SearchTokensResponse.t} | {:error, Tesla.Env.t}
+  def list_web3_search_tokens(connection, q, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/web3/search/tokens")
+    |> add_param(:query, :"q", q)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3496,6 +3677,36 @@ defmodule CrosslySellerAPI.Api.Web3 do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListWeb3StoreWalletBalancesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWeb3StoreWalletMarketplacesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_web3_store_wallet_marketplaces(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWeb3StoreWalletMarketplacesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_web3_store_wallet_marketplaces(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/store-wallets/marketplaces")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWeb3StoreWalletMarketplacesResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -3601,18 +3812,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_web3_holder_perk_request (UpdateWeb3HolderPerkRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWeb3HolderPerkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_web3_holder_perk(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWeb3HolderPerkResponse.t} | {:error, Tesla.Env.t}
-  def update_web3_holder_perk(connection, _opts \\ []) do
+  @spec update_web3_holder_perk(Tesla.Env.client, CrosslySellerAPI.Model.UpdateWeb3HolderPerkRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWeb3HolderPerkResponse.t} | {:error, Tesla.Env.t}
+  def update_web3_holder_perk(connection, update_web3_holder_perk_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/web3/holder-perks")
-    |> ensure_body()
+    |> add_param(:body, :body, update_web3_holder_perk_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3729,18 +3941,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - marketplace (String.t): 
+  - update_web3_marketplace_key_request (UpdateWeb3MarketplaceKeyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3MarketplaceKeysItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_web3_marketplace_key(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWeb3MarketplaceKeysItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_web3_marketplace_key(connection, marketplace, _opts \\ []) do
+  @spec update_web3_marketplace_key(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateWeb3MarketplaceKeyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWeb3MarketplaceKeysItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_web3_marketplace_key(connection, marketplace, update_web3_marketplace_key_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/web3/marketplace-keys/#{marketplace}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_web3_marketplace_key_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3761,18 +3974,19 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - wallet_id (String.t): 
+  - update_web3_store_wallet_request (UpdateWeb3StoreWalletRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWeb3StoreWalletResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_web3_store_wallet(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
-  def update_web3_store_wallet(connection, wallet_id, _opts \\ []) do
+  @spec update_web3_store_wallet(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateWeb3StoreWalletRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
+  def update_web3_store_wallet(connection, wallet_id, update_web3_store_wallet_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/web3/store-wallets/#{wallet_id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_web3_store_wallet_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -3809,6 +4023,40 @@ defmodule CrosslySellerAPI.Api.Web3 do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListWeb3StoreWalletsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - wallet_id (String.t): 
+  - marketplace (String.t): 
+  - enabled_request (EnabledRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateWeb3StoreWalletResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_web3_store_wallet_marketplace(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.EnabledRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
+  def update_web3_store_wallet_marketplace(connection, wallet_id, marketplace, enabled_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/web3/store-wallets/#{wallet_id}/marketplaces/#{marketplace}")
+    |> add_param(:body, :body, enabled_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateWeb3StoreWalletResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

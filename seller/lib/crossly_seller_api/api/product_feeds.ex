@@ -12,22 +12,88 @@ defmodule CrosslySellerAPI.Api.ProductFeeds do
 
 
   @doc """
-  Create a hosted product feed for a channel. Returns its secret URL.
+  Create a hosted product feed in the store for a channel. Returns its secret URL.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_product_feed_request (CreateProductFeedRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_product_feed(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} | {:error, Tesla.Env.t}
-  def create_product_feed(connection, _opts \\ []) do
+  @spec create_product_feed(Tesla.Env.client, CrosslySellerAPI.Model.CreateProductFeedRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} | {:error, Tesla.Env.t}
+  def create_product_feed(connection, create_product_feed_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/product-feeds")
+    |> add_param(:body, :body, create_product_feed_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListProductFeedsItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Copy the feed’s settings to other stores as new feeds, each with its own URL.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_product_feed_copy_request (CreateProductFeedCopyRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateProductFeedCopyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_product_feed_copy(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateProductFeedCopyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductFeedCopyResponse.t} | {:error, Tesla.Env.t}
+  def create_product_feed_copy(connection, id, create_product_feed_copy_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/product-feeds/#{id}/copy")
+    |> add_param(:body, :body, create_product_feed_copy_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateProductFeedCopyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Drop a scheduled feed’s stored copy so the next fetch builds it fresh.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_product_feed_refresh(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} | {:error, Tesla.Env.t}
+  def create_product_feed_refresh(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/product-feeds/#{id}/refresh")
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -43,7 +109,7 @@ defmodule CrosslySellerAPI.Api.ProductFeeds do
   end
 
   @doc """
-  Rotate the feed token. The old URL stops answering immediately; paste the new one into the channel.
+  End a rotation’s grace window now: the previous URL stops answering.
 
   ## Parameters
 
@@ -55,11 +121,48 @@ defmodule CrosslySellerAPI.Api.ProductFeeds do
   {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
+  @spec create_product_feed_revoke_previous(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} | {:error, Tesla.Env.t}
+  def create_product_feed_revoke_previous(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/product-feeds/#{id}/revoke-previous")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListProductFeedsItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Give the feed a new secret URL. The old URL keeps answering for graceHours (default: the feed’s setting; 0 = stops at once).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateProductFeedRotateRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
   @spec create_product_feed_rotate(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} | {:error, Tesla.Env.t}
-  def create_product_feed_rotate(connection, id, _opts \\ []) do
+  def create_product_feed_rotate(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/product-feeds/#{id}/rotate")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -106,7 +209,221 @@ defmodule CrosslySellerAPI.Api.ProductFeeds do
   end
 
   @doc """
-  Validate a feed: per-item errors (held back) and warnings (sent, limited reach), plus sample rendered items.
+  Remove one listing’s override from this feed.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - listing_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_product_feed_item(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def delete_product_feed_item(connection, id, listing_id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/product-feeds/#{id}/items/#{listing_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.OkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One feed: its settings, URLs, store and domain, and when it was last fetched and by whom.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetProductFeedResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_product_feed(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetProductFeedResponse.t} | {:error, Tesla.Env.t}
+  def get_product_feed(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/product-feeds/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetProductFeedResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Who fetched the feed and when (90 days): the channel, status, served from copy or live, item count, size.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :before (DateTime.t): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetProductFeedFetchResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_product_feed_fetch(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetProductFeedFetchResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_product_feed_fetch(connection, id, opts \\ []) do
+    optional_params = %{
+      :"before" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/product-feeds/#{id}/fetches")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetProductFeedFetchResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The feed’s flagged items one page at a time, by issue code and severity. Pass nextCursor back as after.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :code (String.t): 
+    - :severity (String.t): 
+    - :after (String.t): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetProductFeedIssueResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_product_feed_issue(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetProductFeedIssueResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_product_feed_issue(connection, id, opts \\ []) do
+    optional_params = %{
+      :"code" => :query,
+      :"severity" => :query,
+      :"after" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/product-feeds/#{id}/issues")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetProductFeedIssueResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The feed’s per-item overrides (title, GTIN, category, custom labels… for this feed only).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetProductFeedItemResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_product_feed_item(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetProductFeedItemResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_product_feed_item(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/product-feeds/#{id}/items")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetProductFeedItemResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A page of the feed exactly as the channel reads it: every column per item, and the raw document text.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :format (String.t): 
+    - :after (String.t): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetProductFeedPreviewResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_product_feed_preview(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetProductFeedPreviewResponse.t} | {:error, Tesla.Env.t}
+  def get_product_feed_preview(connection, id, opts \\ []) do
+    optional_params = %{
+      :"format" => :query,
+      :"after" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/product-feeds/#{id}/preview")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetProductFeedPreviewResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Validate a feed: counts per issue, items with errors (held back) and warnings (sent, limited reach), sample items, store domain and currency.
 
   ## Parameters
 
@@ -137,7 +454,7 @@ defmodule CrosslySellerAPI.Api.ProductFeeds do
   end
 
   @doc """
-  List your hosted product feeds (Google Merchant Center, Meta catalogue, TikTok catalog) with their URLs and last-fetch stats.
+  List the store’s hosted product feeds (Google, Meta, TikTok, Pinterest, Bing, Snapchat, RSS/Atom, JSON, CSV) with their URLs and last-fetch stats.
 
   ## Parameters
 
@@ -167,28 +484,63 @@ defmodule CrosslySellerAPI.Api.ProductFeeds do
   end
 
   @doc """
-  Edit a feed: name, default format, enabled, listing filters, output settings.
+  Edit a feed: name, format, on/paused, which listings (filters), field mapping, currency and region, images, UTM, refresh schedule.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_product_feed_request (UpdateProductFeedRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_product_feed(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} | {:error, Tesla.Env.t}
-  def update_product_feed(connection, id, _opts \\ []) do
+  @spec update_product_feed(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateProductFeedRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductFeedsItem.t} | {:error, Tesla.Env.t}
+  def update_product_feed(connection, id, update_product_feed_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/product-feeds/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_product_feed_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListProductFeedsItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set one listing’s override in this feed (the listing itself is unchanged). All fields empty removes it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - listing_id (String.t): 
+  - update_product_feed_item_request (UpdateProductFeedItemRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateProductFeedItemResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_product_feed_item(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.UpdateProductFeedItemRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateProductFeedItemResponse.t} | {:error, Tesla.Env.t}
+  def update_product_feed_item(connection, id, listing_id, update_product_feed_item_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/product-feeds/#{id}/items/#{listing_id}")
+    |> add_param(:body, :body, update_product_feed_item_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateProductFeedItemResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

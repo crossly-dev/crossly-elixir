@@ -49,18 +49,19 @@ defmodule CrosslySellerAPI.Api.TradeBlock do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_trade_block_evolution_recipe_request (CreateTradeBlockEvolutionRecipeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateTradeBlockEvolutionRecipeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_trade_block_evolution_recipe(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateTradeBlockEvolutionRecipeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_trade_block_evolution_recipe(connection, _opts \\ []) do
+  @spec create_trade_block_evolution_recipe(Tesla.Env.client, CrosslySellerAPI.Model.CreateTradeBlockEvolutionRecipeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateTradeBlockEvolutionRecipeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_trade_block_evolution_recipe(connection, create_trade_block_evolution_recipe_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/trade-block/evolution-recipes")
-    |> ensure_body()
+    |> add_param(:body, :body, create_trade_block_evolution_recipe_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -81,18 +82,19 @@ defmodule CrosslySellerAPI.Api.TradeBlock do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_trade_block_offer_respond_request (CreateTradeBlockOfferRespondRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateTradeBlockOfferRespondResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_trade_block_offer_respond(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTradeBlockOfferRespondResponse.t} | {:error, Tesla.Env.t}
-  def create_trade_block_offer_respond(connection, id, _opts \\ []) do
+  @spec create_trade_block_offer_respond(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateTradeBlockOfferRespondRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTradeBlockOfferRespondResponse.t} | {:error, Tesla.Env.t}
+  def create_trade_block_offer_respond(connection, id, create_trade_block_offer_respond_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/trade-block/offers/#{id}/respond")
-    |> ensure_body()
+    |> add_param(:body, :body, create_trade_block_offer_respond_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -145,18 +147,19 @@ defmodule CrosslySellerAPI.Api.TradeBlock do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_trade_block_post_offer_request (CreateTradeBlockPostOfferRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.IdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_trade_block_post_offer(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
-  def create_trade_block_post_offer(connection, id, _opts \\ []) do
+  @spec create_trade_block_post_offer(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateTradeBlockPostOfferRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
+  def create_trade_block_post_offer(connection, id, create_trade_block_post_offer_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/trade-block/posts/#{id}/offers")
-    |> ensure_body()
+    |> add_param(:body, :body, create_trade_block_post_offer_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -176,18 +179,19 @@ defmodule CrosslySellerAPI.Api.TradeBlock do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_trade_block_set_recipe_request (CreateTradeBlockSetRecipeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_trade_block_set_recipe(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponse.t} | {:error, Tesla.Env.t}
-  def create_trade_block_set_recipe(connection, _opts \\ []) do
+  @spec create_trade_block_set_recipe(Tesla.Env.client, CrosslySellerAPI.Model.CreateTradeBlockSetRecipeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponse.t} | {:error, Tesla.Env.t}
+  def create_trade_block_set_recipe(connection, create_trade_block_set_recipe_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/trade-block/set-recipes")
-    |> ensure_body()
+    |> add_param(:body, :body, create_trade_block_set_recipe_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

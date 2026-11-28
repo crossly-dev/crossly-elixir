@@ -15,7 +15,7 @@ defmodule CrosslySellerAPI.Model.GetPolicyResponseShipping do
 
   @type t :: %__MODULE__{
     :"defaultPresetId" => String.t | nil,
-    :"presets" => [CrosslySellerAPI.Model.ListPolicyPresetsItem.t]
+    :"presets" => [CrosslySellerAPI.Model.GetPolicyResponseShippingPresets.t]
   }
 end
 
@@ -23,7 +23,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetPolicyResponseShipping do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"presets", :list, CrosslySellerAPI.Model.ListPolicyPresetsItem, options)
+    |> deserialize(:"presets", :list, CrosslySellerAPI.Model.GetPolicyResponseShippingPresets, options)
   end
 end
 

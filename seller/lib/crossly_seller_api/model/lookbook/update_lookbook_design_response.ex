@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.UpdateLookbookDesignResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"data" => CrosslySellerAPI.Model.UpdateLookbookDesignResponseData.t
+    :"data" => CrosslySellerAPI.Model.CreateWorldExperienceConfigRollbackRequest.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateLookbookDesignResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.UpdateLookbookDesignResponseData, options)
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.CreateWorldExperienceConfigRollbackRequest, options)
   end
 end
 

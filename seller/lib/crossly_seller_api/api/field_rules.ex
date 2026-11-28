@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.FieldRules do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_field_rule_request (CreateFieldRuleRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListFieldRulesItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_field_rule(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListFieldRulesItem.t} | {:error, Tesla.Env.t}
-  def create_field_rule(connection, _opts \\ []) do
+  @spec create_field_rule(Tesla.Env.client, CrosslySellerAPI.Model.CreateFieldRuleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListFieldRulesItem.t} | {:error, Tesla.Env.t}
+  def create_field_rule(connection, create_field_rule_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/field-rules")
-    |> ensure_body()
+    |> add_param(:body, :body, create_field_rule_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -48,18 +49,19 @@ defmodule CrosslySellerAPI.Api.FieldRules do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_field_rule_preview_request (CreateFieldRulePreviewRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateFieldRulePreviewResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_field_rule_preview(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFieldRulePreviewResponse.t} | {:error, Tesla.Env.t}
-  def create_field_rule_preview(connection, _opts \\ []) do
+  @spec create_field_rule_preview(Tesla.Env.client, CrosslySellerAPI.Model.CreateFieldRulePreviewRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFieldRulePreviewResponse.t} | {:error, Tesla.Env.t}
+  def create_field_rule_preview(connection, create_field_rule_preview_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/field-rules/preview")
-    |> ensure_body()
+    |> add_param(:body, :body, create_field_rule_preview_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -79,18 +81,19 @@ defmodule CrosslySellerAPI.Api.FieldRules do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_field_rule_reorder_request (CreateFieldRuleReorderRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_field_rule_reorder(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_field_rule_reorder(connection, _opts \\ []) do
+  @spec create_field_rule_reorder(Tesla.Env.client, CrosslySellerAPI.Model.CreateFieldRuleReorderRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_field_rule_reorder(connection, create_field_rule_reorder_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/field-rules/reorder")
-    |> ensure_body()
+    |> add_param(:body, :body, create_field_rule_reorder_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -208,18 +211,19 @@ defmodule CrosslySellerAPI.Api.FieldRules do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_field_rule_request (UpdateFieldRuleRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListFieldRulesItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_field_rule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListFieldRulesItem.t} | {:error, Tesla.Env.t}
-  def update_field_rule(connection, id, _opts \\ []) do
+  @spec update_field_rule(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateFieldRuleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListFieldRulesItem.t} | {:error, Tesla.Env.t}
+  def update_field_rule(connection, id, update_field_rule_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/field-rules/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_field_rule_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

@@ -11,15 +11,15 @@ defmodule CrosslySellerAPI.Model.GetDeveloperAppHealthResponseDataLast24hByClass
   defstruct [
     :"2xx",
     :"3xx",
-    :"4xx",
-    :"5xx"
+    :"5xx",
+    :"4xx"
   ]
 
   @type t :: %__MODULE__{
     :"2xx" => float(),
     :"3xx" => float(),
-    :"4xx" => float(),
-    :"5xx" => float()
+    :"5xx" => float(),
+    :"4xx" => float()
   }
 end
 

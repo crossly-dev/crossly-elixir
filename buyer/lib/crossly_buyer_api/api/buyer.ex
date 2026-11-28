@@ -151,18 +151,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - create_buyer_board_request (CreateBuyerBoardRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerBoardResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_board(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerBoardResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_board(connection, _opts \\ []) do
+  @spec create_buyer_board(Tesla.Env.client, CrosslyBuyerAPI.Model.CreateBuyerBoardRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerBoardResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_board(connection, create_buyer_board_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/boards")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_board_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -183,18 +184,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_board_item_request (CreateBuyerBoardItemRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_board_item(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_board_item(connection, id, _opts \\ []) do
+  @spec create_buyer_board_item(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerBoardItemRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_board_item(connection, id, create_buyer_board_item_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/boards/#{id}/items")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_board_item_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -344,18 +346,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - create_buyer_cart_optimizer_request (CreateBuyerCartOptimizerRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerCartOptimizerResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_cart_optimizer(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerCartOptimizerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_cart_optimizer(connection, _opts \\ []) do
+  @spec create_buyer_cart_optimizer(Tesla.Env.client, CrosslyBuyerAPI.Model.CreateBuyerCartOptimizerRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerCartOptimizerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_cart_optimizer(connection, create_buyer_cart_optimizer_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/cart-optimizer")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_cart_optimizer_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -377,16 +380,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerCartQuoteRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerCartQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_cart_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerCartQuoteResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_cart_quote(connection, _opts \\ []) do
+  def create_buyer_cart_quote(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/cart/quote")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -608,18 +616,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - slug (String.t): 
+  - create_buyer_catalog_listing_rental_request (CreateBuyerCatalogListingRentalRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_catalog_listing_rental(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_catalog_listing_rental(connection, slug, _opts \\ []) do
+  @spec create_buyer_catalog_listing_rental(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_catalog_listing_rental(connection, slug, create_buyer_catalog_listing_rental_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/catalog/listings/#{slug}/rental")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_catalog_listing_rental_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -640,18 +649,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - slug (String.t): 
+  - create_buyer_catalog_listing_rental_request (CreateBuyerCatalogListingRentalRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_catalog_listing_rental_quote(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_catalog_listing_rental_quote(connection, slug, _opts \\ []) do
+  @spec create_buyer_catalog_listing_rental_quote(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponse.t} | {:error, Tesla.Env.t}
+  def create_buyer_catalog_listing_rental_quote(connection, slug, create_buyer_catalog_listing_rental_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/catalog/listings/#{slug}/rental/quote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_catalog_listing_rental_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -673,16 +683,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - slug (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerCatalogListingVideoRequestRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingVideoRequestResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_catalog_listing_video_request(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingVideoRequestResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_catalog_listing_video_request(connection, slug, _opts \\ []) do
+  def create_buyer_catalog_listing_video_request(connection, slug, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/catalog/listings/#{slug}/video-requests")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -894,16 +909,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - slug (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerEventRsvpRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerEventRsvpResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_event_rsvp(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerEventRsvpResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_event_rsvp(connection, slug, _opts \\ []) do
+  def create_buyer_event_rsvp(connection, slug, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/events/#{slug}/rsvp")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1247,16 +1267,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerLayawayPayRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerLayawayResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_layaway_pay(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.BuyerLayawayResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_layaway_pay(connection, id, _opts \\ []) do
+  def create_buyer_layaway_pay(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/layaways/#{id}/pay")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1374,22 +1399,56 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - slug (String.t): 
+  - create_buyer_listing_try_on_request (CreateBuyerListingTryOnRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerListingTryOnResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_listing_try_on(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerListingTryOnResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_listing_try_on(connection, slug, _opts \\ []) do
+  @spec create_buyer_listing_try_on(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerListingTryOnRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerListingTryOnResponse.t} | {:error, Tesla.Env.t}
+  def create_buyer_listing_try_on(connection, slug, create_buyer_listing_try_on_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/listings/#{slug}/try-on")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_listing_try_on_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslyBuyerAPI.Model.CreateBuyerListingTryOnResponse{}},
+      { 400, %CrosslyBuyerAPI.Model.Error{}},
+      { 401, %CrosslyBuyerAPI.Model.Error{}},
+      { 403, %CrosslyBuyerAPI.Model.Error{}},
+      { 404, %CrosslyBuyerAPI.Model.Error{}},
+      { 429, %CrosslyBuyerAPI.Model.Error{}},
+      { 500, %CrosslyBuyerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+
+  ## Parameters
+
+  - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - club_id (String.t): 
+  - reward_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslyBuyerAPI.Model.CreateBuyerLoyaltyRewardRedeemResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_buyer_loyalty_reward_redeem(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerLoyaltyRewardRedeemResponse.t} | {:error, Tesla.Env.t}
+  def create_buyer_loyalty_reward_redeem(connection, club_id, reward_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/buyer/loyalty/#{club_id}/rewards/#{reward_id}/redeem")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslyBuyerAPI.Model.CreateBuyerLoyaltyRewardRedeemResponse{}},
       { 400, %CrosslyBuyerAPI.Model.Error{}},
       { 401, %CrosslyBuyerAPI.Model.Error{}},
       { 403, %CrosslyBuyerAPI.Model.Error{}},
@@ -1667,16 +1726,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerPackFairnessRotateRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.GetBuyerPackFairnessResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_pack_fairness_rotate(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.GetBuyerPackFairnessResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_pack_fairness_rotate(connection, _opts \\ []) do
+  def create_buyer_pack_fairness_rotate(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/packs/fairness/rotate")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1698,18 +1762,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - slug (String.t): 
+  - create_buyer_pack_open_request (CreateBuyerPackOpenRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerPackOpenResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_pack_open(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerPackOpenResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_pack_open(connection, slug, _opts \\ []) do
+  @spec create_buyer_pack_open(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerPackOpenRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerPackOpenResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_pack_open(connection, slug, create_buyer_pack_open_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/packs/#{slug}/open")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_pack_open_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1763,16 +1828,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - code (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerPassportClaimRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.GetBuyerPassportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_passport_claim(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.GetBuyerPassportResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_passport_claim(connection, code, _opts \\ []) do
+  def create_buyer_passport_claim(connection, code, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/passports/#{code}/claim")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1826,18 +1896,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_purchase_fit_request (CreateBuyerPurchaseFitRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_purchase_fit(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_purchase_fit(connection, id, _opts \\ []) do
+  @spec create_buyer_purchase_fit(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerPurchaseFitRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_purchase_fit(connection, id, create_buyer_purchase_fit_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/purchases/#{id}/fit")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_purchase_fit_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1890,16 +1961,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerRegistryRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerRegistryResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_registry(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerRegistryResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_registry(connection, _opts \\ []) do
+  def create_buyer_registry(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/registries")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1922,18 +1998,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
   - gift_id (String.t): 
+  - create_buyer_registry_gift_thanked_request (CreateBuyerRegistryGiftThankedRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerRegistryGiftThankedResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_registry_gift_thanked(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerRegistryGiftThankedResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_registry_gift_thanked(connection, id, gift_id, _opts \\ []) do
+  @spec create_buyer_registry_gift_thanked(Tesla.Env.client, String.t, String.t, CrosslyBuyerAPI.Model.CreateBuyerRegistryGiftThankedRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerRegistryGiftThankedResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_registry_gift_thanked(connection, id, gift_id, create_buyer_registry_gift_thanked_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/registries/#{id}/gifts/#{gift_id}/thanked")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_registry_gift_thanked_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1954,18 +2031,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_rental_arrival_photo_request (CreateBuyerRentalArrivalPhotoRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerRentalResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_rental_arrival_photo(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerRentalResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_rental_arrival_photo(connection, id, _opts \\ []) do
+  @spec create_buyer_rental_arrival_photo(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerRentalArrivalPhotoRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerRentalResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_rental_arrival_photo(connection, id, create_buyer_rental_arrival_photo_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/rentals/#{id}/arrival-photos")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_rental_arrival_photo_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2050,18 +2128,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_rental_claim_response_request (CreateBuyerRentalClaimResponseRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_rental_claim_response(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_rental_claim_response(connection, id, _opts \\ []) do
+  @spec create_buyer_rental_claim_response(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerRentalClaimResponseRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_rental_claim_response(connection, id, create_buyer_rental_claim_response_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/rentals/#{id}/claim-response")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_rental_claim_response_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2114,18 +2193,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_rental_extension_request (CreateBuyerRentalExtensionRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerRentalExtensionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_rental_extension(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerRentalExtensionResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_rental_extension(connection, id, _opts \\ []) do
+  @spec create_buyer_rental_extension(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerRentalExtensionRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerRentalExtensionResponse.t} | {:error, Tesla.Env.t}
+  def create_buyer_rental_extension(connection, id, create_buyer_rental_extension_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/rentals/#{id}/extensions")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_rental_extension_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2211,16 +2291,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerRentalReturnShippedRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerRentalResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_rental_return_shipped(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerRentalResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_rental_return_shipped(connection, id, _opts \\ []) do
+  def create_buyer_rental_return_shipped(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/rentals/#{id}/return-shipped")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -2695,18 +2780,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_vault_list_request (CreateBuyerVaultListRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerVaultListResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_vault_list(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerVaultListResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_vault_list(connection, id, _opts \\ []) do
+  @spec create_buyer_vault_list(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerVaultListRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerVaultListResponse.t} | {:error, Tesla.Env.t}
+  def create_buyer_vault_list(connection, id, create_buyer_vault_list_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/vault/#{id}/list")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_vault_list_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2760,16 +2846,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerVaultWithdrawRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerVaultWithdrawResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_vault_withdraw(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerVaultWithdrawResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_vault_withdraw(connection, id, _opts \\ []) do
+  def create_buyer_vault_withdraw(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/vault/#{id}/withdraw")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -4262,7 +4353,7 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   end
 
   @doc """
-  Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+  Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 
   ## Parameters
 
@@ -4571,6 +4662,37 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   end
 
   @doc """
+  Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+
+  ## Parameters
+
+  - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslyBuyerAPI.Model.GetBuyerGroupBuyShareLinkResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_buyer_group_buy_share_link(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.GetBuyerGroupBuyShareLinkResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_buyer_group_buy_share_link(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/buyer/group-buys/#{id}/share-link")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslyBuyerAPI.Model.GetBuyerGroupBuyShareLinkResponse{}},
+      { 400, %CrosslyBuyerAPI.Model.Error{}},
+      { 401, %CrosslyBuyerAPI.Model.Error{}},
+      { 403, %CrosslyBuyerAPI.Model.Error{}},
+      { 404, %CrosslyBuyerAPI.Model.Error{}},
+      { 429, %CrosslyBuyerAPI.Model.Error{}},
+      { 500, %CrosslyBuyerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your home in Crossly World (made on first read).
 
   ## Parameters
@@ -4591,6 +4713,36 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslyBuyerAPI.Model.BuyerHomeResponse{}},
+      { 400, %CrosslyBuyerAPI.Model.Error{}},
+      { 401, %CrosslyBuyerAPI.Model.Error{}},
+      { 403, %CrosslyBuyerAPI.Model.Error{}},
+      { 404, %CrosslyBuyerAPI.Model.Error{}},
+      { 429, %CrosslyBuyerAPI.Model.Error{}},
+      { 500, %CrosslyBuyerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+
+  ## Parameters
+
+  - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslyBuyerAPI.Model.GetBuyerHomePetResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_buyer_home_pet(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.GetBuyerHomePetResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_buyer_home_pet(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/buyer/home/pets")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslyBuyerAPI.Model.GetBuyerHomePetResponse{}},
       { 400, %CrosslyBuyerAPI.Model.Error{}},
       { 401, %CrosslyBuyerAPI.Model.Error{}},
       { 403, %CrosslyBuyerAPI.Model.Error{}},
@@ -5033,22 +5185,60 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   end
 
   @doc """
+  A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+
+  ## Parameters
+
+  - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - club_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslyBuyerAPI.Model.GetBuyerLoyaltyRewardResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_buyer_loyalty_reward(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.GetBuyerLoyaltyRewardResponse.t} | {:error, Tesla.Env.t}
+  def get_buyer_loyalty_reward(connection, club_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/buyer/loyalty/#{club_id}/rewards")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslyBuyerAPI.Model.GetBuyerLoyaltyRewardResponse{}},
+      { 400, %CrosslyBuyerAPI.Model.Error{}},
+      { 401, %CrosslyBuyerAPI.Model.Error{}},
+      { 403, %CrosslyBuyerAPI.Model.Error{}},
+      { 404, %CrosslyBuyerAPI.Model.Error{}},
+      { 429, %CrosslyBuyerAPI.Model.Error{}},
+      { 500, %CrosslyBuyerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - variant_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :condition (String.t): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.GetBuyerMarketPurchaseOptionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_buyer_market_purchase_option(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.GetBuyerMarketPurchaseOptionResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_buyer_market_purchase_option(connection, _opts \\ []) do
+  @spec get_buyer_market_purchase_option(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.GetBuyerMarketPurchaseOptionResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_buyer_market_purchase_option(connection, variant_id, opts \\ []) do
+    optional_params = %{
+      :"condition" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/buyer/market/purchase-options")
+    |> add_param(:query, :"variantId", variant_id)
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -5263,16 +5453,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - code (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :uid (String.t): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.GetBuyerPassportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_buyer_passport(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.GetBuyerPassportResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_buyer_passport(connection, code, _opts \\ []) do
+  def get_buyer_passport(connection, code, opts \\ []) do
+    optional_params = %{
+      :"uid" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/buyer/passports/#{code}")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -7426,17 +7621,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - target_type (String.t): 
+  - target_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.ListBuyerHotspotsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec list_buyer_hotspots(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.ListBuyerHotspotsResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_buyer_hotspots(connection, _opts \\ []) do
+  @spec list_buyer_hotspots(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.ListBuyerHotspotsResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_buyer_hotspots(connection, target_type, target_id, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/buyer/hotspots")
+    |> add_param(:query, :"targetType", target_type)
+    |> add_param(:query, :"targetId", target_id)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -7684,6 +7883,37 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslyBuyerAPI.Model.ListBuyerLoyaltyResponse{}},
+      { 400, %CrosslyBuyerAPI.Model.Error{}},
+      { 401, %CrosslyBuyerAPI.Model.Error{}},
+      { 403, %CrosslyBuyerAPI.Model.Error{}},
+      { 404, %CrosslyBuyerAPI.Model.Error{}},
+      { 429, %CrosslyBuyerAPI.Model.Error{}},
+      { 500, %CrosslyBuyerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+
+  ## Parameters
+
+  - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - club_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslyBuyerAPI.Model.ListBuyerLoyaltyPointsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_buyer_loyalty_points(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.ListBuyerLoyaltyPointsResponse.t} | {:error, Tesla.Env.t}
+  def list_buyer_loyalty_points(connection, club_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/buyer/loyalty/#{club_id}/points")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslyBuyerAPI.Model.ListBuyerLoyaltyPointsResponse{}},
       { 400, %CrosslyBuyerAPI.Model.Error{}},
       { 401, %CrosslyBuyerAPI.Model.Error{}},
       { 403, %CrosslyBuyerAPI.Model.Error{}},
@@ -8106,16 +8336,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.ListBuyerRegistrySearchResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_buyer_registry_search(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.ListBuyerRegistrySearchResponse.t} | {:error, Tesla.Env.t}
-  def list_buyer_registry_search(connection, _opts \\ []) do
+  def list_buyer_registry_search(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/buyer/registries/search")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -8257,16 +8492,35 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - slug (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :tag (String.t): 
+    - :category (String.t): 
+    - :sub (String.t): 
+    - :q (String.t): 
+    - :sort (String.t): 
+    - :f (String.t): 
+    - :limit (float()): 
+    - :offset (float()): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.ListBuyerStoreListingsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_buyer_store_listings(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.ListBuyerStoreListingsResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_buyer_store_listings(connection, slug, _opts \\ []) do
+  def list_buyer_store_listings(connection, slug, opts \\ []) do
+    optional_params = %{
+      :"tag" => :query,
+      :"category" => :query,
+      :"sub" => :query,
+      :"q" => :query,
+      :"sort" => :query,
+      :"f" => :query,
+      :"limit" => :query,
+      :"offset" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/buyer/stores/#{slug}/listings")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -9310,18 +9564,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_buyer_board_request (UpdateBuyerBoardRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_buyer_board(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_buyer_board(connection, id, _opts \\ []) do
+  @spec update_buyer_board(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.UpdateBuyerBoardRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_buyer_board(connection, id, update_buyer_board_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/buyer/boards/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_buyer_board_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -9342,18 +9597,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_buyer_board_layout_request (UpdateBuyerBoardLayoutRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerBoardResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_buyer_board_layout(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.BuyerBoardResponse.t} | {:error, Tesla.Env.t}
-  def update_buyer_board_layout(connection, id, _opts \\ []) do
+  @spec update_buyer_board_layout(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.UpdateBuyerBoardLayoutRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.BuyerBoardResponse.t} | {:error, Tesla.Env.t}
+  def update_buyer_board_layout(connection, id, update_buyer_board_layout_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/buyer/boards/#{id}/layout")
-    |> ensure_body()
+    |> add_param(:body, :body, update_buyer_board_layout_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -9373,18 +9629,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - update_buyer_collection_set_leaderboard_request (UpdateBuyerCollectionSetLeaderboardRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.UpdateBuyerCollectionSetLeaderboardResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_buyer_collection_set_leaderboard(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.UpdateBuyerCollectionSetLeaderboardResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_buyer_collection_set_leaderboard(connection, _opts \\ []) do
+  @spec update_buyer_collection_set_leaderboard(Tesla.Env.client, CrosslyBuyerAPI.Model.UpdateBuyerCollectionSetLeaderboardRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.UpdateBuyerCollectionSetLeaderboardResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_buyer_collection_set_leaderboard(connection, update_buyer_collection_set_leaderboard_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/buyer/collection/sets/leaderboard")
-    |> ensure_body()
+    |> add_param(:body, :body, update_buyer_collection_set_leaderboard_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -9568,16 +9825,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateBuyerHomeRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerHomeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_buyer_home(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerHomeResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_buyer_home(connection, _opts \\ []) do
+  def update_buyer_home(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/buyer/home")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -9599,16 +9861,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateBuyerHomeBuilderRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.ListBuyerHomeBuildersResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_buyer_home_builder(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.ListBuyerHomeBuildersResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_buyer_home_builder(connection, _opts \\ []) do
+  def update_buyer_home_builder(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/buyer/home/builders")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -9630,21 +9897,62 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateBuyerHomeLayoutRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerHomeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_buyer_home_layout(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.BuyerHomeResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_buyer_home_layout(connection, _opts \\ []) do
+  def update_buyer_home_layout(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/buyer/home/layout")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslyBuyerAPI.Model.BuyerHomeResponse{}},
+      { 400, %CrosslyBuyerAPI.Model.Error{}},
+      { 401, %CrosslyBuyerAPI.Model.Error{}},
+      { 403, %CrosslyBuyerAPI.Model.Error{}},
+      { 404, %CrosslyBuyerAPI.Model.Error{}},
+      { 429, %CrosslyBuyerAPI.Model.Error{}},
+      { 500, %CrosslyBuyerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+
+  ## Parameters
+
+  - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateBuyerHomePetActiveRequest): 
+  ## Returns
+
+  {:ok, CrosslyBuyerAPI.Model.UpdateBuyerHomePetActiveResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_buyer_home_pet_active(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.UpdateBuyerHomePetActiveResponse.t} | {:error, Tesla.Env.t}
+  def update_buyer_home_pet_active(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/buyer/home/pets/active")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslyBuyerAPI.Model.UpdateBuyerHomePetActiveResponse{}},
       { 400, %CrosslyBuyerAPI.Model.Error{}},
       { 401, %CrosslyBuyerAPI.Model.Error{}},
       { 403, %CrosslyBuyerAPI.Model.Error{}},
@@ -9759,16 +10067,21 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerRegistryRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.BuyerRegistryResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_buyer_registry(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.BuyerRegistryResponse.t} | {:error, Tesla.Env.t}
-  def update_buyer_registry(connection, id, _opts \\ []) do
+  def update_buyer_registry(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/buyer/registries/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -9791,18 +10104,19 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
   - platform_listing_id (String.t): 
+  - update_buyer_registry_item_request (UpdateBuyerRegistryItemRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.UpdateBuyerRegistryItemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_buyer_registry_item(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.UpdateBuyerRegistryItemResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_buyer_registry_item(connection, id, platform_listing_id, _opts \\ []) do
+  @spec update_buyer_registry_item(Tesla.Env.client, String.t, String.t, CrosslyBuyerAPI.Model.UpdateBuyerRegistryItemRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.UpdateBuyerRegistryItemResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_buyer_registry_item(connection, id, platform_listing_id, update_buyer_registry_item_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/buyer/registries/#{id}/items/#{platform_listing_id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_buyer_registry_item_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

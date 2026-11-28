@@ -16,7 +16,8 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerSellerLoyaltyResponseDataMember do
     :"graceUntil",
     :"joinedAt",
     :"perks",
-    :"history"
+    :"history",
+    :"id"
   ]
 
   @type t :: %__MODULE__{
@@ -27,7 +28,8 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerSellerLoyaltyResponseDataMember do
     :"graceUntil" => String.t | nil,
     :"joinedAt" => String.t,
     :"perks" => [CrosslyBuyerAPI.Model.GetBuyerSellerLoyaltyResponseDataMemberPerks.t],
-    :"history" => [CrosslyBuyerAPI.Model.GetBuyerSellerLoyaltyResponseDataMemberHistory.t]
+    :"history" => [CrosslyBuyerAPI.Model.GetBuyerSellerLoyaltyResponseDataMemberHistory.t],
+    :"id" => String.t | nil
   }
 end
 

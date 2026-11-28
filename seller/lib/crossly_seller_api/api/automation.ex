@@ -50,6 +50,7 @@ defmodule CrosslySellerAPI.Api.Automation do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_automation_rule_import_request (CreateAutomationRuleImportRequest): 
   - opts (KeywordList): [optional] Optional parameters
     - :activate (boolean()): 
   ## Returns
@@ -57,16 +58,16 @@ defmodule CrosslySellerAPI.Api.Automation do
   {:ok, CrosslySellerAPI.Model.CreateAutomationRuleImportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_automation_rule_import(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAutomationRuleImportResponse.t} | {:error, Tesla.Env.t}
-  def create_automation_rule_import(connection, opts \\ []) do
+  @spec create_automation_rule_import(Tesla.Env.client, CrosslySellerAPI.Model.CreateAutomationRuleImportRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAutomationRuleImportResponse.t} | {:error, Tesla.Env.t}
+  def create_automation_rule_import(connection, create_automation_rule_import_request, opts \\ []) do
     optional_params = %{
       :"activate" => :query
     }
     %{}
     |> method(:post)
     |> url("/v1/automation/rules/import")
+    |> add_param(:body, :body, create_automation_rule_import_request)
     |> add_optional_params(optional_params, opts)
-    |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -153,18 +154,19 @@ defmodule CrosslySellerAPI.Api.Automation do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_automation_rule_validate_recipe_request (CreateAutomationRuleValidateRecipeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAutomationRuleValidateRecipeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_automation_rule_validate_recipe(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAutomationRuleValidateRecipeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_automation_rule_validate_recipe(connection, _opts \\ []) do
+  @spec create_automation_rule_validate_recipe(Tesla.Env.client, CrosslySellerAPI.Model.CreateAutomationRuleValidateRecipeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAutomationRuleValidateRecipeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_automation_rule_validate_recipe(connection, create_automation_rule_validate_recipe_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/automation/rules/validate-recipe")
-    |> ensure_body()
+    |> add_param(:body, :body, create_automation_rule_validate_recipe_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -243,6 +245,42 @@ defmodule CrosslySellerAPI.Api.Automation do
   end
 
   @doc """
+  Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \"ask\" records each change for approval instead of applying it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateRepricingAssignmentRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateRepricingAssignmentResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_repricing_assignment(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateRepricingAssignmentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_repricing_assignment(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/repricing/assignments")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateRepricingAssignmentResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Delete an automation rule.
   Deprecated: automation rules are workflows now. Use /v1/workflows.
 
@@ -265,6 +303,37 @@ defmodule CrosslySellerAPI.Api.Automation do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.OkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_repricing_assignment(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} | {:error, Tesla.Env.t}
+  def delete_repricing_assignment(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/repricing/assignments/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteStoryResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -400,6 +469,36 @@ defmodule CrosslySellerAPI.Api.Automation do
   end
 
   @doc """
+  The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetRepricingStrategyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_repricing_strategy(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetRepricingStrategyResponse.t} | {:error, Tesla.Env.t}
+  def get_repricing_strategy(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/repricing/strategies")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetRepricingStrategyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List automation rules.
   Deprecated: automation rules are workflows now. Use /v1/workflows.
 
@@ -477,20 +576,59 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :pending (String.t): 
+    - :listing_id (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListRepriceEventsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_reprice_events(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListRepriceEventsResponse.t} | {:error, Tesla.Env.t}
-  def list_reprice_events(connection, _opts \\ []) do
+  def list_reprice_events(connection, opts \\ []) do
+    optional_params = %{
+      :"pending" => :query,
+      :"listingId" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/reprice-events")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListRepriceEventsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListRepricingAssignmentsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_repricing_assignments(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListRepricingAssignmentsResponse.t} | {:error, Tesla.Env.t}
+  def list_repricing_assignments(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/repricing/assignments")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListRepricingAssignmentsResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -524,6 +662,43 @@ defmodule CrosslySellerAPI.Api.Automation do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetAutomationRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateRepricingAssignmentRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateRepricingAssignmentResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_repricing_assignment(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateRepricingAssignmentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_repricing_assignment(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/repricing/assignments/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateRepricingAssignmentResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

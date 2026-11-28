@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Customers do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_customer_bulk_delete_request (CreateCustomerBulkDeleteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCustomerBulkDeleteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_customer_bulk_delete(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCustomerBulkDeleteResponse.t} | {:error, Tesla.Env.t}
-  def create_customer_bulk_delete(connection, _opts \\ []) do
+  @spec create_customer_bulk_delete(Tesla.Env.client, CrosslySellerAPI.Model.CreateCustomerBulkDeleteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCustomerBulkDeleteResponse.t} | {:error, Tesla.Env.t}
+  def create_customer_bulk_delete(connection, create_customer_bulk_delete_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/customers/bulk-delete")
-    |> ensure_body()
+    |> add_param(:body, :body, create_customer_bulk_delete_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -48,18 +49,19 @@ defmodule CrosslySellerAPI.Api.Customers do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_customer_bulk_delete_request (CreateCustomerBulkDeleteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, String.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_customer_bulk_export(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, String.t} | {:error, Tesla.Env.t}
-  def create_customer_bulk_export(connection, _opts \\ []) do
+  @spec create_customer_bulk_export(Tesla.Env.client, CrosslySellerAPI.Model.CreateCustomerBulkDeleteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, String.t} | {:error, Tesla.Env.t}
+  def create_customer_bulk_export(connection, create_customer_bulk_delete_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/customers/bulk-export")
-    |> ensure_body()
+    |> add_param(:body, :body, create_customer_bulk_delete_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -208,18 +210,19 @@ defmodule CrosslySellerAPI.Api.Customers do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_loyalty_airdrop_submit_request (CreateLoyaltyAirdropSubmitRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.LoyaltyAirdropResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_loyalty_airdrop_submit(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.LoyaltyAirdropResponse.t} | {:error, Tesla.Env.t}
-  def create_loyalty_airdrop_submit(connection, id, _opts \\ []) do
+  @spec create_loyalty_airdrop_submit(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateLoyaltyAirdropSubmitRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.LoyaltyAirdropResponse.t} | {:error, Tesla.Env.t}
+  def create_loyalty_airdrop_submit(connection, id, create_loyalty_airdrop_submit_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/loyalty/airdrops/#{id}/submit")
-    |> ensure_body()
+    |> add_param(:body, :body, create_loyalty_airdrop_submit_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -239,18 +242,19 @@ defmodule CrosslySellerAPI.Api.Customers do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_loyalty_program_invite_request (CreateLoyaltyProgramInviteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateLoyaltyProgramInviteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_loyalty_program_invite(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateLoyaltyProgramInviteResponse.t} | {:error, Tesla.Env.t}
-  def create_loyalty_program_invite(connection, _opts \\ []) do
+  @spec create_loyalty_program_invite(Tesla.Env.client, CrosslySellerAPI.Model.CreateLoyaltyProgramInviteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateLoyaltyProgramInviteResponse.t} | {:error, Tesla.Env.t}
+  def create_loyalty_program_invite(connection, create_loyalty_program_invite_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/loyalty/program/invite")
-    |> ensure_body()
+    |> add_param(:body, :body, create_loyalty_program_invite_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -271,22 +275,56 @@ defmodule CrosslySellerAPI.Api.Customers do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_loyalty_program_member_override_request (CreateLoyaltyProgramMemberOverrideRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetLoyaltyProgramMemberResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_loyalty_program_member_override(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLoyaltyProgramMemberResponse.t} | {:error, Tesla.Env.t}
-  def create_loyalty_program_member_override(connection, id, _opts \\ []) do
+  @spec create_loyalty_program_member_override(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateLoyaltyProgramMemberOverrideRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLoyaltyProgramMemberResponse.t} | {:error, Tesla.Env.t}
+  def create_loyalty_program_member_override(connection, id, create_loyalty_program_member_override_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/loyalty/program/members/#{id}/override")
-    |> ensure_body()
+    |> add_param(:body, :body, create_loyalty_program_member_override_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetLoyaltyProgramMemberResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_loyalty_program_member_point_request (CreateLoyaltyProgramMemberPointRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateLoyaltyProgramMemberPointResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_loyalty_program_member_point(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateLoyaltyProgramMemberPointRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateLoyaltyProgramMemberPointResponse.t} | {:error, Tesla.Env.t}
+  def create_loyalty_program_member_point(connection, id, create_loyalty_program_member_point_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/loyalty/program/members/#{id}/points")
+    |> add_param(:body, :body, create_loyalty_program_member_point_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateLoyaltyProgramMemberPointResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -318,6 +356,37 @@ defmodule CrosslySellerAPI.Api.Customers do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateLoyaltyTierResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Take a reward off the shelf. Perks already redeemed stay with their buyers.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - reward_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_loyalty_reward(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  def delete_loyalty_reward(connection, reward_id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/loyalty/rewards/#{reward_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -579,16 +648,23 @@ defmodule CrosslySellerAPI.Api.Customers do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListLoyaltyAirdropsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_loyalty_airdrops(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListLoyaltyAirdropsResponse.t} | {:error, Tesla.Env.t}
-  def list_loyalty_airdrops(connection, _opts \\ []) do
+  def list_loyalty_airdrops(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/loyalty/airdrops")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -663,6 +739,37 @@ defmodule CrosslySellerAPI.Api.Customers do
   end
 
   @doc """
+  A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListLoyaltyProgramMemberPointsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_loyalty_program_member_points(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListLoyaltyProgramMemberPointsResponse.t} | {:error, Tesla.Env.t}
+  def list_loyalty_program_member_points(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/loyalty/program/members/#{id}/points")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListLoyaltyProgramMemberPointsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your loyalty members with tier, standing, grace and overrides; search, tier, status and sort filters.
 
   ## Parameters
@@ -683,6 +790,36 @@ defmodule CrosslySellerAPI.Api.Customers do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListLoyaltyProgramMembersResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListLoyaltyRewardsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_loyalty_rewards(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListLoyaltyRewardsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_loyalty_rewards(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/loyalty/rewards")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListLoyaltyRewardsResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -731,18 +868,19 @@ defmodule CrosslySellerAPI.Api.Customers do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_loyalty_club_request (UpdateLoyaltyClubRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetLoyaltyClubResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_loyalty_club(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLoyaltyClubResponse.t} | {:error, Tesla.Env.t}
-  def update_loyalty_club(connection, _opts \\ []) do
+  @spec update_loyalty_club(Tesla.Env.client, CrosslySellerAPI.Model.UpdateLoyaltyClubRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLoyaltyClubResponse.t} | {:error, Tesla.Env.t}
+  def update_loyalty_club(connection, update_loyalty_club_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/loyalty/club")
-    |> ensure_body()
+    |> add_param(:body, :body, update_loyalty_club_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -778,6 +916,70 @@ defmodule CrosslySellerAPI.Api.Customers do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.UpdateLoyaltyProgramResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_loyalty_reward_request (UpdateLoyaltyRewardRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListLoyaltyRewardsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_loyalty_reward(Tesla.Env.client, CrosslySellerAPI.Model.UpdateLoyaltyRewardRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListLoyaltyRewardsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_loyalty_reward(connection, update_loyalty_reward_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/loyalty/rewards")
+    |> add_param(:body, :body, update_loyalty_reward_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListLoyaltyRewardsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Add a reward to the shelf, or replace the one with this id.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - reward_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateLoyaltyRewardByRewardIdResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_loyalty_reward_by_reward_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateLoyaltyRewardByRewardIdResponse.t} | {:error, Tesla.Env.t}
+  def update_loyalty_reward_by_reward_id(connection, reward_id, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/loyalty/rewards/#{reward_id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateLoyaltyRewardByRewardIdResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.CreateTcgStarterResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"data" => CrosslySellerAPI.Model.CreateTcgStarterResponseData.t
+    :"data" => CrosslySellerAPI.Model.DeckIdRequest.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateTcgStarterResponse do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.CreateTcgStarterResponseData, options)
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.DeckIdRequest, options)
   end
 end
 

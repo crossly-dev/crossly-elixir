@@ -9,11 +9,15 @@ defmodule CrosslySellerAPI.Model.CreateOfferRespondResponse do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"floorCents",
+    :"floorSource",
     :"ok",
     :"status"
   ]
 
   @type t :: %__MODULE__{
+    :"floorCents" => float() | nil,
+    :"floorSource" => String.t | nil,
     :"ok" => boolean(),
     :"status" => String.t
   }

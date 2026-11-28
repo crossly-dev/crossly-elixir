@@ -20,7 +20,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThroughCohort d
   ]
 
   @type t :: %__MODULE__{
-    :"window" => CrosslySellerAPI.Model.FromTo2.t,
+    :"window" => CrosslySellerAPI.Model.CreateListingTagRenameRequest.t,
     :"maturityDays" => float(),
     :"rate" => float() | nil,
     :"sold" => float(),
@@ -35,7 +35,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAnalyticDashboardResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"window", :struct, CrosslySellerAPI.Model.FromTo2, options)
+    |> deserialize(:"window", :struct, CrosslySellerAPI.Model.CreateListingTagRenameRequest, options)
     |> deserialize(:"prev", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThroughCohortPrev, options)
     |> deserialize(:"delta", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSalesDelta, options)
   end

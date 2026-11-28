@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ai_categorize_request (CreateAiCategorizeRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiCategorizeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_categorize(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiCategorizeResponse.t} | {:error, Tesla.Env.t}
-  def create_ai_categorize(connection, _opts \\ []) do
+  @spec create_ai_categorize(Tesla.Env.client, CrosslySellerAPI.Model.CreateAiCategorizeRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiCategorizeResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_categorize(connection, create_ai_categorize_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/categorize")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ai_categorize_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -48,22 +49,59 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ai_extract_receipt_request (CreateAiExtractReceiptRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiCategorizeResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_categorize_from_image(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiCategorizeResponse.t} | {:error, Tesla.Env.t}
-  def create_ai_categorize_from_image(connection, _opts \\ []) do
+  @spec create_ai_categorize_from_image(Tesla.Env.client, CrosslySellerAPI.Model.CreateAiExtractReceiptRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiCategorizeResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_categorize_from_image(connection, create_ai_extract_receipt_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/categorize-from-image")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ai_extract_receipt_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateAiCategorizeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateAiCopyRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAiCopyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_ai_copy(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiCopyResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_copy(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/ai/copy")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAiCopyResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -79,18 +117,19 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ai_enhance_description_request (CreateAiEnhanceDescriptionRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiEnhanceDescriptionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_enhance_description(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiEnhanceDescriptionResponse.t} | {:error, Tesla.Env.t}
-  def create_ai_enhance_description(connection, _opts \\ []) do
+  @spec create_ai_enhance_description(Tesla.Env.client, CrosslySellerAPI.Model.CreateAiEnhanceDescriptionRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiEnhanceDescriptionResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_enhance_description(connection, create_ai_enhance_description_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/enhance-description")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ai_enhance_description_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -110,18 +149,19 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ai_enhance_listing_request (CreateAiEnhanceListingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiEnhanceListingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_enhance_listing(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiEnhanceListingResponse.t} | {:error, Tesla.Env.t}
-  def create_ai_enhance_listing(connection, _opts \\ []) do
+  @spec create_ai_enhance_listing(Tesla.Env.client, CrosslySellerAPI.Model.CreateAiEnhanceListingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiEnhanceListingResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_enhance_listing(connection, create_ai_enhance_listing_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/enhance-listing")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ai_enhance_listing_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -141,18 +181,19 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ai_enhance_title_request (CreateAiEnhanceTitleRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiEnhanceTitleResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_enhance_title(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAiEnhanceTitleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_ai_enhance_title(connection, _opts \\ []) do
+  @spec create_ai_enhance_title(Tesla.Env.client, CrosslySellerAPI.Model.CreateAiEnhanceTitleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAiEnhanceTitleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_ai_enhance_title(connection, create_ai_enhance_title_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/enhance-title")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ai_enhance_title_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -172,18 +213,19 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ai_extract_receipt_request (CreateAiExtractReceiptRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiExtractReceiptResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_extract_receipt(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiExtractReceiptResponse.t} | {:error, Tesla.Env.t}
-  def create_ai_extract_receipt(connection, _opts \\ []) do
+  @spec create_ai_extract_receipt(Tesla.Env.client, CrosslySellerAPI.Model.CreateAiExtractReceiptRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiExtractReceiptResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_extract_receipt(connection, create_ai_extract_receipt_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/extract-receipt")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ai_extract_receipt_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -203,18 +245,19 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ai_generate_listing_request (CreateAiGenerateListingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiMagicListingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_generate_listing(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiMagicListingResponse.t} | {:error, Tesla.Env.t}
-  def create_ai_generate_listing(connection, _opts \\ []) do
+  @spec create_ai_generate_listing(Tesla.Env.client, CrosslySellerAPI.Model.CreateAiGenerateListingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiMagicListingResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_generate_listing(connection, create_ai_generate_listing_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/generate-listing")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ai_generate_listing_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -234,22 +277,127 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ai_help_request (CreateAiHelpRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiHelpResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_help(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiHelpResponse.t} | {:error, Tesla.Env.t}
-  def create_ai_help(connection, _opts \\ []) do
+  @spec create_ai_help(Tesla.Env.client, CrosslySellerAPI.Model.CreateAiHelpRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiHelpResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_help(connection, create_ai_help_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/help")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ai_help_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateAiHelpResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Connect an AI provider key to the store, with scopes and priority.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateAiKeyRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAiKeyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_ai_key(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiKeyResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_key(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/ai/keys")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAiKeyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Test an AI provider key before saving it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateAiKeyTestRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAiKeyTestResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_ai_key_test(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiKeyTestResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_key_test(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/ai/keys/test")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAiKeyTestResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Re-test a saved AI key.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAiKeyTestResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_ai_key_test_by_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiKeyTestResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_key_test_by_id(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/ai/keys/#{id}/test")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAiKeyTestResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -265,18 +413,19 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_ai_magic_listing_request (CreateAiMagicListingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiMagicListingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_magic_listing(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiMagicListingResponse.t} | {:error, Tesla.Env.t}
-  def create_ai_magic_listing(connection, _opts \\ []) do
+  @spec create_ai_magic_listing(Tesla.Env.client, CrosslySellerAPI.Model.CreateAiMagicListingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiMagicListingResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_magic_listing(connection, create_ai_magic_listing_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/magic-listing")
-    |> ensure_body()
+    |> add_param(:body, :body, create_ai_magic_listing_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -296,18 +445,19 @@ defmodule CrosslySellerAPI.Api.AI do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_ai_key_request (UpdateAiKeyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAiTestKeyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_ai_test_key(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiTestKeyResponse.t} | {:error, Tesla.Env.t}
-  def create_ai_test_key(connection, _opts \\ []) do
+  @spec create_ai_test_key(Tesla.Env.client, CrosslySellerAPI.Model.UpdateAiKeyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiTestKeyResponse.t} | {:error, Tesla.Env.t}
+  def create_ai_test_key(connection, update_ai_key_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/ai/test-key")
-    |> ensure_body()
+    |> add_param(:body, :body, update_ai_key_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -328,16 +478,21 @@ defmodule CrosslySellerAPI.Api.AI do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateListingAiImageRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingAiImageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_listing_ai_image(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingAiImageResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_listing_ai_image(connection, _opts \\ []) do
+  def create_listing_ai_image(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/listings/ai-image")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -359,16 +514,21 @@ defmodule CrosslySellerAPI.Api.AI do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateListingAiImagePromptRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingAiImagePromptResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_listing_ai_image_prompt(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAiImagePromptResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_ai_image_prompt(connection, _opts \\ []) do
+  def create_listing_ai_image_prompt(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/listings/ai-image/prompt")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -384,7 +544,73 @@ defmodule CrosslySellerAPI.Api.AI do
   end
 
   @doc """
-  Remove the BYO-key for a provider.
+  Remove the store's BYO-key for a provider.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :provider (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.SuccessResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_ai_key(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SuccessResponse.t} | {:error, Tesla.Env.t}
+  def delete_ai_key(connection, opts \\ []) do
+    optional_params = %{
+      :"provider" => :query
+    }
+    %{}
+    |> method(:delete)
+    |> url("/v1/ai/key")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.SuccessResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Disconnect an AI provider key.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.SuccessResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_ai_key_by_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SuccessResponse.t} | {:error, Tesla.Env.t}
+  def delete_ai_key_by_id(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/ai/keys/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.SuccessResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The store's AI provider keys with their scopes and priority (never the key).
 
   ## Parameters
 
@@ -392,18 +618,18 @@ defmodule CrosslySellerAPI.Api.AI do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.SuccessResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.GetAiKeyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec delete_ai_key(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SuccessResponse.t} | {:error, Tesla.Env.t}
-  def delete_ai_key(connection, _opts \\ []) do
+  @spec get_ai_key(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAiKeyResponse.t} | {:error, Tesla.Env.t}
+  def get_ai_key(connection, _opts \\ []) do
     %{}
-    |> method(:delete)
-    |> url("/v1/ai/key")
+    |> method(:get)
+    |> url("/v1/ai/keys")
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.SuccessResponse{}},
+      { 200, %CrosslySellerAPI.Model.GetAiKeyResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -434,6 +660,36 @@ defmodule CrosslySellerAPI.Api.AI do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetAiProviderResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Which AI provider serves each feature of the store, in order, and whether it is on.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAiRoutingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_ai_routing(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAiRoutingResponse.t} | {:error, Tesla.Env.t}
+  def get_ai_routing(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/ai/routing")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAiRoutingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -480,16 +736,21 @@ defmodule CrosslySellerAPI.Api.AI do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateAiImageConfigRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateAiImageConfigResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_ai_image_config(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateAiImageConfigResponse.t} | {:error, Tesla.Env.t}
-  def update_ai_image_config(connection, _opts \\ []) do
+  def update_ai_image_config(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/ai/image-config")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -505,27 +766,102 @@ defmodule CrosslySellerAPI.Api.AI do
   end
 
   @doc """
-  Save an encrypted BYO-key for an AI provider.
+  Save a BYO-key for an AI provider on the store and make it the store's default.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_ai_key_request (UpdateAiKeyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.SuccessResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_ai_key(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SuccessResponse.t} | {:error, Tesla.Env.t}
-  def update_ai_key(connection, _opts \\ []) do
+  @spec update_ai_key(Tesla.Env.client, CrosslySellerAPI.Model.UpdateAiKeyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SuccessResponse.t} | {:error, Tesla.Env.t}
+  def update_ai_key(connection, update_ai_key_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/ai/key")
-    |> ensure_body()
+    |> add_param(:body, :body, update_ai_key_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.SuccessResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateAiKeyByIdRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAiKeyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_ai_key_by_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiKeyResponse.t} | {:error, Tesla.Env.t}
+  def update_ai_key_by_id(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/ai/keys/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAiKeyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set one AI feature's provider chain, model or on/off.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - scope (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateAiRoutingRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateAiRoutingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_ai_routing(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateAiRoutingResponse.t} | {:error, Tesla.Env.t}
+  def update_ai_routing(connection, scope, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/ai/routing/#{scope}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateAiRoutingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

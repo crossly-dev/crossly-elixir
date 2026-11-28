@@ -82,6 +82,8 @@ defmodule CrosslySellerAPI.Model.CreateListingByIdResponseItems do
     :"attributedOauthAppId",
     :"attributedGrantId",
     :"quotaBucket",
+    :"storefrontId",
+    :"assigneeMemberId",
     :"createdAt",
     :"updatedAt"
   ]
@@ -160,6 +162,8 @@ defmodule CrosslySellerAPI.Model.CreateListingByIdResponseItems do
     :"attributedOauthAppId" => String.t | nil,
     :"attributedGrantId" => String.t | nil,
     :"quotaBucket" => String.t | nil,
+    :"storefrontId" => String.t | nil,
+    :"assigneeMemberId" => String.t | nil,
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t
   }

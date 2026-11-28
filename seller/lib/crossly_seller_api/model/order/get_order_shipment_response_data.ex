@@ -13,16 +13,23 @@ defmodule CrosslySellerAPI.Model.GetOrderShipmentResponseData do
     :"createdAt",
     :"userId",
     :"source",
+    :"weightOz",
     :"carrier",
     :"service",
     :"trackingNumber",
     :"orderId",
-    :"labelCostCents",
+    :"lengthIn",
+    :"widthIn",
+    :"heightIn",
     :"labelUrl",
     :"labelQrUrl",
+    :"labelCostCents",
     :"shippoShipmentId",
     :"trackingRegisteredAt",
-    :"voidedAt"
+    :"voidedAt",
+    :"presetId",
+    :"labelPrintedAt",
+    :"labelPrintJobId"
   ]
 
   @type t :: %__MODULE__{
@@ -30,16 +37,23 @@ defmodule CrosslySellerAPI.Model.GetOrderShipmentResponseData do
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
     :"source" => String.t,
+    :"weightOz" => String.t | nil,
     :"carrier" => String.t | nil,
     :"service" => String.t | nil,
     :"trackingNumber" => String.t | nil,
     :"orderId" => String.t,
-    :"labelCostCents" => float() | nil,
+    :"lengthIn" => String.t | nil,
+    :"widthIn" => String.t | nil,
+    :"heightIn" => String.t | nil,
     :"labelUrl" => String.t | nil,
     :"labelQrUrl" => String.t | nil,
+    :"labelCostCents" => float() | nil,
     :"shippoShipmentId" => String.t | nil,
     :"trackingRegisteredAt" => DateTime.t | nil,
-    :"voidedAt" => DateTime.t | nil
+    :"voidedAt" => DateTime.t | nil,
+    :"presetId" => String.t | nil,
+    :"labelPrintedAt" => DateTime.t | nil,
+    :"labelPrintJobId" => String.t | nil
   }
 end
 

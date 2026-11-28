@@ -115,18 +115,19 @@ defmodule CrosslySellerAPI.Api.Workflows do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_workflow_chain_request (CreateWorkflowChainRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.IdResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_workflow_chain(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
-  def create_workflow_chain(connection, _opts \\ []) do
+  @spec create_workflow_chain(Tesla.Env.client, CrosslySellerAPI.Model.CreateWorkflowChainRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_chain(connection, create_workflow_chain_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/workflow-chains")
-    |> ensure_body()
+    |> add_param(:body, :body, create_workflow_chain_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -309,19 +310,23 @@ defmodule CrosslySellerAPI.Api.Workflows do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - request_body (%{optional(String.t) => AnyType}): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorkflowImportRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorkflowImportResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_workflow_import(Tesla.Env.client, %{optional(String.t) => CrosslySellerAPI.Model.AnyType.t}, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorkflowImportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_workflow_import(connection, request_body, _opts \\ []) do
+  @spec create_workflow_import(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorkflowImportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_workflow_import(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/workflows/import")
-    |> add_param(:body, :body, request_body)
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -603,16 +608,21 @@ defmodule CrosslySellerAPI.Api.Workflows do
   - id (String.t): Workflow id.
   - v (integer()): The version number to restore.
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorkflowVersionRestoreRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_workflow_version_restore(Tesla.Env.client, String.t, integer(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} | {:error, Tesla.Env.t}
-  def create_workflow_version_restore(connection, id, v, _opts \\ []) do
+  def create_workflow_version_restore(connection, id, v, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/workflows/#{id}/versions/#{v}/restore")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1263,18 +1273,19 @@ defmodule CrosslySellerAPI.Api.Workflows do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_workflow_chain_request (CreateWorkflowChainRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_workflow_chain(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_workflow_chain(connection, id, _opts \\ []) do
+  @spec update_workflow_chain(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWorkflowChainRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_workflow_chain(connection, id, create_workflow_chain_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/workflow-chains/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, create_workflow_chain_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

@@ -20,16 +20,21 @@ defmodule CrosslySellerAPI.Api.WorldsPackages do
   - experience_id (String.t): 
   - place_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperiencePlacePackageRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperiencePlacePackageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_place_package(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorldExperiencePlacePackageResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_world_experience_place_package(connection, experience_id, place_id, _opts \\ []) do
+  def create_world_experience_place_package(connection, experience_id, place_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/places/#{place_id}/packages")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -54,16 +59,21 @@ defmodule CrosslySellerAPI.Api.WorldsPackages do
   - place_id (String.t): 
   - node_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldExperiencePlacePackageUpdateRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldExperiencePlacePackageUpdateResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_experience_place_package_update(Tesla.Env.client, String.t, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorldExperiencePlacePackageUpdateResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_world_experience_place_package_update(connection, experience_id, place_id, node_id, _opts \\ []) do
+  def create_world_experience_place_package_update(connection, experience_id, place_id, node_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/experiences/#{experience_id}/places/#{place_id}/packages/#{node_id}/update")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -85,16 +95,21 @@ defmodule CrosslySellerAPI.Api.WorldsPackages do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldPackageRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWorldPackageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_package(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWorldPackageResponse.t} | {:error, Tesla.Env.t}
-  def create_world_package(connection, _opts \\ []) do
+  def create_world_package(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/packages")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -117,16 +132,21 @@ defmodule CrosslySellerAPI.Api.WorldsPackages do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - package_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldPackageToolboxRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldPackageToolboxResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_package_toolbox(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorldPackageToolboxResponse.t} | {:error, Tesla.Env.t}
-  def create_world_package_toolbox(connection, package_id, _opts \\ []) do
+  def create_world_package_toolbox(connection, package_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/packages/#{package_id}/toolbox")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -149,16 +169,21 @@ defmodule CrosslySellerAPI.Api.WorldsPackages do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - package_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWorldPackageVersionRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldPackageVersionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_world_package_version(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorldPackageVersionResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_world_package_version(connection, package_id, _opts \\ []) do
+  def create_world_package_version(connection, package_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/worlds/packages/#{package_id}/versions")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -306,16 +331,21 @@ defmodule CrosslySellerAPI.Api.WorldsPackages do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :archived (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWorldPackagesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_world_packages(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWorldPackagesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_world_packages(connection, _opts \\ []) do
+  def list_world_packages(connection, opts \\ []) do
+    optional_params = %{
+      :"archived" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/worlds/packages")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -339,16 +369,21 @@ defmodule CrosslySellerAPI.Api.WorldsPackages do
   - place_id (String.t): 
   - node_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldExperiencePlacePackageRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWorldExperiencePlacePackageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_experience_place_package(Tesla.Env.client, String.t, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWorldExperiencePlacePackageResponse.t} | {:error, Tesla.Env.t}
-  def update_world_experience_place_package(connection, experience_id, place_id, node_id, _opts \\ []) do
+  def update_world_experience_place_package(connection, experience_id, place_id, node_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/worlds/experiences/#{experience_id}/places/#{place_id}/packages/#{node_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -371,16 +406,21 @@ defmodule CrosslySellerAPI.Api.WorldsPackages do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - package_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWorldPackageRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.DeleteWorldPackageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_world_package(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.DeleteWorldPackageResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_world_package(connection, package_id, _opts \\ []) do
+  def update_world_package(connection, package_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/worlds/packages/#{package_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

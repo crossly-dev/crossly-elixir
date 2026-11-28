@@ -14,7 +14,8 @@ defmodule CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponseDataFilte
     :"accounts",
     :"apps",
     :"tags",
-    :"itemIds"
+    :"itemIds",
+    :"storefronts"
   ]
 
   @type t :: %__MODULE__{
@@ -23,7 +24,8 @@ defmodule CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponseDataFilte
     :"accounts" => [String.t] | nil,
     :"apps" => [String.t] | nil,
     :"tags" => [String.t] | nil,
-    :"itemIds" => [String.t] | nil
+    :"itemIds" => [String.t] | nil,
+    :"storefronts" => [String.t] | nil
   }
 end
 

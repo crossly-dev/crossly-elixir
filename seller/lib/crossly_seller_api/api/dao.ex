@@ -18,18 +18,19 @@ defmodule CrosslySellerAPI.Api.DAO do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_dao_proposal_request (CreateDaoProposalRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateDaoProposalResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_dao_proposal(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDaoProposalResponse.t} | {:error, Tesla.Env.t}
-  def create_dao_proposal(connection, _opts \\ []) do
+  @spec create_dao_proposal(Tesla.Env.client, CrosslySellerAPI.Model.CreateDaoProposalRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDaoProposalResponse.t} | {:error, Tesla.Env.t}
+  def create_dao_proposal(connection, create_dao_proposal_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/dao/proposals")
-    |> ensure_body()
+    |> add_param(:body, :body, create_dao_proposal_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -84,18 +85,19 @@ defmodule CrosslySellerAPI.Api.DAO do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_dao_proposal_open_request (CreateDaoProposalOpenRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateDaoProposalOpenResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_dao_proposal_open(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDaoProposalOpenResponse.t} | {:error, Tesla.Env.t}
-  def create_dao_proposal_open(connection, id, _opts \\ []) do
+  @spec create_dao_proposal_open(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateDaoProposalOpenRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDaoProposalOpenResponse.t} | {:error, Tesla.Env.t}
+  def create_dao_proposal_open(connection, id, create_dao_proposal_open_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/dao/proposals/#{id}/open")
-    |> ensure_body()
+    |> add_param(:body, :body, create_dao_proposal_open_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -117,18 +119,19 @@ defmodule CrosslySellerAPI.Api.DAO do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_dao_proposal_veto_request (CreateDaoProposalVetoRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateDaoProposalVetoResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_dao_proposal_veto(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDaoProposalVetoResponse.t} | {:error, Tesla.Env.t}
-  def create_dao_proposal_veto(connection, id, _opts \\ []) do
+  @spec create_dao_proposal_veto(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateDaoProposalVetoRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDaoProposalVetoResponse.t} | {:error, Tesla.Env.t}
+  def create_dao_proposal_veto(connection, id, create_dao_proposal_veto_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/dao/proposals/#{id}/veto")
-    |> ensure_body()
+    |> add_param(:body, :body, create_dao_proposal_veto_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -150,18 +153,19 @@ defmodule CrosslySellerAPI.Api.DAO do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_dao_proposal_vote_request (CreateDaoProposalVoteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateDaoProposalVoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_dao_proposal_vote(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDaoProposalVoteResponse.t} | {:error, Tesla.Env.t}
-  def create_dao_proposal_vote(connection, id, _opts \\ []) do
+  @spec create_dao_proposal_vote(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateDaoProposalVoteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDaoProposalVoteResponse.t} | {:error, Tesla.Env.t}
+  def create_dao_proposal_vote(connection, id, create_dao_proposal_vote_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/dao/proposals/#{id}/vote")
-    |> ensure_body()
+    |> add_param(:body, :body, create_dao_proposal_vote_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -184,16 +188,21 @@ defmodule CrosslySellerAPI.Api.DAO do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (SubjectIdRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.DeleteDaoProposalResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec delete_dao_proposal(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteDaoProposalResponse.t} | {:error, Tesla.Env.t}
-  def delete_dao_proposal(connection, id, _opts \\ []) do
+  def delete_dao_proposal(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:delete)
     |> url("/v1/dao/proposals/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -240,6 +249,38 @@ defmodule CrosslySellerAPI.Api.DAO do
   end
 
   @doc """
+  One holder's participation: votes, voting power over time, share.
+  Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - subject_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetDaoSubjectParticipationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_dao_subject_participation(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetDaoSubjectParticipationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_dao_subject_participation(connection, subject_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/dao/subjects/#{subject_id}/participation")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetDaoSubjectParticipationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   The proposal queue.
   Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. `totalVotingPower` is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
 
@@ -247,16 +288,23 @@ defmodule CrosslySellerAPI.Api.DAO do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListDaoProposalsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_dao_proposals(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListDaoProposalsResponse.t} | {:error, Tesla.Env.t}
-  def list_dao_proposals(connection, _opts \\ []) do
+  def list_dao_proposals(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/dao/proposals")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

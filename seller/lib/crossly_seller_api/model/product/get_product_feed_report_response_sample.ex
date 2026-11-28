@@ -27,12 +27,19 @@ defmodule CrosslySellerAPI.Model.GetProductFeedReportResponseSample do
     :"googleProductCategory",
     :"productType",
     :"itemGroupId",
+    :"sku",
     :"color",
     :"size",
     :"material",
     :"gender",
     :"shippingWeight",
     :"identifierExists",
+    :"customLabels",
+    :"shipping",
+    :"tags",
+    :"publishedAt",
+    :"updatedAt",
+    :"extra",
     :"issues"
   ]
 
@@ -55,18 +62,26 @@ defmodule CrosslySellerAPI.Model.GetProductFeedReportResponseSample do
     :"googleProductCategory" => String.t | nil,
     :"productType" => String.t | nil,
     :"itemGroupId" => String.t | nil,
+    :"sku" => String.t | nil,
     :"color" => String.t | nil,
     :"size" => String.t | nil,
     :"material" => String.t | nil,
     :"gender" => String.t | nil,
     :"shippingWeight" => String.t | nil,
     :"identifierExists" => boolean(),
+    :"customLabels" => [String.t],
+    :"shipping" => [%{optional(String.t) => AnyType}],
+    :"tags" => [String.t],
+    :"publishedAt" => String.t | nil,
+    :"updatedAt" => String.t | nil,
+    :"extra" => %{optional(String.t) => AnyType},
     :"issues" => [%{optional(String.t) => AnyType}]
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetProductFeedReportResponseSample do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

@@ -11,26 +11,51 @@ defmodule CrosslySellerAPI.Model.CreateWebhookResponse do
   defstruct [
     :"secret",
     :"id",
+    :"name",
     :"createdAt",
     :"description",
+    :"storefrontId",
+    :"kind",
+    :"enabled",
+    :"consecutiveFailures",
+    :"lastError",
+    :"lastErrorAt",
     :"events",
     :"url",
-    :"enabled"
+    :"lastDeliveryAt",
+    :"oauthAppId",
+    :"destination",
+    :"eventDelivery",
+    :"hasBotToken",
+    :"headerNames"
   ]
 
   @type t :: %__MODULE__{
-    :"secret" => String.t,
+    :"secret" => String.t | nil,
     :"id" => String.t,
+    :"name" => String.t | nil,
     :"createdAt" => DateTime.t,
     :"description" => String.t | nil,
+    :"storefrontId" => String.t | nil,
+    :"kind" => String.t,
+    :"enabled" => boolean(),
+    :"consecutiveFailures" => float(),
+    :"lastError" => String.t | nil,
+    :"lastErrorAt" => DateTime.t | nil,
     :"events" => [String.t],
     :"url" => String.t,
-    :"enabled" => boolean()
+    :"lastDeliveryAt" => DateTime.t | nil,
+    :"oauthAppId" => String.t | nil,
+    :"destination" => %{optional(String.t) => AnyType},
+    :"eventDelivery" => boolean(),
+    :"hasBotToken" => boolean(),
+    :"headerNames" => [String.t]
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWebhookResponse do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

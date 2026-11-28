@@ -19,18 +19,19 @@ defmodule CrosslySellerAPI.Api.Buyer do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - scene_id (String.t): 
+  - create_spatial_auction_room_bid_request (CreateSpatialAuctionRoomBidRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateSpatialAuctionRoomBidResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_spatial_auction_room_bid(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateSpatialAuctionRoomBidResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_spatial_auction_room_bid(connection, scene_id, _opts \\ []) do
+  @spec create_spatial_auction_room_bid(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateSpatialAuctionRoomBidRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateSpatialAuctionRoomBidResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_spatial_auction_room_bid(connection, scene_id, create_spatial_auction_room_bid_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/spatial/auction/rooms/#{scene_id}/bid")
-    |> ensure_body()
+    |> add_param(:body, :body, create_spatial_auction_room_bid_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

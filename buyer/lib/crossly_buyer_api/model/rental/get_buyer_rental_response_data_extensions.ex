@@ -12,6 +12,7 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerRentalResponseDataExtensions do
     :"id",
     :"days",
     :"cents",
+    :"freeDays",
     :"status",
     :"createdAt",
     :"decidedAt"
@@ -21,6 +22,7 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerRentalResponseDataExtensions do
     :"id" => String.t,
     :"days" => float(),
     :"cents" => float(),
+    :"freeDays" => float(),
     :"status" => String.t,
     :"createdAt" => String.t,
     :"decidedAt" => String.t | nil

@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.GetNetworkPoolResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"member" => CrosslySellerAPI.Model.GetNetworkPoolResponseMember.t
+    :"member" => CrosslySellerAPI.Model.GetNetworkPoolResponseMember.t | nil
   }
 end
 

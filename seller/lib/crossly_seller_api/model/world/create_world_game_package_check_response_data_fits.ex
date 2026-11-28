@@ -9,13 +9,13 @@ defmodule CrosslySellerAPI.Model.CreateWorldGamePackageCheckResponseDataFits do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"phone",
-    :"desktop"
+    :"desktop",
+    :"phone"
   ]
 
   @type t :: %__MODULE__{
-    :"phone" => boolean(),
-    :"desktop" => boolean()
+    :"desktop" => boolean(),
+    :"phone" => boolean()
   }
 end
 

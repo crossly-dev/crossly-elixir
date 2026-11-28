@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.SavedViews do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_saved_view_request (CreateSavedViewRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListSavedViewsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_saved_view(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListSavedViewsItem.t} | {:error, Tesla.Env.t}
-  def create_saved_view(connection, _opts \\ []) do
+  @spec create_saved_view(Tesla.Env.client, CrosslySellerAPI.Model.CreateSavedViewRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListSavedViewsItem.t} | {:error, Tesla.Env.t}
+  def create_saved_view(connection, create_saved_view_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/saved-views")
-    |> ensure_body()
+    |> add_param(:body, :body, create_saved_view_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -115,18 +116,19 @@ defmodule CrosslySellerAPI.Api.SavedViews do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_saved_view_request (UpdateSavedViewRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListSavedViewsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_saved_view(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListSavedViewsItem.t} | {:error, Tesla.Env.t}
-  def update_saved_view(connection, id, _opts \\ []) do
+  @spec update_saved_view(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateSavedViewRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListSavedViewsItem.t} | {:error, Tesla.Env.t}
+  def update_saved_view(connection, id, update_saved_view_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/saved-views/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_saved_view_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

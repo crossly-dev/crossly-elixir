@@ -15,7 +15,7 @@ defmodule CrosslySellerAPI.Model.GetWorldGameTemplateResponseData do
 
   @type t :: %__MODULE__{
     :"kind" => String.t,
-    :"files" => [CrosslySellerAPI.Model.GetWorldGameTemplateResponseDataFiles.t]
+    :"files" => [CrosslySellerAPI.Model.PathBase64.t]
   }
 end
 
@@ -23,7 +23,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldGameTemplateResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"files", :list, CrosslySellerAPI.Model.GetWorldGameTemplateResponseDataFiles, options)
+    |> deserialize(:"files", :list, CrosslySellerAPI.Model.PathBase64, options)
   end
 end
 

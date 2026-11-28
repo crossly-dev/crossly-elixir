@@ -18,16 +18,21 @@ defmodule CrosslySellerAPI.Api.Toolbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateToolboxAssetRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ToolboxAssetResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_toolbox_asset(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ToolboxAssetResponse.t} | {:error, Tesla.Env.t}
-  def create_toolbox_asset(connection, _opts \\ []) do
+  def create_toolbox_asset(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/toolbox/assets")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -114,16 +119,21 @@ defmodule CrosslySellerAPI.Api.Toolbox do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - asset_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateToolboxAssetUseRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateToolboxAssetUseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_toolbox_asset_use(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateToolboxAssetUseResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_toolbox_asset_use(connection, asset_id, _opts \\ []) do
+  def create_toolbox_asset_use(connection, asset_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/toolbox/assets/#{asset_id}/use")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -146,16 +156,21 @@ defmodule CrosslySellerAPI.Api.Toolbox do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - asset_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateToolboxAssetVersionRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ToolboxAssetResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_toolbox_asset_version(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ToolboxAssetResponse.t} | {:error, Tesla.Env.t}
-  def create_toolbox_asset_version(connection, asset_id, _opts \\ []) do
+  def create_toolbox_asset_version(connection, asset_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/toolbox/assets/#{asset_id}/versions")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -178,16 +193,21 @@ defmodule CrosslySellerAPI.Api.Toolbox do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - purchase_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (ReasonRequest2): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWorldMeReceiptRefundResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_toolbox_purchase_refund(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorldMeReceiptRefundResponse.t} | {:error, Tesla.Env.t}
-  def create_toolbox_purchase_refund(connection, purchase_id, _opts \\ []) do
+  def create_toolbox_purchase_refund(connection, purchase_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/toolbox/purchases/#{purchase_id}/refund")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -333,16 +353,33 @@ defmodule CrosslySellerAPI.Api.Toolbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :kind (String.t): 
+    - :price (String.t): 
+    - :sort (String.t): 
+    - :min_rating (float()): 
+    - :cursor (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListToolboxAssetsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_toolbox_assets(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListToolboxAssetsResponse.t} | {:error, Tesla.Env.t}
-  def list_toolbox_assets(connection, _opts \\ []) do
+  def list_toolbox_assets(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"kind" => :query,
+      :"price" => :query,
+      :"sort" => :query,
+      :"minRating" => :query,
+      :"cursor" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/toolbox/assets")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -423,16 +460,23 @@ defmodule CrosslySellerAPI.Api.Toolbox do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :cursor (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListToolboxSalesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_toolbox_sales(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListToolboxSalesResponse.t} | {:error, Tesla.Env.t}
-  def list_toolbox_sales(connection, _opts \\ []) do
+  def list_toolbox_sales(connection, opts \\ []) do
+    optional_params = %{
+      :"cursor" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/toolbox/sales")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -454,16 +498,21 @@ defmodule CrosslySellerAPI.Api.Toolbox do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - asset_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateToolboxAssetRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ToolboxAssetResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_toolbox_asset(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ToolboxAssetResponse.t} | {:error, Tesla.Env.t}
-  def update_toolbox_asset(connection, asset_id, _opts \\ []) do
+  def update_toolbox_asset(connection, asset_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/toolbox/assets/#{asset_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -486,16 +535,21 @@ defmodule CrosslySellerAPI.Api.Toolbox do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - asset_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateToolboxAssetRatingMineRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateToolboxAssetRatingMineResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_toolbox_asset_rating_mine(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateToolboxAssetRatingMineResponse.t} | {:error, Tesla.Env.t}
-  def update_toolbox_asset_rating_mine(connection, asset_id, _opts \\ []) do
+  def update_toolbox_asset_rating_mine(connection, asset_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/toolbox/assets/#{asset_id}/ratings/mine")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

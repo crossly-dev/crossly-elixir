@@ -9,6 +9,7 @@ defmodule CrosslySellerAPI.Model.ListConnectionsItem do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"attachedToStore",
     :"id",
     :"platform",
     :"isActive",
@@ -19,6 +20,7 @@ defmodule CrosslySellerAPI.Model.ListConnectionsItem do
   ]
 
   @type t :: %__MODULE__{
+    :"attachedToStore" => boolean() | nil,
     :"id" => String.t,
     :"platform" => String.t,
     :"isActive" => boolean(),

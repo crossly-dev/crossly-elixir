@@ -24,7 +24,7 @@ defmodule CrosslySellerAPI.Model.GetBrandingBrandResponseData do
     :"logoUrl" => String.t | nil,
     :"bannerUrl" => String.t | nil,
     :"story" => String.t | nil,
-    :"links" => [CrosslySellerAPI.Model.ListAppsItemDocsLinks.t],
+    :"links" => [CrosslySellerAPI.Model.LabelUrl.t],
     :"verifiedAt" => String.t | nil
   }
 end
@@ -33,7 +33,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetBrandingBrandResponseData
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"links", :list, CrosslySellerAPI.Model.ListAppsItemDocsLinks, options)
+    |> deserialize(:"links", :list, CrosslySellerAPI.Model.LabelUrl, options)
   end
 end
 

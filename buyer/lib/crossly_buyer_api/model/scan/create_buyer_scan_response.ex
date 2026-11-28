@@ -36,7 +36,7 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerScanResponse do
     :"matchMethod" => String.t,
     :"comparable" => boolean(),
     :"confidence" => float(),
-    :"identifier" => CrosslyBuyerAPI.Model.CreateBuyerScanResponseIdentifier.t,
+    :"identifier" => CrosslyBuyerAPI.Model.NsValue.t,
     :"visualMatches" => [AnyType]
   }
 end
@@ -49,7 +49,7 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.CreateBuyerScanResponse do
     |> deserialize(:"offsite", :struct, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponseOffsite, options)
     |> deserialize(:"alternates", :list, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponseAlternates, options)
     |> deserialize(:"coupon", :struct, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponseCoupon, options)
-    |> deserialize(:"identifier", :struct, CrosslyBuyerAPI.Model.CreateBuyerScanResponseIdentifier, options)
+    |> deserialize(:"identifier", :struct, CrosslyBuyerAPI.Model.NsValue, options)
   end
 end
 

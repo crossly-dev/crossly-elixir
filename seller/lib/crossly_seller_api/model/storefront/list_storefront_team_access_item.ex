@@ -15,7 +15,10 @@ defmodule CrosslySellerAPI.Model.ListStorefrontTeamAccessItem do
     :"scopes",
     :"ownerUserId",
     :"storefrontId",
-    :"memberUserId"
+    :"memberUserId",
+    :"spendingCapCents",
+    :"limits",
+    :"updatedByUserId"
   ]
 
   @type t :: %__MODULE__{
@@ -25,12 +28,16 @@ defmodule CrosslySellerAPI.Model.ListStorefrontTeamAccessItem do
     :"scopes" => [String.t],
     :"ownerUserId" => String.t,
     :"storefrontId" => String.t | nil,
-    :"memberUserId" => String.t
+    :"memberUserId" => String.t,
+    :"spendingCapCents" => float() | nil,
+    :"limits" => %{optional(String.t) => AnyType},
+    :"updatedByUserId" => String.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListStorefrontTeamAccessItem do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

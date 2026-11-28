@@ -16,7 +16,9 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"userId",
     :"status",
     :"notes",
+    :"storefrontId",
     :"source",
+    :"images",
     :"sku",
     :"quantity",
     :"quantityAvailable",
@@ -35,7 +37,6 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"sizeSystem",
     :"color",
     :"defaultTitle",
-    :"images",
     :"videoUrl",
     :"provenanceReceiptId",
     :"tags",
@@ -62,7 +63,9 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"dimensionLIn",
     :"dimensionWIn",
     :"dimensionHIn",
+    :"parcelSource",
     :"allowanceAppId",
+    :"assigneeMemberId",
     :"category"
   ]
 
@@ -74,7 +77,9 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"userId" => String.t,
     :"status" => String.t,
     :"notes" => String.t | nil,
+    :"storefrontId" => String.t | nil,
     :"source" => String.t,
+    :"images" => [String.t],
     :"sku" => String.t | nil,
     :"quantity" => float(),
     :"quantityAvailable" => float(),
@@ -93,7 +98,6 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"sizeSystem" => String.t | nil,
     :"color" => [String.t],
     :"defaultTitle" => String.t,
-    :"images" => [String.t],
     :"videoUrl" => String.t | nil,
     :"provenanceReceiptId" => String.t | nil,
     :"tags" => [String.t],
@@ -120,7 +124,9 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"dimensionLIn" => String.t | nil,
     :"dimensionWIn" => String.t | nil,
     :"dimensionHIn" => String.t | nil,
+    :"parcelSource" => String.t | nil,
     :"allowanceAppId" => String.t | nil,
+    :"assigneeMemberId" => String.t | nil,
     :"category" => CrosslySellerAPI.Model.MainSub.t | nil
   }
 end

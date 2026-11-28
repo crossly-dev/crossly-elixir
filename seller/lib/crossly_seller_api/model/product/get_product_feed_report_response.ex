@@ -13,15 +13,19 @@ defmodule CrosslySellerAPI.Model.GetProductFeedReportResponse do
     :"scanned",
     :"truncated",
     :"items",
-    :"sample"
+    :"sample",
+    :"store",
+    :"currency"
   ]
 
   @type t :: %__MODULE__{
     :"stats" => CrosslySellerAPI.Model.GetProductFeedReportResponseStats.t,
     :"scanned" => float(),
     :"truncated" => boolean(),
-    :"items" => [CrosslySellerAPI.Model.GetProductFeedReportResponseItems.t],
-    :"sample" => [CrosslySellerAPI.Model.GetProductFeedReportResponseSample.t]
+    :"items" => [CrosslySellerAPI.Model.GetProductFeedIssueResponseItems.t],
+    :"sample" => [CrosslySellerAPI.Model.GetProductFeedReportResponseSample.t],
+    :"store" => CrosslySellerAPI.Model.GetProductFeedReportResponseStore.t,
+    :"currency" => CrosslySellerAPI.Model.GetProductFeedReportResponseCurrency.t
   }
 end
 
@@ -30,8 +34,10 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetProductFeedReportResponse
   def decode(value, options) do
     value
     |> deserialize(:"stats", :struct, CrosslySellerAPI.Model.GetProductFeedReportResponseStats, options)
-    |> deserialize(:"items", :list, CrosslySellerAPI.Model.GetProductFeedReportResponseItems, options)
+    |> deserialize(:"items", :list, CrosslySellerAPI.Model.GetProductFeedIssueResponseItems, options)
     |> deserialize(:"sample", :list, CrosslySellerAPI.Model.GetProductFeedReportResponseSample, options)
+    |> deserialize(:"store", :struct, CrosslySellerAPI.Model.GetProductFeedReportResponseStore, options)
+    |> deserialize(:"currency", :struct, CrosslySellerAPI.Model.GetProductFeedReportResponseCurrency, options)
   end
 end
 

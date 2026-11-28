@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.CreateBillingUpgradeRequest do
   @derive [Poison.Encoder]
   defstruct [
     :"tier",
-    :"interval"
+    :"interval",
+    :"separate"
   ]
 
   @type t :: %__MODULE__{
     :"tier" => String.t,
-    :"interval" => String.t | nil
+    :"interval" => String.t | nil,
+    :"separate" => boolean() | nil
   }
 end
 

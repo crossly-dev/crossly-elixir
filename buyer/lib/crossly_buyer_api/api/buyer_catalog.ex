@@ -18,18 +18,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - create_buyer_identify_request (CreateBuyerIdentifyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerIdentifyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_identify(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerIdentifyResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_identify(connection, _opts \\ []) do
+  @spec create_buyer_identify(Tesla.Env.client, CrosslyBuyerAPI.Model.CreateBuyerIdentifyRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerIdentifyResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_identify(connection, create_buyer_identify_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/identify")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_identify_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -50,18 +51,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - create_buyer_lockon_request (CreateBuyerLockonRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerLockonResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_lockon(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerLockonResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_lockon(connection, _opts \\ []) do
+  @spec create_buyer_lockon(Tesla.Env.client, CrosslyBuyerAPI.Model.CreateBuyerLockonRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerLockonResponse.t} | {:error, Tesla.Env.t}
+  def create_buyer_lockon(connection, create_buyer_lockon_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/lockons")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_lockon_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -83,18 +85,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_lockon_confirm_request (CreateBuyerLockonConfirmRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_lockon_confirm(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_lockon_confirm(connection, id, _opts \\ []) do
+  @spec create_buyer_lockon_confirm(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_lockon_confirm(connection, id, create_buyer_lockon_confirm_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/lockons/#{id}/confirm")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_lockon_confirm_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -117,16 +120,21 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerLockonObserveRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_lockon_observe(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_lockon_observe(connection, id, _opts \\ []) do
+  def create_buyer_lockon_observe(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/lockons/#{id}/observe")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -148,18 +156,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - create_buyer_scan_request (CreateBuyerScanRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerScanResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_scan(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerScanResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_scan(connection, _opts \\ []) do
+  @spec create_buyer_scan(Tesla.Env.client, CrosslyBuyerAPI.Model.CreateBuyerScanRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerScanResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_scan(connection, create_buyer_scan_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/scan")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_scan_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -181,16 +190,21 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateBuyerScanSessionRequest): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerScanSessionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_buyer_scan_session(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerScanSessionResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_scan_session(connection, _opts \\ []) do
+  def create_buyer_scan_session(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/buyer/scan/sessions")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -244,17 +258,28 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
   ## Parameters
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - ns (String.t): An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+  - value (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :page_price_cents (float()): What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
+    - :currency (String.t): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.GetBuyerAnywhereResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_buyer_anywhere(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.GetBuyerAnywhereResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_buyer_anywhere(connection, _opts \\ []) do
+  @spec get_buyer_anywhere(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.GetBuyerAnywhereResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_buyer_anywhere(connection, ns, value, opts \\ []) do
+    optional_params = %{
+      :"pagePriceCents" => :query,
+      :"currency" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/buyer/anywhere")
+    |> add_param(:query, :"ns", ns)
+    |> add_param(:query, :"value", value)
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -529,6 +554,15 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
     - :max_price_cents (integer()): Highest price, in cents.
     - :page (integer()): 1-indexed page.
     - :limit (integer()): Rows per page.
+    - :brand (String.t): 
+    - :condition (String.t): 
+    - :category (String.t): 
+    - :subcategory (String.t): 
+    - :free_shipping (String.t): 
+    - :local_pickup (String.t): 
+    - :deals (String.t): 
+    - :state (String.t): 
+    - :zip (String.t): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.ListBuyerCatalogBrowseResponse.t} on success
@@ -548,7 +582,16 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
       :"minPriceCents" => :query,
       :"maxPriceCents" => :query,
       :"page" => :query,
-      :"limit" => :query
+      :"limit" => :query,
+      :"brand" => :query,
+      :"condition" => :query,
+      :"category" => :query,
+      :"subcategory" => :query,
+      :"freeShipping" => :query,
+      :"localPickup" => :query,
+      :"deals" => :query,
+      :"state" => :query,
+      :"zip" => :query
     }
     %{}
     |> method(:get)
@@ -607,16 +650,43 @@ defmodule CrosslyBuyerAPI.Api.BuyerCatalog do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :brand (String.t): 
+    - :category (String.t): 
+    - :condition (String.t): 
+    - :seller (String.t): 
+    - :min_price_cents (float()): 
+    - :max_price_cents (float()): 
+    - :listed_after (String.t): 
+    - :in_stock_only (String.t): 
+    - :sort (String.t): 
+    - :limit (float()): 
+    - :cursor (String.t): 
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.ListBuyerCatalogSearchResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_buyer_catalog_search(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.ListBuyerCatalogSearchResponse.t} | {:error, Tesla.Env.t}
-  def list_buyer_catalog_search(connection, _opts \\ []) do
+  def list_buyer_catalog_search(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"brand" => :query,
+      :"category" => :query,
+      :"condition" => :query,
+      :"seller" => :query,
+      :"minPriceCents" => :query,
+      :"maxPriceCents" => :query,
+      :"listedAfter" => :query,
+      :"inStockOnly" => :query,
+      :"sort" => :query,
+      :"limit" => :query,
+      :"cursor" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/buyer/catalog/search")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

@@ -12,7 +12,7 @@ defmodule CrosslySellerAPI.Api.Offers do
 
 
   @doc """
-  Accept, decline, or counter a buyer offer on a Crossly marketplace listing.
+  Accept, decline, or counter a buyer offer on a Crossly marketplace listing. The response carries floorCents and floorSource (listing | item | break_even | null): your floor for that listing, null for a bundle.
 
   ## Parameters
 
@@ -35,6 +35,39 @@ defmodule CrosslySellerAPI.Api.Offers do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateOfferRespondResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - platform (String.t): 
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetListingOfferFloorResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_listing_offer_floor(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetListingOfferFloorResponse.t} | {:error, Tesla.Env.t}
+  def get_listing_offer_floor(connection, platform, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/#{id}/offer-floor")
+    |> add_param(:query, :"platform", platform)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetListingOfferFloorResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

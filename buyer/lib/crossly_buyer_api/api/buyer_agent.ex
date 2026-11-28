@@ -49,18 +49,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerAgent do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_agent_session_act_request (CreateBuyerAgentSessionActRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionActResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_agent_session_act(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionActResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_agent_session_act(connection, id, _opts \\ []) do
+  @spec create_buyer_agent_session_act(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionActRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionActResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_agent_session_act(connection, id, create_buyer_agent_session_act_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/agent/sessions/#{id}/act")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_agent_session_act_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -81,18 +82,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerAgent do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_agent_session_react_request (CreateBuyerAgentSessionReactRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.DeleteBuyerAgentSessionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_agent_session_react(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.DeleteBuyerAgentSessionResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_buyer_agent_session_react(connection, id, _opts \\ []) do
+  @spec create_buyer_agent_session_react(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionReactRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.DeleteBuyerAgentSessionResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_buyer_agent_session_react(connection, id, create_buyer_agent_session_react_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/agent/sessions/#{id}/react")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_agent_session_react_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -113,18 +115,19 @@ defmodule CrosslyBuyerAPI.Api.BuyerAgent do
 
   - connection (CrosslyBuyerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_buyer_agent_session_turn_request (CreateBuyerAgentSessionTurnRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionTurnResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_buyer_agent_session_turn(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionTurnResponse.t} | {:error, Tesla.Env.t}
-  def create_buyer_agent_session_turn(connection, id, _opts \\ []) do
+  @spec create_buyer_agent_session_turn(Tesla.Env.client, String.t, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionTurnRequest.t, keyword()) :: {:ok, CrosslyBuyerAPI.Model.Error.t} | {:ok, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionTurnResponse.t} | {:error, Tesla.Env.t}
+  def create_buyer_agent_session_turn(connection, id, create_buyer_agent_session_turn_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/buyer/agent/sessions/#{id}/turns")
-    |> ensure_body()
+    |> add_param(:body, :body, create_buyer_agent_session_turn_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

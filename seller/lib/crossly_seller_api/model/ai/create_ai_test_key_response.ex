@@ -9,11 +9,13 @@ defmodule CrosslySellerAPI.Model.CreateAiTestKeyResponse do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"valid"
+    :"valid",
+    :"message"
   ]
 
   @type t :: %__MODULE__{
-    :"valid" => boolean()
+    :"valid" => boolean(),
+    :"message" => String.t
   }
 end
 

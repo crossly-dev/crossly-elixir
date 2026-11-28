@@ -43,7 +43,7 @@ defmodule CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseData do
   ]
 
   @type t :: %__MODULE__{
-    :"range" => CrosslySellerAPI.Model.FromTo2.t,
+    :"range" => CrosslySellerAPI.Model.CreateListingTagRenameRequest.t,
     :"live" => CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOfLive.t | nil,
     :"totals" => AnyType | nil,
     :"retention" => CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOfRetention.t | nil,
@@ -52,7 +52,7 @@ defmodule CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseData do
     :"sampled" => boolean() | nil,
     :"sampledOutEvents" => float() | nil,
     :"alerts" => [CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOfAlerts.t] | nil,
-    :"rawRange" => CrosslySellerAPI.Model.FromTo2.t | nil,
+    :"rawRange" => CrosslySellerAPI.Model.CreateListingTagRenameRequest.t | nil,
     :"sessionLength" => [CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOf1SessionLength.t] | nil,
     :"byPlatform" => [CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem.t] | nil,
     :"bySource" => [CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem.t] | nil,
@@ -81,12 +81,12 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldExperienceAnalyticRe
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.FromTo2, options)
+    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.CreateListingTagRenameRequest, options)
     |> deserialize(:"live", :struct, CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOfLive, options)
     |> deserialize(:"retention", :struct, CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOfRetention, options)
     |> deserialize(:"payout", :struct, CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOfPayout, options)
     |> deserialize(:"alerts", :list, CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOfAlerts, options)
-    |> deserialize(:"rawRange", :struct, CrosslySellerAPI.Model.FromTo2, options)
+    |> deserialize(:"rawRange", :struct, CrosslySellerAPI.Model.CreateListingTagRenameRequest, options)
     |> deserialize(:"sessionLength", :list, CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOf1SessionLength, options)
     |> deserialize(:"byPlatform", :list, CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem, options)
     |> deserialize(:"bySource", :list, CrosslySellerAPI.Model.GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem, options)

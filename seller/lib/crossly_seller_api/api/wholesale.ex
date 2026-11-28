@@ -18,16 +18,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleBuyerInviteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleBuyerInviteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_buyer_invite(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleBuyerInviteResponse.t} | {:error, Tesla.Env.t}
-  def create_wholesale_buyer_invite(connection, _opts \\ []) do
+  def create_wholesale_buyer_invite(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/buyers/invite")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -49,16 +54,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleBuyerRemoveRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleBuyerRemoveResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_buyer_remove(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWholesaleBuyerRemoveResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_wholesale_buyer_remove(connection, _opts \\ []) do
+  def create_wholesale_buyer_remove(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/buyers/remove")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -80,21 +90,59 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleCatalogRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleCatalogResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_catalog(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleCatalogResponse.t} | {:error, Tesla.Env.t}
-  def create_wholesale_catalog(connection, _opts \\ []) do
+  def create_wholesale_catalog(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/catalogs")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateWholesaleCatalogResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - grant_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWholesaleCatalogAccessResendResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_wholesale_catalog_access_resend(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleCatalogAccessResendResponse.t} | {:error, Tesla.Env.t}
+  def create_wholesale_catalog_access_resend(connection, id, grant_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/wholesale/catalogs/#{id}/access/#{grant_id}/resend")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWholesaleCatalogAccessResendResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -112,16 +160,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleCatalogItemRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleCatalogItemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_catalog_item(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleCatalogItemResponse.t} | {:error, Tesla.Env.t}
-  def create_wholesale_catalog_item(connection, id, _opts \\ []) do
+  def create_wholesale_catalog_item(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/catalogs/#{id}/items")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -143,16 +196,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleDropRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleDropResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_drop(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWholesaleDropResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_wholesale_drop(connection, _opts \\ []) do
+  def create_wholesale_drop(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/drops")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -207,16 +265,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleFreightRequestAnswerRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleFreightRequestAnswerResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_freight_request_answer(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleFreightRequestAnswerResponse.t} | {:error, Tesla.Env.t}
-  def create_wholesale_freight_request_answer(connection, id, _opts \\ []) do
+  def create_wholesale_freight_request_answer(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/freight-requests/#{id}/answer")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -238,16 +301,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleGroupRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleGroupResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_group(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWholesaleGroupResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_wholesale_group(connection, _opts \\ []) do
+  def create_wholesale_group(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/groups")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -270,16 +338,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleBuyerRemoveRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleGroupMemberResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_group_member(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleGroupMemberResponse.t} | {:error, Tesla.Env.t}
-  def create_wholesale_group_member(connection, id, _opts \\ []) do
+  def create_wholesale_group_member(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/groups/#{id}/members")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -302,16 +375,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleInvoiceCreditNoteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleInvoiceCreditNoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_invoice_credit_note(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleInvoiceCreditNoteResponse.t} | {:error, Tesla.Env.t}
-  def create_wholesale_invoice_credit_note(connection, id, _opts \\ []) do
+  def create_wholesale_invoice_credit_note(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/invoices/#{id}/credit-notes")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -366,16 +444,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleInvoiceMarkPaidRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WholesaleInvoiceResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_invoice_mark_paid(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.WholesaleInvoiceResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_wholesale_invoice_mark_paid(connection, id, _opts \\ []) do
+  def create_wholesale_invoice_mark_paid(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/invoices/#{id}/mark-paid")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -462,16 +545,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (NoteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WholesaleInvoiceResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_invoice_write_off(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.WholesaleInvoiceResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_wholesale_invoice_write_off(connection, id, _opts \\ []) do
+  def create_wholesale_invoice_write_off(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/invoices/#{id}/write-off")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -493,16 +581,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleProfileShipsFromValidateRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleProfileShipsFromValidateResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_profile_ships_from_validate(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleProfileShipsFromValidateResponse.t} | {:error, Tesla.Env.t}
-  def create_wholesale_profile_ships_from_validate(connection, _opts \\ []) do
+  def create_wholesale_profile_ships_from_validate(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/profile/ships-from/validate")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -525,16 +618,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleQuoteAnswerRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WholesaleQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_quote_answer(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.WholesaleQuoteResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_wholesale_quote_answer(connection, id, _opts \\ []) do
+  def create_wholesale_quote_answer(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/quotes/#{id}/answer")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -557,16 +655,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (ReasonRequest2): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.WholesaleQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_quote_decline(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.WholesaleQuoteResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_wholesale_quote_decline(connection, id, _opts \\ []) do
+  def create_wholesale_quote_decline(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/quotes/#{id}/decline")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -589,16 +692,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleRequestDecideRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleRequestDecideResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_request_decide(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleRequestDecideResponse.t} | {:error, Tesla.Env.t}
-  def create_wholesale_request_decide(connection, id, _opts \\ []) do
+  def create_wholesale_request_decide(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/requests/#{id}/decide")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -620,16 +728,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateWholesaleTierBulkRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleTierBulkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_wholesale_tier_bulk(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWholesaleTierBulkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_wholesale_tier_bulk(connection, _opts \\ []) do
+  def create_wholesale_tier_bulk(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/wholesale/tiers/bulk")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -697,6 +810,38 @@ defmodule CrosslySellerAPI.Api.Wholesale do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - grant_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteWholesaleCatalogAccessResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_wholesale_catalog_access(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteWholesaleCatalogAccessResponse.t} | {:error, Tesla.Env.t}
+  def delete_wholesale_catalog_access(connection, id, grant_id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/wholesale/catalogs/#{id}/access/#{grant_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteWholesaleCatalogAccessResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1084,16 +1229,25 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :catalog_id (String.t): 
+    - :platform_listing_id (String.t): 
+    - :storefront_id (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWholesaleTermPreviewResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_wholesale_term_preview(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWholesaleTermPreviewResponse.t} | {:error, Tesla.Env.t}
-  def get_wholesale_term_preview(connection, _opts \\ []) do
+  def get_wholesale_term_preview(connection, opts \\ []) do
+    optional_params = %{
+      :"catalogId" => :query,
+      :"platformListingId" => :query,
+      :"storefrontId" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/wholesale/terms/preview")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1205,16 +1359,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWholesaleDropsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_wholesale_drops(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWholesaleDropsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_wholesale_drops(connection, _opts \\ []) do
+  def list_wholesale_drops(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/wholesale/drops")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1295,16 +1454,25 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :buyer_user_id (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWholesaleInvoicesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_wholesale_invoices(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWholesaleInvoicesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_wholesale_invoices(connection, _opts \\ []) do
+  def list_wholesale_invoices(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"buyerUserId" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/wholesale/invoices")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1355,16 +1523,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWholesaleQuotesResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_wholesale_quotes(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWholesaleQuotesResponse.t} | {:error, Tesla.Env.t}
-  def list_wholesale_quotes(connection, _opts \\ []) do
+  def list_wholesale_quotes(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/wholesale/quotes")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1446,16 +1619,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - buyer_user_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWholesaleBuyerTermRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWholesaleBuyerTermResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_buyer_term(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWholesaleBuyerTermResponse.t} | {:error, Tesla.Env.t}
-  def update_wholesale_buyer_term(connection, buyer_user_id, _opts \\ []) do
+  def update_wholesale_buyer_term(connection, buyer_user_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/wholesale/buyers/#{buyer_user_id}/terms")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1478,16 +1656,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWholesaleCatalogRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleCatalogResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_catalog(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWholesaleCatalogResponse.t} | {:error, Tesla.Env.t}
-  def update_wholesale_catalog(connection, id, _opts \\ []) do
+  def update_wholesale_catalog(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/wholesale/catalogs/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1510,16 +1693,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWholesaleCatalogItemRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWholesaleCatalogItemResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_catalog_item(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateWholesaleCatalogItemResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_wholesale_catalog_item(connection, id, _opts \\ []) do
+  def update_wholesale_catalog_item(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/wholesale/catalogs/#{id}/items")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1543,16 +1731,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - id (String.t): 
   - platform_listing_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWholesaleCatalogItemByPlatformListingIdRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_catalog_item_by_platform_listing_id(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
-  def update_wholesale_catalog_item_by_platform_listing_id(connection, id, platform_listing_id, _opts \\ []) do
+  def update_wholesale_catalog_item_by_platform_listing_id(connection, id, platform_listing_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/wholesale/catalogs/#{id}/items/#{platform_listing_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1575,16 +1768,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateLiveStreamLineupRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWholesaleCatalogItemsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_catalog_item_order(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWholesaleCatalogItemsResponse.t} | {:error, Tesla.Env.t}
-  def update_wholesale_catalog_item_order(connection, id, _opts \\ []) do
+  def update_wholesale_catalog_item_order(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/wholesale/catalogs/#{id}/items/order")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1607,16 +1805,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWholesaleDropRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleDropResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_drop(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWholesaleDropResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_wholesale_drop(connection, id, _opts \\ []) do
+  def update_wholesale_drop(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/wholesale/drops/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1639,16 +1842,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWholesaleGroupRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateWholesaleGroupResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_group(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWholesaleGroupResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_wholesale_group(connection, id, _opts \\ []) do
+  def update_wholesale_group(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/wholesale/groups/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1671,16 +1879,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform_listing_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWholesaleListingTierRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWholesaleListingTierResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_listing_tier(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWholesaleListingTierResponse.t} | {:error, Tesla.Env.t}
-  def update_wholesale_listing_tier(connection, platform_listing_id, _opts \\ []) do
+  def update_wholesale_listing_tier(connection, platform_listing_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/wholesale/listings/#{platform_listing_id}/tiers")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1702,16 +1915,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWholesaleProfileRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWholesaleProfileResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_profile(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWholesaleProfileResponse.t} | {:error, Tesla.Env.t}
-  def update_wholesale_profile(connection, _opts \\ []) do
+  def update_wholesale_profile(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/wholesale/profile")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -1734,16 +1952,21 @@ defmodule CrosslySellerAPI.Api.Wholesale do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - inventory_item_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateWholesaleReserveRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWholesaleReserveResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_wholesale_reserve(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWholesaleReserveResponse.t} | {:error, Tesla.Env.t}
-  def update_wholesale_reserve(connection, inventory_item_id, _opts \\ []) do
+  def update_wholesale_reserve(connection, inventory_item_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/wholesale/reserve/#{inventory_item_id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

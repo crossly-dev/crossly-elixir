@@ -158,16 +158,23 @@ defmodule CrosslySellerAPI.Api.Stalls do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - slug (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :from (String.t): 
+    - :days (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetStallStreetAerialResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_stall_street_aerial(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStallStreetAerialResponse.t} | {:error, Tesla.Env.t}
-  def get_stall_street_aerial(connection, slug, _opts \\ []) do
+  def get_stall_street_aerial(connection, slug, opts \\ []) do
+    optional_params = %{
+      :"from" => :query,
+      :"days" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/stalls/streets/#{slug}/aerial")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -311,16 +318,21 @@ defmodule CrosslySellerAPI.Api.Stalls do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateStallBookingRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateStallBookResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_stall_booking(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateStallBookResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_stall_booking(connection, id, _opts \\ []) do
+  def update_stall_booking(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/stalls/bookings/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

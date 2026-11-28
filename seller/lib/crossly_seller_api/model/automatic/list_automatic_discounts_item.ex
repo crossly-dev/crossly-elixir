@@ -27,7 +27,7 @@ defmodule CrosslySellerAPI.Model.ListAutomaticDiscountsItem do
     :"id" => String.t,
     :"name" => String.t,
     :"kind" => String.t,
-    :"tiers" => [CrosslySellerAPI.Model.ListAutomaticDiscountsItemTiers.t],
+    :"tiers" => [CrosslySellerAPI.Model.MinQtyPercentBps.t],
     :"appliesTo" => CrosslySellerAPI.Model.ListAutomaticDiscountsItemAppliesTo.t,
     :"exclusions" => CrosslySellerAPI.Model.ListAutomaticDiscountsItemExclusions.t,
     :"channels" => [CrosslySellerAPI.Model.ListAutomaticDiscountsItemChannelsItem.t],
@@ -43,7 +43,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListAutomaticDiscountsItem d
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.ListAutomaticDiscountsItemTiers, options)
+    |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.MinQtyPercentBps, options)
     |> deserialize(:"appliesTo", :struct, CrosslySellerAPI.Model.ListAutomaticDiscountsItemAppliesTo, options)
     |> deserialize(:"exclusions", :struct, CrosslySellerAPI.Model.ListAutomaticDiscountsItemExclusions, options)
     |> deserialize(:"channels", :list, CrosslySellerAPI.Model.ListAutomaticDiscountsItemChannelsItem, options)

@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Tax do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_mileage_request (CreateMileageRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateMileageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_mileage(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMileageResponse.t} | {:error, Tesla.Env.t}
-  def create_mileage(connection, _opts \\ []) do
+  @spec create_mileage(Tesla.Env.client, CrosslySellerAPI.Model.CreateMileageRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMileageResponse.t} | {:error, Tesla.Env.t}
+  def create_mileage(connection, create_mileage_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/mileage")
-    |> ensure_body()
+    |> add_param(:body, :body, create_mileage_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -74,36 +75,6 @@ defmodule CrosslySellerAPI.Api.Tax do
   end
 
   @doc """
-  Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-
-  ## Parameters
-
-  - connection (CrosslySellerAPI.Connection): Connection to server
-  - opts (KeywordList): [optional] Optional parameters
-  ## Returns
-
-  {:ok, CrosslySellerAPI.Model.GetBookTaxProfileResponse.t} on success
-  {:error, Tesla.Env.t} on failure
-  """
-  @spec get_book_tax_profile(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBookTaxProfileResponse.t} | {:error, Tesla.Env.t}
-  def get_book_tax_profile(connection, _opts \\ []) do
-    %{}
-    |> method(:get)
-    |> url("/v1/books/tax-profile")
-    |> Enum.into([])
-    |> (&Connection.request(connection, &1)).()
-    |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.GetBookTaxProfileResponse{}},
-      { 400, %CrosslySellerAPI.Model.Error{}},
-      { 401, %CrosslySellerAPI.Model.Error{}},
-      { 403, %CrosslySellerAPI.Model.Error{}},
-      { 404, %CrosslySellerAPI.Model.Error{}},
-      { 429, %CrosslySellerAPI.Model.Error{}},
-      { 500, %CrosslySellerAPI.Model.Error{}}
-    ])
-  end
-
-  @doc """
   Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in `rates`); `ratePerMile` is the January rate.
 
   ## Parameters
@@ -129,37 +100,6 @@ defmodule CrosslySellerAPI.Api.Tax do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetMileageSummaryResponse{}},
-      { 400, %CrosslySellerAPI.Model.Error{}},
-      { 401, %CrosslySellerAPI.Model.Error{}},
-      { 403, %CrosslySellerAPI.Model.Error{}},
-      { 404, %CrosslySellerAPI.Model.Error{}},
-      { 429, %CrosslySellerAPI.Model.Error{}},
-      { 500, %CrosslySellerAPI.Model.Error{}}
-    ])
-  end
-
-  @doc """
-  Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-
-  ## Parameters
-
-  - connection (CrosslySellerAPI.Connection): Connection to server
-  - id (String.t): 
-  - opts (KeywordList): [optional] Optional parameters
-  ## Returns
-
-  {:ok, CrosslySellerAPI.Model.GetOrderSalesTaxResponse.t} on success
-  {:error, Tesla.Env.t} on failure
-  """
-  @spec get_order_sales_tax(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetOrderSalesTaxResponse.t} | {:error, Tesla.Env.t}
-  def get_order_sales_tax(connection, id, _opts \\ []) do
-    %{}
-    |> method(:get)
-    |> url("/v1/orders/#{id}/sales-tax")
-    |> Enum.into([])
-    |> (&Connection.request(connection, &1)).()
-    |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.GetOrderSalesTaxResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -213,16 +153,21 @@ defmodule CrosslySellerAPI.Api.Tax do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :year (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetTaxScheduleCResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec get_tax_schedule_c(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetTaxScheduleCResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_tax_schedule_c(connection, _opts \\ []) do
+  def get_tax_schedule_c(connection, opts \\ []) do
+    optional_params = %{
+      :"year" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/tax/schedule-c")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -351,55 +296,25 @@ defmodule CrosslySellerAPI.Api.Tax do
   end
 
   @doc """
-  Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-
-  ## Parameters
-
-  - connection (CrosslySellerAPI.Connection): Connection to server
-  - opts (KeywordList): [optional] Optional parameters
-  ## Returns
-
-  {:ok, CrosslySellerAPI.Model.GetBookTaxProfileResponse.t} on success
-  {:error, Tesla.Env.t} on failure
-  """
-  @spec update_book_tax_profile(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBookTaxProfileResponse.t} | {:error, Tesla.Env.t}
-  def update_book_tax_profile(connection, _opts \\ []) do
-    %{}
-    |> method(:put)
-    |> url("/v1/books/tax-profile")
-    |> ensure_body()
-    |> Enum.into([])
-    |> (&Connection.request(connection, &1)).()
-    |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.GetBookTaxProfileResponse{}},
-      { 400, %CrosslySellerAPI.Model.Error{}},
-      { 401, %CrosslySellerAPI.Model.Error{}},
-      { 403, %CrosslySellerAPI.Model.Error{}},
-      { 404, %CrosslySellerAPI.Model.Error{}},
-      { 429, %CrosslySellerAPI.Model.Error{}},
-      { 500, %CrosslySellerAPI.Model.Error{}}
-    ])
-  end
-
-  @doc """
   Update a mileage entry.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_mileage_request (UpdateMileageRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateMileageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_mileage(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMileageResponse.t} | {:error, Tesla.Env.t}
-  def update_mileage(connection, id, _opts \\ []) do
+  @spec update_mileage(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateMileageRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMileageResponse.t} | {:error, Tesla.Env.t}
+  def update_mileage(connection, id, update_mileage_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/mileage/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_mileage_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

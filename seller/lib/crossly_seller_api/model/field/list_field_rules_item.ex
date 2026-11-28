@@ -16,9 +16,9 @@ defmodule CrosslySellerAPI.Model.ListFieldRulesItem do
     :"userId",
     :"platform",
     :"accountSlot",
+    :"enabled",
     :"position",
     :"target",
-    :"enabled",
     :"targetKey",
     :"stopAfter"
   ]
@@ -31,9 +31,9 @@ defmodule CrosslySellerAPI.Model.ListFieldRulesItem do
     :"userId" => String.t,
     :"platform" => String.t,
     :"accountSlot" => float() | nil,
+    :"enabled" => boolean(),
     :"position" => float(),
     :"target" => String.t,
-    :"enabled" => boolean(),
     :"targetKey" => String.t | nil,
     :"stopAfter" => boolean()
   }

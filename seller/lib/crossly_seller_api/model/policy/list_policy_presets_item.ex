@@ -18,6 +18,7 @@ defmodule CrosslySellerAPI.Model.ListPolicyPresetsItem do
     :"updatedAt",
     :"userId",
     :"isDefault",
+    :"storefrontId",
     :"kind",
     :"revision",
     :"hasDomesticRules"
@@ -33,6 +34,7 @@ defmodule CrosslySellerAPI.Model.ListPolicyPresetsItem do
     :"updatedAt" => DateTime.t,
     :"userId" => String.t,
     :"isDefault" => boolean(),
+    :"storefrontId" => String.t | nil,
     :"kind" => String.t,
     :"revision" => float(),
     :"hasDomesticRules" => boolean()

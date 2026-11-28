@@ -16,7 +16,8 @@ defmodule CrosslySellerAPI.Model.ListEmailEventsItem do
     :"price",
     :"detail",
     :"createdAt",
-    :"candidates"
+    :"candidates",
+    :"detectedEventId"
   ]
 
   @type t :: %__MODULE__{
@@ -24,10 +25,11 @@ defmodule CrosslySellerAPI.Model.ListEmailEventsItem do
     :"platform" => String.t | nil,
     :"event" => String.t | nil,
     :"title" => String.t | nil,
-    :"price" => CrosslySellerAPI.Model.ListEmailEventsItemPrice.t | nil,
+    :"price" => CrosslySellerAPI.Model.AmountCurrency.t | nil,
     :"detail" => String.t | nil,
     :"createdAt" => String.t,
-    :"candidates" => [CrosslySellerAPI.Model.ListEmailEventsItemCandidates.t]
+    :"candidates" => [CrosslySellerAPI.Model.ListEmailEventsItemCandidates.t],
+    :"detectedEventId" => String.t | nil
   }
 end
 
@@ -35,7 +37,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListEmailEventsItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"price", :struct, CrosslySellerAPI.Model.ListEmailEventsItemPrice, options)
+    |> deserialize(:"price", :struct, CrosslySellerAPI.Model.AmountCurrency, options)
     |> deserialize(:"candidates", :list, CrosslySellerAPI.Model.ListEmailEventsItemCandidates, options)
   end
 end

@@ -51,16 +51,21 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateListingCommandCompleteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListListingCommandsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_listing_command_complete(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingCommandsItem.t} | {:error, Tesla.Env.t}
-  def create_listing_command_complete(connection, id, _opts \\ []) do
+  def create_listing_command_complete(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/listing-commands/#{id}/complete")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -82,18 +87,19 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_listing_command_fail_request (CreateListingCommandFailRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListListingCommandsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_command_fail(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingCommandsItem.t} | {:error, Tesla.Env.t}
-  def create_listing_command_fail(connection, id, _opts \\ []) do
+  @spec create_listing_command_fail(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateListingCommandFailRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingCommandsItem.t} | {:error, Tesla.Env.t}
+  def create_listing_command_fail(connection, id, create_listing_command_fail_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listing-commands/#{id}/fail")
-    |> ensure_body()
+    |> add_param(:body, :body, create_listing_command_fail_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -115,18 +121,19 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_listing_event_request (CreateListingEventRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingEventResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_event(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingEventResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_event(connection, id, _opts \\ []) do
+  @spec create_listing_event(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateListingEventRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingEventResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_event(connection, id, create_listing_event_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listings/#{id}/events")
-    |> ensure_body()
+    |> add_param(:body, :body, create_listing_event_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -146,18 +153,19 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_event2_request (CreateListingEvent2Request): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingEvent2Response.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_event2(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingEvent2Response.t} | {:error, Tesla.Env.t}
-  def create_listing_event2(connection, _opts \\ []) do
+  @spec create_listing_event2(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingEvent2Request.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingEvent2Response.t} | {:error, Tesla.Env.t}
+  def create_listing_event2(connection, create_listing_event2_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listings/events")
-    |> ensure_body()
+    |> add_param(:body, :body, create_listing_event2_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -178,18 +186,19 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_link_request (CreateListingLinkRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingLinkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_link(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingLinkResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_link(connection, _opts \\ []) do
+  @spec create_listing_link(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingLinkRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingLinkResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_link(connection, create_listing_link_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listings/link")
-    |> ensure_body()
+    |> add_param(:body, :body, create_listing_link_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -209,18 +218,19 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_link_bulk_request (CreateListingLinkBulkRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingLinkBulkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_link_bulk(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingLinkBulkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_listing_link_bulk(connection, _opts \\ []) do
+  @spec create_listing_link_bulk(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingLinkBulkRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingLinkBulkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_listing_link_bulk(connection, create_listing_link_bulk_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listings/link/bulk")
-    |> ensure_body()
+    |> add_param(:body, :body, create_listing_link_bulk_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -244,16 +254,21 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
   - id (String.t): 
   - platform (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateListingPlatformRecloneRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingPlatformRecloneResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_listing_platform_reclone(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingPlatformRecloneResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_platform_reclone(connection, id, platform, _opts \\ []) do
+  def create_listing_platform_reclone(connection, id, platform, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/listings/#{id}/platforms/#{platform}/reclone")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -344,16 +359,21 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
   - id (String.t): 
   - platform (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateOrderTakeOverRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingPlatformTakeOverResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_listing_platform_take_over(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingPlatformTakeOverResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_platform_take_over(connection, id, platform, _opts \\ []) do
+  def create_listing_platform_take_over(connection, id, platform, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/listings/#{id}/platforms/#{platform}/take-over")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -406,18 +426,19 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_order_event_request (CreateOrderEventRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateOrderEventResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_order_event(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateOrderEventResponse.t} | {:error, Tesla.Env.t}
-  def create_order_event(connection, _opts \\ []) do
+  @spec create_order_event(Tesla.Env.client, CrosslySellerAPI.Model.CreateOrderEventRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateOrderEventResponse.t} | {:error, Tesla.Env.t}
+  def create_order_event(connection, create_order_event_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/orders/events")
-    |> ensure_body()
+    |> add_param(:body, :body, create_order_event_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -439,16 +460,21 @@ defmodule CrosslySellerAPI.Api.AppManagedListings do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateOrderTakeOverRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateOrderTakeOverResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_order_take_over(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateOrderTakeOverResponse.t} | {:error, Tesla.Env.t}
-  def create_order_take_over(connection, id, _opts \\ []) do
+  def create_order_take_over(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/orders/#{id}/take-over")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

@@ -9,25 +9,41 @@ defmodule CrosslySellerAPI.Model.ListAuthSessionsItem do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"isCurrent",
-    :"id",
     :"userAgent",
-    :"ipAddress",
     :"ipCountry",
-    :"createdAt",
     :"lastUsedAt",
-    :"expiresAt"
+    :"source",
+    :"status",
+    :"deviceType",
+    :"id",
+    :"device",
+    :"ipAddress",
+    :"location",
+    :"createdAt",
+    :"lastActiveAt",
+    :"expiresAt",
+    :"isCurrent",
+    :"signedInWith",
+    :"twoStep"
   ]
 
   @type t :: %__MODULE__{
-    :"isCurrent" => boolean(),
-    :"id" => String.t,
     :"userAgent" => String.t | nil,
-    :"ipAddress" => String.t | nil,
     :"ipCountry" => String.t | nil,
-    :"createdAt" => String.t | nil,
     :"lastUsedAt" => String.t | nil,
-    :"expiresAt" => String.t | nil
+    :"source" => String.t,
+    :"status" => String.t,
+    :"deviceType" => String.t,
+    :"id" => String.t,
+    :"device" => String.t,
+    :"ipAddress" => String.t | nil,
+    :"location" => String.t | nil,
+    :"createdAt" => String.t | nil,
+    :"lastActiveAt" => String.t | nil,
+    :"expiresAt" => String.t | nil,
+    :"isCurrent" => boolean(),
+    :"signedInWith" => String.t | nil,
+    :"twoStep" => boolean()
   }
 end
 

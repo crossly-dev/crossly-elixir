@@ -48,18 +48,19 @@ defmodule CrosslySellerAPI.Api.Mobile do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_mobile_push_token_request (CreateMobilePushTokenRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_mobile_push_token(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_mobile_push_token(connection, _opts \\ []) do
+  @spec create_mobile_push_token(Tesla.Env.client, CrosslySellerAPI.Model.CreateMobilePushTokenRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_mobile_push_token(connection, create_mobile_push_token_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/mobile/push-token")
-    |> ensure_body()
+    |> add_param(:body, :body, create_mobile_push_token_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

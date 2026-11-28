@@ -10,18 +10,45 @@ defmodule CrosslySellerAPI.Model.ListProductFeedsItemSettings do
   @derive [Poison.Encoder]
   defstruct [
     :"fallbackBrand",
-    :"idPrefix"
+    :"idPrefix",
+    :"fieldMap",
+    :"defaultGoogleCategory",
+    :"columns",
+    :"currency",
+    :"targetCountry",
+    :"language",
+    :"shipping",
+    :"images",
+    :"utm",
+    :"refresh",
+    :"rotationGraceHours"
   ]
 
   @type t :: %__MODULE__{
     :"fallbackBrand" => String.t | nil,
-    :"idPrefix" => String.t | nil
+    :"idPrefix" => String.t | nil,
+    :"fieldMap" => %{optional(String.t) => AnyType} | nil,
+    :"defaultGoogleCategory" => String.t | nil,
+    :"columns" => [String.t] | nil,
+    :"currency" => String.t | nil,
+    :"targetCountry" => String.t | nil,
+    :"language" => String.t | nil,
+    :"shipping" => [CrosslySellerAPI.Model.ListProductFeedsItemSettingsShipping.t] | nil,
+    :"images" => CrosslySellerAPI.Model.ListProductFeedsItemSettingsImages.t | nil,
+    :"utm" => CrosslySellerAPI.Model.ListProductFeedsItemSettingsUtm.t | nil,
+    :"refresh" => CrosslySellerAPI.Model.ListProductFeedsItemSettingsRefresh.t | nil,
+    :"rotationGraceHours" => float() | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListProductFeedsItemSettings do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"shipping", :list, CrosslySellerAPI.Model.ListProductFeedsItemSettingsShipping, options)
+    |> deserialize(:"images", :struct, CrosslySellerAPI.Model.ListProductFeedsItemSettingsImages, options)
+    |> deserialize(:"utm", :struct, CrosslySellerAPI.Model.ListProductFeedsItemSettingsUtm, options)
+    |> deserialize(:"refresh", :struct, CrosslySellerAPI.Model.ListProductFeedsItemSettingsRefresh, options)
   end
 end
 

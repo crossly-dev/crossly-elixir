@@ -113,16 +113,21 @@ defmodule CrosslySellerAPI.Api.Account do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateAccountReconfirmDeletionRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAccountReconfirmDeletionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_account_reconfirm_deletion(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAccountReconfirmDeletionResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_account_reconfirm_deletion(connection, _opts \\ []) do
+  def create_account_reconfirm_deletion(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/account/reconfirm-deletion")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -144,21 +149,58 @@ defmodule CrosslySellerAPI.Api.Account do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateAccountRequestDeletionRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAccountRequestDeletionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_account_request_deletion(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAccountRequestDeletionResponse.t} | {:error, Tesla.Env.t}
-  def create_account_request_deletion(connection, _opts \\ []) do
+  def create_account_request_deletion(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/account/request-deletion")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateAccountRequestDeletionResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Sign out several sessions at once.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_auth_session_sign_out_request (CreateAuthSessionSignOutRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAuthSessionSignOutResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_auth_session_sign_out(Tesla.Env.client, CrosslySellerAPI.Model.CreateAuthSessionSignOutRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAuthSessionSignOutResponse.t} | {:error, Tesla.Env.t}
+  def create_auth_session_sign_out(connection, create_auth_session_sign_out_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/auth/sessions/sign-out")
+    |> add_param(:body, :body, create_auth_session_sign_out_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAuthSessionSignOutResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -352,6 +394,66 @@ defmodule CrosslySellerAPI.Api.Account do
   end
 
   @doc """
+  Which notifications reach you, per event and channel (email, push, in-app).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_account_notification_preference(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse.t} | {:error, Tesla.Env.t}
+  def get_account_notification_preference(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/account/notification-preferences")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  How you sign in (Atlas): linked providers, password, passkeys, two-step.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAccountSignInIdentityResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_account_sign_in_identity(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAccountSignInIdentityResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_account_sign_in_identity(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/account/sign-in-identity")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAccountSignInIdentityResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Identity check — authenticated user + PAT scopes + account state.
 
   ## Parameters
@@ -413,22 +515,39 @@ defmodule CrosslySellerAPI.Api.Account do
   end
 
   @doc """
-  List active browser auth sessions.
+  List, search and filter your sign-in sessions.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :status (String.t): 
+    - :device_type (String.t): 
+    - :from (String.t): 
+    - :to (String.t): 
+    - :page (integer()): 
+    - :limit (integer()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListAuthSessionsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_auth_sessions(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListAuthSessionsResponse.t} | {:error, Tesla.Env.t}
-  def list_auth_sessions(connection, _opts \\ []) do
+  def list_auth_sessions(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"status" => :query,
+      :"deviceType" => :query,
+      :"from" => :query,
+      :"to" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/auth/sessions")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -443,7 +562,7 @@ defmodule CrosslySellerAPI.Api.Account do
   end
 
   @doc """
-  List third-party OAuth apps with access to this account.
+  List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 
   ## Parameters
 
@@ -463,6 +582,38 @@ defmodule CrosslySellerAPI.Api.Account do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListConnectedAppsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Turn notifications on or off per event and channel (email, push, in-app).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_account_notification_preference_request (UpdateAccountNotificationPreferenceRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_account_notification_preference(Tesla.Env.client, CrosslySellerAPI.Model.UpdateAccountNotificationPreferenceRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse.t} | {:error, Tesla.Env.t}
+  def update_account_notification_preference(connection, update_account_notification_preference_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/account/notification-preferences")
+    |> add_param(:body, :body, update_account_notification_preference_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

@@ -12,7 +12,8 @@ defmodule CrosslySellerAPI.Model.GetOauthInitResponse do
     :"url",
     :"oneShot",
     :"status",
-    :"requestUrl",
+    :"connectWith",
+    :"docsUrl",
     :"message"
   ]
 
@@ -20,7 +21,8 @@ defmodule CrosslySellerAPI.Model.GetOauthInitResponse do
     :"url" => String.t | nil,
     :"oneShot" => boolean() | nil,
     :"status" => String.t | nil,
-    :"requestUrl" => String.t | nil,
+    :"connectWith" => String.t | nil,
+    :"docsUrl" => String.t | nil,
     :"message" => String.t | nil
   }
 end

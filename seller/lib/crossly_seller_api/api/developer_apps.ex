@@ -12,6 +12,37 @@ defmodule CrosslySellerAPI.Api.DeveloperApps do
 
 
   @doc """
+  Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDeveloperAppResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_developer_app(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDeveloperAppResponse.t} | {:error, Tesla.Env.t}
+  def create_developer_app(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/developer/apps")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDeveloperAppResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
 
   ## Parameters
@@ -292,6 +323,37 @@ defmodule CrosslySellerAPI.Api.DeveloperApps do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.DeveloperAppVerificationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One of your OAuth apps, with the store that owns it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - app_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetDeveloperAppResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_developer_app(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetDeveloperAppResponse.t} | {:error, Tesla.Env.t}
+  def get_developer_app(connection, app_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/developer/apps/#{app_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetDeveloperAppResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -583,6 +645,81 @@ defmodule CrosslySellerAPI.Api.DeveloperApps do
   end
 
   @doc """
+  Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :storefront_id (String.t): 
+    - :q (String.t): 
+    - :status (String.t): 
+    - :page (integer()): 
+    - :page_size (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListDeveloperAppsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_developer_apps(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListDeveloperAppsResponse.t} | {:error, Tesla.Env.t}
+  def list_developer_apps(connection, opts \\ []) do
+    optional_params = %{
+      :"storefrontId" => :query,
+      :"q" => :query,
+      :"status" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/developer/apps")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListDeveloperAppsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - app_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateDeveloperAppResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_developer_app(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateDeveloperAppResponse.t} | {:error, Tesla.Env.t}
+  def update_developer_app(connection, app_id, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/developer/apps/#{app_id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateDeveloperAppResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
 
   ## Parameters
@@ -622,16 +759,21 @@ defmodule CrosslySellerAPI.Api.DeveloperApps do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - app_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateDeveloperAppListingRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateDeveloperAppListingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_developer_app_listing(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateDeveloperAppListingResponse.t} | {:error, Tesla.Env.t}
-  def update_developer_app_listing(connection, app_id, _opts \\ []) do
+  def update_developer_app_listing(connection, app_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/developer/apps/#{app_id}/listing")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -669,6 +811,39 @@ defmodule CrosslySellerAPI.Api.DeveloperApps do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.UpdateDeveloperAppProfileResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - app_id (String.t): 
+  - update_developer_app_store_request (UpdateDeveloperAppStoreRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateDeveloperAppStoreResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_developer_app_store(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateDeveloperAppStoreRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateDeveloperAppStoreResponse.t} | {:error, Tesla.Env.t}
+  def update_developer_app_store(connection, app_id, update_developer_app_store_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/developer/apps/#{app_id}/store")
+    |> add_param(:body, :body, update_developer_app_store_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateDeveloperAppStoreResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

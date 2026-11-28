@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.BrandDrops do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_brand_drop_request (CreateBrandDropRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.BrandDropResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_brand_drop(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.BrandDropResponse.t} | {:error, Tesla.Env.t}
-  def create_brand_drop(connection, _opts \\ []) do
+  @spec create_brand_drop(Tesla.Env.client, CrosslySellerAPI.Model.CreateBrandDropRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.BrandDropResponse.t} | {:error, Tesla.Env.t}
+  def create_brand_drop(connection, create_brand_drop_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/brand-drops")
-    |> ensure_body()
+    |> add_param(:body, :body, create_brand_drop_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -141,16 +142,23 @@ defmodule CrosslySellerAPI.Api.BrandDrops do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListBrandDropsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_brand_drops(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListBrandDropsResponse.t} | {:error, Tesla.Env.t}
-  def list_brand_drops(connection, _opts \\ []) do
+  def list_brand_drops(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/brand-drops")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -172,16 +180,21 @@ defmodule CrosslySellerAPI.Api.BrandDrops do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateBrandDropRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.BrandDropResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_brand_drop(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.BrandDropResponse.t} | {:error, Tesla.Env.t}
-  def update_brand_drop(connection, id, _opts \\ []) do
+  def update_brand_drop(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/brand-drops/#{id}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -203,18 +216,19 @@ defmodule CrosslySellerAPI.Api.BrandDrops do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_brand_drop_listing_request (UpdateBrandDropListingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListBrandDropListingsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_brand_drop_listing(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListBrandDropListingsResponse.t} | {:error, Tesla.Env.t}
-  def update_brand_drop_listing(connection, id, _opts \\ []) do
+  @spec update_brand_drop_listing(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateBrandDropListingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListBrandDropListingsResponse.t} | {:error, Tesla.Env.t}
+  def update_brand_drop_listing(connection, id, update_brand_drop_listing_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/brand-drops/#{id}/listings")
-    |> ensure_body()
+    |> add_param(:body, :body, update_brand_drop_listing_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

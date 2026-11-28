@@ -74,7 +74,7 @@ defmodule CrosslySellerAPI.Model.ListAppsItem do
     :"supportUrl" => String.t | nil,
     :"privacyUrl" => String.t | nil,
     :"termsUrl" => String.t | nil,
-    :"docsLinks" => [CrosslySellerAPI.Model.ListAppsItemDocsLinks.t],
+    :"docsLinks" => [CrosslySellerAPI.Model.LabelUrl.t],
     :"installCount" => float(),
     :"listedAt" => String.t | nil,
     :"profilePath" => String.t
@@ -86,7 +86,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListAppsItem do
   def decode(value, options) do
     value
     |> deserialize(:"capabilities", :list, CrosslySellerAPI.Model.ListAppsItemCapabilities, options)
-    |> deserialize(:"docsLinks", :list, CrosslySellerAPI.Model.ListAppsItemDocsLinks, options)
+    |> deserialize(:"docsLinks", :list, CrosslySellerAPI.Model.LabelUrl, options)
   end
 end
 

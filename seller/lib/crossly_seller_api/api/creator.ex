@@ -18,16 +18,21 @@ defmodule CrosslySellerAPI.Api.Creator do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorExperienceKeyRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCreatorExperienceKeyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_experience_key(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCreatorExperienceKeyResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCreatorExperienceKeyResponseN201.t} | {:error, Tesla.Env.t}
-  def create_creator_experience_key(connection, _opts \\ []) do
+  def create_creator_experience_key(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/experience-keys")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -51,16 +56,21 @@ defmodule CrosslySellerAPI.Api.Creator do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateCreatorExperienceKeyRotateRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCreatorExperienceKeyRotateResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_creator_experience_key_rotate(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCreatorExperienceKeyRotateResponse.t} | {:ok, CrosslySellerAPI.Model.CreateCreatorExperienceKeyRotateResponseN201.t} | {:error, Tesla.Env.t}
-  def create_creator_experience_key_rotate(connection, id, _opts \\ []) do
+  def create_creator_experience_key_rotate(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/creator/experience-keys/#{id}/rotate")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -144,16 +154,23 @@ defmodule CrosslySellerAPI.Api.Creator do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :include_revoked (String.t): 
+    - :experience_id (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCreatorExperienceKeysResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_creator_experience_keys(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCreatorExperienceKeysResponse.t} | {:error, Tesla.Env.t}
-  def list_creator_experience_keys(connection, _opts \\ []) do
+  def list_creator_experience_keys(connection, opts \\ []) do
+    optional_params = %{
+      :"includeRevoked" => :query,
+      :"experienceId" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/creator/experience-keys")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

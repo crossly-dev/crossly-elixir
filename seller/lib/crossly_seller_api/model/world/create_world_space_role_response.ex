@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.CreateWorldSpaceRoleResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"data" => CrosslySellerAPI.Model.CreateWorldSpaceRoleResponseData.t
+    :"data" => CrosslySellerAPI.Model.CreateWorldSpaceRoleRequest.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWorldSpaceRoleResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.CreateWorldSpaceRoleResponseData, options)
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.CreateWorldSpaceRoleRequest, options)
   end
 end
 

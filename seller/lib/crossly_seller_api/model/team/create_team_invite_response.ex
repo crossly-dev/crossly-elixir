@@ -9,27 +9,19 @@ defmodule CrosslySellerAPI.Model.CreateTeamInviteResponse do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"id",
-    :"inviteeEmail",
-    :"role",
-    :"scopes",
-    :"expiresAt",
-    :"acceptUrl"
+    :"data"
   ]
 
   @type t :: %__MODULE__{
-    :"id" => String.t,
-    :"inviteeEmail" => String.t,
-    :"role" => String.t,
-    :"scopes" => [String.t],
-    :"expiresAt" => String.t,
-    :"acceptUrl" => String.t | nil
+    :"data" => CrosslySellerAPI.Model.CreateTeamInviteResponseData.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateTeamInviteResponse do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.CreateTeamInviteResponseData, options)
   end
 end
 

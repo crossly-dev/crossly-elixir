@@ -50,18 +50,19 @@ defmodule CrosslySellerAPI.Api.RestockPrompts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_restock_prompt_republish_request (CreateRestockPromptRepublishRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateRestockPromptRepublishResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_restock_prompt_republish(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateRestockPromptRepublishResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_restock_prompt_republish(connection, id, _opts \\ []) do
+  @spec create_restock_prompt_republish(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateRestockPromptRepublishRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateRestockPromptRepublishResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_restock_prompt_republish(connection, id, create_restock_prompt_republish_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/restock-prompts/#{id}/republish")
-    |> ensure_body()
+    |> add_param(:body, :body, create_restock_prompt_republish_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -76,8 +77,8 @@ defmodule CrosslySellerAPI.Api.RestockPrompts do
   end
 
   @doc """
-  Whether restocked items are republished automatically.
-  autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+  Deprecated: whether every platform account of the store republishes restocked items automatically.
+  autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
 
   ## Parameters
 
@@ -137,7 +138,7 @@ defmodule CrosslySellerAPI.Api.RestockPrompts do
   end
 
   @doc """
-  Turn automatic republish of restocked items on or off.
+  Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
   ## Parameters
 

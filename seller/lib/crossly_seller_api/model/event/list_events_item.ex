@@ -56,7 +56,7 @@ defmodule CrosslySellerAPI.Model.ListEventsItem do
     :"capacity" => float() | nil,
     :"listingIds" => [String.t],
     :"liveStreamId" => String.t | nil,
-    :"dropRef" => CrosslySellerAPI.Model.ListEventsItemDropRef.t | nil,
+    :"dropRef" => CrosslySellerAPI.Model.TypeId2.t | nil,
     :"discountCodeId" => String.t | nil,
     :"featureOnStorefront" => boolean(),
     :"notifyFollowers" => boolean(),
@@ -73,7 +73,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListEventsItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"dropRef", :struct, CrosslySellerAPI.Model.ListEventsItemDropRef, options)
+    |> deserialize(:"dropRef", :struct, CrosslySellerAPI.Model.TypeId2, options)
   end
 end
 

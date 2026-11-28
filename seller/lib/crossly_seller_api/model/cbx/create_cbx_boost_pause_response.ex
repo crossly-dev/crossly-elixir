@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.CreateCbxBoostPauseResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"data" => CrosslySellerAPI.Model.CreateCbxBoostPauseResponseData.t
+    :"data" => CrosslySellerAPI.Model.CreateDiscountCodePauseAllRequest.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateCbxBoostPauseResponse 
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.CreateCbxBoostPauseResponseData, options)
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.CreateDiscountCodePauseAllRequest, options)
   end
 end
 

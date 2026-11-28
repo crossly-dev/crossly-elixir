@@ -19,18 +19,19 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_cosm_attestation_anchor_request (CreateCosmAttestationAnchorRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCosmAttestationAnchorResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cosm_attestation_anchor(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmAttestationAnchorResponse.t} | {:error, Tesla.Env.t}
-  def create_cosm_attestation_anchor(connection, id, _opts \\ []) do
+  @spec create_cosm_attestation_anchor(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateCosmAttestationAnchorRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmAttestationAnchorResponse.t} | {:error, Tesla.Env.t}
+  def create_cosm_attestation_anchor(connection, id, create_cosm_attestation_anchor_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cosm/attestations/#{id}/anchor")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cosm_attestation_anchor_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -51,18 +52,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cosm_auction_request (CreateCosmAuctionRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCosmAuctionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cosm_auction(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCosmAuctionResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cosm_auction(connection, _opts \\ []) do
+  @spec create_cosm_auction(Tesla.Env.client, CrosslySellerAPI.Model.CreateCosmAuctionRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCosmAuctionResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cosm_auction(connection, create_cosm_auction_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cosm/auction")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cosm_auction_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -84,18 +86,19 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - subject_id_request (SubjectIdRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCosmFusionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cosm_auction_buy(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmFusionResponse.t} | {:error, Tesla.Env.t}
-  def create_cosm_auction_buy(connection, id, _opts \\ []) do
+  @spec create_cosm_auction_buy(Tesla.Env.client, String.t, CrosslySellerAPI.Model.SubjectIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmFusionResponse.t} | {:error, Tesla.Env.t}
+  def create_cosm_auction_buy(connection, id, subject_id_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cosm/auction/#{id}/buy")
-    |> ensure_body()
+    |> add_param(:body, :body, subject_id_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -117,18 +120,19 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - subject_id_request (SubjectIdRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCosmCosmeticBuyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cosm_cosmetic_buy(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCosmCosmeticBuyResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_cosm_cosmetic_buy(connection, id, _opts \\ []) do
+  @spec create_cosm_cosmetic_buy(Tesla.Env.client, String.t, CrosslySellerAPI.Model.SubjectIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateCosmCosmeticBuyResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_cosm_cosmetic_buy(connection, id, subject_id_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cosm/cosmetics/#{id}/buy")
-    |> ensure_body()
+    |> add_param(:body, :body, subject_id_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -150,18 +154,19 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_cosm_cosmetic_buy_cbx_request (CreateCosmCosmeticBuyCbxRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCosmCosmeticBuyCbxResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cosm_cosmetic_buy_cbx(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmCosmeticBuyCbxResponse.t} | {:error, Tesla.Env.t}
-  def create_cosm_cosmetic_buy_cbx(connection, id, _opts \\ []) do
+  @spec create_cosm_cosmetic_buy_cbx(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateCosmCosmeticBuyCbxRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmCosmeticBuyCbxResponse.t} | {:error, Tesla.Env.t}
+  def create_cosm_cosmetic_buy_cbx(connection, id, create_cosm_cosmetic_buy_cbx_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cosm/cosmetics/#{id}/buy-cbx")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cosm_cosmetic_buy_cbx_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -183,18 +188,19 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - subject_id_request (SubjectIdRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCosmCosmeticClaimResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cosm_cosmetic_claim(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmCosmeticClaimResponse.t} | {:error, Tesla.Env.t}
-  def create_cosm_cosmetic_claim(connection, id, _opts \\ []) do
+  @spec create_cosm_cosmetic_claim(Tesla.Env.client, String.t, CrosslySellerAPI.Model.SubjectIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmCosmeticClaimResponse.t} | {:error, Tesla.Env.t}
+  def create_cosm_cosmetic_claim(connection, id, subject_id_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cosm/cosmetics/#{id}/claim")
-    |> ensure_body()
+    |> add_param(:body, :body, subject_id_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -216,18 +222,19 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - recipe_id (String.t): 
+  - subject_id_request (SubjectIdRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCosmFusionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cosm_fusion(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmFusionResponse.t} | {:error, Tesla.Env.t}
-  def create_cosm_fusion(connection, recipe_id, _opts \\ []) do
+  @spec create_cosm_fusion(Tesla.Env.client, String.t, CrosslySellerAPI.Model.SubjectIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmFusionResponse.t} | {:error, Tesla.Env.t}
+  def create_cosm_fusion(connection, recipe_id, subject_id_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cosm/fusion/#{recipe_id}")
-    |> ensure_body()
+    |> add_param(:body, :body, subject_id_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -248,18 +255,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cosm_handle_request (CreateCosmHandleRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCosmHandleResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cosm_handle(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmHandleResponse.t} | {:error, Tesla.Env.t}
-  def create_cosm_handle(connection, _opts \\ []) do
+  @spec create_cosm_handle(Tesla.Env.client, CrosslySellerAPI.Model.CreateCosmHandleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmHandleResponse.t} | {:error, Tesla.Env.t}
+  def create_cosm_handle(connection, create_cosm_handle_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cosm/handles")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cosm_handle_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -280,18 +288,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_cosm_withdrawal_request (CreateCosmWithdrawalRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateCosmWithdrawalResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_cosm_withdrawal(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmWithdrawalResponse.t} | {:error, Tesla.Env.t}
-  def create_cosm_withdrawal(connection, _opts \\ []) do
+  @spec create_cosm_withdrawal(Tesla.Env.client, CrosslySellerAPI.Model.CreateCosmWithdrawalRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCosmWithdrawalResponse.t} | {:error, Tesla.Env.t}
+  def create_cosm_withdrawal(connection, create_cosm_withdrawal_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/cosm/withdrawals")
-    |> ensure_body()
+    |> add_param(:body, :body, create_cosm_withdrawal_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -313,16 +322,21 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (DeleteCosmHandleRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.DeleteCosmHandleResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec delete_cosm_handle(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteCosmHandleResponse.t} | {:error, Tesla.Env.t}
-  def delete_cosm_handle(connection, _opts \\ []) do
+  def delete_cosm_handle(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:delete)
     |> url("/v1/cosm/handles")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -345,16 +359,21 @@ defmodule CrosslySellerAPI.Api.COSM do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - listing_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (DeleteCosmPegRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.DeleteCosmPegResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec delete_cosm_peg(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteCosmPegResponse.t} | {:error, Tesla.Env.t}
-  def delete_cosm_peg(connection, listing_id, _opts \\ []) do
+  def delete_cosm_peg(connection, listing_id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:delete)
     |> url("/v1/cosm/pegs/#{listing_id}")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -376,17 +395,19 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - subject_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetCosmAttestationProofResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_cosm_attestation_proof(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetCosmAttestationProofResponse.t} | {:error, Tesla.Env.t}
-  def get_cosm_attestation_proof(connection, id, _opts \\ []) do
+  @spec get_cosm_attestation_proof(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetCosmAttestationProofResponse.t} | {:error, Tesla.Env.t}
+  def get_cosm_attestation_proof(connection, id, subject_id, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/cosm/attestations/#{id}/proof")
+    |> add_param(:query, :"subjectId", subject_id)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -438,17 +459,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - subject_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetCosmBalanceResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_cosm_balance(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetCosmBalanceResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_cosm_balance(connection, _opts \\ []) do
+  @spec get_cosm_balance(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetCosmBalanceResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_cosm_balance(connection, subject_id, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/cosm/balance")
+    |> add_param(:query, :"subjectId", subject_id)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -469,17 +492,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - total_cents (float()): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetCosmEmployeeFeeQuoteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_cosm_employee_fee_quote(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetCosmEmployeeFeeQuoteResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_cosm_employee_fee_quote(connection, _opts \\ []) do
+  @spec get_cosm_employee_fee_quote(Tesla.Env.client, float(), keyword()) :: {:ok, CrosslySellerAPI.Model.GetCosmEmployeeFeeQuoteResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_cosm_employee_fee_quote(connection, total_cents, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/cosm/employee/fee-quote")
+    |> add_param(:query, :"totalCents", total_cents)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -532,17 +557,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - subject_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetCosmStakeTenureResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_cosm_stake_tenure(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetCosmStakeTenureResponse.t} | {:error, Tesla.Env.t}
-  def get_cosm_stake_tenure(connection, _opts \\ []) do
+  @spec get_cosm_stake_tenure(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetCosmStakeTenureResponse.t} | {:error, Tesla.Env.t}
+  def get_cosm_stake_tenure(connection, subject_id, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/cosm/stake-tenure")
+    |> add_param(:query, :"subjectId", subject_id)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -595,16 +622,23 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :kind (String.t): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCosmAttestationsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_cosm_attestations(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCosmAttestationsResponse.t} | {:error, Tesla.Env.t}
-  def list_cosm_attestations(connection, _opts \\ []) do
+  def list_cosm_attestations(connection, opts \\ []) do
+    optional_params = %{
+      :"kind" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/cosm/attestations")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -626,16 +660,21 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :cosmetic_id (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCosmAuctionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_cosm_auction(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCosmAuctionResponse.t} | {:error, Tesla.Env.t}
-  def list_cosm_auction(connection, _opts \\ []) do
+  def list_cosm_auction(connection, opts \\ []) do
+    optional_params = %{
+      :"cosmeticId" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/cosm/auction")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -657,16 +696,23 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :tier (String.t): 
+    - :slot (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCosmCosmeticsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_cosm_cosmetics(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCosmCosmeticsResponse.t} | {:error, Tesla.Env.t}
-  def list_cosm_cosmetics(connection, _opts \\ []) do
+  def list_cosm_cosmetics(connection, opts \\ []) do
+    optional_params = %{
+      :"tier" => :query,
+      :"slot" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/cosm/cosmetics")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -718,17 +764,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - subject_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCosmInventoryResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec list_cosm_inventory(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCosmInventoryResponse.t} | {:error, Tesla.Env.t}
-  def list_cosm_inventory(connection, _opts \\ []) do
+  @spec list_cosm_inventory(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCosmInventoryResponse.t} | {:error, Tesla.Env.t}
+  def list_cosm_inventory(connection, subject_id, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/cosm/inventory")
+    |> add_param(:query, :"subjectId", subject_id)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -749,17 +797,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - seller_user_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCosmPegsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec list_cosm_pegs(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCosmPegsResponse.t} | {:error, Tesla.Env.t}
-  def list_cosm_pegs(connection, _opts \\ []) do
+  @spec list_cosm_pegs(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCosmPegsResponse.t} | {:error, Tesla.Env.t}
+  def list_cosm_pegs(connection, seller_user_id, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/cosm/pegs")
+    |> add_param(:query, :"sellerUserId", seller_user_id)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -842,17 +892,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - subject_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCosmUnlocksResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec list_cosm_unlocks(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCosmUnlocksResponse.t} | {:error, Tesla.Env.t}
-  def list_cosm_unlocks(connection, _opts \\ []) do
+  @spec list_cosm_unlocks(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCosmUnlocksResponse.t} | {:error, Tesla.Env.t}
+  def list_cosm_unlocks(connection, subject_id, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/cosm/unlocks")
+    |> add_param(:query, :"subjectId", subject_id)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -873,17 +925,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - subject_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListCosmWithdrawalsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec list_cosm_withdrawals(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListCosmWithdrawalsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def list_cosm_withdrawals(connection, _opts \\ []) do
+  @spec list_cosm_withdrawals(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListCosmWithdrawalsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_cosm_withdrawals(connection, subject_id, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/cosm/withdrawals")
+    |> add_param(:query, :"subjectId", subject_id)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -905,18 +959,19 @@ defmodule CrosslySellerAPI.Api.COSM do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_cosm_cosmetic_unlock_request (UpdateCosmCosmeticUnlockRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateCosmCosmeticUnlockResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_cosm_cosmetic_unlock(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateCosmCosmeticUnlockResponse.t} | {:error, Tesla.Env.t}
-  def update_cosm_cosmetic_unlock(connection, id, _opts \\ []) do
+  @spec update_cosm_cosmetic_unlock(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateCosmCosmeticUnlockRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateCosmCosmeticUnlockResponse.t} | {:error, Tesla.Env.t}
+  def update_cosm_cosmetic_unlock(connection, id, update_cosm_cosmetic_unlock_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/cosm/cosmetics/#{id}/unlock")
-    |> ensure_body()
+    |> add_param(:body, :body, update_cosm_cosmetic_unlock_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -937,18 +992,19 @@ defmodule CrosslySellerAPI.Api.COSM do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_cosm_peg_request (UpdateCosmPegRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateCosmPegResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_cosm_peg(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateCosmPegResponse.t} | {:error, Tesla.Env.t}
-  def update_cosm_peg(connection, _opts \\ []) do
+  @spec update_cosm_peg(Tesla.Env.client, CrosslySellerAPI.Model.UpdateCosmPegRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateCosmPegResponse.t} | {:error, Tesla.Env.t}
+  def update_cosm_peg(connection, update_cosm_peg_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/cosm/pegs")
-    |> ensure_body()
+    |> add_param(:body, :body, update_cosm_peg_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

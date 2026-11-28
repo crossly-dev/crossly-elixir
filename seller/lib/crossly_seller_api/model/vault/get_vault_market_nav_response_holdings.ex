@@ -37,7 +37,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldings do
     :"lentUnits" => float(),
     :"insuredValueCents" => float() | nil,
     :"mark" => CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldingsMark.t,
-    :"asc820" => CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldingsAsc820.t,
+    :"asc820" => CrosslySellerAPI.Model.ReasonRequest.t,
     :"markValueCents" => float(),
     :"bid" => CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldingsBid.t,
     :"liquidation" => CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldingsLiquidation.t,
@@ -50,7 +50,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketNavResponseHol
   def decode(value, options) do
     value
     |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldingsMark, options)
-    |> deserialize(:"asc820", :struct, CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldingsAsc820, options)
+    |> deserialize(:"asc820", :struct, CrosslySellerAPI.Model.ReasonRequest, options)
     |> deserialize(:"bid", :struct, CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldingsBid, options)
     |> deserialize(:"liquidation", :struct, CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldingsLiquidation, options)
     |> deserialize(:"administratorMark", :struct, CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldingsAdministratorMark, options)

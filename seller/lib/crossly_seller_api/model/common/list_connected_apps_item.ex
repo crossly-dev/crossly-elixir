@@ -19,7 +19,15 @@ defmodule CrosslySellerAPI.Model.ListConnectedAppsItem do
     :"homepageUrl",
     :"developerName",
     :"developerEmail",
-    :"revShareBps"
+    :"revShareBps",
+    :"publisherName",
+    :"tagline",
+    :"slug",
+    :"listed",
+    :"verified",
+    :"supportUrl",
+    :"privacyUrl",
+    :"termsUrl"
   ]
 
   @type t :: %__MODULE__{
@@ -33,7 +41,15 @@ defmodule CrosslySellerAPI.Model.ListConnectedAppsItem do
     :"homepageUrl" => String.t | nil,
     :"developerName" => String.t | nil,
     :"developerEmail" => String.t,
-    :"revShareBps" => float() | nil
+    :"revShareBps" => float() | nil,
+    :"publisherName" => String.t | nil,
+    :"tagline" => String.t | nil,
+    :"slug" => String.t | nil,
+    :"listed" => boolean(),
+    :"verified" => boolean(),
+    :"supportUrl" => String.t | nil,
+    :"privacyUrl" => String.t | nil,
+    :"termsUrl" => String.t | nil
   }
 end
 

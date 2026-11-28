@@ -11,8 +11,8 @@ defmodule CrosslySellerAPI.Model.GetNetworkPoolResponseMember do
   defstruct [
     :"id",
     :"userId",
-    :"platforms",
     :"joinedAt",
+    :"platforms",
     :"shareEnabled",
     :"followEnabled",
     :"likeEnabled",
@@ -25,8 +25,8 @@ defmodule CrosslySellerAPI.Model.GetNetworkPoolResponseMember do
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"userId" => String.t,
-    :"platforms" => String.t,
     :"joinedAt" => DateTime.t,
+    :"platforms" => String.t,
     :"shareEnabled" => boolean(),
     :"followEnabled" => boolean(),
     :"likeEnabled" => boolean(),

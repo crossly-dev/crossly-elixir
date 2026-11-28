@@ -10,18 +10,23 @@ defmodule CrosslySellerAPI.Model.ListProductFeedsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
+    :"storefrontId",
     :"channel",
     :"channelLabel",
+    :"kind",
     :"name",
     :"format",
     :"formats",
+    :"formatLabels",
     :"enabled",
     :"url",
     :"urls",
     :"destination",
+    :"recommendedSchedule",
     :"filters",
     :"settings",
     :"tokenRotatedAt",
+    :"previousUrlExpiresAt",
     :"lastFetchedAt",
     :"lastFetchedBy",
     :"fetchCount",
@@ -33,18 +38,23 @@ defmodule CrosslySellerAPI.Model.ListProductFeedsItem do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
+    :"storefrontId" => String.t | nil,
     :"channel" => String.t,
     :"channelLabel" => String.t,
+    :"kind" => String.t,
     :"name" => String.t,
     :"format" => String.t,
     :"formats" => [CrosslySellerAPI.Model.ListProductFeedsItemFormatsItem.t],
+    :"formatLabels" => CrosslySellerAPI.Model.ListProductFeedsItemFormatLabels.t,
     :"enabled" => boolean(),
     :"url" => String.t,
-    :"urls" => CrosslySellerAPI.Model.ListProductFeedsItemUrls.t,
+    :"urls" => CrosslySellerAPI.Model.ListProductFeedsItemFormatLabels.t,
     :"destination" => String.t,
+    :"recommendedSchedule" => String.t,
     :"filters" => CrosslySellerAPI.Model.ListProductFeedsItemFilters.t,
     :"settings" => CrosslySellerAPI.Model.ListProductFeedsItemSettings.t,
     :"tokenRotatedAt" => String.t | nil,
+    :"previousUrlExpiresAt" => String.t | nil,
     :"lastFetchedAt" => String.t | nil,
     :"lastFetchedBy" => String.t | nil,
     :"fetchCount" => float(),
@@ -60,7 +70,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListProductFeedsItem do
   def decode(value, options) do
     value
     |> deserialize(:"formats", :list, CrosslySellerAPI.Model.ListProductFeedsItemFormatsItem, options)
-    |> deserialize(:"urls", :struct, CrosslySellerAPI.Model.ListProductFeedsItemUrls, options)
+    |> deserialize(:"formatLabels", :struct, CrosslySellerAPI.Model.ListProductFeedsItemFormatLabels, options)
+    |> deserialize(:"urls", :struct, CrosslySellerAPI.Model.ListProductFeedsItemFormatLabels, options)
     |> deserialize(:"filters", :struct, CrosslySellerAPI.Model.ListProductFeedsItemFilters, options)
     |> deserialize(:"settings", :struct, CrosslySellerAPI.Model.ListProductFeedsItemSettings, options)
     |> deserialize(:"lastStats", :struct, CrosslySellerAPI.Model.ListProductFeedsItemLastStats, options)

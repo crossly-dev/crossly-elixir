@@ -149,16 +149,21 @@ defmodule CrosslySellerAPI.Api.SourceSync do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateSourceSyncRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListSourceSyncItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_source_sync(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListSourceSyncItem.t} | {:error, Tesla.Env.t}
-  def update_source_sync(connection, platform, _opts \\ []) do
+  def update_source_sync(connection, platform, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:patch)
     |> url("/v1/source-sync/#{platform}")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

@@ -11,16 +11,16 @@ defmodule CrosslySellerAPI.Model.CreateVaultMarketAlertPrefTestResponsePlan do
   defstruct [
     :"email",
     :"push",
-    :"webhook",
     :"telegram",
+    :"webhook",
     :"terminal"
   ]
 
   @type t :: %__MODULE__{
     :"email" => String.t,
     :"push" => String.t,
-    :"webhook" => String.t,
     :"telegram" => String.t,
+    :"webhook" => String.t,
     :"terminal" => String.t
   }
 end

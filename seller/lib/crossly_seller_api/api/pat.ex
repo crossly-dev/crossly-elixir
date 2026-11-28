@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.PAT do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_pat_request (CreatePatRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatePatResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_pat(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePatResponse.t} | {:error, Tesla.Env.t}
-  def create_pat(connection, _opts \\ []) do
+  @spec create_pat(Tesla.Env.client, CrosslySellerAPI.Model.CreatePatRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePatResponse.t} | {:error, Tesla.Env.t}
+  def create_pat(connection, create_pat_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/pat")
-    |> ensure_body()
+    |> add_param(:body, :body, create_pat_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -104,7 +105,7 @@ defmodule CrosslySellerAPI.Api.PAT do
   end
 
   @doc """
-  List the caller's PATs (preview only).
+  List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
   ## Parameters
 

@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.DeleteStoryResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"data" => CrosslySellerAPI.Model.DeleteStoryResponseData.t
+    :"data" => CrosslySellerAPI.Model.DeleteSkuPresetResponse.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.DeleteStoryResponse do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.DeleteStoryResponseData, options)
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.DeleteSkuPresetResponse, options)
   end
 end
 

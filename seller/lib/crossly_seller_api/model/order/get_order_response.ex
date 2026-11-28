@@ -12,6 +12,7 @@ defmodule CrosslySellerAPI.Model.GetOrderResponse do
     :"appShare",
     :"carrierTracking",
     :"trade",
+    :"buyerCompany",
     :"salePrice",
     :"platformFee",
     :"taxCollected",
@@ -28,13 +29,15 @@ defmodule CrosslySellerAPI.Model.GetOrderResponse do
     :"platform",
     :"status",
     :"notes",
+    :"storefrontId",
     :"source",
+    :"assigneeMemberId",
     :"inventoryItemId",
     :"listingId",
     :"platformListingId",
-    :"storefrontId",
     :"handlingTimeDays",
     :"platformOrderId",
+    :"orderNumber",
     :"reportedByAppId",
     :"buyerUsername",
     :"pickupPoint",
@@ -74,6 +77,7 @@ defmodule CrosslySellerAPI.Model.GetOrderResponse do
     :"oversoldBy",
     :"lastStatusCheckAt",
     :"lastChatCheckAt",
+    :"lastTrackingCheckAt",
     :"isDisputed",
     :"disputeReason",
     :"disputePlatformCaseId",
@@ -101,6 +105,7 @@ defmodule CrosslySellerAPI.Model.GetOrderResponse do
     :"appShare" => CrosslySellerAPI.Model.GetOrderResponseAppShare.t | nil,
     :"carrierTracking" => String.t,
     :"trade" => CrosslySellerAPI.Model.GetOrderResponseTrade.t | nil,
+    :"buyerCompany" => CrosslySellerAPI.Model.GetOrderResponseBuyerCompany.t | nil,
     :"salePrice" => float() | nil,
     :"platformFee" => float() | nil,
     :"taxCollected" => float() | nil,
@@ -117,13 +122,15 @@ defmodule CrosslySellerAPI.Model.GetOrderResponse do
     :"platform" => String.t,
     :"status" => String.t,
     :"notes" => String.t | nil,
+    :"storefrontId" => String.t | nil,
     :"source" => String.t | nil,
+    :"assigneeMemberId" => String.t | nil,
     :"inventoryItemId" => String.t | nil,
     :"listingId" => String.t | nil,
     :"platformListingId" => String.t | nil,
-    :"storefrontId" => String.t | nil,
     :"handlingTimeDays" => float() | nil,
     :"platformOrderId" => String.t | nil,
+    :"orderNumber" => String.t | nil,
     :"reportedByAppId" => String.t | nil,
     :"buyerUsername" => String.t | nil,
     :"pickupPoint" => %{optional(String.t) => AnyType} | nil,
@@ -163,6 +170,7 @@ defmodule CrosslySellerAPI.Model.GetOrderResponse do
     :"oversoldBy" => float(),
     :"lastStatusCheckAt" => DateTime.t | nil,
     :"lastChatCheckAt" => DateTime.t | nil,
+    :"lastTrackingCheckAt" => DateTime.t | nil,
     :"isDisputed" => boolean(),
     :"disputeReason" => String.t | nil,
     :"disputePlatformCaseId" => String.t | nil,
@@ -193,6 +201,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetOrderResponse do
     value
     |> deserialize(:"appShare", :struct, CrosslySellerAPI.Model.GetOrderResponseAppShare, options)
     |> deserialize(:"trade", :struct, CrosslySellerAPI.Model.GetOrderResponseTrade, options)
+    |> deserialize(:"buyerCompany", :struct, CrosslySellerAPI.Model.GetOrderResponseBuyerCompany, options)
     |> deserialize(:"lineItems", :list, CrosslySellerAPI.Model.GetOrderResponseLineItems, options)
     |> deserialize(:"trackingHistory", :list, CrosslySellerAPI.Model.GetOrderResponseTrackingHistory, options)
   end

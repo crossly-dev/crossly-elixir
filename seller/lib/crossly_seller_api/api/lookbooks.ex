@@ -18,16 +18,21 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateLookbookRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateLookbookResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_lookbook(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateLookbookResponse.t} | {:error, Tesla.Env.t}
-  def create_lookbook(connection, _opts \\ []) do
+  def create_lookbook(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/lookbooks")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -49,16 +54,21 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateLookbookCampaignRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.LookbookCampaignResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_lookbook_campaign(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.LookbookCampaignResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_lookbook_campaign(connection, _opts \\ []) do
+  def create_lookbook_campaign(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/lookbook-campaigns")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -112,16 +122,21 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateLookbookCampaignRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateLookbookCampaignPreviewResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_lookbook_campaign_preview(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateLookbookCampaignPreviewResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_lookbook_campaign_preview(connection, _opts \\ []) do
+  def create_lookbook_campaign_preview(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/lookbook-campaigns/preview")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -144,16 +159,21 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateLookbookShareLinkRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateLookbookShareLinkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_lookbook_share_link(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateLookbookShareLinkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_lookbook_share_link(connection, id, _opts \\ []) do
+  def create_lookbook_share_link(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/lookbooks/#{id}/share-links")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -175,16 +195,21 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreatePrintMailJobRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatePrintMailJobResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_print_mail_job(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePrintMailJobResponse.t} | {:error, Tesla.Env.t}
-  def create_print_mail_job(connection, _opts \\ []) do
+  def create_print_mail_job(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/print-mail/jobs")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -207,16 +232,21 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreatePrintMailJobConfirmRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatePrintMailJobConfirmResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_print_mail_job_confirm(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePrintMailJobConfirmResponse.t} | {:error, Tesla.Env.t}
-  def create_print_mail_job_confirm(connection, id, _opts \\ []) do
+  def create_print_mail_job_confirm(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/print-mail/jobs/#{id}/confirm")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -331,16 +361,25 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :page (float()): 
+    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListLookbookCampaignRecipientsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_lookbook_campaign_recipients(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListLookbookCampaignRecipientsResponse.t} | {:error, Tesla.Env.t}
-  def list_lookbook_campaign_recipients(connection, id, _opts \\ []) do
+  def list_lookbook_campaign_recipients(connection, id, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/lookbook-campaigns/#{id}/recipients")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -361,16 +400,21 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :collection_id (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListLookbookCampaignsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_lookbook_campaigns(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListLookbookCampaignsResponse.t} | {:error, Tesla.Env.t}
-  def list_lookbook_campaigns(connection, _opts \\ []) do
+  def list_lookbook_campaigns(connection, opts \\ []) do
+    optional_params = %{
+      :"collectionId" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/lookbook-campaigns")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -445,6 +489,43 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
   end
 
   @doc """
+  Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateEmailProviderUsRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateEmailProviderUsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_email_provider_us(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateEmailProviderUsResponse.t} | {:error, Tesla.Env.t}
+  def update_email_provider_us(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/email-providers/#{id}/uses")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateEmailProviderUsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
   ## Parameters
@@ -452,16 +533,21 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateLookbookDesignRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateLookbookDesignResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec update_lookbook_design(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateLookbookDesignResponse.t} | {:error, Tesla.Env.t}
-  def update_lookbook_design(connection, id, _opts \\ []) do
+  def update_lookbook_design(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:put)
     |> url("/v1/lookbooks/#{id}/design")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

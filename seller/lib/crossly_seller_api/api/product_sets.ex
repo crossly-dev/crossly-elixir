@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.ProductSets do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_product_set_request (CreateProductSetRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListProductSetsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_product_set(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductSetsItem.t} | {:error, Tesla.Env.t}
-  def create_product_set(connection, _opts \\ []) do
+  @spec create_product_set(Tesla.Env.client, CrosslySellerAPI.Model.CreateProductSetRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductSetsItem.t} | {:error, Tesla.Env.t}
+  def create_product_set(connection, create_product_set_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/product-sets")
-    |> ensure_body()
+    |> add_param(:body, :body, create_product_set_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -49,18 +50,19 @@ defmodule CrosslySellerAPI.Api.ProductSets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_product_set_bulk_request (CreateProductSetBulkRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateProductSetBulkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_product_set_bulk(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductSetBulkResponse.t} | {:error, Tesla.Env.t}
-  def create_product_set_bulk(connection, id, _opts \\ []) do
+  @spec create_product_set_bulk(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateProductSetBulkRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateProductSetBulkResponse.t} | {:error, Tesla.Env.t}
+  def create_product_set_bulk(connection, id, create_product_set_bulk_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/product-sets/#{id}/bulk")
-    |> ensure_body()
+    |> add_param(:body, :body, create_product_set_bulk_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -81,18 +83,19 @@ defmodule CrosslySellerAPI.Api.ProductSets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - create_product_set_member_request (CreateProductSetMemberRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListProductSetsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_product_set_member(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductSetsItem.t} | {:error, Tesla.Env.t}
-  def create_product_set_member(connection, id, _opts \\ []) do
+  @spec create_product_set_member(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateProductSetMemberRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductSetsItem.t} | {:error, Tesla.Env.t}
+  def create_product_set_member(connection, id, create_product_set_member_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/product-sets/#{id}/members")
-    |> ensure_body()
+    |> add_param(:body, :body, create_product_set_member_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -243,18 +246,19 @@ defmodule CrosslySellerAPI.Api.ProductSets do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_product_set_request (UpdateProductSetRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListProductSetsItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_product_set(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductSetsItem.t} | {:error, Tesla.Env.t}
-  def update_product_set(connection, id, _opts \\ []) do
+  @spec update_product_set(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateProductSetRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListProductSetsItem.t} | {:error, Tesla.Env.t}
+  def update_product_set(connection, id, update_product_set_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/product-sets/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_product_set_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

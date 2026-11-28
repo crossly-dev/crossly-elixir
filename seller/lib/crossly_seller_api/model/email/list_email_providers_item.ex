@@ -21,6 +21,9 @@ defmodule CrosslySellerAPI.Model.ListEmailProvidersItem do
     :"lastTestedAt",
     :"lastTestOk",
     :"lastTestError",
+    :"storefrontId",
+    :"lastUsedAt",
+    :"uses",
     :"createdAt"
   ]
 
@@ -37,6 +40,9 @@ defmodule CrosslySellerAPI.Model.ListEmailProvidersItem do
     :"lastTestedAt" => DateTime.t | nil,
     :"lastTestOk" => boolean() | nil,
     :"lastTestError" => String.t | nil,
+    :"storefrontId" => String.t | nil,
+    :"lastUsedAt" => DateTime.t | nil,
+    :"uses" => [String.t],
     :"createdAt" => DateTime.t
   }
 end

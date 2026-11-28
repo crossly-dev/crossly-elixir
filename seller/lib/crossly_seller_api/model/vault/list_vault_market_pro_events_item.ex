@@ -11,9 +11,9 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketProEventsItem do
   defstruct [
     :"createdAt",
     :"userId",
+    :"kind",
     :"quantity",
     :"orderId",
-    :"kind",
     :"priceCents",
     :"tradeId",
     :"detail",
@@ -23,9 +23,9 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketProEventsItem do
   @type t :: %__MODULE__{
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
+    :"kind" => String.t,
     :"quantity" => float() | nil,
     :"orderId" => String.t,
-    :"kind" => String.t,
     :"priceCents" => float() | nil,
     :"tradeId" => String.t | nil,
     :"detail" => %{optional(String.t) => AnyType} | nil,

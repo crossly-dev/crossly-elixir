@@ -390,7 +390,7 @@ defmodule CrosslySellerAPI.Api.Storefronts do
   end
 
   @doc """
-  One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+  One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
 
   ## Parameters
 
@@ -549,17 +549,19 @@ defmodule CrosslySellerAPI.Api.Storefronts do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - slug (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetStorefrontSlugAvailableResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_storefront_slug_available(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStorefrontSlugAvailableResponse.t} | {:error, Tesla.Env.t}
-  def get_storefront_slug_available(connection, _opts \\ []) do
+  @spec get_storefront_slug_available(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStorefrontSlugAvailableResponse.t} | {:error, Tesla.Env.t}
+  def get_storefront_slug_available(connection, slug, _opts \\ []) do
     %{}
     |> method(:get)
     |> url("/v1/storefronts/slug-available")
+    |> add_param(:query, :"slug", slug)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -641,16 +643,21 @@ defmodule CrosslySellerAPI.Api.Storefronts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :include_archived (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListStorefrontsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_storefronts(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListStorefrontsResponse.t} | {:error, Tesla.Env.t}
-  def list_storefronts(connection, _opts \\ []) do
+  def list_storefronts(connection, opts \\ []) do
+    optional_params = %{
+      :"includeArchived" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/storefronts")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -682,6 +689,38 @@ defmodule CrosslySellerAPI.Api.Storefronts do
     %{}
     |> method(:patch)
     |> url("/v1/storefronts/#{id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.StorefrontResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.StorefrontResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_storefront_currency(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StorefrontResponse.t} | {:error, Tesla.Env.t}
+  def update_storefront_currency(connection, id, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/storefronts/#{id}/currency")
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()

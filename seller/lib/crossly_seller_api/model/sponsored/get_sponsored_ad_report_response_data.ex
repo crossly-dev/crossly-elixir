@@ -17,7 +17,7 @@ defmodule CrosslySellerAPI.Model.GetSponsoredAdReportResponseData do
   ]
 
   @type t :: %__MODULE__{
-    :"range" => CrosslySellerAPI.Model.FromTo2.t,
+    :"range" => CrosslySellerAPI.Model.CreateListingTagRenameRequest.t,
     :"totals" => CrosslySellerAPI.Model.SponsoredAdCampaignResponseDataStats.t,
     :"daily" => [CrosslySellerAPI.Model.GetSponsoredAdReportResponseDataDaily.t],
     :"campaigns" => [CrosslySellerAPI.Model.GetSponsoredAdReportResponseDataCampaignsItem.t],
@@ -29,7 +29,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetSponsoredAdReportResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.FromTo2, options)
+    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.CreateListingTagRenameRequest, options)
     |> deserialize(:"totals", :struct, CrosslySellerAPI.Model.SponsoredAdCampaignResponseDataStats, options)
     |> deserialize(:"daily", :list, CrosslySellerAPI.Model.GetSponsoredAdReportResponseDataDaily, options)
     |> deserialize(:"campaigns", :list, CrosslySellerAPI.Model.GetSponsoredAdReportResponseDataCampaignsItem, options)

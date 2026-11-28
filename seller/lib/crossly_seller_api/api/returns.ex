@@ -49,18 +49,19 @@ defmodule CrosslySellerAPI.Api.Returns do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - order_id_reason_request (OrderIdReasonRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_return(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} | {:error, Tesla.Env.t}
-  def create_return(connection, _opts \\ []) do
+  @spec create_return(Tesla.Env.client, CrosslySellerAPI.Model.OrderIdReasonRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} | {:error, Tesla.Env.t}
+  def create_return(connection, order_id_reason_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/returns")
-    |> ensure_body()
+    |> add_param(:body, :body, order_id_reason_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -82,16 +83,21 @@ defmodule CrosslySellerAPI.Api.Returns do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateReturnAcceptRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateReturnAcceptResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_return_accept(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateReturnAcceptResponse.t} | {:error, Tesla.Env.t}
-  def create_return_accept(connection, id, _opts \\ []) do
+  def create_return_accept(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/returns/#{id}/accept")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -177,16 +183,21 @@ defmodule CrosslySellerAPI.Api.Returns do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :order_id (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListPolicyReturnsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_policy_returns(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListPolicyReturnsResponse.t} | {:error, Tesla.Env.t}
-  def list_policy_returns(connection, _opts \\ []) do
+  def list_policy_returns(connection, opts \\ []) do
+    optional_params = %{
+      :"orderId" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/policy-returns")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -207,16 +218,21 @@ defmodule CrosslySellerAPI.Api.Returns do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :assignee (String.t): Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListReturnsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_returns(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListReturnsResponse.t} | {:error, Tesla.Env.t}
-  def list_returns(connection, _opts \\ []) do
+  def list_returns(connection, opts \\ []) do
+    optional_params = %{
+      :"assignee" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/returns")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -237,22 +253,86 @@ defmodule CrosslySellerAPI.Api.Returns do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_return_request (UpdateReturnRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_return(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} | {:error, Tesla.Env.t}
-  def update_return(connection, id, _opts \\ []) do
+  @spec update_return(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateReturnRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} | {:error, Tesla.Env.t}
+  def update_return(connection, id, update_return_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/returns/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_return_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetReturnResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Assign many returns to a teammate, round robin across several, or unassign them (null).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateOrderAssigneeResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_return_assignee(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateOrderAssigneeResponse.t} | {:error, Tesla.Env.t}
+  def update_return_assignee(connection, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/returns/assignee")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateOrderAssigneeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Assign one return to a teammate, or unassign it (null).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateOrderAssigneeByIdResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_return_assignee_by_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateOrderAssigneeByIdResponse.t} | {:error, Tesla.Env.t}
+  def update_return_assignee_by_id(connection, id, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/returns/#{id}/assignee")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateOrderAssigneeByIdResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

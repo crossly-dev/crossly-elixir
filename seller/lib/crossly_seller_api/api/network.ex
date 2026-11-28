@@ -173,18 +173,19 @@ defmodule CrosslySellerAPI.Api.Network do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_network_pool_request (UpdateNetworkPoolRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_network_pool(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_network_pool(connection, _opts \\ []) do
+  @spec update_network_pool(Tesla.Env.client, CrosslySellerAPI.Model.UpdateNetworkPoolRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_network_pool(connection, update_network_pool_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/network/pool")
-    |> ensure_body()
+    |> add_param(:body, :body, update_network_pool_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

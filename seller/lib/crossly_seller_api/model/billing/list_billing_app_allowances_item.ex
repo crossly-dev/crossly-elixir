@@ -18,7 +18,8 @@ defmodule CrosslySellerAPI.Model.ListBillingAppAllowancesItem do
     :"platforms",
     :"limitMode",
     :"limitPeriod",
-    :"resetsAt"
+    :"resetsAt",
+    :"storeUsed"
   ]
 
   @type t :: %__MODULE__{
@@ -31,7 +32,8 @@ defmodule CrosslySellerAPI.Model.ListBillingAppAllowancesItem do
     :"platforms" => [String.t],
     :"limitMode" => String.t,
     :"limitPeriod" => String.t,
-    :"resetsAt" => String.t | nil
+    :"resetsAt" => String.t | nil,
+    :"storeUsed" => float() | nil
   }
 end
 

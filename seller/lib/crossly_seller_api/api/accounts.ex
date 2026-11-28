@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Accounts do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_account_request (CreateAccountRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateAccountResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_account(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAccountResponse.t} | {:error, Tesla.Env.t}
-  def create_account(connection, _opts \\ []) do
+  @spec create_account(Tesla.Env.client, CrosslySellerAPI.Model.CreateAccountRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAccountResponse.t} | {:error, Tesla.Env.t}
+  def create_account(connection, create_account_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/accounts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_account_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -48,18 +49,19 @@ defmodule CrosslySellerAPI.Api.Accounts do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_web3_marketplace_key_request (UpdateWeb3MarketplaceKeyRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateConnectionCardnexusApiKeyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_connection_cardnexus_api_key(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionCardnexusApiKeyResponse.t} | {:error, Tesla.Env.t}
-  def create_connection_cardnexus_api_key(connection, _opts \\ []) do
+  @spec create_connection_cardnexus_api_key(Tesla.Env.client, CrosslySellerAPI.Model.UpdateWeb3MarketplaceKeyRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionCardnexusApiKeyResponse.t} | {:error, Tesla.Env.t}
+  def create_connection_cardnexus_api_key(connection, update_web3_marketplace_key_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/connections/cardnexus/api-key")
-    |> ensure_body()
+    |> add_param(:body, :body, update_web3_marketplace_key_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -74,23 +76,56 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
-  Add an IMAP mailbox connection.
+  Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateConnectionEmailCheckResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_connection_email_check(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionEmailCheckResponse.t} | {:error, Tesla.Env.t}
+  def create_connection_email_check(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/connections/email/#{id}/check")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateConnectionEmailCheckResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null = all).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_connection_email_imap_request (CreateConnectionEmailImapRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateConnectionEmailImapResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_connection_email_imap(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionEmailImapResponse.t} | {:error, Tesla.Env.t}
-  def create_connection_email_imap(connection, _opts \\ []) do
+  @spec create_connection_email_imap(Tesla.Env.client, CrosslySellerAPI.Model.CreateConnectionEmailImapRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionEmailImapResponse.t} | {:error, Tesla.Env.t}
+  def create_connection_email_imap(connection, create_connection_email_imap_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/connections/email/imap")
-    |> ensure_body()
+    |> add_param(:body, :body, create_connection_email_imap_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -105,23 +140,24 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
-  Validate IMAP credentials without persisting.
+  Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_connection_email_imap_test_request (CreateConnectionEmailImapTestRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateConnectionEmailImapTestResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_connection_email_imap_test(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionEmailImapTestResponse.t} | {:error, Tesla.Env.t}
-  def create_connection_email_imap_test(connection, _opts \\ []) do
+  @spec create_connection_email_imap_test(Tesla.Env.client, CrosslySellerAPI.Model.CreateConnectionEmailImapTestRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionEmailImapTestResponse.t} | {:error, Tesla.Env.t}
+  def create_connection_email_imap_test(connection, create_connection_email_imap_test_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/connections/email/imap/test")
-    |> ensure_body()
+    |> add_param(:body, :body, create_connection_email_imap_test_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -168,28 +204,104 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
-  Express interest in a request_only platform.
+  Let this store (X-Storefront-Id) use one of your marketplace accounts.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - platform (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateConnectionStoreAttachRequest): 
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.CreateConnectionStoreAttachResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_connection_request(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_connection_request(connection, platform, _opts \\ []) do
+  @spec create_connection_store_attach(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionStoreAttachResponse.t} | {:error, Tesla.Env.t}
+  def create_connection_store_attach(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
-    |> url("/v1/connections/#{platform}/request")
+    |> url("/v1/connections/stores/attach")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.OkResponse{}},
+      { 200, %CrosslySellerAPI.Model.CreateConnectionStoreAttachResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Let several of your stores use a marketplace account at once.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateConnectionStoreCopyRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateConnectionStoreCopyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_connection_store_copy(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateConnectionStoreCopyResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_connection_store_copy(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/connections/stores/copy")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateConnectionStoreCopyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Stop this store using a marketplace account. The account stays connected for your other stores.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateConnectionStoreAttachRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateConnectionStoreDetachResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_connection_store_detach(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionStoreDetachResponse.t} | {:error, Tesla.Env.t}
+  def create_connection_store_detach(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/connections/stores/detach")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateConnectionStoreDetachResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -207,16 +319,21 @@ defmodule CrosslySellerAPI.Api.Accounts do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreatePlatformAccountConnectRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatePlatformAccountConnectResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_platform_account_connect(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePlatformAccountConnectResponse.t} | {:error, Tesla.Env.t}
-  def create_platform_account_connect(connection, platform, _opts \\ []) do
+  def create_platform_account_connect(connection, platform, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/platform-accounts/#{platform}/connect")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -264,7 +381,7 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
-  Set how far back to backfill order history + active listings for a platform, and run it now.
+  Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
 
   ## Parameters
 
@@ -390,7 +507,7 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
-  Remove an IMAP mailbox connection.
+  Disconnect an email connection.
 
   ## Parameters
 
@@ -399,18 +516,18 @@ defmodule CrosslySellerAPI.Api.Accounts do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.SuccessResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.DeleteConnectionEmailResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec delete_connection_email_imap(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SuccessResponse.t} | {:error, Tesla.Env.t}
-  def delete_connection_email_imap(connection, id, _opts \\ []) do
+  @spec delete_connection_email(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteConnectionEmailResponse.t} | {:error, Tesla.Env.t}
+  def delete_connection_email(connection, id, _opts \\ []) do
     %{}
     |> method(:delete)
-    |> url("/v1/connections/email/imap/#{id}")
+    |> url("/v1/connections/email/#{id}")
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.SuccessResponse{}},
+      { 200, %CrosslySellerAPI.Model.DeleteConnectionEmailResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -421,22 +538,116 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
-  List IMAP and email-OAuth connections.
+  Disconnect an email connection.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteConnectionEmailResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_connection_email_imap(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteConnectionEmailResponse.t} | {:error, Tesla.Env.t}
+  def delete_connection_email_imap(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/connections/email/imap/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteConnectionEmailResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Remove your own developer app for a marketplace; the connections it authorized are switched off.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - platform (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteConnectionOwnAppResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_connection_own_app(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.DeleteConnectionOwnAppResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def delete_connection_own_app(connection, platform, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/connections/own-apps/#{platform}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteConnectionOwnAppResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Get one platform account's order-history import window (how far back its past sales and active listings import): days null = All time, 0 = None, N = the last N days; chosen=false = never chosen.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - account_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetChannelAccountHistoryImportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_channel_account_history_import(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetChannelAccountHistoryImportResponse.t} | {:error, Tesla.Env.t}
+  def get_channel_account_history_import(connection, account_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/channel-accounts/#{account_id}/history-import")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetChannelAccountHistoryImportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetConnectionEmailResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_connection_email(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetConnectionEmailResponse.t} | {:error, Tesla.Env.t}
-  def get_connection_email(connection, _opts \\ []) do
+  @spec get_connection_email(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetConnectionEmailResponse.t} | {:error, Tesla.Env.t}
+  def get_connection_email(connection, id, _opts \\ []) do
     %{}
     |> method(:get)
-    |> url("/v1/connections/email")
+    |> url("/v1/connections/email/#{id}")
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -514,8 +725,38 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
+  Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetConnectionStoreResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_connection_store(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetConnectionStoreResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_connection_store(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/connections/stores")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetConnectionStoreResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Return the OAuth authorize URL for an API-track platform.
-  Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart returns `{ status: \"request_only\", requestUrl, message }` instead of a URL because per-seller OAuth needs Solution Provider approval.
+  Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart (and CardNexus before its approval link) returns `{ status: \"own_credentials\", connectWith, docsUrl, message }`: connect with your own keys. An own_app marketplace (GET /api/v1/platforms) needs your app saved first (PUT /api/v1/connections/own-apps/:platform), else 400 own_app_required.
 
   ## Parameters
 
@@ -615,6 +856,116 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
+  List email connections (mailboxes Crossly reads marketplace email from).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListConnectionEmailResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_connection_email(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListConnectionEmailResponse.t} | {:error, Tesla.Env.t}
+  def list_connection_email(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/connections/email")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListConnectionEmailResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  An email connection's inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :platform (String.t): 
+    - :type (String.t): 
+    - :match (String.t): 
+    - :from (Date.t): 
+    - :to (Date.t): 
+    - :cursor (String.t): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListConnectionEmailEmailsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_connection_email_emails(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListConnectionEmailEmailsResponse.t} | {:error, Tesla.Env.t}
+  def list_connection_email_emails(connection, id, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"platform" => :query,
+      :"type" => :query,
+      :"match" => :query,
+      :"from" => :query,
+      :"to" => :query,
+      :"cursor" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/connections/email/#{id}/emails")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListConnectionEmailEmailsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List the marketplaces you can connect with your own developer app, and what you've saved.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListConnectionOwnAppsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_connection_own_apps(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListConnectionOwnAppsResponse.t} | {:error, Tesla.Env.t}
+  def list_connection_own_apps(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/connections/own-apps")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListConnectionOwnAppsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List eBay and Etsy accounts with whether Crossly manages their policies.
   One row per connected eBay or Etsy account: `eligible` (eBay only on EBAY_US), `managed` (Crossly keeps its policies / shipping profiles in step with your default presets) and sync `notes`.
 
@@ -646,7 +997,7 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
-  List OAuth-connected API platforms.
+  List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
 
   ## Parameters
 
@@ -676,28 +1027,158 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
-  Edit an IMAP mailbox connection.
+  List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListPlatformsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_platforms(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListPlatformsResponse.t} | {:error, Tesla.Env.t}
+  def list_platforms(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/platforms")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListPlatformsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set one platform account's order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - account_id (String.t): 
+  - update_channel_account_history_import_request (UpdateChannelAccountHistoryImportRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateChannelAccountHistoryImportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_channel_account_history_import(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateChannelAccountHistoryImportRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateChannelAccountHistoryImportResponse.t} | {:error, Tesla.Env.t}
+  def update_channel_account_history_import(connection, account_id, update_channel_account_history_import_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/channel-accounts/#{account_id}/history-import")
+    |> add_param(:body, :body, update_channel_account_history_import_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateChannelAccountHistoryImportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_connection_email_imap_request (UpdateConnectionEmailImapRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.SuccessResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.UpdateConnectionEmailResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_connection_email_imap(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SuccessResponse.t} | {:error, Tesla.Env.t}
-  def update_connection_email_imap(connection, id, _opts \\ []) do
+  @spec update_connection_email(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateConnectionEmailImapRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateConnectionEmailResponse.t} | {:error, Tesla.Env.t}
+  def update_connection_email(connection, id, update_connection_email_imap_request, _opts \\ []) do
     %{}
     |> method(:patch)
-    |> url("/v1/connections/email/imap/#{id}")
-    |> ensure_body()
+    |> url("/v1/connections/email/#{id}")
+    |> add_param(:body, :body, update_connection_email_imap_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.SuccessResponse{}},
+      { 200, %CrosslySellerAPI.Model.UpdateConnectionEmailResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_connection_email_imap_request (UpdateConnectionEmailImapRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateConnectionEmailResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_connection_email_imap(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateConnectionEmailImapRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateConnectionEmailResponse.t} | {:error, Tesla.Env.t}
+  def update_connection_email_imap(connection, id, update_connection_email_imap_request, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/connections/email/imap/#{id}")
+    |> add_param(:body, :body, update_connection_email_imap_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateConnectionEmailResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Save your own developer app for a marketplace (client id, secret and any required parameters).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - platform (String.t): 
+  - update_connection_own_app_request (UpdateConnectionOwnAppRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateConnectionOwnAppResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_connection_own_app(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateConnectionOwnAppRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateConnectionOwnAppResponse.t} | {:error, Tesla.Env.t}
+  def update_connection_own_app(connection, platform, update_connection_own_app_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/connections/own-apps/#{platform}")
+    |> add_param(:body, :body, update_connection_own_app_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateConnectionOwnAppResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -715,18 +1196,19 @@ defmodule CrosslySellerAPI.Api.Accounts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - connection_id (String.t): 
+  - update_connection_policy_management_request (UpdateConnectionPolicyManagementRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListConnectionPolicyManagementItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_connection_policy_management(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListConnectionPolicyManagementItem.t} | {:error, Tesla.Env.t}
-  def update_connection_policy_management(connection, connection_id, _opts \\ []) do
+  @spec update_connection_policy_management(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateConnectionPolicyManagementRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListConnectionPolicyManagementItem.t} | {:error, Tesla.Env.t}
+  def update_connection_policy_management(connection, connection_id, update_connection_policy_management_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/connections/policy-management/#{connection_id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_connection_policy_management_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -747,6 +1229,7 @@ defmodule CrosslySellerAPI.Api.Accounts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
+  - update_platform_preference_request (UpdatePlatformPreferenceRequest): 
   - opts (KeywordList): [optional] Optional parameters
     - :connection_id (String.t): 
   ## Returns
@@ -754,16 +1237,16 @@ defmodule CrosslySellerAPI.Api.Accounts do
   {:ok, CrosslySellerAPI.Model.UpdatePlatformPreferenceResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_platform_preference(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdatePlatformPreferenceResponse.t} | {:error, Tesla.Env.t}
-  def update_platform_preference(connection, platform, opts \\ []) do
+  @spec update_platform_preference(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdatePlatformPreferenceRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdatePlatformPreferenceResponse.t} | {:error, Tesla.Env.t}
+  def update_platform_preference(connection, platform, update_platform_preference_request, opts \\ []) do
     optional_params = %{
       :"connection_id" => :query
     }
     %{}
     |> method(:patch)
     |> url("/v1/platforms/#{platform}/preferences")
+    |> add_param(:body, :body, update_platform_preference_request)
     |> add_optional_params(optional_params, opts)
-    |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

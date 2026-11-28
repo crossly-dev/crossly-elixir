@@ -10,33 +10,52 @@ defmodule CrosslySellerAPI.Model.ListWebhooksItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"url",
-    :"events",
+    :"name",
+    :"createdAt",
     :"description",
+    :"storefrontId",
+    :"kind",
     :"enabled",
-    :"lastDeliveryAt",
-    :"lastErrorAt",
-    :"lastError",
     :"consecutiveFailures",
-    :"createdAt"
+    :"lastError",
+    :"lastErrorAt",
+    :"events",
+    :"url",
+    :"appName",
+    :"lastDeliveryAt",
+    :"oauthAppId",
+    :"destination",
+    :"eventDelivery",
+    :"hasBotToken",
+    :"headerNames"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"url" => String.t,
-    :"events" => [String.t],
+    :"name" => String.t | nil,
+    :"createdAt" => DateTime.t,
     :"description" => String.t | nil,
+    :"storefrontId" => String.t | nil,
+    :"kind" => String.t,
     :"enabled" => boolean(),
-    :"lastDeliveryAt" => DateTime.t | nil,
-    :"lastErrorAt" => DateTime.t | nil,
-    :"lastError" => String.t | nil,
     :"consecutiveFailures" => float(),
-    :"createdAt" => DateTime.t
+    :"lastError" => String.t | nil,
+    :"lastErrorAt" => DateTime.t | nil,
+    :"events" => [String.t],
+    :"url" => String.t,
+    :"appName" => String.t | nil,
+    :"lastDeliveryAt" => DateTime.t | nil,
+    :"oauthAppId" => String.t | nil,
+    :"destination" => %{optional(String.t) => AnyType},
+    :"eventDelivery" => boolean(),
+    :"hasBotToken" => boolean(),
+    :"headerNames" => [String.t]
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWebhooksItem do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

@@ -16,7 +16,11 @@ defmodule CrosslySellerAPI.Model.ListProductFeedsItemLastStatsIssues do
     :"missing_brand",
     :"missing_gtin",
     :"missing_category",
-    :"invalid_gtin"
+    :"invalid_gtin",
+    :"missing_link",
+    :"invalid_link",
+    :"title_too_long",
+    :"description_too_long"
   ]
 
   @type t :: %__MODULE__{
@@ -27,7 +31,11 @@ defmodule CrosslySellerAPI.Model.ListProductFeedsItemLastStatsIssues do
     :"missing_brand" => float() | nil,
     :"missing_gtin" => float() | nil,
     :"missing_category" => float() | nil,
-    :"invalid_gtin" => float() | nil
+    :"invalid_gtin" => float() | nil,
+    :"missing_link" => float() | nil,
+    :"invalid_link" => float() | nil,
+    :"title_too_long" => float() | nil,
+    :"description_too_long" => float() | nil
   }
 end
 

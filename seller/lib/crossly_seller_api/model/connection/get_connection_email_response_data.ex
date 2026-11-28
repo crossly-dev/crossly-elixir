@@ -9,29 +9,22 @@ defmodule CrosslySellerAPI.Model.GetConnectionEmailResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"id",
-    :"type",
-    :"isConnected",
-    :"email",
-    :"host",
-    :"port",
-    :"lastSyncedAt"
+    :"mailbox",
+    :"stats"
   ]
 
   @type t :: %__MODULE__{
-    :"id" => String.t,
-    :"type" => String.t,
-    :"isConnected" => boolean(),
-    :"email" => String.t,
-    :"host" => String.t | nil,
-    :"port" => float() | nil,
-    :"lastSyncedAt" => DateTime.t | nil
+    :"mailbox" => CrosslySellerAPI.Model.ListConnectionEmailItem.t,
+    :"stats" => CrosslySellerAPI.Model.GetConnectionEmailResponseDataStats.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetConnectionEmailResponseData do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"mailbox", :struct, CrosslySellerAPI.Model.ListConnectionEmailItem, options)
+    |> deserialize(:"stats", :struct, CrosslySellerAPI.Model.GetConnectionEmailResponseDataStats, options)
   end
 end
 
