@@ -25,6 +25,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketStatementByMonthResponse do
     :"pledges",
     :"activity",
     :"fees",
+    :"cash",
     :"notes"
   ]
 
@@ -45,6 +46,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketStatementByMonthResponse do
     :"pledges" => [%{optional(String.t) => AnyType}] | nil,
     :"activity" => [CrosslySellerAPI.Model.ListVaultMarketConfirmationsItem.t] | nil,
     :"fees" => CrosslySellerAPI.Model.GetVaultMarketStatementByMonthResponseOneOf1Fees.t | nil,
+    :"cash" => AnyType | nil,
     :"notes" => [String.t] | nil
   }
 end
@@ -53,7 +55,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketStatementByMon
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"hash", :struct, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"account", :struct, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount, options)
     |> deserialize(:"summary", :struct, CrosslySellerAPI.Model.GetVaultMarketStatementByMonthResponseOneOf1Summary, options)
     |> deserialize(:"holdings", :list, CrosslySellerAPI.Model.GetVaultMarketStatementByMonthResponseOneOf1Holdings, options)

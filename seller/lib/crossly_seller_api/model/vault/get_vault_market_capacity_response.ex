@@ -34,7 +34,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketCapacityResponse do
     :"plannedCents" => float(),
     :"daysToComplete" => float(),
     :"unpriced" => [String.t],
-    :"perKey" => [AnyType],
+    :"perKey" => [CrosslySellerAPI.Model.GetVaultMarketCapacityResponsePerKeyItem.t],
     :"notes" => [String.t]
   }
 end
@@ -43,7 +43,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketCapacityRespon
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"perKey", :list, CrosslySellerAPI.Model.AnyType, options)
+    |> deserialize(:"perKey", :list, CrosslySellerAPI.Model.GetVaultMarketCapacityResponsePerKeyItem, options)
   end
 end
 

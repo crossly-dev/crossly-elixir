@@ -10,14 +10,14 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerListingSplitResponseDataShares do
   @derive [Poison.Encoder]
   defstruct [
     :"token",
-    :"position",
-    :"shareCents"
+    :"shareCents",
+    :"position"
   ]
 
   @type t :: %__MODULE__{
     :"token" => String.t,
-    :"position" => float(),
-    :"shareCents" => float()
+    :"shareCents" => float(),
+    :"position" => float()
   }
 end
 

@@ -9,12 +9,14 @@ defmodule CrosslySellerAPI.Model.GetWeb3LaunchToolResponse do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"royalties",
     :"allowlist",
     :"art",
     :"supply"
   ]
 
   @type t :: %__MODULE__{
+    :"royalties" => CrosslySellerAPI.Model.GetWeb3LaunchToolResponseRoyalties.t,
     :"allowlist" => CrosslySellerAPI.Model.GetWeb3LaunchToolResponseAllowlist.t,
     :"art" => CrosslySellerAPI.Model.GetWeb3LaunchToolResponseArt.t,
     :"supply" => CrosslySellerAPI.Model.GetWeb3LaunchToolResponseSupply.t
@@ -25,6 +27,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWeb3LaunchToolResponse do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
+    |> deserialize(:"royalties", :struct, CrosslySellerAPI.Model.GetWeb3LaunchToolResponseRoyalties, options)
     |> deserialize(:"allowlist", :struct, CrosslySellerAPI.Model.GetWeb3LaunchToolResponseAllowlist, options)
     |> deserialize(:"art", :struct, CrosslySellerAPI.Model.GetWeb3LaunchToolResponseArt, options)
     |> deserialize(:"supply", :struct, CrosslySellerAPI.Model.GetWeb3LaunchToolResponseSupply, options)

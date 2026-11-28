@@ -15,7 +15,7 @@ defmodule CrosslySellerAPI.Model.GetWorldPlaceLiveResponseData do
 
   @type t :: %__MODULE__{
     :"stream" => CrosslySellerAPI.Model.GetWorldPlaceLiveResponseDataStream.t | nil,
-    :"lot" => CrosslySellerAPI.Model.GetWorldPlaceLiveResponseDataLot.t | nil
+    :"lot" => CrosslySellerAPI.Model.GetMainStageResponseStreamLot.t | nil
   }
 end
 
@@ -24,7 +24,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldPlaceLiveResponseDat
   def decode(value, options) do
     value
     |> deserialize(:"stream", :struct, CrosslySellerAPI.Model.GetWorldPlaceLiveResponseDataStream, options)
-    |> deserialize(:"lot", :struct, CrosslySellerAPI.Model.GetWorldPlaceLiveResponseDataLot, options)
+    |> deserialize(:"lot", :struct, CrosslySellerAPI.Model.GetMainStageResponseStreamLot, options)
   end
 end
 

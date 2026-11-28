@@ -9,10 +9,12 @@ defmodule CrosslySellerAPI.Model.UpdateListingResponse do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"warnings",
     :"jobs"
   ]
 
   @type t :: %__MODULE__{
+    :"warnings" => [CrosslySellerAPI.Model.CreateListingResponseWarnings.t] | nil,
     :"jobs" => [CrosslySellerAPI.Model.UpdateListingResponseJobs.t]
   }
 end
@@ -21,6 +23,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateListingResponse do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
+    |> deserialize(:"warnings", :list, CrosslySellerAPI.Model.CreateListingResponseWarnings, options)
     |> deserialize(:"jobs", :list, CrosslySellerAPI.Model.UpdateListingResponseJobs, options)
   end
 end

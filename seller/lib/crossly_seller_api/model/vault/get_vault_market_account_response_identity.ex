@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketAccountResponseIdentity do
   @derive [Poison.Encoder]
   defstruct [
     :"verified",
-    :"status"
+    :"status",
+    :"retry"
   ]
 
   @type t :: %__MODULE__{
     :"verified" => boolean(),
-    :"status" => String.t | nil
+    :"status" => String.t | nil,
+    :"retry" => boolean()
   }
 end
 

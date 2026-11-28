@@ -10,32 +10,42 @@ defmodule CrosslySellerAPI.Model.SpatialSceneResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
+    :"userId",
+    :"kind",
+    :"categorySlug",
+    :"name",
+    :"publicSlug",
+    :"visibility",
+    :"settings",
+    :"storefrontId",
+    :"showroomPosition",
+    :"autoIncludeInventory",
     :"createdAt",
-    :"updatedAt",
-    :"inventoryItemId",
-    :"sceneId",
-    :"inventoryUnitId",
-    :"nodeId",
-    :"slotIndex",
-    :"pinned"
+    :"updatedAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
+    :"userId" => String.t,
+    :"kind" => String.t,
+    :"categorySlug" => String.t | nil,
+    :"name" => String.t,
+    :"publicSlug" => String.t | nil,
+    :"visibility" => String.t,
+    :"settings" => CrosslySellerAPI.Model.SpatialSceneResponseDataSettings.t,
+    :"storefrontId" => String.t | nil,
+    :"showroomPosition" => float(),
+    :"autoIncludeInventory" => boolean(),
     :"createdAt" => DateTime.t,
-    :"updatedAt" => DateTime.t,
-    :"inventoryItemId" => String.t,
-    :"sceneId" => String.t,
-    :"inventoryUnitId" => String.t | nil,
-    :"nodeId" => String.t,
-    :"slotIndex" => float(),
-    :"pinned" => boolean()
+    :"updatedAt" => DateTime.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.SpatialSceneResponseData do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"settings", :struct, CrosslySellerAPI.Model.SpatialSceneResponseDataSettings, options)
   end
 end
 

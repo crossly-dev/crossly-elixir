@@ -11,15 +11,15 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerAuctionPayResponseData do
   defstruct [
     :"paid",
     :"clientSecret",
-    :"amountCents",
-    :"paymentIntentId"
+    :"paymentIntentId",
+    :"amountCents"
   ]
 
   @type t :: %__MODULE__{
     :"paid" => boolean(),
     :"clientSecret" => String.t | nil,
-    :"amountCents" => float() | nil,
-    :"paymentIntentId" => String.t | nil
+    :"paymentIntentId" => String.t | nil,
+    :"amountCents" => float() | nil
   }
 end
 

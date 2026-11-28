@@ -9,18 +9,18 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCartOptimizerResponseDataLinesPick do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"slug",
     :"title",
     :"sellerUserId",
-    :"slug",
     :"sellerName",
     :"unitCents",
     :"shipCents"
   ]
 
   @type t :: %__MODULE__{
+    :"slug" => String.t,
     :"title" => String.t,
     :"sellerUserId" => String.t,
-    :"slug" => String.t,
     :"sellerName" => String.t | nil,
     :"unitCents" => float(),
     :"shipCents" => float()

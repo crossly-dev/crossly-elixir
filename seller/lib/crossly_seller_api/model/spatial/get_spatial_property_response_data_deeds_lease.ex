@@ -12,32 +12,42 @@ defmodule CrosslySellerAPI.Model.GetSpatialPropertyResponseDataDeedsLease do
     :"id",
     :"createdAt",
     :"status",
-    :"endedAt",
     :"ownerUserId",
-    :"endReason",
-    :"paidThrough",
+    :"endedAt",
+    :"rail",
     :"plotId",
+    :"paidThrough",
     :"deedId",
     :"tenantUserId",
     :"tenantSceneId",
     :"rentWeeklyCents",
-    :"termsFrozenAt"
+    :"termsFrozenAt",
+    :"endReason",
+    :"autopay",
+    :"address",
+    :"label",
+    :"tenantName"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"createdAt" => DateTime.t,
     :"status" => String.t,
-    :"endedAt" => DateTime.t | nil,
     :"ownerUserId" => String.t,
-    :"endReason" => String.t | nil,
-    :"paidThrough" => DateTime.t | nil,
+    :"endedAt" => DateTime.t | nil,
+    :"rail" => String.t | nil,
     :"plotId" => String.t,
+    :"paidThrough" => DateTime.t | nil,
     :"deedId" => String.t,
     :"tenantUserId" => String.t | nil,
     :"tenantSceneId" => String.t | nil,
     :"rentWeeklyCents" => float(),
-    :"termsFrozenAt" => DateTime.t | nil
+    :"termsFrozenAt" => DateTime.t | nil,
+    :"endReason" => String.t | nil,
+    :"autopay" => boolean(),
+    :"address" => String.t | nil,
+    :"label" => String.t | nil,
+    :"tenantName" => String.t | nil
   }
 end
 

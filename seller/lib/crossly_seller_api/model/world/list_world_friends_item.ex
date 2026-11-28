@@ -18,7 +18,7 @@ defmodule CrosslySellerAPI.Model.ListWorldFriendsItem do
   @type t :: %__MODULE__{
     :"userId" => String.t,
     :"displayName" => String.t | nil,
-    :"room" => CrosslySellerAPI.Model.NameSlug.t | nil,
+    :"room" => CrosslySellerAPI.Model.NameSlug2.t | nil,
     :"homeSlug" => String.t | nil
   }
 end
@@ -27,7 +27,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWorldFriendsItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"room", :struct, CrosslySellerAPI.Model.NameSlug, options)
+    |> deserialize(:"room", :struct, CrosslySellerAPI.Model.NameSlug2, options)
   end
 end
 

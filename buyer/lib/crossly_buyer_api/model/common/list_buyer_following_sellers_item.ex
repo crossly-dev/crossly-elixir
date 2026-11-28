@@ -13,9 +13,9 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerFollowingSellersItem do
     :"followedAt",
     :"activeListings",
     :"newListings",
+    :"username",
     :"name",
     :"avatarUrl",
-    :"username",
     :"lastSeenAt"
   ]
 
@@ -24,9 +24,9 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerFollowingSellersItem do
     :"followedAt" => String.t,
     :"activeListings" => float(),
     :"newListings" => float(),
+    :"username" => String.t | nil,
     :"name" => String.t | nil,
     :"avatarUrl" => String.t | nil,
-    :"username" => String.t | nil,
     :"lastSeenAt" => String.t | nil
   }
 end

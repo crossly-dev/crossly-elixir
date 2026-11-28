@@ -9,13 +9,13 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerTotalRequestResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"id",
-    :"ok"
+    :"ok",
+    :"id"
   ]
 
   @type t :: %__MODULE__{
-    :"id" => String.t,
-    :"ok" => boolean()
+    :"ok" => boolean(),
+    :"id" => String.t
   }
 end
 

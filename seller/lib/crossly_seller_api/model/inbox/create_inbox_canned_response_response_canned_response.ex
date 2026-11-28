@@ -14,8 +14,9 @@ defmodule CrosslySellerAPI.Model.CreateInboxCannedResponseResponseCannedResponse
     :"createdAt",
     :"userId",
     :"title",
+    :"body",
     :"surface",
-    :"body"
+    :"sortOrder"
   ]
 
   @type t :: %__MODULE__{
@@ -24,8 +25,9 @@ defmodule CrosslySellerAPI.Model.CreateInboxCannedResponseResponseCannedResponse
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
     :"title" => String.t | nil,
+    :"body" => String.t,
     :"surface" => String.t,
-    :"body" => String.t
+    :"sortOrder" => float()
   }
 end
 

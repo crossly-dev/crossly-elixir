@@ -14,7 +14,9 @@ defmodule CrosslySellerAPI.Model.ListBrandDropListingsItem do
     :"title",
     :"imageUrl",
     :"priceCents",
-    :"status"
+    :"status",
+    :"slug",
+    :"quantity"
   ]
 
   @type t :: %__MODULE__{
@@ -23,7 +25,9 @@ defmodule CrosslySellerAPI.Model.ListBrandDropListingsItem do
     :"title" => String.t | nil,
     :"imageUrl" => String.t | nil,
     :"priceCents" => float() | nil,
-    :"status" => String.t
+    :"status" => String.t,
+    :"slug" => String.t | nil,
+    :"quantity" => float() | nil
   }
 end
 

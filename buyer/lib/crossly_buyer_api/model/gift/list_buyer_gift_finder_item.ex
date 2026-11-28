@@ -12,16 +12,16 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerGiftFinderItem do
     :"slug",
     :"priceCents",
     :"title",
-    :"salePriceCents",
-    :"thumbnail"
+    :"thumbnail",
+    :"salePriceCents"
   ]
 
   @type t :: %__MODULE__{
     :"slug" => String.t,
     :"priceCents" => float(),
     :"title" => String.t | nil,
-    :"salePriceCents" => float() | nil,
-    :"thumbnail" => String.t | nil
+    :"thumbnail" => String.t | nil,
+    :"salePriceCents" => float() | nil
   }
 end
 

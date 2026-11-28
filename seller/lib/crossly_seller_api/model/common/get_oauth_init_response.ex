@@ -10,7 +10,6 @@ defmodule CrosslySellerAPI.Model.GetOauthInitResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"url",
-    :"correlationId",
     :"oneShot",
     :"status",
     :"requestUrl",
@@ -19,7 +18,6 @@ defmodule CrosslySellerAPI.Model.GetOauthInitResponse do
 
   @type t :: %__MODULE__{
     :"url" => String.t | nil,
-    :"correlationId" => String.t | nil,
     :"oneShot" => boolean() | nil,
     :"status" => String.t | nil,
     :"requestUrl" => String.t | nil,

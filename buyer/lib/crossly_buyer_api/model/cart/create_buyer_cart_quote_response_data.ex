@@ -9,12 +9,12 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCartQuoteResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"currency",
     :"kind",
-    :"taxCents",
-    :"shippingCents",
-    :"totalCents",
     :"itemsTotalCents",
+    :"shippingCents",
+    :"taxCents",
+    :"totalCents",
+    :"currency",
     :"pickupCartItemIds",
     :"taxComplete",
     :"dutiesCents",
@@ -26,12 +26,12 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCartQuoteResponseData do
   ]
 
   @type t :: %__MODULE__{
-    :"currency" => String.t,
     :"kind" => String.t,
-    :"taxCents" => float(),
-    :"shippingCents" => float(),
-    :"totalCents" => float(),
     :"itemsTotalCents" => float(),
+    :"shippingCents" => float(),
+    :"taxCents" => float(),
+    :"totalCents" => float(),
+    :"currency" => String.t,
     :"pickupCartItemIds" => [String.t],
     :"taxComplete" => boolean(),
     :"dutiesCents" => float() | nil,
@@ -47,8 +47,6 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.CreateBuyerCartQuoteResponseD
   import CrosslyBuyerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"shippingOptions", :map, CrosslyBuyerAPI.Model.AnyType, options)
-    |> deserialize(:"shippingServiceBySeller", :map, CrosslyBuyerAPI.Model.AnyType, options)
   end
 end
 

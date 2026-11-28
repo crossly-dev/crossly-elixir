@@ -10,40 +10,40 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerBreakResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
-    :"status",
-    :"assignedAt",
     :"title",
-    :"seller",
+    :"product",
+    :"format",
+    :"status",
     :"slug",
     :"priceCents",
-    :"format",
     :"streamId",
-    :"seed",
-    :"product",
-    :"seedCommit",
+    :"seller",
     :"spots",
     :"spotsLeft",
-    :"draw"
+    :"seedCommit",
+    :"seed",
+    :"draw",
+    :"createdAt",
+    :"assignedAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
-    :"status" => String.t,
-    :"assignedAt" => String.t | nil,
     :"title" => String.t,
-    :"seller" => CrosslyBuyerAPI.Model.GetBuyerBreakResponseDataSeller.t,
+    :"product" => String.t | nil,
+    :"format" => String.t,
+    :"status" => String.t,
     :"slug" => String.t | nil,
     :"priceCents" => float(),
-    :"format" => String.t,
     :"streamId" => String.t | nil,
-    :"seed" => String.t | nil,
-    :"product" => String.t | nil,
-    :"seedCommit" => String.t,
+    :"seller" => CrosslyBuyerAPI.Model.GetBuyerBreakResponseDataSeller.t,
     :"spots" => [CrosslyBuyerAPI.Model.GetBuyerBreakResponseDataSpots.t],
     :"spotsLeft" => float(),
-    :"draw" => [CrosslyBuyerAPI.Model.GetBuyerBreakResponseDataDraw.t] | nil
+    :"seedCommit" => String.t,
+    :"seed" => String.t | nil,
+    :"draw" => [CrosslyBuyerAPI.Model.GetBuyerBreakResponseDataDraw.t] | nil,
+    :"createdAt" => String.t,
+    :"assignedAt" => String.t | nil
   }
 end
 

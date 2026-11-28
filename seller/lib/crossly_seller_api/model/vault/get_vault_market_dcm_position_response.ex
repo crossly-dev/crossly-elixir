@@ -39,9 +39,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketDcmPositionRes
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"accountRef", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"linkedAt", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"hedgesReportedAt", :struct, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"positions", :list, CrosslySellerAPI.Model.CreateVaultMarketDcmLinkResponseOneOfPositions, options)
     |> deserialize(:"account", :struct, CrosslySellerAPI.Model.CreateVaultMarketDcmLinkResponseOneOfAccount, options)
   end

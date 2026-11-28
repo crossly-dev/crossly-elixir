@@ -43,7 +43,7 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
-  Create a canned response.
+  Create a canned response (added to the end of the list).
 
   ## Parameters
 
@@ -264,6 +264,39 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
+  Make the buyer an offer inside a conversation (seller → buyer). Only where the conversation's canSendOffer is true (Grailed today). `amount` is in the listing's currency, above 0 and below the listing price (whole dollars on Grailed). The offer is in the thread at once as a message with offerAmount + offerStatus, deliveryStatus 'sending' until the platform confirms.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_inbox_send_offer_request (CreateInboxSendOfferRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateInboxSendOfferResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_inbox_send_offer(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateInboxSendOfferRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInboxSendOfferResponse.t} | {:error, Tesla.Env.t}
+  def create_inbox_send_offer(connection, id, create_inbox_send_offer_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/inbox/#{id}/send-offer")
+    |> add_param(:body, :body, create_inbox_send_offer_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateInboxSendOfferResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
 
   ## Parameters
@@ -368,10 +401,10 @@ defmodule CrosslySellerAPI.Api.Inbox do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateOrderDisputeResponse.t} on success
+  {:ok, nil} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec delete_inbox_canned_response(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateOrderDisputeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  @spec delete_inbox_canned_response(Tesla.Env.client, String.t, keyword()) :: {:ok, nil} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
   def delete_inbox_canned_response(connection, id, _opts \\ []) do
     %{}
     |> method(:delete)
@@ -379,7 +412,7 @@ defmodule CrosslySellerAPI.Api.Inbox do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateOrderDisputeResponse{}},
+      { 204, false},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -390,7 +423,7 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
-  Get one conversation with its messages.
+  Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
 
   ## Parameters
 
@@ -421,7 +454,7 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
-  List canned responses.
+  List canned responses in the seller's order.
 
   ## Parameters
 
@@ -482,7 +515,7 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
-  Sidebar badge: unread conversation count.
+  Unread conversation count (threads only; /v1/inbox/counts adds offers).
 
   ## Parameters
 
@@ -512,7 +545,37 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
-  List conversations.
+  Inbox badges: unread and needs-reply, split into conversations and offers.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInboxCountResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_inbox_count(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetInboxCountResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_inbox_count(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/inbox/counts")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInboxCountResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
 
   ## Parameters
 
@@ -520,6 +583,7 @@ defmodule CrosslySellerAPI.Api.Inbox do
   - opts (KeywordList): [optional] Optional parameters
     - :page (integer()): 
     - :limit (integer()): 
+    - :filter (String.t): unread | needs_reply (services/inbox/attention.ts). Omit for all.
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListInboxResponse.t} on success
@@ -529,7 +593,8 @@ defmodule CrosslySellerAPI.Api.Inbox do
   def list_inbox(connection, opts \\ []) do
     optional_params = %{
       :"page" => :query,
-      :"limit" => :query
+      :"limit" => :query,
+      :"filter" => :query
     }
     %{}
     |> method(:get)
@@ -601,6 +666,39 @@ defmodule CrosslySellerAPI.Api.Inbox do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateInboxCannedResponseResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Reorder canned responses.
+  Pass EVERY canned response id in the new order (first = top of the picker). A list with an unknown, missing or repeated id is refused with a validation error and nothing changes.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_inbox_canned_response_order_request (UpdateInboxCannedResponseOrderRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInboxCannedResponseResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_inbox_canned_response_order(Tesla.Env.client, CrosslySellerAPI.Model.UpdateInboxCannedResponseOrderRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetInboxCannedResponseResponse.t} | {:error, Tesla.Env.t}
+  def update_inbox_canned_response_order(connection, update_inbox_canned_response_order_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/inbox/canned-responses/order")
+    |> add_param(:body, :body, update_inbox_canned_response_order_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInboxCannedResponseResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

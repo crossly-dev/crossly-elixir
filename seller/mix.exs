@@ -3,12 +3,12 @@ defmodule CrosslySellerAPI.Mixfile do
 
   def project do
     [app: :crossly,
-     version: "1.0.0",
+     version: "0.2.0",
      elixir: "~> 1.6",
      build_embedded: Mix.env == :prod,
      start_permanent: Mix.env == :prod,
      package: package(),
-     description: "The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (&#x60;Authorization: Bearer crossly_pat_…&#x60;) or a seller OAuth token (&#x60;crossly_oat_…&#x60;), scoped &#x60;&lt;domain&gt;:&lt;read|write&gt;&#x60;. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.",
+     description: "Official Elixir client for the Crossly seller API: listings, crossposting, orders, analytics, signed webhooks.",
      deps: deps()]
   end
 
@@ -17,7 +17,7 @@ defmodule CrosslySellerAPI.Mixfile do
   # Type "mix help compile.app" for more information
   def application do
     # Specify extra applications you'll use from Erlang/Elixir
-    [extra_applications: [:logger]]
+    [extra_applications: [:logger, :crypto]]
   end
 
   # Dependencies can be Hex packages:
@@ -40,7 +40,8 @@ defmodule CrosslySellerAPI.Mixfile do
     [
       name: "crossly",
       files: ~w(lib mix.exs README* LICENSE*),
-      licenses: [""]
+      licenses: ["MIT"],
+      links: %{"GitHub" => "https://github.com/crossly-dev/crossly-elixir", "Docs" => "https://crossly.net/docs"}
     ]
   end
 end

@@ -21,7 +21,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateVaultMarketCreatorAttr
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"attribution", :struct, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

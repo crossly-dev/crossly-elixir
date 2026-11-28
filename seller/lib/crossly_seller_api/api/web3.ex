@@ -1054,6 +1054,37 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
+  After your wallet’s Tensor transaction confirms: `action` place, cancel or accept, with its `signature` and the `wallet` that signed. Checked on chain, then recorded in your Activity. Accept needs listings:write; place and cancel need buyer:offers:write.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaTensorBidConfirmResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_web3_solana_tensor_bid_confirm(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3SolanaTensorBidConfirmResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_solana_tensor_bid_confirm(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/web3/solana/tensor-bids/confirm")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWeb3SolanaTensorBidConfirmResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Build a Tensor collection bid (or trait bid with `trait`) for your Solana wallet to sign. Price in lamports.
 
   ## Parameters
@@ -1075,6 +1106,225 @@ defmodule CrosslySellerAPI.Api.Web3 do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateWeb3SolanaTensorBidPlaceTxResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Lock earned CBX (`baseUnits`, a string) into the best tier it reaches. 409 while a stake or unstake is in progress.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWeb3StakingStakeResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_web3_staking_stake(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3StakingStakeResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_staking_stake(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/web3/staking/stake")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWeb3StakingStakeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Start unstaking: the earn boost stops now, the tokens release when the tier’s cooldown ends. Returns `{ unlocksAt, cooldownDays }`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWeb3StakingUnstakeResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_web3_staking_unstake(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3StakingUnstakeResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_staking_unstake(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/web3/staking/unstake")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWeb3StakingUnstakeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_web3_store_wallet(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_store_wallet(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/web3/store-wallets")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Start adding a selling wallet to the store: the message the wallet signs.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWeb3WalletChallengeResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_web3_store_wallet_challenge(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3WalletChallengeResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_store_wallet_challenge(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/web3/store-wallets/challenge")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWeb3WalletChallengeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet to inventory.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - wallet_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWeb3WalletImportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_web3_store_wallet_import(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWeb3WalletImportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_web3_store_wallet_import(connection, wallet_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/web3/store-wallets/#{wallet_id}/import")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWeb3WalletImportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Sync a store wallet: refresh its NFTs in inventory; new ones are added when the store's link auto-imports.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - wallet_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletSyncResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_web3_store_wallet_sync(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletSyncResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_store_wallet_sync(connection, wallet_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/web3/store-wallets/#{wallet_id}/sync")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWeb3StoreWalletSyncResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Finish adding a selling wallet: verify its signature and link it to the store.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_web3_store_wallet_verify(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
+  def create_web3_store_wallet_verify(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/web3/store-wallets/verify")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWeb3StoreWalletResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1181,6 +1431,38 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
+  Add picked NFTs (`tokens`: chain, contract, tokenId; up to 200) from a linked wallet to inventory. Tokens the wallet does not hold are counted in `notInWallet`, never added.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWeb3WalletImportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_web3_wallet_import(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWeb3WalletImportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_web3_wallet_import(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/web3/wallets/#{id}/import")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWeb3WalletImportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Import a linked wallet's NFTs into inventory; archives ones that have left the wallet.
 
   ## Parameters
@@ -1275,7 +1557,7 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
-  Remove a holder perk. Returns `{ ok }`.
+  DEPRECATED: use /api/v1/discounts/holders/:id. Remove a Collection holders deal. Returns `{ ok }`.
 
   ## Parameters
 
@@ -1368,6 +1650,37 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
+  Remove every collection perk of a launch. Returns `{ ok }`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_web3_launch_perk(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def delete_web3_launch_perk(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/web3/launches/#{id}/perks")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.OkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Remove your own key for a marketplace; Crossly's key is used again.
 
   ## Parameters
@@ -1385,6 +1698,37 @@ defmodule CrosslySellerAPI.Api.Web3 do
     %{}
     |> method(:delete)
     |> url("/v1/web3/marketplace-keys/#{marketplace}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 204, false},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Stop the store selling from a wallet (the wallet and its other stores are unaffected).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - wallet_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, nil} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_web3_store_wallet(Tesla.Env.client, String.t, keyword()) :: {:ok, nil} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def delete_web3_store_wallet(connection, wallet_id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/web3/store-wallets/#{wallet_id}")
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1453,6 +1797,37 @@ defmodule CrosslySellerAPI.Api.Web3 do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetWeb3AuctionResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Every CBX you have, in one read, with the three balances kept apart.
+  `credit`: EARNED (withdrawable once matured; `withdrawableBaseUnits` is earned minus anything staked) and GRANTED (in-platform spend only, never withdrawable). `connected`: headroom on your connected-wallet delegation, a ceiling on what Crossly may pull, never a balance. `wallets`: each linked wallet with its own on-chain CBX (`status` read / not_solana / not_live / unavailable). `totals.allBaseUnits` is credit + wallets and never adds the delegation headroom. Amounts are base-unit strings (`decimals`).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWeb3BalanceResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_web3_balance(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetWeb3BalanceResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_web3_balance(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/balances")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWeb3BalanceResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1900,6 +2275,37 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
+  A launch’s phase timeline, mint progress, proceeds (gross, Crossly’s cut, yours; airdrops excluded), allowlist and art counts, and recent mints.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWeb3LaunchStatResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_web3_launch_stat(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3LaunchStatResponse.t} | {:error, Tesla.Env.t}
+  def get_web3_launch_stat(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/launches/#{id}/stats")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWeb3LaunchStatResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   A launch’s creator tools: allowlist size and root (and whether the contract has it yet), uploaded art and reveal, supply minted.
 
   ## Parameters
@@ -2180,6 +2586,98 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
+  Your CBX stake: what is locked, its tier, the tier ladder and your past positions.
+  A stake locks EARNED CBX; it moves nothing and pays no yield. Each tier buys a withdrawal-fee discount and an earn-rate boost on future purchases, and has a cooldown before an unstake releases.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWeb3StakingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_web3_staking(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3StakingResponse.t} | {:error, Tesla.Env.t}
+  def get_web3_staking(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/staking")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWeb3StakingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What a store wallet holds (chain + contract + token id), each marked in-inventory or not.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - wallet_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWeb3WalletHoldingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_web3_store_wallet_holding(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3WalletHoldingResponse.t} | {:error, Tesla.Env.t}
+  def get_web3_store_wallet_holding(connection, wallet_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/store-wallets/#{wallet_id}/holdings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWeb3WalletHoldingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The store's Crossly NFTs: plots (deeds and leases), streets its owner founded and vault receipt tokens in its wallets, with the wallets a plot purchase and a receipt export use.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWeb3StoreWalletNftResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_web3_store_wallet_nft(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetWeb3StoreWalletNftResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_web3_store_wallet_nft(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/store-wallets/nfts")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWeb3StoreWalletNftResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   One NFT: metadata, traits, owner, open listings and offers, activity.
 
   ## Parameters
@@ -2203,6 +2701,37 @@ defmodule CrosslySellerAPI.Api.Web3 do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetWeb3TokenResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What a linked wallet holds right now, each NFT marked `inInventory` or not. Reads the chain; writes nothing.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWeb3WalletHoldingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_web3_wallet_holding(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWeb3WalletHoldingResponse.t} | {:error, Tesla.Env.t}
+  def get_web3_wallet_holding(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/wallets/#{id}/holdings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWeb3WalletHoldingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -2545,7 +3074,7 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
-  Your holder perks: percent off your Crossly shop for holders of an NFT collection, best first.
+  DEPRECATED: use /api/v1/discounts/holders. Your Collection holders deals in the old holder-perk shape, best first.
 
   ## Parameters
 
@@ -2565,6 +3094,37 @@ defmodule CrosslySellerAPI.Api.Web3 do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListWeb3HolderPerksResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The perks holders of this launch’s collection get (percent off your shop, early drop access, a World item, a loyalty tier, live early entry, an event ticket).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWeb3LaunchPerksResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_web3_launch_perks(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3LaunchPerksResponse.t} | {:error, Tesla.Env.t}
+  def list_web3_launch_perks(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/launches/#{id}/perks")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWeb3LaunchPerksResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -2706,7 +3266,7 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
-  Your orders in the Crossly book (listings and offers), any status.
+  Your orders in the Crossly book (listings and offers), any status. With X-Storefront-Id: that store's listings (offers always).
 
   ## Parameters
 
@@ -2916,6 +3476,66 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
+  The native-coin balance (SOL, ETH, POL, …) of each of the store's selling wallets, read on chain.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWeb3StoreWalletBalancesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_web3_store_wallet_balances(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWeb3StoreWalletBalancesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_web3_store_wallet_balances(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/store-wallets/balances")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWeb3StoreWalletBalancesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List the store's selling wallets (X-Storefront-Id; default store when omitted).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWeb3StoreWalletsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_web3_store_wallets(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWeb3StoreWalletsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_web3_store_wallets(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/web3/store-wallets")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWeb3StoreWalletsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List your verified, linked wallets (EVM and Solana).
 
   ## Parameters
@@ -2976,7 +3596,7 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
-  Set the percent off (100–5000 bps) holders of a collection get across your Crossly shop; one perk per collection.
+  DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
 
   ## Parameters
 
@@ -2984,10 +3604,10 @@ defmodule CrosslySellerAPI.Api.Web3 do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.ListWeb3HolderPerksItem.t} on success
+  {:ok, CrosslySellerAPI.Model.UpdateWeb3HolderPerkResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_web3_holder_perk(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3HolderPerksItem.t} | {:error, Tesla.Env.t}
+  @spec update_web3_holder_perk(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWeb3HolderPerkResponse.t} | {:error, Tesla.Env.t}
   def update_web3_holder_perk(connection, _opts \\ []) do
     %{}
     |> method(:put)
@@ -2996,7 +3616,39 @@ defmodule CrosslySellerAPI.Api.Web3 do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.ListWeb3HolderPerksItem{}},
+      { 200, %CrosslySellerAPI.Model.UpdateWeb3HolderPerkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Edit a launch draft (or a failed deploy) before it deploys: any creation field except chain and owner. The schedule is re-checked; 409 once live.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateWeb3LaunchResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_web3_launch(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateWeb3LaunchResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_web3_launch(connection, id, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/web3/launches/#{id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateWeb3LaunchResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -3039,6 +3691,38 @@ defmodule CrosslySellerAPI.Api.Web3 do
   end
 
   @doc """
+  Replace a launch’s collection perks: `{ perks: [{ config: { type, ... }, active }] }`, one per type; a type left out is removed.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWeb3LaunchPerksResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_web3_launch_perk(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3LaunchPerksResponse.t} | {:error, Tesla.Env.t}
+  def update_web3_launch_perk(connection, id, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/web3/launches/#{id}/perks")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWeb3LaunchPerksResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 
   ## Parameters
@@ -3061,6 +3745,102 @@ defmodule CrosslySellerAPI.Api.Web3 do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListWeb3MarketplaceKeysItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - wallet_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateWeb3StoreWalletResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_web3_store_wallet(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWeb3StoreWalletResponse.t} | {:error, Tesla.Env.t}
+  def update_web3_store_wallet(connection, wallet_id, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/web3/store-wallets/#{wallet_id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateWeb3StoreWalletResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Make a linked wallet the store's default selling wallet on its network (EVM or Solana).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - wallet_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWeb3StoreWalletsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_web3_store_wallet_default(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWeb3StoreWalletsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_web3_store_wallet_default(connection, wallet_id, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/web3/store-wallets/#{wallet_id}/default")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWeb3StoreWalletsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change a linked wallet: `autoImport` (a sync adds new NFTs to inventory; off, it only refreshes the ones there) and `label`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateWeb3WalletResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_web3_wallet(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateWeb3WalletResponse.t} | {:error, Tesla.Env.t}
+  def update_web3_wallet(connection, id, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/web3/wallets/#{id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateWeb3WalletResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

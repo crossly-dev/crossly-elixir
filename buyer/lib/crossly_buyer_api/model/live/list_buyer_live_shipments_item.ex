@@ -10,28 +10,28 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerLiveShipmentsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"status",
-    :"orders",
-    :"carrier",
-    :"trackingNumber",
-    :"labelUrl",
     :"streamId",
-    :"refundedPostageCents",
     :"streamTitle",
-    :"buyerName"
+    :"status",
+    :"buyerName",
+    :"trackingNumber",
+    :"carrier",
+    :"labelUrl",
+    :"refundedPostageCents",
+    :"orders"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"status" => String.t,
-    :"orders" => [CrosslyBuyerAPI.Model.ListBuyerLiveShipmentsItemOrders.t],
-    :"carrier" => String.t | nil,
-    :"trackingNumber" => String.t | nil,
-    :"labelUrl" => String.t | nil,
     :"streamId" => String.t,
-    :"refundedPostageCents" => float(),
     :"streamTitle" => String.t,
-    :"buyerName" => String.t | nil
+    :"status" => String.t,
+    :"buyerName" => String.t | nil,
+    :"trackingNumber" => String.t | nil,
+    :"carrier" => String.t | nil,
+    :"labelUrl" => String.t | nil,
+    :"refundedPostageCents" => float(),
+    :"orders" => [CrosslyBuyerAPI.Model.ListBuyerLiveShipmentsItemOrders.t]
   }
 end
 

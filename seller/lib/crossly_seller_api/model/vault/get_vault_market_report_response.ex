@@ -28,7 +28,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketReportResponse do
   @type t :: %__MODULE__{
     :"quarter" => String.t,
     :"label" => String.t,
-    :"range" => CrosslySellerAPI.Model.GetInventorySellThroughResponseDataWindow.t,
+    :"range" => CrosslySellerAPI.Model.StartEnd.t,
     :"inProgress" => boolean(),
     :"generatedAt" => String.t,
     :"totals" => CrosslySellerAPI.Model.GetVaultMarketReportResponseTotals.t,
@@ -47,7 +47,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketReportResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.GetInventorySellThroughResponseDataWindow, options)
+    |> deserialize(:"range", :struct, CrosslySellerAPI.Model.StartEnd, options)
     |> deserialize(:"totals", :struct, CrosslySellerAPI.Model.GetVaultMarketReportResponseTotals, options)
     |> deserialize(:"indexes", :list, CrosslySellerAPI.Model.GetVaultMarketReportResponseIndexes, options)
     |> deserialize(:"risers", :list, CrosslySellerAPI.Model.GetVaultMarketReportResponseRisers, options)

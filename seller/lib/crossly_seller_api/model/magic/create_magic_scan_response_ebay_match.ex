@@ -43,7 +43,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateMagicScanResponseEbayM
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"aspects", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

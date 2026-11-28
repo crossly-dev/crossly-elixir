@@ -13,6 +13,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFollowFeedItem do
     :"kind",
     :"verb",
     :"at",
+    :"by",
     :"bookKey",
     :"name",
     :"label",
@@ -27,11 +28,12 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFollowFeedItem do
     :"kind" => String.t,
     :"verb" => String.t,
     :"at" => String.t,
+    :"by" => CrosslySellerAPI.Model.ListVaultMarketFollowFeedItemBy.t,
     :"bookKey" => String.t,
     :"name" => String.t | nil,
     :"label" => String.t | nil,
     :"imageUrl" => String.t | nil,
-    :"mark" => CrosslySellerAPI.Model.ListVaultMarketFeedItemMark.t,
+    :"mark" => CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark.t,
     :"exhibition" => CrosslySellerAPI.Model.ListVaultMarketFollowFeedItemExhibition.t | nil,
     :"buyHref" => String.t
   }
@@ -41,7 +43,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketFollowFeedIte
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketFeedItemMark, options)
+    |> deserialize(:"by", :struct, CrosslySellerAPI.Model.ListVaultMarketFollowFeedItemBy, options)
+    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark, options)
     |> deserialize(:"exhibition", :struct, CrosslySellerAPI.Model.ListVaultMarketFollowFeedItemExhibition, options)
   end
 end

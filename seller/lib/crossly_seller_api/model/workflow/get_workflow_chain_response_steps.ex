@@ -10,25 +10,28 @@ defmodule CrosslySellerAPI.Model.GetWorkflowChainResponseSteps do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"position",
     :"chainId",
+    :"position",
     :"stepType",
     :"actionId",
+    :"actionConfig",
     :"waitMs"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"position" => float(),
     :"chainId" => String.t,
+    :"position" => float(),
     :"stepType" => String.t,
     :"actionId" => String.t | nil,
+    :"actionConfig" => %{optional(String.t) => AnyType},
     :"waitMs" => float() | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorkflowChainResponseSteps do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

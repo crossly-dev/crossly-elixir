@@ -10,34 +10,34 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerPackOpeningsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
+    :"packTitle",
+    :"packSlug",
     :"status",
     :"priceCents",
-    :"imageUrl",
-    :"vaultItemId",
-    :"openedAt",
-    :"tierName",
     :"valueCents",
     :"buybackCents",
     :"itemTitle",
-    :"proof",
-    :"packTitle",
-    :"packSlug"
+    :"imageUrl",
+    :"tierName",
+    :"vaultItemId",
+    :"openedAt",
+    :"proof"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
+    :"packTitle" => String.t,
+    :"packSlug" => String.t,
     :"status" => String.t,
     :"priceCents" => float(),
-    :"imageUrl" => String.t | nil,
-    :"vaultItemId" => String.t | nil,
-    :"openedAt" => String.t | nil,
-    :"tierName" => String.t | nil,
     :"valueCents" => float() | nil,
     :"buybackCents" => float() | nil,
     :"itemTitle" => String.t | nil,
-    :"proof" => CrosslyBuyerAPI.Model.ListBuyerPackOpeningsItemProof.t,
-    :"packTitle" => String.t,
-    :"packSlug" => String.t
+    :"imageUrl" => String.t | nil,
+    :"tierName" => String.t | nil,
+    :"vaultItemId" => String.t | nil,
+    :"openedAt" => String.t | nil,
+    :"proof" => CrosslyBuyerAPI.Model.ListBuyerPackOpeningsItemProof.t
   }
 end
 

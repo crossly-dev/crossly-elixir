@@ -9,13 +9,13 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerOrderCancelResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"refunded",
-    :"ok"
+    :"ok",
+    :"refunded"
   ]
 
   @type t :: %__MODULE__{
-    :"refunded" => boolean(),
-    :"ok" => boolean()
+    :"ok" => boolean(),
+    :"refunded" => boolean()
   }
 end
 

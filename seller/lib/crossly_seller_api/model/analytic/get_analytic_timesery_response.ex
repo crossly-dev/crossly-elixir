@@ -10,11 +10,13 @@ defmodule CrosslySellerAPI.Model.GetAnalyticTimeseryResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"days",
+    :"granularity",
     :"series"
   ]
 
   @type t :: %__MODULE__{
     :"days" => float(),
+    :"granularity" => String.t,
     :"series" => [CrosslySellerAPI.Model.GetAnalyticTimeseryResponseSeries.t]
   }
 end

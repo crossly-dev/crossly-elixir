@@ -10,14 +10,14 @@ defmodule CrosslySellerAPI.Model.CreateAutomationRuleValidateRecipeResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"valid",
-    :"error",
-    :"details"
+    :"count",
+    :"results"
   ]
 
   @type t :: %__MODULE__{
     :"valid" => boolean(),
-    :"error" => String.t,
-    :"details" => CrosslySellerAPI.Model.CreateAutomationRuleValidateRecipeResponseDetails.t
+    :"count" => float(),
+    :"results" => [CrosslySellerAPI.Model.CreateAutomationRuleValidateRecipeResponseResults.t]
   }
 end
 
@@ -25,7 +25,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateAutomationRuleValidate
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"details", :struct, CrosslySellerAPI.Model.CreateAutomationRuleValidateRecipeResponseDetails, options)
+    |> deserialize(:"results", :list, CrosslySellerAPI.Model.CreateAutomationRuleValidateRecipeResponseResults, options)
   end
 end
 

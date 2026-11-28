@@ -9,25 +9,25 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerPackOpeningsItemProof do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"nonce",
-    :"tierId",
-    :"serverSeed",
     :"serverSeedHash",
+    :"serverSeed",
     :"clientSeed",
-    :"poolItemId",
+    :"nonce",
     :"tierItemIds",
-    :"tierWeights"
+    :"tierWeights",
+    :"tierId",
+    :"poolItemId"
   ]
 
   @type t :: %__MODULE__{
-    :"nonce" => float(),
-    :"tierId" => String.t | nil,
-    :"serverSeed" => String.t | nil,
     :"serverSeedHash" => String.t,
+    :"serverSeed" => String.t | nil,
     :"clientSeed" => String.t,
-    :"poolItemId" => String.t | nil,
+    :"nonce" => float(),
     :"tierItemIds" => [String.t] | nil,
-    :"tierWeights" => [CrosslyBuyerAPI.Model.ListBuyerPackOpeningsItemProofTierWeights.t] | nil
+    :"tierWeights" => [CrosslyBuyerAPI.Model.ListBuyerPackOpeningsItemProofTierWeights.t] | nil,
+    :"tierId" => String.t | nil,
+    :"poolItemId" => String.t | nil
   }
 end
 

@@ -10,6 +10,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketSupplyDepositsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
+    :"storefrontId",
     :"vaultItemId",
     :"inventoryItemId",
     :"batchId",
@@ -34,6 +35,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketSupplyDepositsItem do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
+    :"storefrontId" => String.t | nil,
     :"vaultItemId" => String.t,
     :"inventoryItemId" => String.t | nil,
     :"batchId" => String.t | nil,

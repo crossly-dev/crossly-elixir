@@ -45,6 +45,72 @@ defmodule CrosslySellerAPI.Api.Payout do
   end
 
   @doc """
+  Continue with Stripe: a one-time Stripe-hosted link that collects what Stripe needs.
+  Creates the payout account first when there is none (country: ISO alpha-2, default the ship-from country). type is account_onboarding (Stripe shows only what is outstanding) or account_update. The link expires in minutes; ask for a new one rather than storing it. Nothing changes until a person completes it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_payout_connect_onboard_request (CreatePayoutConnectOnboardRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreatePayoutIdentityLinkResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_payout_identity_link(Tesla.Env.client, CrosslySellerAPI.Model.CreatePayoutConnectOnboardRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePayoutIdentityLinkResponse.t} | {:error, Tesla.Env.t}
+  def create_payout_identity_link(connection, create_payout_connect_onboard_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/payouts/identity/link")
+    |> add_param(:body, :body, create_payout_connect_onboard_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatePayoutIdentityLinkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Pay out now: instant (fee, minutes, to an eligible card/bank) or standard (free, manual schedule only).
+  amountCents defaults to everything eligible. Pass idempotencyKey so a retry is the same payout. Returns { payout, feeCents }. 409 when the account cannot be paid or instant is unavailable.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_payout_payout_request (CreatePayoutPayoutRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreatePayoutPayoutResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_payout_payout(Tesla.Env.client, CrosslySellerAPI.Model.CreatePayoutPayoutRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePayoutPayoutResponse.t} | {:error, Tesla.Env.t}
+  def create_payout_payout(connection, create_payout_payout_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/payout/payouts")
+    |> add_param(:body, :body, create_payout_payout_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreatePayoutPayoutResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your Stripe payout account: status, country, agreement and payout currency.
   status is not_started (with defaultCountry), pending, active, restricted or payouts_unavailable. Only active can be paid; payouts_unavailable means Stripe offers no payout path to the account's country yet.
 
@@ -136,6 +202,73 @@ defmodule CrosslySellerAPI.Api.Payout do
   end
 
   @doc """
+  Stripe's verification of your payout account: status and what Stripe still needs, in plain words.
+  status is not_started, pending (Stripe is checking), action_required (dueNow lists what to add), verified (payouts on) or restricted (disabledReasonText says why). dueNow / dueLater / inReview are Stripe's requirement keys as plain-words lines ({ keys, label }); errors carry Stripe's reason. Cached up to 60 s; fresh=1 re-reads Stripe. Payouts are gated on payoutsEnabled only.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :fresh (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetPayoutIdentityResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_payout_identity(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetPayoutIdentityResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_payout_identity(connection, opts \\ []) do
+    optional_params = %{
+      :"fresh" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/payouts/identity")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetPayoutIdentityResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your payout wallet: balances, schedule, next payout, instant-payout quote, methods, payouts, transactions.
+  connected:false (with defaultCountry) before onboarding. balance has availableCents, pendingCents and instantAvailableCents in the account currency. instant.available says whether an instant payout can be made now, with feeCents/netCents for the full instant-available amount and reason when not.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetPayoutWalletResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_payout_wallet(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetPayoutWalletResponse.t} | {:error, Tesla.Env.t}
+  def get_payout_wallet(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/payout/wallet")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetPayoutWalletResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Rank platforms by what they net at a given price. Defaults to connected ones.
 
   ## Parameters
@@ -156,6 +289,38 @@ defmodule CrosslySellerAPI.Api.Payout do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListPayoutCompareResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change the automatic payout schedule.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_payout_schedule_request (UpdatePayoutScheduleRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdatePayoutScheduleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_payout_schedule(Tesla.Env.client, CrosslySellerAPI.Model.UpdatePayoutScheduleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdatePayoutScheduleResponse.t} | {:error, Tesla.Env.t}
+  def update_payout_schedule(connection, update_payout_schedule_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/payout/schedule")
+    |> add_param(:body, :body, update_payout_schedule_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdatePayoutScheduleResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

@@ -50,7 +50,6 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.CreateBuyerScanResponse do
     |> deserialize(:"alternates", :list, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponseAlternates, options)
     |> deserialize(:"coupon", :struct, CrosslyBuyerAPI.Model.CreateBuyerLockonConfirmResponseCoupon, options)
     |> deserialize(:"identifier", :struct, CrosslyBuyerAPI.Model.CreateBuyerScanResponseIdentifier, options)
-    |> deserialize(:"visualMatches", :list, CrosslyBuyerAPI.Model.AnyType, options)
   end
 end
 

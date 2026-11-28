@@ -52,7 +52,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPositionResponse do
 
   @type t :: %__MODULE__{
     :"loans" => [CrosslySellerAPI.Model.GetVaultMarketPositionResponseLoans.t],
-    :"auctions" => [AnyType],
+    :"auctions" => [CrosslySellerAPI.Model.GetVaultMarketPositionResponseAuctionsItem.t],
     :"instructions" => [CrosslySellerAPI.Model.GetVaultMarketPositionResponseInstructions.t],
     :"legs" => [CrosslySellerAPI.Model.GetVaultMarketPositionResponseLegs.t],
     :"splits" => [CrosslySellerAPI.Model.GetVaultMarketPositionResponseSplits.t],
@@ -98,7 +98,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketPositionRespon
   def decode(value, options) do
     value
     |> deserialize(:"loans", :list, CrosslySellerAPI.Model.GetVaultMarketPositionResponseLoans, options)
-    |> deserialize(:"auctions", :list, CrosslySellerAPI.Model.AnyType, options)
+    |> deserialize(:"auctions", :list, CrosslySellerAPI.Model.GetVaultMarketPositionResponseAuctionsItem, options)
     |> deserialize(:"instructions", :list, CrosslySellerAPI.Model.GetVaultMarketPositionResponseInstructions, options)
     |> deserialize(:"legs", :list, CrosslySellerAPI.Model.GetVaultMarketPositionResponseLegs, options)
     |> deserialize(:"splits", :list, CrosslySellerAPI.Model.GetVaultMarketPositionResponseSplits, options)

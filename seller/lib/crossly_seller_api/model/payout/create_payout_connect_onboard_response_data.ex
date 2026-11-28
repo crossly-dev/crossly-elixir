@@ -12,14 +12,16 @@ defmodule CrosslySellerAPI.Model.CreatePayoutConnectOnboardResponseData do
     :"url",
     :"country",
     :"agreement",
-    :"payoutsSupported"
+    :"payoutsSupported",
+    :"accountSource"
   ]
 
   @type t :: %__MODULE__{
     :"url" => String.t,
     :"country" => String.t,
     :"agreement" => String.t,
-    :"payoutsSupported" => boolean()
+    :"payoutsSupported" => boolean(),
+    :"accountSource" => String.t
   }
 end
 

@@ -11,6 +11,7 @@ defmodule CrosslySellerAPI.Model.CreateMagicScanResponse do
   defstruct [
     :"runId",
     :"photoIdentifier",
+    :"matchReference",
     :"ebayMatch",
     :"topHits",
     :"ebayHits",
@@ -18,12 +19,14 @@ defmodule CrosslySellerAPI.Model.CreateMagicScanResponse do
     :"imageUrls",
     :"visionAspects",
     :"possibleDuplicates",
-    :"cached"
+    :"cached",
+    :"visionCallsUsed"
   ]
 
   @type t :: %__MODULE__{
     :"runId" => String.t,
     :"photoIdentifier" => CrosslySellerAPI.Model.CreateMagicScanResponsePhotoIdentifier.t | nil,
+    :"matchReference" => CrosslySellerAPI.Model.CreateMagicScanResponseMatchReference.t | nil,
     :"ebayMatch" => CrosslySellerAPI.Model.CreateMagicScanResponseEbayMatch.t | nil,
     :"topHits" => [CrosslySellerAPI.Model.CreateMagicScanResponseTopHits.t],
     :"ebayHits" => [CrosslySellerAPI.Model.CreateMagicScanResponseEbayHits.t],
@@ -31,7 +34,8 @@ defmodule CrosslySellerAPI.Model.CreateMagicScanResponse do
     :"imageUrls" => [String.t],
     :"visionAspects" => %{optional(String.t) => AnyType},
     :"possibleDuplicates" => [CrosslySellerAPI.Model.CreateMagicScanResponsePossibleDuplicates.t],
-    :"cached" => boolean()
+    :"cached" => boolean(),
+    :"visionCallsUsed" => float() | nil
   }
 end
 
@@ -40,11 +44,10 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateMagicScanResponse do
   def decode(value, options) do
     value
     |> deserialize(:"photoIdentifier", :struct, CrosslySellerAPI.Model.CreateMagicScanResponsePhotoIdentifier, options)
+    |> deserialize(:"matchReference", :struct, CrosslySellerAPI.Model.CreateMagicScanResponseMatchReference, options)
     |> deserialize(:"ebayMatch", :struct, CrosslySellerAPI.Model.CreateMagicScanResponseEbayMatch, options)
     |> deserialize(:"topHits", :list, CrosslySellerAPI.Model.CreateMagicScanResponseTopHits, options)
     |> deserialize(:"ebayHits", :list, CrosslySellerAPI.Model.CreateMagicScanResponseEbayHits, options)
-    |> deserialize(:"otherMatches", :map, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"visionAspects", :map, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"possibleDuplicates", :list, CrosslySellerAPI.Model.CreateMagicScanResponsePossibleDuplicates, options)
   end
 end

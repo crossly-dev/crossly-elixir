@@ -9,11 +9,13 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingPriceResponseDataLowestAny
 
   @derive [Poison.Encoder]
   defstruct [
-    :"platforms"
+    :"platforms",
+    :"platformNames"
   ]
 
   @type t :: %__MODULE__{
-    :"platforms" => [String.t]
+    :"platforms" => [String.t],
+    :"platformNames" => [String.t] | nil
   }
 end
 

@@ -3,12 +3,12 @@ defmodule CrosslyBuyerAPI.Mixfile do
 
   def project do
     [app: :crossly_buyer,
-     version: "1.0.0",
+     version: "0.2.0",
      elixir: "~> 1.6",
      build_embedded: Mix.env == :prod,
      start_permanent: Mix.env == :prod,
      package: package(),
-     description: "The buyer-facing Crossly API — cart, orders, wishlists, offers, cashback. A DIFFERENT principal from the seller API: authenticated by a buyer OAuth token scoped &#x60;buyer:*&#x60; and resolved by &#x60;resolveBuyer&#x60;. A seller Personal Access Token will NOT authenticate these endpoints.",
+     description: "Official Elixir client for the Crossly buyer API: cart, orders, wishlists, offers, cashback.",
      deps: deps()]
   end
 
@@ -40,7 +40,8 @@ defmodule CrosslyBuyerAPI.Mixfile do
     [
       name: "crossly_buyer",
       files: ~w(lib mix.exs README* LICENSE*),
-      licenses: [""]
+      licenses: ["MIT"],
+      links: %{"GitHub" => "https://github.com/crossly-dev/crossly-elixir", "Docs" => "https://crossly.net/docs"}
     ]
   end
 end

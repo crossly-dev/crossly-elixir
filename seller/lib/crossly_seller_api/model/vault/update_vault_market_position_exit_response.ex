@@ -55,8 +55,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateVaultMarketPositionExi
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"takeProfitCents", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"stopLossCents", :struct, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

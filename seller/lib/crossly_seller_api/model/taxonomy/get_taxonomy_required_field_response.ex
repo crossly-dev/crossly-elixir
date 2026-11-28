@@ -17,7 +17,7 @@ defmodule CrosslySellerAPI.Model.GetTaxonomyRequiredFieldResponse do
   @type t :: %__MODULE__{
     :"platform" => String.t,
     :"requiredFields" => [CrosslySellerAPI.Model.GetTaxonomyRequiredFieldResponseRequiredFields.t],
-    :"inlineAspects" => [CrosslySellerAPI.Model.GetTaxonomyCategoryAspectResponseAspects.t]
+    :"inlineAspects" => [CrosslySellerAPI.Model.GetTaxonomyRequiredFieldResponseInlineAspects.t]
   }
 end
 
@@ -26,7 +26,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetTaxonomyRequiredFieldResp
   def decode(value, options) do
     value
     |> deserialize(:"requiredFields", :list, CrosslySellerAPI.Model.GetTaxonomyRequiredFieldResponseRequiredFields, options)
-    |> deserialize(:"inlineAspects", :list, CrosslySellerAPI.Model.GetTaxonomyCategoryAspectResponseAspects, options)
+    |> deserialize(:"inlineAspects", :list, CrosslySellerAPI.Model.GetTaxonomyRequiredFieldResponseInlineAspects, options)
   end
 end
 

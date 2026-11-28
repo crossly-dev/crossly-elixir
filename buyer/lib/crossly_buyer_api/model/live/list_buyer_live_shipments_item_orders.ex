@@ -10,16 +10,16 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerLiveShipmentsItemOrders do
   @derive [Poison.Encoder]
   defstruct [
     :"orderId",
-    :"title",
     :"purchaseId",
+    :"title",
     :"shippingCents",
     :"orderStatus"
   ]
 
   @type t :: %__MODULE__{
     :"orderId" => String.t,
-    :"title" => String.t | nil,
     :"purchaseId" => String.t,
+    :"title" => String.t | nil,
     :"shippingCents" => float(),
     :"orderStatus" => String.t | nil
   }

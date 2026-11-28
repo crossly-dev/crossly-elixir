@@ -9,27 +9,27 @@ defmodule CrosslySellerAPI.Model.UpdateHotspotItem do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"available",
-    :"label",
-    :"title",
     :"platformListingId",
+    :"x",
+    :"y",
+    :"label",
     :"slug",
+    :"title",
     :"priceCents",
     :"imageUrl",
-    :"x",
-    :"y"
+    :"available"
   ]
 
   @type t :: %__MODULE__{
-    :"available" => boolean(),
-    :"label" => String.t | nil,
-    :"title" => String.t | nil,
     :"platformListingId" => String.t,
+    :"x" => float(),
+    :"y" => float(),
+    :"label" => String.t | nil,
     :"slug" => String.t | nil,
+    :"title" => String.t | nil,
     :"priceCents" => float(),
     :"imageUrl" => String.t | nil,
-    :"x" => float(),
-    :"y" => float()
+    :"available" => boolean()
   }
 end
 

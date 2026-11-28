@@ -9,19 +9,19 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerPriceGuideResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"count",
     :"medianCents",
     :"p25Cents",
     :"p75Cents",
-    :"count",
     :"byMonth",
     :"recent"
   ]
 
   @type t :: %__MODULE__{
+    :"count" => float(),
     :"medianCents" => float() | nil,
     :"p25Cents" => float() | nil,
     :"p75Cents" => float() | nil,
-    :"count" => float(),
     :"byMonth" => [%{optional(String.t) => AnyType}],
     :"recent" => [%{optional(String.t) => AnyType}]
   }

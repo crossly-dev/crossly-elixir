@@ -11,19 +11,23 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue do
   defstruct [
     :"current",
     :"previous",
-    :"pctChange"
+    :"pctChange",
+    :"delta"
   ]
 
   @type t :: %__MODULE__{
     :"current" => float(),
     :"previous" => float(),
-    :"pctChange" => float() | nil
+    :"pctChange" => float() | nil,
+    :"delta" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSalesDelta.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"delta", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSalesDelta, options)
   end
 end
 

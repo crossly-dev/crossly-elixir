@@ -10,16 +10,16 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataPurchase do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"status",
     :"buyerPaidCents",
+    :"status",
     :"refundStatus",
     :"refundAmountCents"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"status" => String.t,
     :"buyerPaidCents" => float(),
+    :"status" => String.t,
     :"refundStatus" => String.t | nil,
     :"refundAmountCents" => float() | nil
   }

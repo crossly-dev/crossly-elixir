@@ -11,30 +11,30 @@ defmodule CrosslySellerAPI.Model.CreateWorldSpaceEventResponseData do
   defstruct [
     :"id",
     :"createdAt",
-    :"cancelledAt",
     :"title",
     :"endsAt",
+    :"cancelledAt",
     :"kind",
     :"startsAt",
-    :"remindedAt",
     :"createdBy",
     :"about",
     :"spaceId",
+    :"remindedAt",
     :"clubOnly"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"createdAt" => DateTime.t,
-    :"cancelledAt" => DateTime.t | nil,
     :"title" => String.t,
     :"endsAt" => DateTime.t,
+    :"cancelledAt" => DateTime.t | nil,
     :"kind" => String.t,
     :"startsAt" => DateTime.t,
-    :"remindedAt" => DateTime.t | nil,
     :"createdBy" => String.t | nil,
     :"about" => String.t | nil,
     :"spaceId" => String.t,
+    :"remindedAt" => DateTime.t | nil,
     :"clubOnly" => boolean()
   }
 end

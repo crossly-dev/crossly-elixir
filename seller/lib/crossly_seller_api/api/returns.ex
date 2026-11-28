@@ -52,15 +52,80 @@ defmodule CrosslySellerAPI.Api.Returns do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.ListReturnsItem.t} on success
+  {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_return(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListReturnsItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  @spec create_return(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} | {:error, Tesla.Env.t}
   def create_return(connection, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/returns")
     |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetReturnResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateReturnAcceptResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_return_accept(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateReturnAcceptResponse.t} | {:error, Tesla.Env.t}
+  def create_return_accept(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/returns/#{id}/accept")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateReturnAcceptResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Decline a Crossly-marketplace return request with a reason (required, 8-2000 chars), posted to the buyer as your response. It does not close the request: the buyer can reply or ask Crossly to decide. Not after the label is issued.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_return_decline_request (CreateReturnDeclineRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListReturnsItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_return_decline(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateReturnDeclineRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListReturnsItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_return_decline(connection, id, create_return_decline_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/returns/#{id}/decline")
+    |> add_param(:body, :body, create_return_decline_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -84,10 +149,10 @@ defmodule CrosslySellerAPI.Api.Returns do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.ListReturnsItem.t} on success
+  {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_return(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListReturnsItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  @spec get_return(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} | {:error, Tesla.Env.t}
   def get_return(connection, id, _opts \\ []) do
     %{}
     |> method(:get)
@@ -95,7 +160,7 @@ defmodule CrosslySellerAPI.Api.Returns do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.ListReturnsItem{}},
+      { 200, %CrosslySellerAPI.Model.GetReturnResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -136,7 +201,7 @@ defmodule CrosslySellerAPI.Api.Returns do
   end
 
   @doc """
-  List returns (physical-return workflow). status=open|closed|<exact>.
+  List returns. Default: your return records (the physical-return workflow), status=open|closed|<exact>. source=request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
 
   ## Parameters
 
@@ -175,10 +240,10 @@ defmodule CrosslySellerAPI.Api.Returns do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.ListReturnsItem.t} on success
+  {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_return(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListReturnsItem.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  @spec update_return(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} | {:error, Tesla.Env.t}
   def update_return(connection, id, _opts \\ []) do
     %{}
     |> method(:patch)
@@ -187,7 +252,7 @@ defmodule CrosslySellerAPI.Api.Returns do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.ListReturnsItem{}},
+      { 200, %CrosslySellerAPI.Model.GetReturnResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

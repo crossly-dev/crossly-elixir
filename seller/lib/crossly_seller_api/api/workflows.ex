@@ -12,7 +12,105 @@ defmodule CrosslySellerAPI.Api.Workflows do
 
 
   @doc """
+  Create a workflow: from blank ({ name, graph? }), from a template ({ from: \"template\", templateId, setup?, activate? }) or from an export document ({ from: \"import\", document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_workflow_request (CreateWorkflowRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow(Tesla.Env.client, CrosslySellerAPI.Model.CreateWorkflowRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorkflowResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow(connection, create_workflow_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows")
+    |> add_param(:body, :body, create_workflow_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Activate a workflow: its triggers start firing. A graph with blocking issues is refused (422, details.issues).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_activate(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_activate(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/#{id}/activate")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.WorkflowResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Approve or reject a pending flow.approval request: the waiting run resumes down the approved or rejected port. 409 when it was already decided (another device, Telegram, or the timeout).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Approval id from GET /v1/workflow-approvals.
+  - create_workflow_approval_decide_request (CreateWorkflowApprovalDecideRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowApprovalDecideResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_approval_decide(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWorkflowApprovalDecideRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorkflowApprovalDecideResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_approval_decide(connection, id, create_workflow_approval_decide_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflow-approvals/#{id}/decide")
+    |> add_param(:body, :body, create_workflow_approval_decide_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowApprovalDecideResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Create a multi-step workflow chain.
+  Deprecated: workflow chains are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -44,6 +142,7 @@ defmodule CrosslySellerAPI.Api.Workflows do
 
   @doc """
   Enqueue an ad-hoc run of a workflow chain.
+  Deprecated: workflow chains are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -76,6 +175,7 @@ defmodule CrosslySellerAPI.Api.Workflows do
 
   @doc """
   Flip a workflow chain between active and inactive.
+  Deprecated: workflow chains are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -107,7 +207,494 @@ defmodule CrosslySellerAPI.Api.Workflows do
   end
 
   @doc """
+  Pause a workflow: its triggers stop firing. Runs already started finish.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_deactivate(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_deactivate(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/#{id}/deactivate")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.WorkflowResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Copy a workflow (graph, description, tags) into a new paused workflow.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - create_workflow_duplicate_request (CreateWorkflowDuplicateRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowDuplicateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_duplicate(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWorkflowDuplicateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorkflowDuplicateResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_workflow_duplicate(connection, id, create_workflow_duplicate_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/#{id}/duplicate")
+    |> add_param(:body, :body, create_workflow_duplicate_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowDuplicateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Resolve one param value (\"{{ $json.priceCents * 0.9 }}\") with the engine's evaluator against an item, the trigger item, earlier nodes' items or a stored run. A bad expression is an answer (ok=false with the message), not an HTTP error. Changes nothing.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_workflow_expression_preview_request (CreateWorkflowExpressionPreviewRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowExpressionPreviewResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_expression_preview(Tesla.Env.client, CrosslySellerAPI.Model.CreateWorkflowExpressionPreviewRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorkflowExpressionPreviewResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_workflow_expression_preview(connection, create_workflow_expression_preview_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/expressions/preview")
+    |> add_param(:body, :body, create_workflow_expression_preview_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowExpressionPreviewResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - request_body (%{optional(String.t) => AnyType}): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowImportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_import(Tesla.Env.client, %{optional(String.t) => CrosslySellerAPI.Model.AnyType.t}, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorkflowImportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_workflow_import(connection, request_body, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/import")
+    |> add_param(:body, :body, request_body)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowImportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Run a workflow (active or paused) live now, on items you pass or on selected listings / orders / inventory items (one kind per call, up to 1,000). The graph must validate (422 with issues otherwise).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - create_workflow_run_request (CreateWorkflowRunRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowRunResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_run(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWorkflowRunRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorkflowRunResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_run(connection, id, create_workflow_run_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/#{id}/run")
+    |> add_param(:body, :body, create_workflow_run_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowRunResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Cancel a queued, running or waiting run. 409 when it already finished.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - run_id (String.t): Workflow run id.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowRunCancelResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_run_cancel(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorkflowRunCancelResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_workflow_run_cancel(connection, run_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflow-runs/#{run_id}/cancel")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowRunCancelResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  \"Run workflow on…\": the same as POST /v1/workflows/{id}/run with the workflow named in the body.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_workflow_run_on_request (CreateWorkflowRunOnRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowRunOnResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_run_on(Tesla.Env.client, CrosslySellerAPI.Model.CreateWorkflowRunOnRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorkflowRunOnResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_workflow_run_on(connection, create_workflow_run_on_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/run-on")
+    |> add_param(:body, :body, create_workflow_run_on_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowRunOnResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Retry a failed run from the node that failed: a new run (retryOfRunId) seeded from the failed run's checkpoint, so nodes that succeeded are not repeated. 409 unless the run failed.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - run_id (String.t): Workflow run id.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowRunRetryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_run_retry(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorkflowRunRetryResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_run_retry(connection, run_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflow-runs/#{run_id}/retry")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowRunRetryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted = how many listings were restored). 404 for a sale that is not yours.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - sale_event_id (String.t): Sale id from GET /v1/workflows/sales/active.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowSaleEndResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_sale_end(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorkflowSaleEndResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_sale_end(connection, sale_event_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/sales/#{sale_event_id}/end")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowSaleEndResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Create a workflow from a template, filling its setup fields; activate=true activates it when it validates.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Template id from GET /v1/workflows/templates.
+  - create_workflow_template_use_request (CreateWorkflowTemplateUseRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_template_use(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWorkflowTemplateUseRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorkflowResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_template_use(connection, id, create_workflow_template_use_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/templates/#{id}/use")
+    |> add_param(:body, :body, create_workflow_template_use_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Test a workflow (the saved graph, or a draft graph you pass). mode=test runs it for real, using pinned data where a node has it; mode=dry is a safe test: write, destructive and money nodes report what they would do and change nothing. Trigger items: the ones you pass, else pinned, else the last real ones, else the trigger sample.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - create_workflow_test_request (CreateWorkflowTestRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowTestResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_test(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateWorkflowTestRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWorkflowTestResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_workflow_test(connection, id, create_workflow_test_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/#{id}/test")
+    |> add_param(:body, :body, create_workflow_test_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowTestResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Validate a graph without saving it: unknown node types, missing required params, bad ports, cycles, expression errors. blocking=true means activation would be refused.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_workflow_validate_request (CreateWorkflowValidateRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowValidateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_validate(Tesla.Env.client, CrosslySellerAPI.Model.CreateWorkflowValidateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorkflowValidateResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_validate(connection, create_workflow_validate_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/validate")
+    |> add_param(:body, :body, create_workflow_validate_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowValidateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - v (integer()): The version number to restore.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_version_restore(Tesla.Env.client, String.t, integer(), keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_version_restore(connection, id, v, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/#{id}/versions/#{v}/restore")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.WorkflowResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Issue a new inbound URL for an on.webhook trigger node (the old one stops working). The URL, and the signing secret when withSecret=true, are returned ONCE: store them now.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - node_id (String.t): The on.webhook trigger node id.
+  - create_workflow_webhook_rotate_request (CreateWorkflowWebhookRotateRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorkflowWebhookRotateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_workflow_webhook_rotate(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.CreateWorkflowWebhookRotateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorkflowWebhookRotateResponse.t} | {:error, Tesla.Env.t}
+  def create_workflow_webhook_rotate(connection, id, node_id, create_workflow_webhook_rotate_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/workflows/#{id}/webhooks/#{node_id}/rotate")
+    |> add_param(:body, :body, create_workflow_webhook_rotate_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorkflowWebhookRotateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Delete (archive) a workflow: its triggers stop, open runs are cancelled, run history stays readable.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteWorkflowResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_workflow(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteWorkflowResponse.t} | {:error, Tesla.Env.t}
+  def delete_workflow(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/workflows/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteWorkflowResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Delete a workflow chain (cascades steps + runs).
+  Deprecated: workflow chains are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -138,7 +725,69 @@ defmodule CrosslySellerAPI.Api.Workflows do
   end
 
   @doc """
+  Get one workflow with its full graph and current version.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWorkflowResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_workflow(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWorkflowResponse.t} | {:error, Tesla.Env.t}
+  def get_workflow(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/workflows/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWorkflowResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWorkflowCatalogResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_workflow_catalog(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWorkflowCatalogResponse.t} | {:error, Tesla.Env.t}
+  def get_workflow_catalog(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/workflows/catalog")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWorkflowCatalogResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Get one workflow chain with its steps.
+  Deprecated: workflow chains are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -169,7 +818,148 @@ defmodule CrosslySellerAPI.Api.Workflows do
   end
 
   @doc """
+  Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - opts (KeywordList): [optional] Optional parameters
+    - :pinned_data (String.t): Keep the nodes' pinned test data.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWorkflowExportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_workflow_export(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetWorkflowExportResponse.t} | {:error, Tesla.Env.t}
+  def get_workflow_export(connection, id, opts \\ []) do
+    optional_params = %{
+      :"pinnedData" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/workflows/#{id}/export")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWorkflowExportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One run: its summary, the graph version it ran, and every node execution (status, item counts per port, timing, errors). Item data per node: GET …/nodes/{nodeId}.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - run_id (String.t): Workflow run id.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWorkflowRunResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_workflow_run(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetWorkflowRunResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_workflow_run(connection, run_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/workflow-runs/#{run_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWorkflowRunResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Every execution of one node in a run with its input and output items (each port keeps the first 50 items, 16 KB per item; truncated=true when cut). Data older than the retention window, or not kept by settings.saveSuccessData=false, is pruned: that execution has input/output null and pruned=true, and when every execution is pruned the response is { data: null, meta: { pruned: true } } (never an empty list).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - run_id (String.t): Workflow run id.
+  - node_id (String.t): Node id within the run's graph.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWorkflowRunNodeResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_workflow_run_node(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetWorkflowRunNodeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_workflow_run_node(connection, run_id, node_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/workflow-runs/#{run_id}/nodes/#{node_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWorkflowRunNodeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): Comma-separated: pending, approved, rejected, expired. Default pending.
+    - :workflow_id (String.t): Only approvals of this workflow.
+    - :page (integer()): 1-indexed page.
+    - :limit (integer()): Rows per page (1-100).
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWorkflowApprovalsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_workflow_approvals(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWorkflowApprovalsResponse.t} | {:error, Tesla.Env.t}
+  def list_workflow_approvals(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"workflowId" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/workflow-approvals")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWorkflowApprovalsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List workflow chains with their step graph.
+  Deprecated: workflow chains are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -199,7 +989,275 @@ defmodule CrosslySellerAPI.Api.Workflows do
   end
 
   @doc """
+  Run history of one workflow, newest first, with per-node status and item counts.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): Comma-separated run statuses: queued, running, waiting, succeeded, failed, cancelled.
+    - :mode (String.t): live (triggers), test (editor test run) or dry (safe test: no writes).
+    - :since (DateTime.t): Runs queued at or after this time (ISO 8601).
+    - :until (DateTime.t): Runs queued at or before this time (ISO 8601).
+    - :page (integer()): 1-indexed page.
+    - :limit (integer()): Rows per page (1-100).
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWorkflowRunsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_workflow_runs(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWorkflowRunsResponse.t} | {:error, Tesla.Env.t}
+  def list_workflow_runs(connection, id, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"mode" => :query,
+      :"since" => :query,
+      :"until" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/workflows/#{id}/runs")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWorkflowRunsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Runs of every workflow, newest first. Filter by workflow, status, mode and time.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :workflow_id (String.t): Only runs of this workflow.
+    - :status (String.t): Comma-separated run statuses: queued, running, waiting, succeeded, failed, cancelled.
+    - :mode (String.t): live (triggers), test (editor test run) or dry (safe test: no writes).
+    - :since (DateTime.t): Runs queued at or after this time (ISO 8601).
+    - :until (DateTime.t): Runs queued at or before this time (ISO 8601).
+    - :page (integer()): 1-indexed page.
+    - :limit (integer()): Rows per page (1-100).
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWorkflowRunsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_workflow_runs2(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWorkflowRunsResponse.t} | {:error, Tesla.Env.t}
+  def list_workflow_runs2(connection, opts \\ []) do
+    optional_params = %{
+      :"workflowId" => :query,
+      :"status" => :query,
+      :"mode" => :query,
+      :"since" => :query,
+      :"until" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/workflow-runs")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWorkflowRunsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Every live or upcoming sale (a sales event started by a sale.start node) with the workflow that runs it: percent off, window, and how many listings it applies to.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWorkflowSaleActiveResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_workflow_sale_active(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWorkflowSaleActiveResponse.t} | {:error, Tesla.Env.t}
+  def list_workflow_sale_active(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/workflows/sales/active")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWorkflowSaleActiveResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Ready-made workflows (weekend sale, stale-listing markdowns, offer responder, ship-by alerts…), each a complete graph plus the setup fields its \"use\" call asks for.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :category (String.t): Exact template category, e.g. \"Sales & markdowns\".
+    - :q (String.t): Matches name, description, category or tags.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWorkflowTemplatesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_workflow_templates(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWorkflowTemplatesResponse.t} | {:error, Tesla.Env.t}
+  def list_workflow_templates(connection, opts \\ []) do
+    optional_params = %{
+      :"category" => :query,
+      :"q" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/workflows/templates")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWorkflowTemplatesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The saved versions of a workflow, newest first (restore one with POST …/versions/{v}/restore).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWorkflowVersionsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_workflow_versions(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListWorkflowVersionsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_workflow_versions(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/workflows/#{id}/versions")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWorkflowVersionsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :active (String.t): Only active (true) or paused (false) workflows.
+    - :tag (String.t): Only workflows carrying this tag.
+    - :trigger (String.t): Only workflows started by this trigger node type, e.g. on.listing.sold.
+    - :q (String.t): Name contains (case-insensitive).
+    - :legacy_ref (String.t): The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWorkflowsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_workflows(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWorkflowsResponse.t} | {:error, Tesla.Env.t}
+  def list_workflows(connection, opts \\ []) do
+    optional_params = %{
+      :"active" => :query,
+      :"tag" => :query,
+      :"trigger" => :query,
+      :"q" => :query,
+      :"legacyRef" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/workflows")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWorkflowsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Save a workflow. Pass the version you edited: a save over a newer version is 409 version_conflict (re-read and merge). Saving an active workflow validates it like activation does (422 with issues).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): Workflow id.
+  - update_workflow_request (UpdateWorkflowRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_workflow(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateWorkflowRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.WorkflowResponse.t} | {:error, Tesla.Env.t}
+  def update_workflow(connection, id, update_workflow_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/workflows/#{id}")
+    |> add_param(:body, :body, update_workflow_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.WorkflowResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Replace a workflow chain wholesale.
+  Deprecated: workflow chains are workflows now. Use /v1/workflows.
 
   ## Parameters
 

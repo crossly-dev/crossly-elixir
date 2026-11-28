@@ -12,13 +12,12 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponseRecentSales do
     :"saleId",
     :"platform",
     :"platformOrderId",
+    :"detailsPending",
     :"salePrice",
     :"platformFee",
     :"shippingCost",
     :"costOfGoods",
     :"netProfit",
-    :"detectedBy",
-    :"detectedAt",
     :"itemTitle",
     :"itemImage"
   ]
@@ -27,15 +26,14 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponseRecentSales do
     :"saleId" => String.t,
     :"platform" => String.t,
     :"platformOrderId" => String.t | nil,
+    :"detailsPending" => boolean(),
     :"salePrice" => float() | nil,
     :"platformFee" => float() | nil,
     :"shippingCost" => float() | nil,
     :"costOfGoods" => float() | nil,
     :"netProfit" => float() | nil,
-    :"detectedBy" => String.t,
-    :"detectedAt" => DateTime.t,
     :"itemTitle" => String.t | nil,
-    :"itemImage" => String.t
+    :"itemImage" => String.t | nil
   }
 end
 

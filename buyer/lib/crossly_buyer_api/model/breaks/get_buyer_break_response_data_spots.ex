@@ -10,28 +10,28 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerBreakResponseDataSpots do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"label",
     :"position",
-    :"heldUntil",
-    :"hits",
-    :"buyer",
+    :"label",
     :"taken",
     :"mine",
     :"heldByMe",
-    :"heldByOther"
+    :"heldByOther",
+    :"heldUntil",
+    :"buyer",
+    :"hits"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"label" => String.t,
     :"position" => float(),
-    :"heldUntil" => String.t | nil,
-    :"hits" => String.t | nil,
-    :"buyer" => String.t | nil,
+    :"label" => String.t,
     :"taken" => boolean(),
     :"mine" => boolean(),
     :"heldByMe" => boolean(),
-    :"heldByOther" => boolean()
+    :"heldByOther" => boolean(),
+    :"heldUntil" => String.t | nil,
+    :"buyer" => String.t | nil,
+    :"hits" => String.t | nil
   }
 end
 

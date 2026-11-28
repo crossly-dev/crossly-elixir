@@ -9,17 +9,21 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketKeyStatResponse do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"bookKey"
+    :"bookKey",
+    :"gemRate"
   ]
 
   @type t :: %__MODULE__{
-    :"bookKey" => String.t
+    :"bookKey" => String.t,
+    :"gemRate" => CrosslySellerAPI.Model.GetVaultMarketKeyStatResponseGemRate.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketKeyStatResponse do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"gemRate", :struct, CrosslySellerAPI.Model.GetVaultMarketKeyStatResponseGemRate, options)
   end
 end
 

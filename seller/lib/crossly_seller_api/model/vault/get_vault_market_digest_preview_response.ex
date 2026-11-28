@@ -13,7 +13,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponse do
     :"week",
     :"value",
     :"offers",
-    :"firstMarks"
+    :"firstMarks",
+    :"learn"
   ]
 
   @type t :: %__MODULE__{
@@ -21,7 +22,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponse do
     :"week" => String.t,
     :"value" => CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponseValue.t,
     :"offers" => [CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponseOffers.t],
-    :"firstMarks" => [CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponseFirstMarks.t]
+    :"firstMarks" => [CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponseFirstMarks.t],
+    :"learn" => CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponseLearn.t
   }
 end
 
@@ -32,6 +34,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketDigestPreviewR
     |> deserialize(:"value", :struct, CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponseValue, options)
     |> deserialize(:"offers", :list, CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponseOffers, options)
     |> deserialize(:"firstMarks", :list, CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponseFirstMarks, options)
+    |> deserialize(:"learn", :struct, CrosslySellerAPI.Model.GetVaultMarketDigestPreviewResponseLearn, options)
   end
 end
 

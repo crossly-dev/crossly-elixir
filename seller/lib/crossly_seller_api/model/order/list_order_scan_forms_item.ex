@@ -15,10 +15,10 @@ defmodule CrosslySellerAPI.Model.ListOrderScanFormsItem do
     :"status",
     :"carrier",
     :"orderIds",
-    :"documentUrl",
-    :"shippoManifestId",
+    :"warnings",
     :"shipDate",
-    :"warnings"
+    :"shippoManifestId",
+    :"documentUrl"
   ]
 
   @type t :: %__MODULE__{
@@ -28,10 +28,10 @@ defmodule CrosslySellerAPI.Model.ListOrderScanFormsItem do
     :"status" => String.t,
     :"carrier" => String.t,
     :"orderIds" => [String.t],
-    :"documentUrl" => String.t | nil,
-    :"shippoManifestId" => String.t,
+    :"warnings" => [String.t],
     :"shipDate" => String.t,
-    :"warnings" => [String.t]
+    :"shippoManifestId" => String.t,
+    :"documentUrl" => String.t | nil
   }
 end
 

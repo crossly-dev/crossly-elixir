@@ -10,32 +10,32 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerProtectionPlansItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
+    :"purchaseId",
     :"status",
     :"title",
-    :"purchaseId",
+    :"termMonths",
+    :"coverage",
     :"termsUrl",
     :"priceCents",
     :"refundCents",
-    :"termMonths",
-    :"coverage",
     :"contractId",
-    :"itemTitle"
+    :"itemTitle",
+    :"createdAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
+    :"purchaseId" => String.t | nil,
     :"status" => String.t,
     :"title" => String.t,
-    :"purchaseId" => String.t | nil,
+    :"termMonths" => float() | nil,
+    :"coverage" => String.t | nil,
     :"termsUrl" => String.t | nil,
     :"priceCents" => float(),
     :"refundCents" => float() | nil,
-    :"termMonths" => float() | nil,
-    :"coverage" => String.t | nil,
     :"contractId" => String.t | nil,
-    :"itemTitle" => String.t | nil
+    :"itemTitle" => String.t | nil,
+    :"createdAt" => String.t
   }
 end
 

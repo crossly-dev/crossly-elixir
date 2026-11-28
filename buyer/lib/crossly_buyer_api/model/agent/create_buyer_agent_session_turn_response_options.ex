@@ -22,7 +22,9 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerAgentSessionTurnResponseOptions do
     :"sellerDisplayName",
     :"facts",
     :"reason",
-    :"priceCheck"
+    :"priceCheck",
+    :"model",
+    :"shopSlug"
   ]
 
   @type t :: %__MODULE__{
@@ -39,7 +41,9 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerAgentSessionTurnResponseOptions do
     :"sellerDisplayName" => String.t | nil,
     :"facts" => [String.t],
     :"reason" => String.t,
-    :"priceCheck" => CrosslyBuyerAPI.Model.CreateBuyerAgentSessionActResponseQuotePriceCheck.t | nil
+    :"priceCheck" => CrosslyBuyerAPI.Model.CreateBuyerAgentSessionActResponseQuotePriceCheck.t | nil,
+    :"model" => String.t | nil,
+    :"shopSlug" => String.t | nil
   }
 end
 

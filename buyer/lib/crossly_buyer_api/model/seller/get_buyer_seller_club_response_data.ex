@@ -9,19 +9,19 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerSellerClubResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"sellerUserId",
     :"name",
     :"description",
-    :"sellerUserId",
-    :"member",
-    :"tiers"
+    :"tiers",
+    :"member"
   ]
 
   @type t :: %__MODULE__{
+    :"sellerUserId" => String.t,
     :"name" => String.t,
     :"description" => String.t | nil,
-    :"sellerUserId" => String.t,
-    :"member" => CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataMember.t | nil,
-    :"tiers" => [CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataTiers.t]
+    :"tiers" => [CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataTiers.t],
+    :"member" => CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataMember.t | nil
   }
 end
 
@@ -29,8 +29,8 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerSellerClubResponseDat
   import CrosslyBuyerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"member", :struct, CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataMember, options)
     |> deserialize(:"tiers", :list, CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataTiers, options)
+    |> deserialize(:"member", :struct, CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataMember, options)
   end
 end
 

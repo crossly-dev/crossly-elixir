@@ -9,14 +9,14 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataLeaderboard do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"name",
     :"rank",
+    :"name",
     :"owned"
   ]
 
   @type t :: %__MODULE__{
-    :"name" => String.t,
     :"rank" => float(),
+    :"name" => String.t,
     :"owned" => float()
   }
 end

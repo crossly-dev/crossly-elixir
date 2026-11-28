@@ -9,19 +9,19 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerListingImpactResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"source",
-    :"label",
     :"key",
+    :"label",
     :"co2Kg",
-    :"waterL"
+    :"waterL",
+    :"source"
   ]
 
   @type t :: %__MODULE__{
-    :"source" => String.t,
-    :"label" => String.t,
     :"key" => String.t,
+    :"label" => String.t,
     :"co2Kg" => float() | nil,
-    :"waterL" => float() | nil
+    :"waterL" => float() | nil,
+    :"source" => String.t
   }
 end
 

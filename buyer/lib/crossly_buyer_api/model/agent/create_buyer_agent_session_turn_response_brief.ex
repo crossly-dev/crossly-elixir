@@ -65,7 +65,6 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.CreateBuyerAgentSessionTurnRe
     value
     |> deserialize(:"gift", :struct, CrosslyBuyerAPI.Model.ForOccasion, options)
     |> deserialize(:"pending", :struct, CrosslyBuyerAPI.Model.CreateBuyerAgentSessionResponseBriefPending, options)
-    |> deserialize(:"dropsSeen", :map, CrosslyBuyerAPI.Model.AnyType, options)
   end
 end
 

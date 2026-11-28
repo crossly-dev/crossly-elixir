@@ -15,7 +15,8 @@ defmodule CrosslySellerAPI.Model.GetMainStageResponse do
     :"here",
     :"live",
     :"upcoming",
-    :"stream"
+    :"stream",
+    :"house"
   ]
 
   @type t :: %__MODULE__{
@@ -25,7 +26,8 @@ defmodule CrosslySellerAPI.Model.GetMainStageResponse do
     :"here" => float(),
     :"live" => CrosslySellerAPI.Model.GetMainStageResponseLive.t | nil,
     :"upcoming" => [CrosslySellerAPI.Model.GetMainStageResponseUpcoming.t],
-    :"stream" => CrosslySellerAPI.Model.GetMainStageResponseStream.t | nil
+    :"stream" => CrosslySellerAPI.Model.GetMainStageResponseStream.t | nil,
+    :"house" => CrosslySellerAPI.Model.GetMainStageResponseHouse.t
   }
 end
 
@@ -36,6 +38,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetMainStageResponse do
     |> deserialize(:"live", :struct, CrosslySellerAPI.Model.GetMainStageResponseLive, options)
     |> deserialize(:"upcoming", :list, CrosslySellerAPI.Model.GetMainStageResponseUpcoming, options)
     |> deserialize(:"stream", :struct, CrosslySellerAPI.Model.GetMainStageResponseStream, options)
+    |> deserialize(:"house", :struct, CrosslySellerAPI.Model.GetMainStageResponseHouse, options)
   end
 end
 

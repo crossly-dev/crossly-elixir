@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.UpdateInboxConversationResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"conversation" => CrosslySellerAPI.Model.ListInboxItem.t
+    :"conversation" => CrosslySellerAPI.Model.UpdateInboxConversationResponseConversation.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateInboxConversationRespo
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"conversation", :struct, CrosslySellerAPI.Model.ListInboxItem, options)
+    |> deserialize(:"conversation", :struct, CrosslySellerAPI.Model.UpdateInboxConversationResponseConversation, options)
   end
 end
 

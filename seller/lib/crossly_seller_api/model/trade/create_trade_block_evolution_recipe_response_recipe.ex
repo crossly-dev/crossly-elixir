@@ -14,18 +14,18 @@ defmodule CrosslySellerAPI.Model.CreateTradeBlockEvolutionRecipeResponseRecipe d
     :"active",
     :"createdAt",
     :"updatedAt",
-    :"note",
+    :"version",
     :"reviewedAt",
+    :"note",
     :"merchantId",
     :"creatorSubjectId",
+    :"outputCosmeticId",
     :"inputAVariantId",
     :"inputACondition",
     :"inputAGradeKey",
     :"inputBVariantId",
     :"inputBCondition",
     :"inputBGradeKey",
-    :"outputCosmeticId",
-    :"version",
     :"frozenAt"
   ]
 
@@ -35,18 +35,18 @@ defmodule CrosslySellerAPI.Model.CreateTradeBlockEvolutionRecipeResponseRecipe d
     :"active" => boolean(),
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
-    :"note" => String.t | nil,
+    :"version" => float(),
     :"reviewedAt" => DateTime.t | nil,
+    :"note" => String.t | nil,
     :"merchantId" => String.t,
     :"creatorSubjectId" => String.t,
+    :"outputCosmeticId" => String.t,
     :"inputAVariantId" => String.t,
     :"inputACondition" => String.t | nil,
     :"inputAGradeKey" => String.t | nil,
     :"inputBVariantId" => String.t | nil,
     :"inputBCondition" => String.t | nil,
     :"inputBGradeKey" => String.t | nil,
-    :"outputCosmeticId" => String.t,
-    :"version" => float(),
     :"frozenAt" => DateTime.t | nil
   }
 end

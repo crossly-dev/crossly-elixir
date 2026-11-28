@@ -9,31 +9,31 @@ defmodule CrosslyBuyerAPI.Model.BuyerBoardResponseDataItems do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"available",
-    :"title",
     :"platformListingId",
     :"slug",
+    :"title",
     :"priceCents",
-    :"note",
     :"imageUrl",
+    :"available",
     :"x",
     :"y",
     :"w",
-    :"z"
+    :"z",
+    :"note"
   ]
 
   @type t :: %__MODULE__{
-    :"available" => boolean(),
-    :"title" => String.t | nil,
     :"platformListingId" => String.t,
     :"slug" => String.t | nil,
+    :"title" => String.t | nil,
     :"priceCents" => float(),
-    :"note" => String.t | nil,
     :"imageUrl" => String.t | nil,
+    :"available" => boolean(),
     :"x" => float(),
     :"y" => float(),
     :"w" => float(),
-    :"z" => float()
+    :"z" => float(),
+    :"note" => String.t | nil
   }
 end
 

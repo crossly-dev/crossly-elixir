@@ -11,6 +11,7 @@ defmodule CrosslySellerAPI.Model.GetPayoutConnectResponseData do
   defstruct [
     :"status",
     :"defaultCountry",
+    :"accountSource",
     :"payoutsEnabled",
     :"chargesEnabled",
     :"transfersActive",
@@ -27,6 +28,7 @@ defmodule CrosslySellerAPI.Model.GetPayoutConnectResponseData do
   @type t :: %__MODULE__{
     :"status" => String.t,
     :"defaultCountry" => String.t | nil,
+    :"accountSource" => String.t,
     :"payoutsEnabled" => boolean() | nil,
     :"chargesEnabled" => boolean() | nil,
     :"transfersActive" => boolean() | nil,

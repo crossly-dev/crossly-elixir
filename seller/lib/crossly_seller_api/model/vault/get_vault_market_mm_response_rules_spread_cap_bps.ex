@@ -9,16 +9,16 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketMmResponseRulesSpreadCapBps do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"C",
     :"A",
     :"B",
-    :"C",
     :"D"
   ]
 
   @type t :: %__MODULE__{
+    :"C" => float(),
     :"A" => float(),
     :"B" => float(),
-    :"C" => float(),
     :"D" => float()
   }
 end

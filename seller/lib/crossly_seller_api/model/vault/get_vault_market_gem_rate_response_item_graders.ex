@@ -33,7 +33,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketGemRateRespons
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"band95Bps", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

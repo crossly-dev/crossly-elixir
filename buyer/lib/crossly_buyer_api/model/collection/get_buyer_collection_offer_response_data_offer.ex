@@ -10,14 +10,14 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCollectionOfferResponseDataOffer do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"expiresAt",
-    :"cents"
+    :"cents",
+    :"expiresAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"expiresAt" => String.t,
-    :"cents" => float()
+    :"cents" => float(),
+    :"expiresAt" => String.t
   }
 end
 

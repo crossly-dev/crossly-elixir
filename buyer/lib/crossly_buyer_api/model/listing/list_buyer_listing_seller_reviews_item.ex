@@ -10,24 +10,24 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerListingSellerReviewsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
-    :"item",
-    :"body",
     :"rating",
-    :"sellerReply",
+    :"body",
     :"media",
-    :"reviewer"
+    :"sellerReply",
+    :"reviewer",
+    :"item",
+    :"createdAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
-    :"item" => CrosslyBuyerAPI.Model.ListBuyerListingSellerReviewsItemItem.t,
-    :"body" => String.t | nil,
     :"rating" => float(),
-    :"sellerReply" => String.t | nil,
+    :"body" => String.t | nil,
     :"media" => [CrosslyBuyerAPI.Model.ListBuyerListingSellerReviewsItemMedia.t],
-    :"reviewer" => String.t | nil
+    :"sellerReply" => String.t | nil,
+    :"reviewer" => String.t | nil,
+    :"item" => CrosslyBuyerAPI.Model.ListBuyerListingSellerReviewsItemItem.t,
+    :"createdAt" => String.t
   }
 end
 
@@ -35,8 +35,8 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.ListBuyerListingSellerReviews
   import CrosslyBuyerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"item", :struct, CrosslyBuyerAPI.Model.ListBuyerListingSellerReviewsItemItem, options)
     |> deserialize(:"media", :list, CrosslyBuyerAPI.Model.ListBuyerListingSellerReviewsItemMedia, options)
+    |> deserialize(:"item", :struct, CrosslyBuyerAPI.Model.ListBuyerListingSellerReviewsItemItem, options)
   end
 end
 

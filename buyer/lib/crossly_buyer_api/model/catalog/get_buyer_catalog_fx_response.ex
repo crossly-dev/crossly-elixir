@@ -25,7 +25,6 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerCatalogFxResponse do
   import CrosslyBuyerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"rates", :map, CrosslyBuyerAPI.Model.AnyType, options)
   end
 end
 

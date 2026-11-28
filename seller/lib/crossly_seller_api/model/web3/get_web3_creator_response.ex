@@ -30,10 +30,10 @@ defmodule CrosslySellerAPI.Model.GetWeb3CreatorResponse do
     :"royaltyBps" => float() | nil,
     :"royaltyEstimateWei" => String.t,
     :"sales" => CrosslySellerAPI.Model.GetWeb3CreatorResponseSales.t,
-    :"daily" => [CrosslySellerAPI.Model.GetWeb3CreatorResponseDaily.t],
-    :"recent" => [CrosslySellerAPI.Model.GetWeb3CreatorResponseRecent.t],
+    :"daily" => [CrosslySellerAPI.Model.GetCreatorCollectionResponseDataDashboardDaily.t],
+    :"recent" => [CrosslySellerAPI.Model.GetCreatorCollectionResponseDataDashboardRecent.t],
     :"holders" => CrosslySellerAPI.Model.GetWeb3CreatorResponseHolders.t | nil,
-    :"mint" => CrosslySellerAPI.Model.GetWeb3CreatorResponseMint.t | nil
+    :"mint" => CrosslySellerAPI.Model.GetCreatorCollectionResponseDataDashboardMint.t | nil
   }
 end
 
@@ -42,10 +42,10 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWeb3CreatorResponse do
   def decode(value, options) do
     value
     |> deserialize(:"sales", :struct, CrosslySellerAPI.Model.GetWeb3CreatorResponseSales, options)
-    |> deserialize(:"daily", :list, CrosslySellerAPI.Model.GetWeb3CreatorResponseDaily, options)
-    |> deserialize(:"recent", :list, CrosslySellerAPI.Model.GetWeb3CreatorResponseRecent, options)
+    |> deserialize(:"daily", :list, CrosslySellerAPI.Model.GetCreatorCollectionResponseDataDashboardDaily, options)
+    |> deserialize(:"recent", :list, CrosslySellerAPI.Model.GetCreatorCollectionResponseDataDashboardRecent, options)
     |> deserialize(:"holders", :struct, CrosslySellerAPI.Model.GetWeb3CreatorResponseHolders, options)
-    |> deserialize(:"mint", :struct, CrosslySellerAPI.Model.GetWeb3CreatorResponseMint, options)
+    |> deserialize(:"mint", :struct, CrosslySellerAPI.Model.GetCreatorCollectionResponseDataDashboardMint, options)
   end
 end
 

@@ -9,55 +9,65 @@ defmodule CrosslySellerAPI.Model.ListSalesItem do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"appShare",
     :"id",
     :"userId",
     :"platform",
-    :"cancelledAt",
-    :"orderId",
-    :"listingId",
+    :"netProfit",
+    :"shippingCost",
+    :"shippingCharged",
     :"inventoryItemId",
     :"currency",
+    :"listingId",
     :"platformListingId",
+    :"storefrontId",
     :"platformOrderId",
     :"costOfGoods",
+    :"cancelledAt",
     :"deletedAt",
+    :"orderId",
     :"salePrice",
     :"platformFee",
-    :"shippingCost",
-    :"netProfit",
     :"taxCollected",
-    :"shippingCharged",
     :"feeSource",
     :"detectedBy",
     :"detectedAt",
     :"documents",
-    :"refundedAmount"
+    :"refundedAmount",
+    :"detailsPending",
+    :"variantSku",
+    :"variantId"
   ]
 
   @type t :: %__MODULE__{
+    :"appShare" => CrosslySellerAPI.Model.GetOrderResponseAppShare.t | nil,
     :"id" => String.t,
     :"userId" => String.t,
     :"platform" => String.t,
-    :"cancelledAt" => DateTime.t | nil,
-    :"orderId" => String.t | nil,
-    :"listingId" => String.t | nil,
+    :"netProfit" => String.t | nil,
+    :"shippingCost" => String.t | nil,
+    :"shippingCharged" => String.t | nil,
     :"inventoryItemId" => String.t | nil,
     :"currency" => String.t | nil,
+    :"listingId" => String.t | nil,
     :"platformListingId" => String.t | nil,
+    :"storefrontId" => String.t | nil,
     :"platformOrderId" => String.t | nil,
     :"costOfGoods" => String.t | nil,
+    :"cancelledAt" => DateTime.t | nil,
     :"deletedAt" => DateTime.t | nil,
+    :"orderId" => String.t | nil,
     :"salePrice" => String.t | nil,
     :"platformFee" => String.t | nil,
-    :"shippingCost" => String.t | nil,
-    :"netProfit" => String.t | nil,
     :"taxCollected" => String.t | nil,
-    :"shippingCharged" => String.t | nil,
     :"feeSource" => String.t | nil,
     :"detectedBy" => String.t,
     :"detectedAt" => DateTime.t,
     :"documents" => [CrosslySellerAPI.Model.ListSalesItemDocuments.t] | nil,
-    :"refundedAmount" => String.t | nil
+    :"refundedAmount" => String.t | nil,
+    :"detailsPending" => boolean(),
+    :"variantSku" => String.t | nil,
+    :"variantId" => String.t | nil
   }
 end
 
@@ -65,6 +75,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListSalesItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
+    |> deserialize(:"appShare", :struct, CrosslySellerAPI.Model.GetOrderResponseAppShare, options)
     |> deserialize(:"documents", :list, CrosslySellerAPI.Model.ListSalesItemDocuments, options)
   end
 end

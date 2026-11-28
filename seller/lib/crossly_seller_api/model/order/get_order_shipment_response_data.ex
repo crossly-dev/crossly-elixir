@@ -13,15 +13,16 @@ defmodule CrosslySellerAPI.Model.GetOrderShipmentResponseData do
     :"createdAt",
     :"userId",
     :"source",
-    :"orderId",
     :"carrier",
     :"service",
     :"trackingNumber",
-    :"voidedAt",
+    :"orderId",
     :"labelCostCents",
     :"labelUrl",
+    :"labelQrUrl",
     :"shippoShipmentId",
-    :"trackingRegisteredAt"
+    :"trackingRegisteredAt",
+    :"voidedAt"
   ]
 
   @type t :: %__MODULE__{
@@ -29,15 +30,16 @@ defmodule CrosslySellerAPI.Model.GetOrderShipmentResponseData do
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
     :"source" => String.t,
-    :"orderId" => String.t,
     :"carrier" => String.t | nil,
     :"service" => String.t | nil,
     :"trackingNumber" => String.t | nil,
-    :"voidedAt" => DateTime.t | nil,
+    :"orderId" => String.t,
     :"labelCostCents" => float() | nil,
     :"labelUrl" => String.t | nil,
+    :"labelQrUrl" => String.t | nil,
     :"shippoShipmentId" => String.t | nil,
-    :"trackingRegisteredAt" => DateTime.t | nil
+    :"trackingRegisteredAt" => DateTime.t | nil,
+    :"voidedAt" => DateTime.t | nil
   }
 end
 

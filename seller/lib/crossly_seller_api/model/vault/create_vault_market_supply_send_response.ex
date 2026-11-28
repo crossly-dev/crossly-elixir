@@ -9,17 +9,21 @@ defmodule CrosslySellerAPI.Model.CreateVaultMarketSupplySendResponse do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"batchId",
     :"created",
     :"skipped",
     :"label",
-    :"labelError"
+    :"labelError",
+    :"storefrontId"
   ]
 
   @type t :: %__MODULE__{
-    :"created" => [CrosslySellerAPI.Model.CreateVaultMarketSupplySendResponseCreated.t],
-    :"skipped" => [CrosslySellerAPI.Model.CreateVaultMarketSupplySendResponseSkipped.t],
-    :"label" => CrosslySellerAPI.Model.CreateVaultMarketPartnerBatchResponseLabel.t | nil,
-    :"labelError" => String.t | nil
+    :"batchId" => AnyType | nil,
+    :"created" => AnyType | nil,
+    :"skipped" => [CrosslySellerAPI.Model.InventoryItemIdReason.t],
+    :"label" => AnyType | nil,
+    :"labelError" => AnyType | nil,
+    :"storefrontId" => String.t | nil
   }
 end
 
@@ -27,9 +31,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateVaultMarketSupplySendR
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"created", :list, CrosslySellerAPI.Model.CreateVaultMarketSupplySendResponseCreated, options)
-    |> deserialize(:"skipped", :list, CrosslySellerAPI.Model.CreateVaultMarketSupplySendResponseSkipped, options)
-    |> deserialize(:"label", :struct, CrosslySellerAPI.Model.CreateVaultMarketPartnerBatchResponseLabel, options)
+    |> deserialize(:"skipped", :list, CrosslySellerAPI.Model.InventoryItemIdReason, options)
   end
 end
 

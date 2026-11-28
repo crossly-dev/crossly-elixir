@@ -11,19 +11,19 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerOffersItemItems do
   defstruct [
     :"id",
     :"priceCents",
-    :"status",
-    :"title",
     :"slug",
-    :"thumbnail"
+    :"title",
+    :"thumbnail",
+    :"status"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"priceCents" => float(),
-    :"status" => String.t | nil,
-    :"title" => String.t | nil,
     :"slug" => String.t | nil,
-    :"thumbnail" => String.t | nil
+    :"title" => String.t | nil,
+    :"thumbnail" => String.t | nil,
+    :"status" => String.t | nil
   }
 end
 

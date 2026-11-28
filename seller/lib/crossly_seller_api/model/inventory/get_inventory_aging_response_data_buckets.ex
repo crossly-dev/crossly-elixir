@@ -12,18 +12,32 @@ defmodule CrosslySellerAPI.Model.GetInventoryAgingResponseDataBuckets do
     :"bucket",
     :"itemCount",
     :"unitCount",
-    :"costCents",
     :"retailCents",
-    :"recommendation"
+    :"recommendation",
+    :"key",
+    :"items",
+    :"units",
+    :"costCents",
+    :"costKnownItems",
+    :"costUnknownItems",
+    :"listedValueCents",
+    :"marketValueCents"
   ]
 
   @type t :: %__MODULE__{
     :"bucket" => String.t,
     :"itemCount" => float(),
     :"unitCount" => float(),
-    :"costCents" => float(),
     :"retailCents" => float(),
-    :"recommendation" => String.t
+    :"recommendation" => String.t,
+    :"key" => String.t,
+    :"items" => float(),
+    :"units" => float(),
+    :"costCents" => float(),
+    :"costKnownItems" => float(),
+    :"costUnknownItems" => float(),
+    :"listedValueCents" => float(),
+    :"marketValueCents" => float() | nil
   }
 end
 

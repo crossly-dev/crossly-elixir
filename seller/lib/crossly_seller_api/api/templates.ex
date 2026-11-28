@@ -264,6 +264,37 @@ defmodule CrosslySellerAPI.Api.Templates do
   end
 
   @doc """
+  A shared template by its share token (public, no auth).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - token (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetPublicTemplateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_public_template(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetPublicTemplateResponse.t} | {:error, Tesla.Env.t}
+  def get_public_template(connection, token, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/public/templates/#{token}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetPublicTemplateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List the seller's templates.
 
   ## Parameters

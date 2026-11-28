@@ -11,6 +11,7 @@ defmodule CrosslySellerAPI.Model.ListGradingSubmissionsItem do
   defstruct [
     :"id",
     :"mode",
+    :"orderId",
     :"runId",
     :"runCutoffAt",
     :"runStatus",
@@ -39,6 +40,7 @@ defmodule CrosslySellerAPI.Model.ListGradingSubmissionsItem do
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"mode" => String.t,
+    :"orderId" => String.t | nil,
     :"runId" => String.t | nil,
     :"runCutoffAt" => String.t | nil,
     :"runStatus" => String.t | nil,
@@ -58,7 +60,7 @@ defmodule CrosslySellerAPI.Model.ListGradingSubmissionsItem do
     :"inboundTracking" => String.t | nil,
     :"returnTracking" => String.t | nil,
     :"prescreenNote" => String.t | nil,
-    :"grading" => CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading.t | nil,
+    :"grading" => CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading.t | nil,
     :"certVerified" => boolean(),
     :"createdAt" => String.t,
     :"updatedAt" => String.t
@@ -69,7 +71,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListGradingSubmissionsItem d
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading, options)
+    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading, options)
   end
 end
 

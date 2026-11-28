@@ -9,19 +9,19 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCreatorResponseDataCreator do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"handle",
     :"displayName",
-    :"avatarUrl",
     :"bio",
-    :"code",
-    :"handle"
+    :"avatarUrl",
+    :"code"
   ]
 
   @type t :: %__MODULE__{
+    :"handle" => String.t,
     :"displayName" => String.t | nil,
-    :"avatarUrl" => String.t | nil,
     :"bio" => String.t | nil,
-    :"code" => String.t | nil,
-    :"handle" => String.t
+    :"avatarUrl" => String.t | nil,
+    :"code" => String.t | nil
   }
 end
 

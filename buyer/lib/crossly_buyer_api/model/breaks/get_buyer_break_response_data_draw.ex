@@ -9,13 +9,13 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerBreakResponseDataDraw do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"position",
-    :"entry"
+    :"entry",
+    :"position"
   ]
 
   @type t :: %__MODULE__{
-    :"position" => float(),
-    :"entry" => float()
+    :"entry" => float(),
+    :"position" => float()
   }
 end
 

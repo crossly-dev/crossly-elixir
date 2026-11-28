@@ -9,19 +9,19 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataMember do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"tier",
-    :"joinedAt",
-    :"discountBps",
     :"spendCents",
-    :"next"
+    :"tier",
+    :"discountBps",
+    :"next",
+    :"joinedAt"
   ]
 
   @type t :: %__MODULE__{
-    :"tier" => String.t | nil,
-    :"joinedAt" => String.t,
-    :"discountBps" => float(),
     :"spendCents" => float(),
-    :"next" => CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataMemberNext.t | nil
+    :"tier" => String.t | nil,
+    :"discountBps" => float(),
+    :"next" => CrosslyBuyerAPI.Model.CreateBuyerSellerClubJoinResponseDataMemberNext.t | nil,
+    :"joinedAt" => String.t
   }
 end
 

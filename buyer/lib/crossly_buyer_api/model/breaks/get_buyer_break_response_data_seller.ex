@@ -9,13 +9,13 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerBreakResponseDataSeller do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"displayName",
-    :"username"
+    :"username",
+    :"displayName"
   ]
 
   @type t :: %__MODULE__{
-    :"displayName" => String.t | nil,
-    :"username" => String.t | nil
+    :"username" => String.t | nil,
+    :"displayName" => String.t | nil
   }
 end
 

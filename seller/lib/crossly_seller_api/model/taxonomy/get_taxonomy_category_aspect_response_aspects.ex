@@ -13,9 +13,9 @@ defmodule CrosslySellerAPI.Model.GetTaxonomyCategoryAspectResponseAspects do
     :"dataType",
     :"enumValues",
     :"required",
-    :"cardinality",
     :"variesByAspect",
     :"maxLength",
+    :"cardinality",
     :"selectionOnly"
   ]
 
@@ -24,9 +24,9 @@ defmodule CrosslySellerAPI.Model.GetTaxonomyCategoryAspectResponseAspects do
     :"dataType" => String.t,
     :"enumValues" => [String.t] | nil,
     :"required" => boolean(),
-    :"cardinality" => String.t,
     :"variesByAspect" => boolean() | nil,
     :"maxLength" => float() | nil,
+    :"cardinality" => String.t,
     :"selectionOnly" => boolean()
   }
 end

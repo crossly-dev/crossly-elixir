@@ -10,15 +10,15 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerPacksItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"status",
-    :"description",
-    :"title",
     :"slug",
-    :"priceCents",
+    :"title",
+    :"description",
     :"imageUrl",
-    :"tiers",
+    :"priceCents",
+    :"status",
     :"buybackBps",
     :"buybackDays",
+    :"tiers",
     :"expectedValueCents",
     :"openable",
     :"chase"
@@ -26,15 +26,15 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerPacksItem do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"status" => String.t,
-    :"description" => String.t | nil,
-    :"title" => String.t,
     :"slug" => String.t,
-    :"priceCents" => float(),
+    :"title" => String.t,
+    :"description" => String.t | nil,
     :"imageUrl" => String.t | nil,
-    :"tiers" => [CrosslyBuyerAPI.Model.ListBuyerPacksItemTiers.t],
+    :"priceCents" => float(),
+    :"status" => String.t,
     :"buybackBps" => float(),
     :"buybackDays" => float(),
+    :"tiers" => [CrosslyBuyerAPI.Model.ListBuyerPacksItemTiers.t],
     :"expectedValueCents" => float(),
     :"openable" => boolean(),
     :"chase" => [CrosslyBuyerAPI.Model.ListBuyerPacksItemChase.t]

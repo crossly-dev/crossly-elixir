@@ -11,17 +11,17 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketFollowSharingResponseExplain do
   defstruct [
     :"orders",
     :"sales",
-    :"hallLoans",
     :"leaderboard",
-    :"deposits"
+    :"deposits",
+    :"hallLoans"
   ]
 
   @type t :: %__MODULE__{
     :"orders" => String.t,
     :"sales" => String.t,
-    :"hallLoans" => String.t,
     :"leaderboard" => String.t,
-    :"deposits" => String.t
+    :"deposits" => String.t,
+    :"hallLoans" => String.t
   }
 end
 

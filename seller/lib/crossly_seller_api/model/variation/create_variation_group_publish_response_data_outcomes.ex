@@ -14,6 +14,10 @@ defmodule CrosslySellerAPI.Model.CreateVariationGroupPublishResponseDataOutcomes
     :"ok",
     :"listingId",
     :"jobIds",
+    :"members",
+    :"failed",
+    :"afterRecorded",
+    :"ownOptionRows",
     :"warnings",
     :"error"
   ]
@@ -24,13 +28,18 @@ defmodule CrosslySellerAPI.Model.CreateVariationGroupPublishResponseDataOutcomes
     :"ok" => boolean(),
     :"listingId" => String.t | nil,
     :"jobIds" => [String.t] | nil,
+    :"members" => [%{optional(String.t) => AnyType}] | nil,
+    :"failed" => [%{optional(String.t) => AnyType}] | nil,
+    :"afterRecorded" => %{optional(String.t) => AnyType} | nil,
+    :"ownOptionRows" => boolean() | nil,
     :"warnings" => [String.t],
     :"error" => String.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateVariationGroupPublishResponseDataOutcomes do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

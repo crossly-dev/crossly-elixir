@@ -23,8 +23,6 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.CreateBuyerMarketBidResponseD
   import CrosslyBuyerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"bid", :map, CrosslyBuyerAPI.Model.AnyType, options)
-    |> deserialize(:"match", :map, CrosslyBuyerAPI.Model.AnyType, options)
   end
 end
 

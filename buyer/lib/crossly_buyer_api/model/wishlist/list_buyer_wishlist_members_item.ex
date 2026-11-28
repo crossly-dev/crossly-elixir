@@ -9,14 +9,14 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerWishlistMembersItem do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"name",
     :"userId",
+    :"name",
     :"joinedAt"
   ]
 
   @type t :: %__MODULE__{
-    :"name" => String.t,
     :"userId" => String.t,
+    :"name" => String.t,
     :"joinedAt" => String.t
   }
 end

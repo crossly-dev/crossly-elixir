@@ -9,17 +9,24 @@ defmodule CrosslySellerAPI.Model.GetWorldWalletResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"bucksCents"
+    :"bucksCents",
+    :"cbx",
+    :"cosm"
   ]
 
   @type t :: %__MODULE__{
-    :"bucksCents" => float()
+    :"bucksCents" => float(),
+    :"cbx" => CrosslySellerAPI.Model.GetWorldWalletResponseDataCbx.t,
+    :"cosm" => CrosslySellerAPI.Model.GetWorldWalletResponseDataCosm.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldWalletResponseData do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"cbx", :struct, CrosslySellerAPI.Model.GetWorldWalletResponseDataCbx, options)
+    |> deserialize(:"cosm", :struct, CrosslySellerAPI.Model.GetWorldWalletResponseDataCosm, options)
   end
 end
 

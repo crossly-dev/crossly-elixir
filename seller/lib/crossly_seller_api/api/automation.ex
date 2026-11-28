@@ -13,6 +13,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Create an automation rule.
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -44,6 +45,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Import one or more rules from recipe JSON (single or bundle).
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -80,6 +82,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Fire an automation rule immediately.
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -112,6 +115,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Flip an automation rule between active and inactive.
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -120,10 +124,10 @@ defmodule CrosslySellerAPI.Api.Automation do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateAutomationRuleResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.GetAutomationRuleResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_automation_rule_toggle(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateAutomationRuleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  @spec create_automation_rule_toggle(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAutomationRuleResponse.t} | {:error, Tesla.Env.t}
   def create_automation_rule_toggle(connection, id, _opts \\ []) do
     %{}
     |> method(:post)
@@ -132,7 +136,7 @@ defmodule CrosslySellerAPI.Api.Automation do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateAutomationRuleResponse{}},
+      { 200, %CrosslySellerAPI.Model.GetAutomationRuleResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -144,6 +148,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Dry-run validate one or more recipes against the live catalog.
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -239,6 +244,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Delete an automation rule.
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -300,6 +306,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Get a single automation rule.
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -331,6 +338,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Export the user's full rule library as a portable recipe bundle.
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -361,6 +369,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Export a single automation rule as a portable recipe.
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -392,6 +401,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   List automation rules.
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -422,6 +432,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Per-fire history for automation rules and workflow chain runs.
+  Deprecated: use /v1/workflow-runs.
 
   ## Parameters
 
@@ -491,6 +502,7 @@ defmodule CrosslySellerAPI.Api.Automation do
 
   @doc """
   Update an automation rule (full replace).
+  Deprecated: automation rules are workflows now. Use /v1/workflows.
 
   ## Parameters
 
@@ -499,10 +511,10 @@ defmodule CrosslySellerAPI.Api.Automation do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateAutomationRuleResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.GetAutomationRuleResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_automation_rule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateAutomationRuleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  @spec update_automation_rule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAutomationRuleResponse.t} | {:error, Tesla.Env.t}
   def update_automation_rule(connection, id, _opts \\ []) do
     %{}
     |> method(:put)
@@ -511,7 +523,7 @@ defmodule CrosslySellerAPI.Api.Automation do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateAutomationRuleResponse{}},
+      { 200, %CrosslySellerAPI.Model.GetAutomationRuleResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

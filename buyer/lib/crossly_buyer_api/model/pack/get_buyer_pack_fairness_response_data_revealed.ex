@@ -10,20 +10,20 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerPackFairnessResponseDataRevealed do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"nonce",
-    :"revealedAt",
     :"serverSeed",
     :"serverSeedHash",
-    :"clientSeed"
+    :"clientSeed",
+    :"nonce",
+    :"revealedAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"nonce" => float(),
-    :"revealedAt" => String.t,
     :"serverSeed" => String.t,
     :"serverSeedHash" => String.t,
-    :"clientSeed" => String.t
+    :"clientSeed" => String.t,
+    :"nonce" => float(),
+    :"revealedAt" => String.t
   }
 end
 

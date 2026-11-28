@@ -38,7 +38,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWeb3CollectionInsightResp
   def decode(value, options) do
     value
     |> deserialize(:"holders", :struct, CrosslySellerAPI.Model.GetWeb3CollectionInsightResponseHolders, options)
-    |> deserialize(:"traitCounts", :map, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"transfers", :list, CrosslySellerAPI.Model.GetWeb3CollectionInsightResponseTransfers, options)
     |> deserialize(:"sales", :list, CrosslySellerAPI.Model.GetWeb3CollectionInsightResponseTransfers, options)
     |> deserialize(:"stats", :struct, CrosslySellerAPI.Model.GetWeb3CollectionInsightResponseStats, options)

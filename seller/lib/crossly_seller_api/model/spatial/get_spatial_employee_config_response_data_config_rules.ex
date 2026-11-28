@@ -25,7 +25,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetSpatialEmployeeConfigResp
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"do", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

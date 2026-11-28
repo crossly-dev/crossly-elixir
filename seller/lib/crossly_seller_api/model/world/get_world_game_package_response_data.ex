@@ -15,6 +15,8 @@ defmodule CrosslySellerAPI.Model.GetWorldGamePackageResponseData do
     :"name",
     :"designId",
     :"createdAt",
+    :"updatedAt",
+    :"unpublishedAt",
     :"versions"
   ]
 
@@ -25,6 +27,8 @@ defmodule CrosslySellerAPI.Model.GetWorldGamePackageResponseData do
     :"name" => String.t,
     :"designId" => String.t,
     :"createdAt" => DateTime.t,
+    :"updatedAt" => DateTime.t,
+    :"unpublishedAt" => DateTime.t | nil,
     :"versions" => [CrosslySellerAPI.Model.GetWorldGamePackageResponseDataVersions.t]
   }
 end

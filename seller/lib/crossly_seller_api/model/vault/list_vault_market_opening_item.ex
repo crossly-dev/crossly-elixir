@@ -42,7 +42,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketOpeningItem do
     :"unitsOnShelf" => float(),
     :"dealersQuoting" => float(),
     :"waitlist" => float(),
-    :"mark" => CrosslySellerAPI.Model.ListVaultMarketFeedItemMark.t,
+    :"mark" => CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark.t,
     :"marketHref" => String.t,
     :"me" => CrosslySellerAPI.Model.ListVaultMarketOpeningItemMe.t | nil,
     :"earlyAccess" => CrosslySellerAPI.Model.ListVaultMarketOpeningItemEarlyAccess.t | nil
@@ -54,7 +54,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketOpeningItem d
   def decode(value, options) do
     value
     |> deserialize(:"key", :struct, CrosslySellerAPI.Model.ListVaultMarketOpeningItemKey, options)
-    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketFeedItemMark, options)
+    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark, options)
     |> deserialize(:"me", :struct, CrosslySellerAPI.Model.ListVaultMarketOpeningItemMe, options)
     |> deserialize(:"earlyAccess", :struct, CrosslySellerAPI.Model.ListVaultMarketOpeningItemEarlyAccess, options)
   end

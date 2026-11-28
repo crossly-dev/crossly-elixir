@@ -11,13 +11,13 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerAuctionsItem do
   defstruct [
     :"title",
     :"bidCount",
-    :"paid",
     :"leading",
-    :"status",
-    :"endsAt",
+    :"paid",
     :"slug",
-    :"currentCents",
     :"thumbnail",
+    :"endsAt",
+    :"status",
+    :"currentCents",
     :"myMaxCents",
     :"winningCents"
   ]
@@ -25,13 +25,13 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerAuctionsItem do
   @type t :: %__MODULE__{
     :"title" => String.t,
     :"bidCount" => float(),
-    :"paid" => boolean(),
     :"leading" => boolean(),
-    :"status" => String.t | nil,
-    :"endsAt" => String.t | nil,
+    :"paid" => boolean(),
     :"slug" => String.t | nil,
-    :"currentCents" => float() | nil,
     :"thumbnail" => String.t | nil,
+    :"endsAt" => String.t | nil,
+    :"status" => String.t | nil,
+    :"currentCents" => float() | nil,
     :"myMaxCents" => float() | nil,
     :"winningCents" => float() | nil
   }

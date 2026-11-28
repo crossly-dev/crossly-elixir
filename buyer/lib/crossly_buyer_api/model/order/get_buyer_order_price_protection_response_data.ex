@@ -9,14 +9,14 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerOrderPriceProtectionResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"active",
     :"until",
+    :"active",
     :"creditedCents"
   ]
 
   @type t :: %__MODULE__{
-    :"active" => boolean(),
     :"until" => String.t,
+    :"active" => boolean(),
     :"creditedCents" => float()
   }
 end

@@ -16,7 +16,7 @@ defmodule CrosslySellerAPI.Model.ListStreetStallsItemSeller do
 
   @type t :: %__MODULE__{
     :"name" => String.t,
-    :"shop" => CrosslySellerAPI.Model.NameSlug.t | nil,
+    :"shop" => CrosslySellerAPI.Model.NameSlug2.t | nil,
     :"level" => float()
   }
 end
@@ -25,7 +25,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListStreetStallsItemSeller d
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"shop", :struct, CrosslySellerAPI.Model.NameSlug, options)
+    |> deserialize(:"shop", :struct, CrosslySellerAPI.Model.NameSlug2, options)
   end
 end
 

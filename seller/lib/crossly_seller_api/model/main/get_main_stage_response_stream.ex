@@ -13,7 +13,8 @@ defmodule CrosslySellerAPI.Model.GetMainStageResponseStream do
     :"title",
     :"playbackUrl",
     :"coverImageUrl",
-    :"host"
+    :"host",
+    :"lot"
   ]
 
   @type t :: %__MODULE__{
@@ -21,13 +22,16 @@ defmodule CrosslySellerAPI.Model.GetMainStageResponseStream do
     :"title" => String.t,
     :"playbackUrl" => String.t | nil,
     :"coverImageUrl" => String.t | nil,
-    :"host" => String.t | nil
+    :"host" => String.t | nil,
+    :"lot" => CrosslySellerAPI.Model.GetMainStageResponseStreamLot.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetMainStageResponseStream do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"lot", :struct, CrosslySellerAPI.Model.GetMainStageResponseStreamLot, options)
   end
 end
 

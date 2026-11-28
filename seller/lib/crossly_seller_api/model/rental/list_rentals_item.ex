@@ -14,6 +14,11 @@ defmodule CrosslySellerAPI.Model.ListRentalsItem do
     :"closedAt",
     :"createdAt",
     :"shipTo",
+    :"platformListingId",
+    :"payoutTiming",
+    :"payoutReleasedAt",
+    :"orderId",
+    :"crosslyFeeCents",
     :"id",
     :"status",
     :"slug",
@@ -35,7 +40,22 @@ defmodule CrosslySellerAPI.Model.ListRentalsItem do
     :"conditionPhotosOut",
     :"conditionPhotosIn",
     :"approvalDueAt",
-    :"depositRefundedCents"
+    :"depositRefundedCents",
+    :"unit",
+    :"fulfilment",
+    :"cleaningFeeCents",
+    :"damageWaiver",
+    :"damageWaiverCents",
+    :"lateFeeCents",
+    :"rentRefundedCents",
+    :"buyoutCents",
+    :"charges",
+    :"conditionPhotosReturn",
+    :"approvedAt",
+    :"deliveredAt",
+    :"returnShippedAt",
+    :"inspectedAt",
+    :"boughtOutAt"
   ]
 
   @type t :: %__MODULE__{
@@ -44,6 +64,11 @@ defmodule CrosslySellerAPI.Model.ListRentalsItem do
     :"closedAt" => String.t | nil,
     :"createdAt" => String.t,
     :"shipTo" => %{optional(String.t) => AnyType} | nil,
+    :"platformListingId" => String.t | nil,
+    :"payoutTiming" => String.t | nil,
+    :"payoutReleasedAt" => String.t | nil,
+    :"orderId" => String.t | nil,
+    :"crosslyFeeCents" => float() | nil,
     :"id" => String.t,
     :"status" => String.t,
     :"slug" => String.t | nil,
@@ -65,7 +90,22 @@ defmodule CrosslySellerAPI.Model.ListRentalsItem do
     :"conditionPhotosOut" => [String.t],
     :"conditionPhotosIn" => [String.t],
     :"approvalDueAt" => String.t | nil,
-    :"depositRefundedCents" => float()
+    :"depositRefundedCents" => float(),
+    :"unit" => float(),
+    :"fulfilment" => String.t,
+    :"cleaningFeeCents" => float(),
+    :"damageWaiver" => boolean(),
+    :"damageWaiverCents" => float(),
+    :"lateFeeCents" => float(),
+    :"rentRefundedCents" => float(),
+    :"buyoutCents" => float() | nil,
+    :"charges" => %{optional(String.t) => AnyType},
+    :"conditionPhotosReturn" => [String.t],
+    :"approvedAt" => String.t | nil,
+    :"deliveredAt" => String.t | nil,
+    :"returnShippedAt" => String.t | nil,
+    :"inspectedAt" => String.t | nil,
+    :"boughtOutAt" => String.t | nil
   }
 end
 
@@ -73,7 +113,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListRentalsItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"shipTo", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

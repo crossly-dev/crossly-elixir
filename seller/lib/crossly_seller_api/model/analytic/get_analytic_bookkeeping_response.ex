@@ -12,14 +12,18 @@ defmodule CrosslySellerAPI.Model.GetAnalyticBookkeepingResponse do
     :"year",
     :"monthlyPL",
     :"annualTotals",
-    :"platformBreakdown"
+    :"platformBreakdown",
+    :"pendingDetailsCount",
+    :"tz"
   ]
 
   @type t :: %__MODULE__{
     :"year" => float(),
     :"monthlyPL" => [CrosslySellerAPI.Model.GetAnalyticBookkeepingResponseMonthlyPl.t],
     :"annualTotals" => CrosslySellerAPI.Model.GetAnalyticBookkeepingResponseAnnualTotals.t,
-    :"platformBreakdown" => [CrosslySellerAPI.Model.GetAnalyticBookkeepingResponsePlatformBreakdown.t]
+    :"platformBreakdown" => [CrosslySellerAPI.Model.GetAnalyticBookkeepingResponsePlatformBreakdown.t],
+    :"pendingDetailsCount" => float(),
+    :"tz" => String.t
   }
 end
 

@@ -23,7 +23,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAutomationRuleExportByIdR
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"config", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

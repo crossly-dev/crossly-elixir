@@ -19,7 +19,8 @@ defmodule CrosslySellerAPI.Model.GetHomeResponseLayoutItem do
     :"found",
     :"object",
     :"market",
-    :"visitors"
+    :"visitors",
+    :"tradePostId"
   ]
 
   @type t :: %__MODULE__{
@@ -33,7 +34,8 @@ defmodule CrosslySellerAPI.Model.GetHomeResponseLayoutItem do
     :"found" => String.t | nil,
     :"object" => String.t | nil,
     :"market" => String.t | nil,
-    :"visitors" => boolean() | nil
+    :"visitors" => boolean() | nil,
+    :"tradePostId" => String.t | nil
   }
 end
 

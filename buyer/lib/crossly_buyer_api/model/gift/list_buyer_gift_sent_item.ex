@@ -10,28 +10,28 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerGiftSentItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
-    :"status",
-    :"url",
-    :"openedAt",
-    :"revealedAt",
-    :"recipientEmail",
     :"recipientName",
+    :"recipientEmail",
+    :"status",
     :"teaserSentAt",
-    :"thanksMessage"
+    :"revealedAt",
+    :"openedAt",
+    :"thanksMessage",
+    :"createdAt",
+    :"url"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
-    :"status" => String.t,
-    :"url" => String.t,
-    :"openedAt" => String.t | nil,
-    :"revealedAt" => String.t | nil,
-    :"recipientEmail" => String.t,
     :"recipientName" => String.t,
+    :"recipientEmail" => String.t,
+    :"status" => String.t,
     :"teaserSentAt" => String.t | nil,
-    :"thanksMessage" => String.t | nil
+    :"revealedAt" => String.t | nil,
+    :"openedAt" => String.t | nil,
+    :"thanksMessage" => String.t | nil,
+    :"createdAt" => String.t,
+    :"url" => String.t
   }
 end
 

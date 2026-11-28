@@ -9,14 +9,14 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerPurchaseReturnResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"reasons",
     :"terms",
+    :"reasons",
     :"existing"
   ]
 
   @type t :: %__MODULE__{
-    :"reasons" => [CrosslyBuyerAPI.Model.GetBuyerPurchaseReturnResponseDataReasons.t],
     :"terms" => %{optional(String.t) => AnyType},
+    :"reasons" => [CrosslyBuyerAPI.Model.GetBuyerPurchaseReturnResponseDataReasons.t],
     :"existing" => %{optional(String.t) => AnyType} | nil
   }
 end
@@ -26,8 +26,6 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerPurchaseReturnRespons
   def decode(value, options) do
     value
     |> deserialize(:"reasons", :list, CrosslyBuyerAPI.Model.GetBuyerPurchaseReturnResponseDataReasons, options)
-    |> deserialize(:"terms", :map, CrosslyBuyerAPI.Model.AnyType, options)
-    |> deserialize(:"existing", :map, CrosslyBuyerAPI.Model.AnyType, options)
   end
 end
 

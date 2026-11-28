@@ -10,12 +10,34 @@ defmodule CrosslySellerAPI.Model.CreateOrderWhatnotLabelResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"shipment",
-    :"recorded"
+    :"recorded",
+    :"ok",
+    :"downloadUrl",
+    :"emailOnly",
+    :"labelUrl",
+    :"trackingNumber",
+    :"carrier",
+    :"service",
+    :"documentKind",
+    :"webUrl",
+    :"pending",
+    :"message"
   ]
 
   @type t :: %__MODULE__{
-    :"shipment" => CrosslySellerAPI.Model.CreateOrderWhatnotLabelResponseShipment.t,
-    :"recorded" => boolean()
+    :"shipment" => CrosslySellerAPI.Model.GetOrderWhatnotShipmentResponseShipment.t | nil,
+    :"recorded" => boolean() | nil,
+    :"ok" => boolean() | nil,
+    :"downloadUrl" => String.t | nil,
+    :"emailOnly" => boolean() | nil,
+    :"labelUrl" => String.t | nil,
+    :"trackingNumber" => String.t | nil,
+    :"carrier" => String.t | nil,
+    :"service" => String.t | nil,
+    :"documentKind" => String.t | nil,
+    :"webUrl" => String.t | nil,
+    :"pending" => boolean() | nil,
+    :"message" => String.t | nil
   }
 end
 
@@ -23,7 +45,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateOrderWhatnotLabelRespo
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"shipment", :struct, CrosslySellerAPI.Model.CreateOrderWhatnotLabelResponseShipment, options)
+    |> deserialize(:"shipment", :struct, CrosslySellerAPI.Model.GetOrderWhatnotShipmentResponseShipment, options)
   end
 end
 

@@ -52,10 +52,10 @@ defmodule CrosslySellerAPI.Api.Breaks do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateBreakCancelResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_break_cancel(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBreakCancelResponse.t} | {:error, Tesla.Env.t}
+  @spec create_break_cancel(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
   def create_break_cancel(connection, id, _opts \\ []) do
     %{}
     |> method(:post)
@@ -64,7 +64,7 @@ defmodule CrosslySellerAPI.Api.Breaks do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateBreakCancelResponse{}},
+      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -116,10 +116,10 @@ defmodule CrosslySellerAPI.Api.Breaks do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateBreakCancelResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_break_opened(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBreakCancelResponse.t} | {:error, Tesla.Env.t}
+  @spec create_break_opened(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
   def create_break_opened(connection, id, _opts \\ []) do
     %{}
     |> method(:post)
@@ -128,7 +128,7 @@ defmodule CrosslySellerAPI.Api.Breaks do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateBreakCancelResponse{}},
+      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -149,10 +149,10 @@ defmodule CrosslySellerAPI.Api.Breaks do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateBreakCancelResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_break_spot_hit(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBreakCancelResponse.t} | {:error, Tesla.Env.t}
+  @spec create_break_spot_hit(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
   def create_break_spot_hit(connection, id, spot_id, _opts \\ []) do
     %{}
     |> method(:post)
@@ -161,7 +161,7 @@ defmodule CrosslySellerAPI.Api.Breaks do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateBreakCancelResponse{}},
+      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

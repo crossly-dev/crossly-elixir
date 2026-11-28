@@ -9,31 +9,55 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseData
 
   @derive [Poison.Encoder]
   defstruct [
+    :"fulfilment",
+    :"shippingCents",
+    :"totalCents",
+    :"needsApproval",
+    :"cancellation",
+    :"buyout",
+    :"problem",
     :"startDate",
     :"endDate",
     :"days",
-    :"problem",
+    :"unit",
+    :"lines",
     :"rentCents",
+    :"cleaningFeeCents",
+    :"damageWaiverCents",
     :"depositCents",
-    :"shippingCents",
-    :"totalCents"
+    :"depositNote",
+    :"chargeableCents"
   ]
 
   @type t :: %__MODULE__{
+    :"fulfilment" => String.t,
+    :"shippingCents" => float() | nil,
+    :"totalCents" => float() | nil,
+    :"needsApproval" => boolean(),
+    :"cancellation" => CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseDataCancellation.t,
+    :"buyout" => CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseDataBuyout.t,
+    :"problem" => String.t | nil,
     :"startDate" => String.t,
     :"endDate" => String.t,
     :"days" => float(),
-    :"problem" => String.t | nil,
+    :"unit" => float() | nil,
+    :"lines" => [CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseDataLines.t],
     :"rentCents" => float(),
+    :"cleaningFeeCents" => float(),
+    :"damageWaiverCents" => float(),
     :"depositCents" => float(),
-    :"shippingCents" => float() | nil,
-    :"totalCents" => float() | nil
+    :"depositNote" => String.t | nil,
+    :"chargeableCents" => float()
   }
 end
 
 defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseData do
-  def decode(value, _options) do
+  import CrosslyBuyerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"cancellation", :struct, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseDataCancellation, options)
+    |> deserialize(:"buyout", :struct, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseDataBuyout, options)
+    |> deserialize(:"lines", :list, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalQuoteResponseDataLines, options)
   end
 end
 

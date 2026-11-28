@@ -13,7 +13,9 @@ defmodule CrosslySellerAPI.Model.GetAnalyticBookkeepingResponsePlatformBreakdown
     :"revenue",
     :"count",
     :"platformFees",
-    :"netProfit"
+    :"netProfit",
+    :"refunds",
+    :"taxCollected"
   ]
 
   @type t :: %__MODULE__{
@@ -21,7 +23,9 @@ defmodule CrosslySellerAPI.Model.GetAnalyticBookkeepingResponsePlatformBreakdown
     :"revenue" => float(),
     :"count" => float(),
     :"platformFees" => float(),
-    :"netProfit" => float()
+    :"netProfit" => float(),
+    :"refunds" => float(),
+    :"taxCollected" => float()
   }
 end
 

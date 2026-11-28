@@ -18,7 +18,7 @@ defmodule CrosslySellerAPI.Model.CreateWorldGamePackageCheckResponseData do
 
   @type t :: %__MODULE__{
     :"ok" => boolean(),
-    :"issues" => [CrosslySellerAPI.Model.CreateWorldGamePackageCheckResponseDataIssues.t],
+    :"issues" => [CrosslySellerAPI.Model.PathMessage.t],
     :"fits" => CrosslySellerAPI.Model.CreateWorldGamePackageCheckResponseDataFits.t,
     :"totalBytes" => float(),
     :"manifest" => CrosslySellerAPI.Model.CreateWorldGamePackageCheckResponseDataManifest.t | nil
@@ -29,7 +29,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWorldGamePackageCheckR
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"issues", :list, CrosslySellerAPI.Model.CreateWorldGamePackageCheckResponseDataIssues, options)
+    |> deserialize(:"issues", :list, CrosslySellerAPI.Model.PathMessage, options)
     |> deserialize(:"fits", :struct, CrosslySellerAPI.Model.CreateWorldGamePackageCheckResponseDataFits, options)
     |> deserialize(:"manifest", :struct, CrosslySellerAPI.Model.CreateWorldGamePackageCheckResponseDataManifest, options)
   end

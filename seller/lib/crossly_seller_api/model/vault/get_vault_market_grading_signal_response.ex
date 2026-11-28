@@ -17,19 +17,21 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketGradingSignalResponse do
     :"worthIt",
     :"rawTier",
     :"myUnits",
-    :"myRawUnits"
+    :"myRawUnits",
+    :"cta"
   ]
 
   @type t :: %__MODULE__{
     :"bookKey" => String.t,
     :"rawMarkCents" => float() | nil,
     :"rawMarkQuality" => String.t,
-    :"graded" => [CrosslySellerAPI.Model.GetVaultMarketKeyStatResponse.t],
+    :"graded" => [CrosslySellerAPI.Model.GetVaultMarketGradingSignalResponseGraded.t],
     :"graders" => [CrosslySellerAPI.Model.GetVaultMarketGradingSignalResponseGraders.t],
     :"worthIt" => boolean(),
     :"rawTier" => String.t,
     :"myUnits" => [String.t],
-    :"myRawUnits" => float()
+    :"myRawUnits" => float(),
+    :"cta" => CrosslySellerAPI.Model.GetVaultMarketGradingSignalResponseCta.t | nil
   }
 end
 
@@ -37,8 +39,9 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketGradingSignalR
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"graded", :list, CrosslySellerAPI.Model.GetVaultMarketKeyStatResponse, options)
+    |> deserialize(:"graded", :list, CrosslySellerAPI.Model.GetVaultMarketGradingSignalResponseGraded, options)
     |> deserialize(:"graders", :list, CrosslySellerAPI.Model.GetVaultMarketGradingSignalResponseGraders, options)
+    |> deserialize(:"cta", :struct, CrosslySellerAPI.Model.GetVaultMarketGradingSignalResponseCta, options)
   end
 end
 

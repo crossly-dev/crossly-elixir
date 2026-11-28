@@ -12,18 +12,18 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerHuntsItem do
     :"id",
     :"name",
     :"mode",
-    :"status",
     :"maxPriceCents",
-    :"buysLeft"
+    :"buysLeft",
+    :"status"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"name" => String.t,
     :"mode" => String.t,
-    :"status" => String.t,
     :"maxPriceCents" => float(),
-    :"buysLeft" => float()
+    :"buysLeft" => float(),
+    :"status" => String.t
   }
 end
 

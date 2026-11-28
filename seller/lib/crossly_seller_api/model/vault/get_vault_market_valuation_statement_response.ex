@@ -28,7 +28,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketValuationStatementResponse do
     :"methodology",
     :"notes",
     :"verifyUrl",
-    :"venue"
+    :"venue",
+    :"shares"
   ]
 
   @type t :: %__MODULE__{
@@ -51,7 +52,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketValuationStatementResponse do
     :"methodology" => [String.t],
     :"notes" => [String.t],
     :"verifyUrl" => String.t | nil,
-    :"venue" => String.t
+    :"venue" => String.t,
+    :"shares" => CrosslySellerAPI.Model.CreateVaultMarketValuationStatementResponseShares.t | nil
   }
 end
 
@@ -64,6 +66,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketValuationState
     |> deserialize(:"account", :struct, CrosslySellerAPI.Model.CreateVaultMarketValuationStatementResponseAccount, options)
     |> deserialize(:"units", :list, CrosslySellerAPI.Model.CreateVaultMarketValuationStatementResponseUnits, options)
     |> deserialize(:"totals", :struct, CrosslySellerAPI.Model.CreateVaultMarketValuationStatementResponseTotals, options)
+    |> deserialize(:"shares", :struct, CrosslySellerAPI.Model.CreateVaultMarketValuationStatementResponseShares, options)
   end
 end
 

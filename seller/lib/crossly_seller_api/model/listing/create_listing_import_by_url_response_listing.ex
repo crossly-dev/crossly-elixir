@@ -101,7 +101,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateListingImportByUrlResp
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"itemSpecifics", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

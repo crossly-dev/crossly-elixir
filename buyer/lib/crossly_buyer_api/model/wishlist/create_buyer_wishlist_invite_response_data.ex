@@ -9,14 +9,14 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerWishlistInviteResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"url",
     :"token",
+    :"url",
     :"expiresAt"
   ]
 
   @type t :: %__MODULE__{
-    :"url" => String.t,
     :"token" => String.t,
+    :"url" => String.t,
     :"expiresAt" => String.t
   }
 end

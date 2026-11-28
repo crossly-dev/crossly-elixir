@@ -16,8 +16,8 @@ defmodule CrosslySellerAPI.Model.CreateVaultMarketProQuoteResponse do
 
   @type t :: %__MODULE__{
     :"bookKey" => String.t,
-    :"bid" => CrosslySellerAPI.Model.CreateVaultMarketProQuoteResponseBid.t,
-    :"ask" => CrosslySellerAPI.Model.CreateVaultMarketProQuoteResponseBid.t
+    :"bid" => CrosslySellerAPI.Model.OrderIdError.t,
+    :"ask" => CrosslySellerAPI.Model.OrderIdError.t
   }
 end
 
@@ -25,8 +25,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateVaultMarketProQuoteRes
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"bid", :struct, CrosslySellerAPI.Model.CreateVaultMarketProQuoteResponseBid, options)
-    |> deserialize(:"ask", :struct, CrosslySellerAPI.Model.CreateVaultMarketProQuoteResponseBid, options)
+    |> deserialize(:"bid", :struct, CrosslySellerAPI.Model.OrderIdError, options)
+    |> deserialize(:"ask", :struct, CrosslySellerAPI.Model.OrderIdError, options)
   end
 end
 

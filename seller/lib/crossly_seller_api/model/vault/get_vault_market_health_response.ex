@@ -17,7 +17,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketHealthResponse do
     :"stress",
     :"marks",
     :"notes",
-    :"items"
+    :"items",
+    :"hedges"
   ]
 
   @type t :: %__MODULE__{
@@ -29,7 +30,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketHealthResponse do
     :"stress" => CrosslySellerAPI.Model.GetVaultMarketHealthResponseStress.t,
     :"marks" => CrosslySellerAPI.Model.GetVaultMarketHealthResponseMarks.t,
     :"notes" => [String.t],
-    :"items" => [CrosslySellerAPI.Model.GetVaultMarketHealthResponseItems.t]
+    :"items" => [CrosslySellerAPI.Model.GetVaultMarketHealthResponseItems.t],
+    :"hedges" => CrosslySellerAPI.Model.GetVaultMarketHealthResponseHedges.t
   }
 end
 
@@ -43,6 +45,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketHealthResponse
     |> deserialize(:"stress", :struct, CrosslySellerAPI.Model.GetVaultMarketHealthResponseStress, options)
     |> deserialize(:"marks", :struct, CrosslySellerAPI.Model.GetVaultMarketHealthResponseMarks, options)
     |> deserialize(:"items", :list, CrosslySellerAPI.Model.GetVaultMarketHealthResponseItems, options)
+    |> deserialize(:"hedges", :struct, CrosslySellerAPI.Model.GetVaultMarketHealthResponseHedges, options)
   end
 end
 

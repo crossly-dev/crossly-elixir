@@ -9,27 +9,27 @@ defmodule CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponse do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"name",
-    :"action",
     :"schemaVersion",
+    :"name",
     :"trigger",
-    :"condition",
-    :"metadata",
+    :"action",
+    :"$schema",
     :"description",
+    :"condition",
     :"platforms",
-    :"$schema"
+    :"metadata"
   ]
 
   @type t :: %__MODULE__{
-    :"name" => String.t,
-    :"action" => CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseAction.t,
     :"schemaVersion" => float(),
-    :"trigger" => CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseAction.t,
-    :"condition" => CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseCondition.t | nil,
-    :"metadata" => CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseMetadata.t | nil,
+    :"name" => String.t,
+    :"trigger" => CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseTrigger.t,
+    :"action" => CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseTrigger.t,
+    :"$schema" => String.t | nil,
     :"description" => String.t | nil,
+    :"condition" => CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseCondition.t | nil,
     :"platforms" => [String.t] | nil,
-    :"$schema" => String.t | nil
+    :"metadata" => CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseMetadata.t | nil
   }
 end
 
@@ -37,8 +37,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAutomationRuleExportByIdR
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"action", :struct, CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseAction, options)
-    |> deserialize(:"trigger", :struct, CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseAction, options)
+    |> deserialize(:"trigger", :struct, CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseTrigger, options)
+    |> deserialize(:"action", :struct, CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseTrigger, options)
     |> deserialize(:"condition", :struct, CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseCondition, options)
     |> deserialize(:"metadata", :struct, CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseMetadata, options)
   end

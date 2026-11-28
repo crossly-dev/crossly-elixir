@@ -28,6 +28,7 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerCatalogBrowseItem do
     :"aiMedia",
     :"aiMediaDetected",
     :"shipsFromCountry",
+    :"hasPassport",
     :"soldAt",
     :"soldPriceCents",
     :"soldQuantity"
@@ -53,6 +54,7 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerCatalogBrowseItem do
     :"aiMedia" => boolean(),
     :"aiMediaDetected" => boolean(),
     :"shipsFromCountry" => String.t,
+    :"hasPassport" => boolean() | nil,
     :"soldAt" => String.t | nil,
     :"soldPriceCents" => float() | nil,
     :"soldQuantity" => float() | nil

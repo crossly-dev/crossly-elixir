@@ -11,25 +11,25 @@ defmodule CrosslySellerAPI.Model.ListNetworkPoolLogItem do
   defstruct [
     :"id",
     :"platform",
-    :"ruleId",
     :"actionType",
     :"targetUserId",
-    :"performedAt",
+    :"ruleId",
     :"engagerUserId",
     :"targetListingId",
-    :"targetPlatformListingId"
+    :"targetPlatformListingId",
+    :"performedAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"platform" => String.t,
-    :"ruleId" => String.t | nil,
     :"actionType" => String.t,
     :"targetUserId" => String.t,
-    :"performedAt" => DateTime.t,
+    :"ruleId" => String.t | nil,
     :"engagerUserId" => String.t,
     :"targetListingId" => String.t | nil,
-    :"targetPlatformListingId" => String.t | nil
+    :"targetPlatformListingId" => String.t | nil,
+    :"performedAt" => DateTime.t
   }
 end
 

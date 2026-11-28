@@ -10,31 +10,36 @@ defmodule CrosslySellerAPI.Model.ListAutomationRunsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
     :"userId",
+    :"ruleId",
+    :"chainId",
     :"status",
+    :"actionType",
+    :"summary",
     :"errorMessage",
     :"durationMs",
-    :"ruleId",
-    :"actionType",
-    :"chainId"
+    :"createdAt",
+    :"workflowRunId"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => DateTime.t,
     :"userId" => String.t,
+    :"ruleId" => String.t | nil,
+    :"chainId" => String.t | nil,
     :"status" => String.t,
+    :"actionType" => String.t,
+    :"summary" => %{optional(String.t) => AnyType},
     :"errorMessage" => String.t | nil,
     :"durationMs" => float() | nil,
-    :"ruleId" => String.t | nil,
-    :"actionType" => String.t,
-    :"chainId" => String.t | nil
+    :"createdAt" => DateTime.t,
+    :"workflowRunId" => String.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListAutomationRunsItem do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

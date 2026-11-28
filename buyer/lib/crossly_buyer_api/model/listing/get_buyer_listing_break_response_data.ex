@@ -10,26 +10,26 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerListingBreakResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"status",
     :"title",
+    :"format",
+    :"status",
     :"slug",
     :"priceCents",
-    :"format",
-    :"seed",
+    :"spotsLeft",
     :"seedCommit",
-    :"spotsLeft"
+    :"seed"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"status" => String.t,
     :"title" => String.t,
+    :"format" => String.t,
+    :"status" => String.t,
     :"slug" => String.t | nil,
     :"priceCents" => float(),
-    :"format" => String.t,
-    :"seed" => String.t | nil,
+    :"spotsLeft" => float(),
     :"seedCommit" => String.t,
-    :"spotsLeft" => float()
+    :"seed" => String.t | nil
   }
 end
 

@@ -14,10 +14,14 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"createdAt",
     :"updatedAt",
     :"userId",
+    :"status",
+    :"notes",
+    :"source",
     :"sku",
     :"quantity",
     :"quantityAvailable",
     :"quantityReserved",
+    :"wholesaleReserve",
     :"quantitySold",
     :"originalPrice",
     :"condition",
@@ -36,7 +40,6 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"provenanceReceiptId",
     :"tags",
     :"labels",
-    :"notes",
     :"customLabel",
     :"warehouseLocation",
     :"storageBin",
@@ -44,10 +47,12 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"marketSkuId",
     :"marketVariantId",
     :"gradeKey",
+    :"vaultSellFrom",
     :"grading",
     :"firstListedAt",
     :"includeTaxInLanded",
     :"costBasisCents",
+    :"supplier",
     :"priceFloorCents",
     :"floorIsNet",
     :"acquiredAt",
@@ -57,8 +62,7 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"dimensionLIn",
     :"dimensionWIn",
     :"dimensionHIn",
-    :"status",
-    :"source",
+    :"allowanceAppId",
     :"category"
   ]
 
@@ -68,10 +72,14 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
     :"userId" => String.t,
+    :"status" => String.t,
+    :"notes" => String.t | nil,
+    :"source" => String.t,
     :"sku" => String.t | nil,
     :"quantity" => float(),
     :"quantityAvailable" => float(),
     :"quantityReserved" => float(),
+    :"wholesaleReserve" => float(),
     :"quantitySold" => float(),
     :"originalPrice" => String.t | nil,
     :"condition" => String.t | nil,
@@ -90,7 +98,6 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"provenanceReceiptId" => String.t | nil,
     :"tags" => [String.t],
     :"labels" => [String.t],
-    :"notes" => String.t | nil,
     :"customLabel" => String.t | nil,
     :"warehouseLocation" => String.t | nil,
     :"storageBin" => String.t | nil,
@@ -98,10 +105,12 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"marketSkuId" => String.t | nil,
     :"marketVariantId" => String.t | nil,
     :"gradeKey" => String.t | nil,
-    :"grading" => CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading.t | nil,
+    :"vaultSellFrom" => String.t | nil,
+    :"grading" => CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading.t | nil,
     :"firstListedAt" => DateTime.t | nil,
     :"includeTaxInLanded" => boolean(),
     :"costBasisCents" => float() | nil,
+    :"supplier" => CrosslySellerAPI.Model.ListInventoryItemSupplier.t | nil,
     :"priceFloorCents" => float() | nil,
     :"floorIsNet" => boolean(),
     :"acquiredAt" => DateTime.t | nil,
@@ -111,8 +120,7 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"dimensionLIn" => String.t | nil,
     :"dimensionWIn" => String.t | nil,
     :"dimensionHIn" => String.t | nil,
-    :"status" => String.t,
-    :"source" => String.t,
+    :"allowanceAppId" => String.t | nil,
     :"category" => CrosslySellerAPI.Model.MainSub.t | nil
   }
 end
@@ -121,7 +129,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListInventoryItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading, options)
+    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading, options)
+    |> deserialize(:"supplier", :struct, CrosslySellerAPI.Model.ListInventoryItemSupplier, options)
     |> deserialize(:"category", :struct, CrosslySellerAPI.Model.MainSub, options)
   end
 end

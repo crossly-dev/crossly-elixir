@@ -12,14 +12,16 @@ defmodule CrosslyBuyerAPI.Model.Pagination do
     :"page",
     :"limit",
     :"total",
-    :"totalPages"
+    :"totalPages",
+    :"pages"
   ]
 
   @type t :: %__MODULE__{
     :"page" => integer(),
     :"limit" => integer(),
     :"total" => integer() | nil,
-    :"totalPages" => integer() | nil
+    :"totalPages" => integer() | nil,
+    :"pages" => integer() | nil
   }
 end
 

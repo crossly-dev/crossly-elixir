@@ -23,7 +23,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWeb3RaribleDraftRespon
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"assetType", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

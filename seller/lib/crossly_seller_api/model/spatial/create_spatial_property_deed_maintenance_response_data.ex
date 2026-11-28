@@ -9,15 +9,21 @@ defmodule CrosslySellerAPI.Model.CreateSpatialPropertyDeedMaintenanceResponseDat
 
   @derive [Poison.Encoder]
   defstruct [
+    :"requiresAction",
+    :"paymentId",
+    :"clientSecret",
     :"paidThrough",
     :"status",
     :"paidCents"
   ]
 
   @type t :: %__MODULE__{
-    :"paidThrough" => String.t,
-    :"status" => String.t,
-    :"paidCents" => float()
+    :"requiresAction" => boolean() | nil,
+    :"paymentId" => String.t | nil,
+    :"clientSecret" => String.t | nil,
+    :"paidThrough" => String.t | nil,
+    :"status" => String.t | nil,
+    :"paidCents" => float() | nil
   }
 end
 

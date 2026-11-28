@@ -10,38 +10,38 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataCase do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
-    :"updatedAt",
+    :"purchaseId",
+    :"sellerUserId",
     :"reason",
     :"state",
-    :"sellerUserId",
-    :"purchaseId",
-    :"resolvedAt",
+    :"createdAt",
+    :"updatedAt",
     :"buyerNote",
     :"photoUrls",
     :"awaitingParty",
     :"escalateAfter",
     :"offeredRefundCents",
     :"resolvedRefundCents",
-    :"resolvedDecision"
+    :"resolvedDecision",
+    :"resolvedAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
-    :"updatedAt" => String.t,
+    :"purchaseId" => String.t,
+    :"sellerUserId" => String.t,
     :"reason" => String.t,
     :"state" => String.t,
-    :"sellerUserId" => String.t,
-    :"purchaseId" => String.t,
-    :"resolvedAt" => String.t | nil,
+    :"createdAt" => String.t,
+    :"updatedAt" => String.t,
     :"buyerNote" => String.t | nil,
     :"photoUrls" => [String.t] | nil,
     :"awaitingParty" => String.t | nil,
     :"escalateAfter" => String.t | nil,
     :"offeredRefundCents" => float() | nil,
     :"resolvedRefundCents" => float() | nil,
-    :"resolvedDecision" => String.t | nil
+    :"resolvedDecision" => String.t | nil,
+    :"resolvedAt" => String.t | nil
   }
 end
 

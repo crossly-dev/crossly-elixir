@@ -9,8 +9,8 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataGroup do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"brand",
     :"category",
+    :"brand",
     :"model",
     :"brandSlug",
     :"modelSlug",
@@ -19,8 +19,8 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataGroup do
   ]
 
   @type t :: %__MODULE__{
-    :"brand" => String.t,
     :"category" => String.t,
+    :"brand" => String.t,
     :"model" => String.t,
     :"brandSlug" => String.t,
     :"modelSlug" => String.t,

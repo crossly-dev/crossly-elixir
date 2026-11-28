@@ -31,7 +31,10 @@ defmodule CrosslySellerAPI.Model.ListWeb3LaunchesItem do
     :"creator",
     :"card",
     :"allowlist",
-    :"revealed"
+    :"revealed",
+    :"cardSetId",
+    :"creationRefs",
+    :"holderPerks"
   ]
 
   @type t :: %__MODULE__{
@@ -49,15 +52,18 @@ defmodule CrosslySellerAPI.Model.ListWeb3LaunchesItem do
     :"holderStart" => String.t | nil,
     :"publicStart" => String.t,
     :"endTime" => String.t | nil,
-    :"holderGate" => CrosslySellerAPI.Model.ListWeb3LaunchesItemHolderGate.t | nil,
+    :"holderGate" => CrosslySellerAPI.Model.ContractName.t | nil,
     :"maxPerWallet" => float(),
     :"royaltyBps" => float(),
     :"platformBps" => float(),
     :"phase" => String.t,
-    :"creator" => CrosslySellerAPI.Model.ListWeb3LaunchesItemCreator.t,
+    :"creator" => CrosslySellerAPI.Model.NameObject.t,
     :"card" => boolean(),
     :"allowlist" => boolean(),
-    :"revealed" => boolean()
+    :"revealed" => boolean(),
+    :"cardSetId" => String.t | nil,
+    :"creationRefs" => [String.t] | nil,
+    :"holderPerks" => [CrosslySellerAPI.Model.ListWeb3LaunchesItemHolderPerksItem.t] | nil
   }
 end
 
@@ -65,8 +71,9 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWeb3LaunchesItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"holderGate", :struct, CrosslySellerAPI.Model.ListWeb3LaunchesItemHolderGate, options)
-    |> deserialize(:"creator", :struct, CrosslySellerAPI.Model.ListWeb3LaunchesItemCreator, options)
+    |> deserialize(:"holderGate", :struct, CrosslySellerAPI.Model.ContractName, options)
+    |> deserialize(:"creator", :struct, CrosslySellerAPI.Model.NameObject, options)
+    |> deserialize(:"holderPerks", :list, CrosslySellerAPI.Model.ListWeb3LaunchesItemHolderPerksItem, options)
   end
 end
 

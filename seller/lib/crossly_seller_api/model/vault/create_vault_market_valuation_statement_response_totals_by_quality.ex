@@ -10,16 +10,16 @@ defmodule CrosslySellerAPI.Model.CreateVaultMarketValuationStatementResponseTota
   @derive [Poison.Encoder]
   defstruct [
     :"none",
+    :"C",
     :"A",
-    :"B",
-    :"C"
+    :"B"
   ]
 
   @type t :: %__MODULE__{
     :"none" => CrosslySellerAPI.Model.UnitsCents.t,
+    :"C" => CrosslySellerAPI.Model.UnitsCents.t,
     :"A" => CrosslySellerAPI.Model.UnitsCents.t,
-    :"B" => CrosslySellerAPI.Model.UnitsCents.t,
-    :"C" => CrosslySellerAPI.Model.UnitsCents.t
+    :"B" => CrosslySellerAPI.Model.UnitsCents.t
   }
 end
 
@@ -28,9 +28,9 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateVaultMarketValuationSt
   def decode(value, options) do
     value
     |> deserialize(:"none", :struct, CrosslySellerAPI.Model.UnitsCents, options)
+    |> deserialize(:"C", :struct, CrosslySellerAPI.Model.UnitsCents, options)
     |> deserialize(:"A", :struct, CrosslySellerAPI.Model.UnitsCents, options)
     |> deserialize(:"B", :struct, CrosslySellerAPI.Model.UnitsCents, options)
-    |> deserialize(:"C", :struct, CrosslySellerAPI.Model.UnitsCents, options)
   end
 end
 

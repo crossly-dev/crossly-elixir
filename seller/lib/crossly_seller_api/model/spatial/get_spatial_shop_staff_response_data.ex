@@ -25,8 +25,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetSpatialShopStaffResponseD
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"shopId", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"staff", :struct, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

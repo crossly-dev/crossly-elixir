@@ -14,15 +14,15 @@ defmodule CrosslySellerAPI.Model.CreateOrderPickupResponseData do
     :"userId",
     :"status",
     :"carrier",
-    :"orderIds",
-    :"shippoPickupId",
     :"confirmation",
-    :"pickupDate",
+    :"orderIds",
     :"minTime",
     :"maxTime",
+    :"instructions",
+    :"shippoPickupId",
+    :"pickupDate",
     :"confirmedStart",
     :"confirmedEnd",
-    :"instructions",
     :"warnings"
   ]
 
@@ -32,15 +32,15 @@ defmodule CrosslySellerAPI.Model.CreateOrderPickupResponseData do
     :"userId" => String.t,
     :"status" => String.t,
     :"carrier" => String.t,
-    :"orderIds" => [String.t],
-    :"shippoPickupId" => String.t,
     :"confirmation" => String.t | nil,
-    :"pickupDate" => String.t,
+    :"orderIds" => [String.t],
     :"minTime" => String.t,
     :"maxTime" => String.t,
+    :"instructions" => String.t | nil,
+    :"shippoPickupId" => String.t,
+    :"pickupDate" => String.t,
     :"confirmedStart" => DateTime.t | nil,
     :"confirmedEnd" => DateTime.t | nil,
-    :"instructions" => String.t | nil,
     :"warnings" => [String.t]
   }
 end

@@ -9,23 +9,27 @@ defmodule CrosslySellerAPI.Model.ListWorkflowChainsItem do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"steps",
     :"id",
-    :"name",
-    :"createdAt",
     :"userId",
+    :"name",
+    :"triggerId",
+    :"triggerConfig",
     :"isActive",
-    :"triggerId"
+    :"createdAt",
+    :"workflowId",
+    :"steps"
   ]
 
   @type t :: %__MODULE__{
-    :"steps" => [CrosslySellerAPI.Model.GetWorkflowChainResponseSteps.t],
     :"id" => String.t,
-    :"name" => String.t,
-    :"createdAt" => DateTime.t,
     :"userId" => String.t,
+    :"name" => String.t,
+    :"triggerId" => String.t,
+    :"triggerConfig" => %{optional(String.t) => AnyType},
     :"isActive" => boolean(),
-    :"triggerId" => String.t
+    :"createdAt" => DateTime.t,
+    :"workflowId" => String.t,
+    :"steps" => [CrosslySellerAPI.Model.GetWorkflowChainResponseSteps.t]
   }
 end
 

@@ -9,17 +9,17 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerImpactResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"co2Kg",
-    :"waterL",
     :"itemsBought",
-    :"itemsWithFigures"
+    :"itemsWithFigures",
+    :"co2Kg",
+    :"waterL"
   ]
 
   @type t :: %__MODULE__{
-    :"co2Kg" => float(),
-    :"waterL" => float(),
     :"itemsBought" => float(),
-    :"itemsWithFigures" => float()
+    :"itemsWithFigures" => float(),
+    :"co2Kg" => float(),
+    :"waterL" => float()
   }
 end
 

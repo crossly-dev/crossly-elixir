@@ -9,19 +9,23 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchItem do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"person",
     :"since",
     :"active"
   ]
 
   @type t :: %__MODULE__{
+    :"person" => CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchItemPerson.t,
     :"since" => String.t,
     :"active" => boolean()
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchItem do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"person", :struct, CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchItemPerson, options)
   end
 end
 

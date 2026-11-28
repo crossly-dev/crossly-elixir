@@ -14,6 +14,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketShareCardsItem do
     :"verified",
     :"createdAt",
     :"showAmounts",
+    :"owner",
     :"title",
     :"subtitle",
     :"imageUrl",
@@ -33,6 +34,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketShareCardsItem do
     :"verified" => boolean(),
     :"createdAt" => String.t,
     :"showAmounts" => boolean(),
+    :"owner" => CrosslySellerAPI.Model.ListVaultMarketShareCardsItemOwner.t,
     :"title" => String.t,
     :"subtitle" => String.t | nil,
     :"imageUrl" => String.t | nil,
@@ -51,6 +53,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketShareCardsIte
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
+    |> deserialize(:"owner", :struct, CrosslySellerAPI.Model.ListVaultMarketShareCardsItemOwner, options)
     |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketShareCardsItemMark, options)
     |> deserialize(:"level", :struct, CrosslySellerAPI.Model.ListVaultMarketShareCardsItemLevel, options)
     |> deserialize(:"change", :struct, CrosslySellerAPI.Model.ListVaultMarketShareCardsItemChange, options)

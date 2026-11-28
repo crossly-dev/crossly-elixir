@@ -11,13 +11,17 @@ defmodule CrosslySellerAPI.Model.GetAnalyticTimeseryResponseSeries do
   defstruct [
     :"day",
     :"sales",
-    :"revenue"
+    :"revenue",
+    :"netSalesCents",
+    :"netProfitCents"
   ]
 
   @type t :: %__MODULE__{
     :"day" => String.t,
     :"sales" => float(),
-    :"revenue" => float()
+    :"revenue" => float(),
+    :"netSalesCents" => float(),
+    :"netProfitCents" => float()
   }
 end
 

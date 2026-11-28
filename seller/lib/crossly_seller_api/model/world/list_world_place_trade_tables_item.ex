@@ -26,7 +26,7 @@ defmodule CrosslySellerAPI.Model.ListWorldPlaceTradeTablesItem do
   ]
 
   @type t :: %__MODULE__{
-    :"visitor" => CrosslySellerAPI.Model.ListWorldPlaceTradeTablesItemVisitor.t | nil,
+    :"visitor" => CrosslySellerAPI.Model.GetWorldExperiencePlaceCollabOpResponseDataFramesBy.t | nil,
     :"totals" => CrosslySellerAPI.Model.ListWorldPlaceTradeTablesItemTotals.t,
     :"you" => String.t | nil,
     :"line" => CrosslySellerAPI.Model.ListWorldPlaceTradeTablesItemLine.t,
@@ -47,7 +47,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWorldPlaceTradeTablesIte
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"visitor", :struct, CrosslySellerAPI.Model.ListWorldPlaceTradeTablesItemVisitor, options)
+    |> deserialize(:"visitor", :struct, CrosslySellerAPI.Model.GetWorldExperiencePlaceCollabOpResponseDataFramesBy, options)
     |> deserialize(:"totals", :struct, CrosslySellerAPI.Model.ListWorldPlaceTradeTablesItemTotals, options)
     |> deserialize(:"line", :struct, CrosslySellerAPI.Model.ListWorldPlaceTradeTablesItemLine, options)
     |> deserialize(:"seller", :struct, CrosslySellerAPI.Model.UserIdName, options)

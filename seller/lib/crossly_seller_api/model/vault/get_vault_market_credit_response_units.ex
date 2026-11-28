@@ -39,7 +39,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketCreditResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"selloffPriceCents", :struct, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

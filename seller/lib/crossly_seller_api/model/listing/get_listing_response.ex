@@ -18,6 +18,9 @@ defmodule CrosslySellerAPI.Model.GetListingResponse do
     :"createdAt",
     :"updatedAt",
     :"userId",
+    :"description",
+    :"status",
+    :"source",
     :"sku",
     :"quantity",
     :"quantityAvailable",
@@ -43,9 +46,6 @@ defmodule CrosslySellerAPI.Model.GetListingResponse do
     :"dimensionLIn",
     :"dimensionWIn",
     :"dimensionHIn",
-    :"status",
-    :"source",
-    :"description",
     :"title",
     :"descriptionHtml",
     :"price",
@@ -63,13 +63,18 @@ defmodule CrosslySellerAPI.Model.GetListingResponse do
     :"automationBlockedRuleIds",
     :"automationAssignedChainIds",
     :"automationBlockedChainIds",
+    :"workflowBlockedIds",
+    :"workflowAssignedIds",
     :"hsCode",
     :"countryOfOrigin",
     :"delistedAt",
     :"soldAt",
     :"ebayAttributesEnrichedAt",
     :"duplicateOfListingId",
-    :"clientDraftId"
+    :"clientDraftId",
+    :"attributedOauthAppId",
+    :"attributedGrantId",
+    :"quotaBucket"
   ]
 
   @type t :: %__MODULE__{
@@ -82,6 +87,9 @@ defmodule CrosslySellerAPI.Model.GetListingResponse do
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
     :"userId" => String.t,
+    :"description" => String.t | nil,
+    :"status" => String.t,
+    :"source" => String.t,
     :"sku" => String.t | nil,
     :"quantity" => float(),
     :"quantityAvailable" => float(),
@@ -99,7 +107,7 @@ defmodule CrosslySellerAPI.Model.GetListingResponse do
     :"videoUrl" => String.t | nil,
     :"tags" => [String.t],
     :"gradeKey" => String.t | nil,
-    :"grading" => CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading.t | nil,
+    :"grading" => CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading.t | nil,
     :"priceFloorCents" => float() | nil,
     :"floorIsNet" => boolean(),
     :"weightLb" => String.t | nil,
@@ -107,9 +115,6 @@ defmodule CrosslySellerAPI.Model.GetListingResponse do
     :"dimensionLIn" => String.t | nil,
     :"dimensionWIn" => String.t | nil,
     :"dimensionHIn" => String.t | nil,
-    :"status" => String.t,
-    :"source" => String.t,
-    :"description" => String.t | nil,
     :"title" => String.t | nil,
     :"descriptionHtml" => String.t | nil,
     :"price" => String.t | nil,
@@ -127,13 +132,18 @@ defmodule CrosslySellerAPI.Model.GetListingResponse do
     :"automationBlockedRuleIds" => [String.t],
     :"automationAssignedChainIds" => [String.t],
     :"automationBlockedChainIds" => [String.t],
+    :"workflowBlockedIds" => [String.t],
+    :"workflowAssignedIds" => [String.t],
     :"hsCode" => String.t | nil,
     :"countryOfOrigin" => String.t | nil,
     :"delistedAt" => DateTime.t | nil,
     :"soldAt" => DateTime.t | nil,
     :"ebayAttributesEnrichedAt" => DateTime.t | nil,
     :"duplicateOfListingId" => String.t | nil,
-    :"clientDraftId" => String.t | nil
+    :"clientDraftId" => String.t | nil,
+    :"attributedOauthAppId" => String.t | nil,
+    :"attributedGrantId" => String.t | nil,
+    :"quotaBucket" => String.t | nil
   }
 end
 
@@ -142,7 +152,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetListingResponse do
   def decode(value, options) do
     value
     |> deserialize(:"platformListings", :list, CrosslySellerAPI.Model.GetListingResponsePlatformListings, options)
-    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading, options)
+    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading, options)
   end
 end
 

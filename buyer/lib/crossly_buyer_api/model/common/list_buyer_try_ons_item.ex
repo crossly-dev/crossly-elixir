@@ -10,19 +10,19 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerTryOnsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
-    :"status",
     :"listingId",
     :"resultUrl",
+    :"status",
+    :"createdAt",
     :"listingTitle"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
-    :"status" => String.t,
     :"listingId" => String.t,
     :"resultUrl" => String.t | nil,
+    :"status" => String.t,
+    :"createdAt" => String.t,
     :"listingTitle" => String.t | nil
   }
 end

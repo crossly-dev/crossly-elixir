@@ -12,11 +12,11 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerRegistryResponseData do
     :"id",
     :"createdAt",
     :"updatedAt",
-    :"token",
+    :"ownerUserId",
     :"kind",
     :"message",
-    :"ownerUserId",
     :"wishlistId",
+    :"token",
     :"eventDate",
     :"shipAddressId"
   ]
@@ -25,11 +25,11 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerRegistryResponseData do
     :"id" => String.t,
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
-    :"token" => String.t,
+    :"ownerUserId" => String.t,
     :"kind" => String.t,
     :"message" => String.t | nil,
-    :"ownerUserId" => String.t,
     :"wishlistId" => String.t,
+    :"token" => String.t,
     :"eventDate" => String.t | nil,
     :"shipAddressId" => String.t | nil
   }

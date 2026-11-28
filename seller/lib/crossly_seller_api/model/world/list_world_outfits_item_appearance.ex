@@ -16,7 +16,8 @@ defmodule CrosslySellerAPI.Model.ListWorldOutfitsItemAppearance do
     :"build",
     :"brows",
     :"mouth",
-    :"shape"
+    :"shape",
+    :"outfit"
   ]
 
   @type t :: %__MODULE__{
@@ -27,13 +28,16 @@ defmodule CrosslySellerAPI.Model.ListWorldOutfitsItemAppearance do
     :"build" => String.t,
     :"brows" => String.t | nil,
     :"mouth" => String.t | nil,
-    :"shape" => String.t | nil
+    :"shape" => String.t | nil,
+    :"outfit" => CrosslySellerAPI.Model.ListWorldOutfitsItemAppearanceOutfit.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWorldOutfitsItemAppearance do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"outfit", :struct, CrosslySellerAPI.Model.ListWorldOutfitsItemAppearanceOutfit, options)
   end
 end
 

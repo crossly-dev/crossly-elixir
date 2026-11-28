@@ -10,17 +10,17 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerAuctionMeResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"bidding",
-    :"won",
     :"myMaxCents",
     :"leading",
+    :"won",
     :"needsPayment"
   ]
 
   @type t :: %__MODULE__{
     :"bidding" => boolean(),
-    :"won" => boolean() | nil,
     :"myMaxCents" => float() | nil,
     :"leading" => boolean() | nil,
+    :"won" => boolean() | nil,
     :"needsPayment" => boolean() | nil
   }
 end

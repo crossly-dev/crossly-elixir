@@ -12,38 +12,38 @@ defmodule CrosslySellerAPI.Model.ListRepriceEventsItem do
     :"id",
     :"createdAt",
     :"userId",
-    :"reason",
     :"platform",
     :"listingId",
     :"platformListingId",
-    :"decidedAt",
+    :"reason",
     :"ruleId",
-    :"floorCents",
     :"strategy",
     :"oldPriceCents",
     :"newPriceCents",
     :"changed",
+    :"floorCents",
     :"floorWasNet",
-    :"approval"
+    :"approval",
+    :"decidedAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
-    :"reason" => String.t,
     :"platform" => String.t | nil,
     :"listingId" => String.t | nil,
     :"platformListingId" => String.t | nil,
-    :"decidedAt" => DateTime.t | nil,
+    :"reason" => String.t,
     :"ruleId" => String.t | nil,
-    :"floorCents" => float() | nil,
     :"strategy" => String.t,
     :"oldPriceCents" => float() | nil,
     :"newPriceCents" => float() | nil,
     :"changed" => boolean(),
+    :"floorCents" => float() | nil,
     :"floorWasNet" => boolean(),
-    :"approval" => String.t | nil
+    :"approval" => String.t | nil,
+    :"decidedAt" => DateTime.t | nil
   }
 end
 

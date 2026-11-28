@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPortfolioHistoryResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"series",
-    :"now"
+    :"now",
+    :"today"
   ]
 
   @type t :: %__MODULE__{
     :"series" => [CrosslySellerAPI.Model.GetVaultMarketPortfolioHistoryResponseSeries.t],
-    :"now" => CrosslySellerAPI.Model.GetVaultMarketPortfolioHistoryResponseNow.t
+    :"now" => CrosslySellerAPI.Model.GetVaultMarketPortfolioHistoryResponseNow.t,
+    :"today" => CrosslySellerAPI.Model.GetVaultMarketPortfolioHistoryResponseToday.t
   }
 end
 
@@ -25,6 +27,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketPortfolioHisto
     value
     |> deserialize(:"series", :list, CrosslySellerAPI.Model.GetVaultMarketPortfolioHistoryResponseSeries, options)
     |> deserialize(:"now", :struct, CrosslySellerAPI.Model.GetVaultMarketPortfolioHistoryResponseNow, options)
+    |> deserialize(:"today", :struct, CrosslySellerAPI.Model.GetVaultMarketPortfolioHistoryResponseToday, options)
   end
 end
 

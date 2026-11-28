@@ -12,6 +12,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponse do
     :"revenue",
     :"profit",
     :"soldItemsCount",
+    :"pendingDetailsCount",
     :"cancelledCount",
     :"cancelRate",
     :"refundedAmount",
@@ -20,7 +21,9 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponse do
     :"avgSalePrice",
     :"sellThroughRate",
     :"sellThrough",
+    :"sellThroughCohort",
     :"avgDaysToSell",
+    :"medianDaysToSell",
     :"salesByPlatform",
     :"avgSalePriceByPlatform",
     :"revenueByDay",
@@ -29,13 +32,15 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponse do
     :"topBrands",
     :"top5ItemsByRevenue",
     :"recentSales",
-    :"availableLabels"
+    :"availableLabels",
+    :"period"
   ]
 
   @type t :: %__MODULE__{
     :"revenue" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue.t,
     :"profit" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue.t,
     :"soldItemsCount" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue.t,
+    :"pendingDetailsCount" => float(),
     :"cancelledCount" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue.t,
     :"cancelRate" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseCancelRate.t,
     :"refundedAmount" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue.t,
@@ -44,7 +49,9 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponse do
     :"avgSalePrice" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue.t,
     :"sellThroughRate" => float() | nil,
     :"sellThrough" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThrough.t,
+    :"sellThroughCohort" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThroughCohort.t,
     :"avgDaysToSell" => float() | nil,
+    :"medianDaysToSell" => float() | nil,
     :"salesByPlatform" => [CrosslySellerAPI.Model.GetAnalyticDashboardResponseSalesByPlatform.t],
     :"avgSalePriceByPlatform" => [CrosslySellerAPI.Model.GetAnalyticDashboardResponseAvgSalePriceByPlatform.t],
     :"revenueByDay" => [CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenueByDay.t],
@@ -53,7 +60,8 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponse do
     :"topBrands" => [CrosslySellerAPI.Model.GetAnalyticDashboardResponseTopCategories.t],
     :"top5ItemsByRevenue" => [CrosslySellerAPI.Model.GetAnalyticDashboardResponseTop5ItemsByRevenue.t],
     :"recentSales" => [CrosslySellerAPI.Model.GetAnalyticDashboardResponseRecentSales.t],
-    :"availableLabels" => [String.t]
+    :"availableLabels" => [String.t],
+    :"period" => CrosslySellerAPI.Model.GetAnalyticDashboardResponsePeriod.t
   }
 end
 
@@ -71,6 +79,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAnalyticDashboardResponse
     |> deserialize(:"listedItemsCount", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue, options)
     |> deserialize(:"avgSalePrice", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenue, options)
     |> deserialize(:"sellThrough", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThrough, options)
+    |> deserialize(:"sellThroughCohort", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThroughCohort, options)
     |> deserialize(:"salesByPlatform", :list, CrosslySellerAPI.Model.GetAnalyticDashboardResponseSalesByPlatform, options)
     |> deserialize(:"avgSalePriceByPlatform", :list, CrosslySellerAPI.Model.GetAnalyticDashboardResponseAvgSalePriceByPlatform, options)
     |> deserialize(:"revenueByDay", :list, CrosslySellerAPI.Model.GetAnalyticDashboardResponseRevenueByDay, options)
@@ -79,6 +88,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAnalyticDashboardResponse
     |> deserialize(:"topBrands", :list, CrosslySellerAPI.Model.GetAnalyticDashboardResponseTopCategories, options)
     |> deserialize(:"top5ItemsByRevenue", :list, CrosslySellerAPI.Model.GetAnalyticDashboardResponseTop5ItemsByRevenue, options)
     |> deserialize(:"recentSales", :list, CrosslySellerAPI.Model.GetAnalyticDashboardResponseRecentSales, options)
+    |> deserialize(:"period", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponsePeriod, options)
   end
 end
 

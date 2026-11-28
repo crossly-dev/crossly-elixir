@@ -10,28 +10,28 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerTotalRequestsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
-    :"status",
     :"sellerUserId",
+    :"status",
     :"lines",
+    :"createdAt",
     :"matchesCart",
-    :"expiresAt",
+    :"sellerDisplayName",
     :"quotedShippingCents",
     :"sellerMessage",
-    :"sellerDisplayName"
+    :"expiresAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
-    :"status" => String.t,
     :"sellerUserId" => String.t,
+    :"status" => String.t,
     :"lines" => [CrosslyBuyerAPI.Model.ListBuyerTotalRequestsItemLines.t],
+    :"createdAt" => String.t,
     :"matchesCart" => boolean(),
-    :"expiresAt" => String.t | nil,
+    :"sellerDisplayName" => String.t | nil,
     :"quotedShippingCents" => float() | nil,
     :"sellerMessage" => String.t | nil,
-    :"sellerDisplayName" => String.t | nil
+    :"expiresAt" => String.t | nil
   }
 end
 

@@ -43,6 +43,37 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
+  Connect CardNexus with a personal API key (validated live before it is stored).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateConnectionCardnexusApiKeyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_connection_cardnexus_api_key(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionCardnexusApiKeyResponse.t} | {:error, Tesla.Env.t}
+  def create_connection_cardnexus_api_key(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/connections/cardnexus/api-key")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateConnectionCardnexusApiKeyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Add an IMAP mailbox connection.
 
   ## Parameters
@@ -95,6 +126,38 @@ defmodule CrosslySellerAPI.Api.Accounts do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateConnectionEmailImapTestResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_connection_lightspeed_x_token_request (CreateConnectionLightspeedXTokenRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateConnectionLightspeedXTokenResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_connection_lightspeed_x_token(Tesla.Env.client, CrosslySellerAPI.Model.CreateConnectionLightspeedXTokenRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionLightspeedXTokenResponse.t} | {:error, Tesla.Env.t}
+  def create_connection_lightspeed_x_token(connection, create_connection_lightspeed_x_token_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/connections/lightspeed_x/token")
+    |> add_param(:body, :body, create_connection_lightspeed_x_token_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateConnectionLightspeedXTokenResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -169,7 +232,7 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
-  Archive every active account row for a platform.
+  Disconnect every account of a platform (archives the rows and deletes their stored sessions).
 
   ## Parameters
 
@@ -418,8 +481,41 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
+  List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
+  For one of your managed connections, the choices a preset's `platformFields` picker offers, from the marketplace (`source` is the field's `optionsSource`, e.g. `delivery-methods`). An unknown connection or source is a 404.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - connection_id (String.t): 
+  - source (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetConnectionPolicyManagementOptionResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_connection_policy_management_option(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetConnectionPolicyManagementOptionResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_connection_policy_management_option(connection, connection_id, source, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/connections/policy-management/#{connection_id}/options/#{source}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetConnectionPolicyManagementOptionResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Return the OAuth authorize URL for an API-track platform.
-  Most platforms return `{ url }`. Etsy adds `{ correlationId }` (PKCE verifier stashed in Redis). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart returns `{ status: \"request_only\", requestUrl, message }` instead of a URL because per-seller OAuth needs Solution Provider approval.
+  Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart returns `{ status: \"request_only\", requestUrl, message }` instead of a URL because per-seller OAuth needs Solution Provider approval.
 
   ## Parameters
 
@@ -519,6 +615,37 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
+  List eBay and Etsy accounts with whether Crossly manages their policies.
+  One row per connected eBay or Etsy account: `eligible` (eBay only on EBAY_US), `managed` (Crossly keeps its policies / shipping profiles in step with your default presets) and sync `notes`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListConnectionPolicyManagementResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_connection_policy_management(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListConnectionPolicyManagementResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_connection_policy_management(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/connections/policy-management")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListConnectionPolicyManagementResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List OAuth-connected API platforms.
 
   ## Parameters
@@ -571,6 +698,39 @@ defmodule CrosslySellerAPI.Api.Accounts do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.SuccessResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Turn Crossly policy management on or off for one eBay or Etsy account.
+  Body `{ managed: boolean }`. On: Crossly may overwrite that account's own policies with your default presets and queues a sync now (409 for an ineligible account, e.g. non-US eBay). Off: Crossly stops touching them. A connection that is not yours (or not eBay/Etsy) is a 404.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - connection_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListConnectionPolicyManagementItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_connection_policy_management(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListConnectionPolicyManagementItem.t} | {:error, Tesla.Env.t}
+  def update_connection_policy_management(connection, connection_id, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/connections/policy-management/#{connection_id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListConnectionPolicyManagementItem{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

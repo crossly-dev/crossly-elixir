@@ -14,16 +14,18 @@ defmodule CrosslySellerAPI.Model.ListInsightByPlatformItem do
     :"gross_cents",
     :"avg_days_to_sale",
     :"avg_sale_cents",
-    :"net_cents"
+    :"net_cents",
+    :"net_profit_cents"
   ]
 
   @type t :: %__MODULE__{
     :"platform" => String.t,
-    :"sales" => String.t,
-    :"gross_cents" => String.t,
-    :"avg_days_to_sale" => float(),
-    :"avg_sale_cents" => float(),
-    :"net_cents" => String.t
+    :"sales" => float(),
+    :"gross_cents" => float(),
+    :"avg_days_to_sale" => float() | nil,
+    :"avg_sale_cents" => float() | nil,
+    :"net_cents" => float(),
+    :"net_profit_cents" => float() | nil
   }
 end
 

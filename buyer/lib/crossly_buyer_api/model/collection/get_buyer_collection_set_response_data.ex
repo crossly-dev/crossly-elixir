@@ -10,26 +10,26 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"group",
-    :"leaderboard",
-    :"missing",
-    :"pieces",
-    :"leaderboardOptIn",
     :"pct",
+    :"pieces",
+    :"missing",
     :"missingCostCents",
     :"missingUnpriced",
-    :"myRank"
+    :"leaderboard",
+    :"myRank",
+    :"leaderboardOptIn"
   ]
 
   @type t :: %__MODULE__{
     :"group" => CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataGroup.t,
-    :"leaderboard" => [CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataLeaderboard.t],
-    :"missing" => float(),
-    :"pieces" => [CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataPieces.t],
-    :"leaderboardOptIn" => boolean(),
     :"pct" => float(),
+    :"pieces" => [CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataPieces.t],
+    :"missing" => float(),
     :"missingCostCents" => float(),
     :"missingUnpriced" => float(),
-    :"myRank" => float() | nil
+    :"leaderboard" => [CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataLeaderboard.t],
+    :"myRank" => float() | nil,
+    :"leaderboardOptIn" => boolean()
   }
 end
 
@@ -38,8 +38,8 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponse
   def decode(value, options) do
     value
     |> deserialize(:"group", :struct, CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataGroup, options)
-    |> deserialize(:"leaderboard", :list, CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataLeaderboard, options)
     |> deserialize(:"pieces", :list, CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataPieces, options)
+    |> deserialize(:"leaderboard", :list, CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataLeaderboard, options)
   end
 end
 

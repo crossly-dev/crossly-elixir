@@ -16,7 +16,9 @@ defmodule CrosslySellerAPI.Model.GetCustomerResponse do
     :"orders",
     :"contact",
     :"profiles",
-    :"stats"
+    :"stats",
+    :"notes",
+    :"notesUpdatedAt"
   ]
 
   @type t :: %__MODULE__{
@@ -27,7 +29,9 @@ defmodule CrosslySellerAPI.Model.GetCustomerResponse do
     :"orders" => [CrosslySellerAPI.Model.GetCustomerResponseOrders.t],
     :"contact" => CrosslySellerAPI.Model.GetCustomerResponseContact.t,
     :"profiles" => [CrosslySellerAPI.Model.GetCustomerResponseProfiles.t],
-    :"stats" => CrosslySellerAPI.Model.GetCustomerResponseStats.t
+    :"stats" => CrosslySellerAPI.Model.GetCustomerResponseStats.t,
+    :"notes" => String.t,
+    :"notesUpdatedAt" => String.t | nil
   }
 end
 

@@ -12,11 +12,10 @@ defmodule CrosslySellerAPI.Model.ListImportsItem do
     :"id",
     :"createdAt",
     :"userId",
-    :"status",
     :"platform",
+    :"status",
     :"lastError",
     :"startedAt",
-    :"batchId",
     :"finishedAt",
     :"filters",
     :"importMode",
@@ -27,6 +26,7 @@ defmodule CrosslySellerAPI.Model.ListImportsItem do
     :"importedCount",
     :"skippedCount",
     :"errorCount",
+    :"batchId",
     :"listOnCrossly",
     :"crosslyListedAt"
   ]
@@ -35,11 +35,10 @@ defmodule CrosslySellerAPI.Model.ListImportsItem do
     :"id" => String.t,
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
-    :"status" => String.t,
     :"platform" => String.t,
+    :"status" => String.t,
     :"lastError" => String.t | nil,
     :"startedAt" => DateTime.t | nil,
-    :"batchId" => String.t | nil,
     :"finishedAt" => DateTime.t | nil,
     :"filters" => CrosslySellerAPI.Model.ListImportsItemFilters.t | nil,
     :"importMode" => String.t,
@@ -50,6 +49,7 @@ defmodule CrosslySellerAPI.Model.ListImportsItem do
     :"importedCount" => float(),
     :"skippedCount" => float(),
     :"errorCount" => float(),
+    :"batchId" => String.t | nil,
     :"listOnCrossly" => boolean(),
     :"crosslyListedAt" => DateTime.t | nil
   }

@@ -9,16 +9,16 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerListingBoughtTogetherResponseDataItems d
 
   @derive [Poison.Encoder]
   defstruct [
-    :"title",
     :"slug",
+    :"title",
     :"priceCents",
     :"image",
     :"sameSeller"
   ]
 
   @type t :: %__MODULE__{
-    :"title" => String.t | nil,
     :"slug" => String.t,
+    :"title" => String.t | nil,
     :"priceCents" => float(),
     :"image" => String.t | nil,
     :"sameSeller" => boolean()

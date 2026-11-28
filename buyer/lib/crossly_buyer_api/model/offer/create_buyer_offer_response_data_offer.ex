@@ -10,19 +10,19 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerOfferResponseDataOffer do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"status",
     :"platformListingId",
     :"buyerUserId",
     :"amountCents",
+    :"status",
     :"message"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"status" => String.t,
     :"platformListingId" => String.t,
     :"buyerUserId" => String.t,
     :"amountCents" => float(),
+    :"status" => String.t,
     :"message" => String.t | nil
   }
 end

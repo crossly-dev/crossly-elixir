@@ -34,7 +34,7 @@ defmodule CrosslySellerAPI.Model.ListWorldGamesItem do
     :"version" => String.t,
     :"description" => String.t,
     :"mode" => String.t,
-    :"players" => CrosslySellerAPI.Model.GetWorldGameResponseDataPlayers.t,
+    :"players" => CrosslySellerAPI.Model.MinMax.t,
     :"places" => [CrosslySellerAPI.Model.ListWorldGamesItemPlacesItem.t],
     :"rating" => String.t,
     :"scoring" => CrosslySellerAPI.Model.GetWorldGameLeaderboardResponseDataScoring.t | nil,
@@ -51,12 +51,11 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWorldGamesItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"players", :struct, CrosslySellerAPI.Model.GetWorldGameResponseDataPlayers, options)
+    |> deserialize(:"players", :struct, CrosslySellerAPI.Model.MinMax, options)
     |> deserialize(:"places", :list, CrosslySellerAPI.Model.ListWorldGamesItemPlacesItem, options)
     |> deserialize(:"scoring", :struct, CrosslySellerAPI.Model.GetWorldGameLeaderboardResponseDataScoring, options)
     |> deserialize(:"contests", :struct, CrosslySellerAPI.Model.GetWorldGameResponseDataContests, options)
     |> deserialize(:"rewards", :list, CrosslySellerAPI.Model.GetWorldGameResponseDataRewards, options)
-    |> deserialize(:"fits", :map, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"piece", :struct, CrosslySellerAPI.Model.GetWorldGameResponseDataPiece, options)
   end
 end

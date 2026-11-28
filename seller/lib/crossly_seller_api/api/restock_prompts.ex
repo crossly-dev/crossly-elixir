@@ -76,6 +76,37 @@ defmodule CrosslySellerAPI.Api.RestockPrompts do
   end
 
   @doc """
+  Whether restocked items are republished automatically.
+  autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetRestockPromptSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_restock_prompt_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetRestockPromptSettingResponse.t} | {:error, Tesla.Env.t}
+  def get_restock_prompt_setting(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/restock-prompts/settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetRestockPromptSettingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List pending restock prompts.
 
   ## Parameters
@@ -96,6 +127,38 @@ defmodule CrosslySellerAPI.Api.RestockPrompts do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListRestockPromptsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Turn automatic republish of restocked items on or off.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - get_restock_prompt_setting_response (GetRestockPromptSettingResponse): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetRestockPromptSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_restock_prompt_setting(Tesla.Env.client, CrosslySellerAPI.Model.GetRestockPromptSettingResponse.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetRestockPromptSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_restock_prompt_setting(connection, get_restock_prompt_setting_response, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/restock-prompts/settings")
+    |> add_param(:body, :body, get_restock_prompt_setting_response)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetRestockPromptSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

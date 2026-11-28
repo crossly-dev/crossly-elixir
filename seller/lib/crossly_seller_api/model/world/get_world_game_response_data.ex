@@ -40,7 +40,7 @@ defmodule CrosslySellerAPI.Model.GetWorldGameResponseData do
     :"version" => String.t,
     :"description" => String.t,
     :"mode" => String.t,
-    :"players" => CrosslySellerAPI.Model.GetWorldGameResponseDataPlayers.t,
+    :"players" => CrosslySellerAPI.Model.MinMax.t,
     :"places" => [CrosslySellerAPI.Model.GetWorldGameResponseDataPlacesItem.t],
     :"rating" => String.t,
     :"scoring" => CrosslySellerAPI.Model.GetWorldGameLeaderboardResponseDataScoring.t | nil,
@@ -59,12 +59,11 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldGameResponseData do
     value
     |> deserialize(:"stars", :struct, CrosslySellerAPI.Model.AverageCount, options)
     |> deserialize(:"store", :list, CrosslySellerAPI.Model.GetWorldGameResponseDataStore, options)
-    |> deserialize(:"players", :struct, CrosslySellerAPI.Model.GetWorldGameResponseDataPlayers, options)
+    |> deserialize(:"players", :struct, CrosslySellerAPI.Model.MinMax, options)
     |> deserialize(:"places", :list, CrosslySellerAPI.Model.GetWorldGameResponseDataPlacesItem, options)
     |> deserialize(:"scoring", :struct, CrosslySellerAPI.Model.GetWorldGameLeaderboardResponseDataScoring, options)
     |> deserialize(:"contests", :struct, CrosslySellerAPI.Model.GetWorldGameResponseDataContests, options)
     |> deserialize(:"rewards", :list, CrosslySellerAPI.Model.GetWorldGameResponseDataRewards, options)
-    |> deserialize(:"fits", :map, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"piece", :struct, CrosslySellerAPI.Model.GetWorldGameResponseDataPiece, options)
   end
 end

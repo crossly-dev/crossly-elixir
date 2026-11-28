@@ -11,23 +11,29 @@ defmodule CrosslySellerAPI.Model.GetMileageSummaryResponse do
   defstruct [
     :"year",
     :"ratePerMile",
+    :"rates",
     :"totalMiles",
     :"deduction",
+    :"deductionCents",
     :"entryCount"
   ]
 
   @type t :: %__MODULE__{
     :"year" => float(),
     :"ratePerMile" => float(),
+    :"rates" => [CrosslySellerAPI.Model.GetMileageSummaryResponseRates.t],
     :"totalMiles" => float(),
     :"deduction" => float(),
+    :"deductionCents" => float(),
     :"entryCount" => float()
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetMileageSummaryResponse do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"rates", :list, CrosslySellerAPI.Model.GetMileageSummaryResponseRates, options)
   end
 end
 

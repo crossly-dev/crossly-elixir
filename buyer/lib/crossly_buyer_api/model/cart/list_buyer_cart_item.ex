@@ -14,6 +14,7 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerCartItem do
     :"platformListingId",
     :"quantity",
     :"unitPriceCents",
+    :"listingVariantId",
     :"slug",
     :"title",
     :"listingStatus"
@@ -25,6 +26,7 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerCartItem do
     :"platformListingId" => String.t,
     :"quantity" => float(),
     :"unitPriceCents" => float(),
+    :"listingVariantId" => String.t | nil,
     :"slug" => String.t | nil,
     :"title" => String.t | nil,
     :"listingStatus" => String.t | nil

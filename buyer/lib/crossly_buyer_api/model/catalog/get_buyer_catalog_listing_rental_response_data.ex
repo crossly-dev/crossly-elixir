@@ -18,20 +18,26 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseData do
     :"rentOnly",
     :"requireApproval",
     :"available",
-    :"booked"
+    :"returnPolicy",
+    :"booked",
+    :"options",
+    :"unitsFree"
   ]
 
   @type t :: %__MODULE__{
     :"dailyCents" => float(),
     :"weeklyCents" => float() | nil,
-    :"depositCents" => float(),
+    :"depositCents" => float() | nil,
     :"minDays" => float(),
     :"maxDays" => float(),
     :"bufferDays" => float(),
     :"rentOnly" => boolean(),
     :"requireApproval" => boolean(),
     :"available" => boolean(),
-    :"booked" => [CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataBooked.t]
+    :"returnPolicy" => String.t | nil,
+    :"booked" => [CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataBooked.t],
+    :"options" => CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptions.t,
+    :"unitsFree" => %{optional(String.t) => AnyType}
   }
 end
 
@@ -40,6 +46,7 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalR
   def decode(value, options) do
     value
     |> deserialize(:"booked", :list, CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataBooked, options)
+    |> deserialize(:"options", :struct, CrosslyBuyerAPI.Model.GetBuyerCatalogListingRentalResponseDataOptions, options)
   end
 end
 

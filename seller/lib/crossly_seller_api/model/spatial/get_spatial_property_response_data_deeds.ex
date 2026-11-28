@@ -10,6 +10,7 @@ defmodule CrosslySellerAPI.Model.GetSpatialPropertyResponseDataDeeds do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
+    :"plotId",
     :"address",
     :"label",
     :"priceCents",
@@ -23,6 +24,7 @@ defmodule CrosslySellerAPI.Model.GetSpatialPropertyResponseDataDeeds do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
+    :"plotId" => String.t,
     :"address" => String.t,
     :"label" => String.t,
     :"priceCents" => float(),

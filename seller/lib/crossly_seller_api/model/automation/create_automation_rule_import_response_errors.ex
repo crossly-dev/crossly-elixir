@@ -15,12 +15,13 @@ defmodule CrosslySellerAPI.Model.CreateAutomationRuleImportResponseErrors do
 
   @type t :: %__MODULE__{
     :"name" => String.t,
-    :"errors" => [%{optional(String.t) => AnyType}]
+    :"errors" => [AnyType]
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateAutomationRuleImportResponseErrors do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

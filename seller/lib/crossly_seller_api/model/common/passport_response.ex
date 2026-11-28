@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.PassportResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"data" => CrosslySellerAPI.Model.ListPassportsItem.t
+    :"data" => CrosslySellerAPI.Model.PassportResponseData.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.PassportResponse do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.ListPassportsItem, options)
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.PassportResponseData, options)
   end
 end
 

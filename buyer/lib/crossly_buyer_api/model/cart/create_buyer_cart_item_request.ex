@@ -11,12 +11,14 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCartItemRequest do
   defstruct [
     :"listingSlug",
     :"quantity",
+    :"listingVariantId",
     :"via"
   ]
 
   @type t :: %__MODULE__{
     :"listingSlug" => String.t,
     :"quantity" => integer() | nil,
+    :"listingVariantId" => String.t | nil,
     :"via" => String.t | nil
   }
 end

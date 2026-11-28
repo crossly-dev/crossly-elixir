@@ -16,6 +16,8 @@ defmodule CrosslySellerAPI.Model.GetStallQuoteResponseQuote do
     :"units",
     :"quote",
     :"rails",
+    :"boothKind",
+    :"capacity",
     :"bookable",
     :"unbookableReason"
   ]
@@ -28,6 +30,8 @@ defmodule CrosslySellerAPI.Model.GetStallQuoteResponseQuote do
     :"units" => [CrosslySellerAPI.Model.GetStallQuoteResponseQuoteUnits.t],
     :"quote" => CrosslySellerAPI.Model.CreateStallBookResponseBookingQuote.t,
     :"rails" => [CrosslySellerAPI.Model.GetStallQuoteResponseQuoteRailsItem.t],
+    :"boothKind" => String.t,
+    :"capacity" => float(),
     :"bookable" => boolean(),
     :"unbookableReason" => String.t | nil
   }

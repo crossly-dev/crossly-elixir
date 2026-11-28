@@ -9,21 +9,21 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCollectionSetResponseDataPieces do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"number",
+    :"skuId",
     :"title",
     :"imageUrl",
-    :"skuId",
-    :"bestAskCents",
-    :"owned"
+    :"number",
+    :"owned",
+    :"bestAskCents"
   ]
 
   @type t :: %__MODULE__{
-    :"number" => float(),
+    :"skuId" => String.t,
     :"title" => String.t,
     :"imageUrl" => String.t | nil,
-    :"skuId" => String.t,
-    :"bestAskCents" => float() | nil,
-    :"owned" => boolean()
+    :"number" => float(),
+    :"owned" => boolean(),
+    :"bestAskCents" => float() | nil
   }
 end
 

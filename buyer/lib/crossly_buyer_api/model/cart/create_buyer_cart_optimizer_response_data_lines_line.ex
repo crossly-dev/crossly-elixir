@@ -9,13 +9,13 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCartOptimizerResponseDataLinesLine do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"quantity",
-    :"query"
+    :"query",
+    :"quantity"
   ]
 
   @type t :: %__MODULE__{
-    :"quantity" => float(),
-    :"query" => String.t
+    :"query" => String.t,
+    :"quantity" => float()
   }
 end
 

@@ -32,7 +32,7 @@ defmodule CrosslySellerAPI.Model.ListReferenceCountriesItem do
     :"postalLabel" => String.t,
     :"stateRequired" => boolean(),
     :"stateLabel" => String.t,
-    :"subdivisions" => [CrosslySellerAPI.Model.ListReferenceCountriesItemSubdivisions.t] | nil,
+    :"subdivisions" => [CrosslySellerAPI.Model.CodeName.t] | nil,
     :"embargoed" => boolean()
   }
 end
@@ -41,7 +41,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListReferenceCountriesItem d
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"subdivisions", :list, CrosslySellerAPI.Model.ListReferenceCountriesItemSubdivisions, options)
+    |> deserialize(:"subdivisions", :list, CrosslySellerAPI.Model.CodeName, options)
   end
 end
 

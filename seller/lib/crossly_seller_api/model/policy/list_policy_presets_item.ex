@@ -9,23 +9,33 @@ defmodule CrosslySellerAPI.Model.ListPolicyPresetsItem do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"summary",
+    :"incomplete",
+    :"listingCount",
     :"id",
     :"name",
     :"createdAt",
     :"updatedAt",
     :"userId",
     :"isDefault",
-    :"kind"
+    :"kind",
+    :"revision",
+    :"hasDomesticRules"
   ]
 
   @type t :: %__MODULE__{
+    :"summary" => String.t,
+    :"incomplete" => boolean(),
+    :"listingCount" => float(),
     :"id" => String.t,
     :"name" => String.t,
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
     :"userId" => String.t,
     :"isDefault" => boolean(),
-    :"kind" => String.t
+    :"kind" => String.t,
+    :"revision" => float(),
+    :"hasDomesticRules" => boolean()
   }
 end
 

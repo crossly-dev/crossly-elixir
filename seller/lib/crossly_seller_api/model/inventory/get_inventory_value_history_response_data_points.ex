@@ -18,7 +18,10 @@ defmodule CrosslySellerAPI.Model.GetInventoryValueHistoryResponseDataPoints do
     :"costCents",
     :"retailCents",
     :"marketCents",
-    :"stuckCostCents"
+    :"stuckCostCents",
+    :"over90CostCents",
+    :"costKnownItems",
+    :"reconstructed"
   ]
 
   @type t :: %__MODULE__{
@@ -31,7 +34,10 @@ defmodule CrosslySellerAPI.Model.GetInventoryValueHistoryResponseDataPoints do
     :"costCents" => float(),
     :"retailCents" => float(),
     :"marketCents" => float() | nil,
-    :"stuckCostCents" => float()
+    :"stuckCostCents" => float(),
+    :"over90CostCents" => float() | nil,
+    :"costKnownItems" => float() | nil,
+    :"reconstructed" => boolean()
   }
 end
 

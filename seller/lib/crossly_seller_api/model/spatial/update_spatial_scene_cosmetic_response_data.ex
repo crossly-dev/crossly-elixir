@@ -30,7 +30,7 @@ defmodule CrosslySellerAPI.Model.UpdateSpatialSceneCosmeticResponseData do
     :"floor" => String.t | nil,
     :"coveColour" => String.t | nil,
     :"coveIntensity" => float() | nil,
-    :"props" => [CrosslySellerAPI.Model.UpdateSpatialSceneCosmeticResponseDataProps.t] | nil,
+    :"props" => [CrosslySellerAPI.Model.GetShowroomResponseDataRoomProps.t] | nil,
     :"shopfront" => String.t | nil,
     :"shopfrontColour" => String.t | nil,
     :"facade" => String.t | nil,
@@ -45,7 +45,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateSpatialSceneCosmeticRe
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"props", :list, CrosslySellerAPI.Model.UpdateSpatialSceneCosmeticResponseDataProps, options)
+    |> deserialize(:"props", :list, CrosslySellerAPI.Model.GetShowroomResponseDataRoomProps, options)
   end
 end
 

@@ -11,13 +11,21 @@ defmodule CrosslySellerAPI.Model.GetAccountDeletionStatusResponsePending do
   defstruct [
     :"id",
     :"requestedAt",
-    :"scheduledFor"
+    :"scheduledFor",
+    :"pausedAt",
+    :"pauseReason",
+    :"listingCount",
+    :"inventoryCount"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"requestedAt" => DateTime.t,
-    :"scheduledFor" => DateTime.t
+    :"scheduledFor" => DateTime.t,
+    :"pausedAt" => DateTime.t | nil,
+    :"pauseReason" => String.t | nil,
+    :"listingCount" => float(),
+    :"inventoryCount" => float()
   }
 end
 

@@ -9,15 +9,15 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerCatalogListingSoldHistoryItem do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"priceCents",
     :"quantity",
-    :"soldAt",
-    :"priceCents"
+    :"soldAt"
   ]
 
   @type t :: %__MODULE__{
+    :"priceCents" => float(),
     :"quantity" => float(),
-    :"soldAt" => String.t,
-    :"priceCents" => float()
+    :"soldAt" => String.t
   }
 end
 

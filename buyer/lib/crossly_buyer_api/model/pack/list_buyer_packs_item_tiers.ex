@@ -11,10 +11,10 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerPacksItemTiers do
   defstruct [
     :"id",
     :"name",
-    :"available",
-    :"minValueCents",
     :"weight",
     :"oddsPct",
+    :"available",
+    :"minValueCents",
     :"maxValueCents",
     :"avgValueCents"
   ]
@@ -22,10 +22,10 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerPacksItemTiers do
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"name" => String.t,
-    :"available" => float(),
-    :"minValueCents" => float() | nil,
     :"weight" => float(),
     :"oddsPct" => float(),
+    :"available" => float(),
+    :"minValueCents" => float() | nil,
     :"maxValueCents" => float() | nil,
     :"avgValueCents" => float()
   }

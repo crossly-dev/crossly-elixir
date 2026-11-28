@@ -12,9 +12,10 @@ defmodule CrosslySellerAPI.Model.CreateSpatialPropertyDeedListResponseData do
     :"id",
     :"createdAt",
     :"status",
-    :"sellerUserId",
+    :"storefrontId",
     :"buyerUserId",
     :"priceCents",
+    :"sellerUserId",
     :"closedAt",
     :"deedId"
   ]
@@ -23,9 +24,10 @@ defmodule CrosslySellerAPI.Model.CreateSpatialPropertyDeedListResponseData do
     :"id" => String.t,
     :"createdAt" => DateTime.t,
     :"status" => String.t,
-    :"sellerUserId" => String.t,
+    :"storefrontId" => String.t | nil,
     :"buyerUserId" => String.t | nil,
     :"priceCents" => float(),
+    :"sellerUserId" => String.t,
     :"closedAt" => DateTime.t | nil,
     :"deedId" => String.t
   }

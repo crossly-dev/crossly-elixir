@@ -9,11 +9,13 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPartnerMeResponse do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"partnership"
+    :"partnership",
+    :"identity"
   ]
 
   @type t :: %__MODULE__{
-    :"partnership" => CrosslySellerAPI.Model.GetVaultMarketPartnerMeResponsePartnership.t | nil
+    :"partnership" => CrosslySellerAPI.Model.GetVaultMarketPartnerMeResponsePartnership.t | nil,
+    :"identity" => CrosslySellerAPI.Model.GetVaultMarketPartnerMeResponseIdentity.t
   }
 end
 
@@ -22,6 +24,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketPartnerMeRespo
   def decode(value, options) do
     value
     |> deserialize(:"partnership", :struct, CrosslySellerAPI.Model.GetVaultMarketPartnerMeResponsePartnership, options)
+    |> deserialize(:"identity", :struct, CrosslySellerAPI.Model.GetVaultMarketPartnerMeResponseIdentity, options)
   end
 end
 

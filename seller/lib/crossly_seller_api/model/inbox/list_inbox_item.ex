@@ -9,49 +9,61 @@ defmodule CrosslySellerAPI.Model.ListInboxItem do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"canSendOffer",
     :"id",
     :"createdAt",
     :"userId",
-    :"status",
     :"platform",
-    :"listingId",
     :"accountSlot",
+    :"status",
+    :"source",
+    :"labels",
     :"inventoryItemId",
+    :"listingId",
     :"platformListingId",
     :"buyerUsername",
-    :"subject",
     :"platformConversationId",
     :"buyerPlatformId",
+    :"buyerAvatarUrl",
+    :"subject",
     :"isRead",
     :"isHidden",
     :"hasOffer",
     :"offerAmount",
     :"offerStatus",
     :"platformConversationUrl",
-    :"lastMessageAt"
+    :"lastMessageAt",
+    :"supersededAt",
+    :"isStarred"
   ]
 
   @type t :: %__MODULE__{
+    :"canSendOffer" => boolean(),
     :"id" => String.t,
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
-    :"status" => String.t,
     :"platform" => String.t,
-    :"listingId" => String.t | nil,
     :"accountSlot" => float(),
+    :"status" => String.t,
+    :"source" => String.t | nil,
+    :"labels" => [String.t],
     :"inventoryItemId" => String.t | nil,
+    :"listingId" => String.t | nil,
     :"platformListingId" => String.t | nil,
     :"buyerUsername" => String.t | nil,
-    :"subject" => String.t | nil,
     :"platformConversationId" => String.t,
     :"buyerPlatformId" => String.t | nil,
+    :"buyerAvatarUrl" => String.t | nil,
+    :"subject" => String.t | nil,
     :"isRead" => boolean(),
     :"isHidden" => boolean(),
     :"hasOffer" => boolean(),
     :"offerAmount" => String.t | nil,
     :"offerStatus" => String.t | nil,
     :"platformConversationUrl" => String.t | nil,
-    :"lastMessageAt" => DateTime.t | nil
+    :"lastMessageAt" => DateTime.t | nil,
+    :"supersededAt" => DateTime.t | nil,
+    :"isStarred" => boolean()
   }
 end
 

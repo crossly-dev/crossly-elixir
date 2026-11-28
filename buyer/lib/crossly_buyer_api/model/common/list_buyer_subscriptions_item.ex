@@ -11,21 +11,21 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerSubscriptionsItem do
   defstruct [
     :"id",
     :"status",
-    :"title",
-    :"slug",
-    :"nextRunAt",
     :"intervalDays",
-    :"discountBps"
+    :"discountBps",
+    :"nextRunAt",
+    :"slug",
+    :"title"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"status" => String.t,
-    :"title" => String.t | nil,
-    :"slug" => String.t | nil,
-    :"nextRunAt" => String.t,
     :"intervalDays" => float(),
-    :"discountBps" => float()
+    :"discountBps" => float(),
+    :"nextRunAt" => String.t,
+    :"slug" => String.t | nil,
+    :"title" => String.t | nil
   }
 end
 

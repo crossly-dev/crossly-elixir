@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.CreateWeb3WalletSyncResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"summary" => CrosslySellerAPI.Model.CreateWeb3WalletSyncResponseSummary.t
+    :"summary" => CrosslySellerAPI.Model.CreateWeb3StoreWalletSyncResponseData.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWeb3WalletSyncResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"summary", :struct, CrosslySellerAPI.Model.CreateWeb3WalletSyncResponseSummary, options)
+    |> deserialize(:"summary", :struct, CrosslySellerAPI.Model.CreateWeb3StoreWalletSyncResponseData, options)
   end
 end
 

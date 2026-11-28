@@ -9,21 +9,33 @@ defmodule CrosslySellerAPI.Model.CreateSpatialPropertyListingBuyResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"done",
+    :"paymentId",
+    :"requiresAction",
+    :"clientSecret",
     :"deedId",
     :"priceCents",
-    :"paidThrough"
+    :"paidThrough",
+    :"placed"
   ]
 
   @type t :: %__MODULE__{
-    :"deedId" => String.t,
-    :"priceCents" => float(),
-    :"paidThrough" => String.t
+    :"done" => boolean() | nil,
+    :"paymentId" => String.t | nil,
+    :"requiresAction" => boolean() | nil,
+    :"clientSecret" => String.t | nil,
+    :"deedId" => String.t | nil,
+    :"priceCents" => float() | nil,
+    :"paidThrough" => String.t | nil,
+    :"placed" => CrosslySellerAPI.Model.CreateWorldMarketPlotRentResponseDataOneOf2Placed.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateSpatialPropertyListingBuyResponseData do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"placed", :struct, CrosslySellerAPI.Model.CreateWorldMarketPlotRentResponseDataOneOf2Placed, options)
   end
 end
 

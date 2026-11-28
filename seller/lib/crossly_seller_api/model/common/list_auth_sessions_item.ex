@@ -25,9 +25,9 @@ defmodule CrosslySellerAPI.Model.ListAuthSessionsItem do
     :"userAgent" => String.t | nil,
     :"ipAddress" => String.t | nil,
     :"ipCountry" => String.t | nil,
-    :"createdAt" => DateTime.t,
-    :"lastUsedAt" => DateTime.t,
-    :"expiresAt" => DateTime.t
+    :"createdAt" => String.t | nil,
+    :"lastUsedAt" => String.t | nil,
+    :"expiresAt" => String.t | nil
   }
 end
 

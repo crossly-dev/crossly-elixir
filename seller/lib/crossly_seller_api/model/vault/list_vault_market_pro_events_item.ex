@@ -14,10 +14,10 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketProEventsItem do
     :"quantity",
     :"orderId",
     :"kind",
-    :"seq",
-    :"detail",
     :"priceCents",
-    :"tradeId"
+    :"tradeId",
+    :"detail",
+    :"seq"
   ]
 
   @type t :: %__MODULE__{
@@ -26,10 +26,10 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketProEventsItem do
     :"quantity" => float() | nil,
     :"orderId" => String.t,
     :"kind" => String.t,
-    :"seq" => float(),
-    :"detail" => %{optional(String.t) => AnyType} | nil,
     :"priceCents" => float() | nil,
-    :"tradeId" => String.t | nil
+    :"tradeId" => String.t | nil,
+    :"detail" => %{optional(String.t) => AnyType} | nil,
+    :"seq" => float()
   }
 end
 
@@ -37,7 +37,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketProEventsItem
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"detail", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

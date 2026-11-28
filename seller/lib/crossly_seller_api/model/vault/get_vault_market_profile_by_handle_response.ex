@@ -32,7 +32,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketProfileByHandleResponse do
     :"followers" => float(),
     :"following" => boolean(),
     :"isMe" => boolean(),
-    :"recentBuys" => [CrosslySellerAPI.Model.ListVaultMarketFeedItem.t],
+    :"recentBuys" => [CrosslySellerAPI.Model.GetVaultMarketProfileByHandleResponseOneOfRecentBuys.t],
     :"displayName" => String.t,
     :"avatarUrl" => AnyType | nil,
     :"profileUrl" => AnyType | nil
@@ -44,9 +44,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketProfileByHandl
   def decode(value, options) do
     value
     |> deserialize(:"holdings", :list, CrosslySellerAPI.Model.GetVaultMarketProfileByHandleResponseOneOfHoldings, options)
-    |> deserialize(:"recentBuys", :list, CrosslySellerAPI.Model.ListVaultMarketFeedItem, options)
-    |> deserialize(:"avatarUrl", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"profileUrl", :struct, CrosslySellerAPI.Model.AnyType, options)
+    |> deserialize(:"recentBuys", :list, CrosslySellerAPI.Model.GetVaultMarketProfileByHandleResponseOneOfRecentBuys, options)
   end
 end
 

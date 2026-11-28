@@ -9,20 +9,20 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerCatalogSellersItem do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"displayName",
     :"username",
-    :"totalItemsSold",
+    :"displayName",
     :"isVerified",
     :"activeListings",
+    :"totalItemsSold",
     :"avatarUrl"
   ]
 
   @type t :: %__MODULE__{
-    :"displayName" => String.t,
     :"username" => String.t,
-    :"totalItemsSold" => float(),
+    :"displayName" => String.t,
     :"isVerified" => boolean(),
     :"activeListings" => float(),
+    :"totalItemsSold" => float(),
     :"avatarUrl" => String.t | nil
   }
 end

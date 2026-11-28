@@ -9,14 +9,14 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerFitVocabularyResponseDataKinds do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"label",
     :"key",
+    :"label",
     :"measures"
   ]
 
   @type t :: %__MODULE__{
-    :"label" => String.t,
     :"key" => String.t,
+    :"label" => String.t,
     :"measures" => [%{optional(String.t) => AnyType}]
   }
 end

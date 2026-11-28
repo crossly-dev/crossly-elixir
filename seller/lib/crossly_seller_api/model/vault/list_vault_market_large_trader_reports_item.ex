@@ -49,7 +49,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketLargeTraderRe
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"filing", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

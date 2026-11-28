@@ -17,7 +17,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketProofOfReserveByDayResponse do
     :"units",
     :"loansOpen",
     :"totalInsuredCents",
-    :"memo"
+    :"memo",
+    :"anchor"
   ]
 
   @type t :: %__MODULE__{
@@ -29,7 +30,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketProofOfReserveByDayResponse do
     :"units" => CrosslySellerAPI.Model.GetVaultMarketProofOfReserveByDayResponseUnits.t,
     :"loansOpen" => float(),
     :"totalInsuredCents" => float(),
-    :"memo" => String.t
+    :"memo" => String.t,
+    :"anchor" => CrosslySellerAPI.Model.GetVaultMarketProofOfReserveByDayResponseAnchor.t
   }
 end
 
@@ -38,6 +40,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketProofOfReserve
   def decode(value, options) do
     value
     |> deserialize(:"units", :struct, CrosslySellerAPI.Model.GetVaultMarketProofOfReserveByDayResponseUnits, options)
+    |> deserialize(:"anchor", :struct, CrosslySellerAPI.Model.GetVaultMarketProofOfReserveByDayResponseAnchor, options)
   end
 end
 

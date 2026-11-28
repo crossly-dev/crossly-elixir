@@ -14,11 +14,11 @@ defmodule CrosslySellerAPI.Model.GetWorldContestMineResponseDataPrizes do
     :"createdAt",
     :"userId",
     :"status",
+    :"amount",
     :"kind",
     :"note",
     :"place",
-    :"contestId",
-    :"amount"
+    :"contestId"
   ]
 
   @type t :: %__MODULE__{
@@ -27,11 +27,11 @@ defmodule CrosslySellerAPI.Model.GetWorldContestMineResponseDataPrizes do
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
     :"status" => String.t,
+    :"amount" => float(),
     :"kind" => String.t,
     :"note" => String.t | nil,
     :"place" => float(),
-    :"contestId" => String.t,
-    :"amount" => float()
+    :"contestId" => String.t
   }
 end
 

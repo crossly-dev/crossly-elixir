@@ -12,37 +12,6 @@ defmodule CrosslySellerAPI.Api.Grading do
 
 
   @doc """
-  Track a card you sent on your own grader account (Direct). Crossly takes no money; it verifies the cert when it comes back.
-
-  ## Parameters
-
-  - connection (CrosslySellerAPI.Connection): Connection to server
-  - opts (KeywordList): [optional] Optional parameters
-  ## Returns
-
-  {:ok, CrosslySellerAPI.Model.IdResponse.t} on success
-  {:error, Tesla.Env.t} on failure
-  """
-  @spec create_grading_direct(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdResponse.t} | {:error, Tesla.Env.t}
-  def create_grading_direct(connection, _opts \\ []) do
-    %{}
-    |> method(:post)
-    |> url("/v1/grading/direct")
-    |> ensure_body()
-    |> Enum.into([])
-    |> (&Connection.request(connection, &1)).()
-    |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.IdResponse{}},
-      { 400, %CrosslySellerAPI.Model.Error{}},
-      { 401, %CrosslySellerAPI.Model.Error{}},
-      { 403, %CrosslySellerAPI.Model.Error{}},
-      { 404, %CrosslySellerAPI.Model.Error{}},
-      { 429, %CrosslySellerAPI.Model.Error{}},
-      { 500, %CrosslySellerAPI.Model.Error{}}
-    ])
-  end
-
-  @doc """
   Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
 
   ## Parameters
@@ -97,38 +66,6 @@ defmodule CrosslySellerAPI.Api.Grading do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.OkResponse{}},
-      { 400, %CrosslySellerAPI.Model.Error{}},
-      { 401, %CrosslySellerAPI.Model.Error{}},
-      { 403, %CrosslySellerAPI.Model.Error{}},
-      { 404, %CrosslySellerAPI.Model.Error{}},
-      { 429, %CrosslySellerAPI.Model.Error{}},
-      { 500, %CrosslySellerAPI.Model.Error{}}
-    ])
-  end
-
-  @doc """
-  Direct only: enter the grade that came back. Writes it to the item and its listings, verified when the cert agrees.
-
-  ## Parameters
-
-  - connection (CrosslySellerAPI.Connection): Connection to server
-  - id (String.t): 
-  - opts (KeywordList): [optional] Optional parameters
-  ## Returns
-
-  {:ok, CrosslySellerAPI.Model.CreateGradingSubmissionResultResponse.t} on success
-  {:error, Tesla.Env.t} on failure
-  """
-  @spec create_grading_submission_result(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateGradingSubmissionResultResponse.t} | {:error, Tesla.Env.t}
-  def create_grading_submission_result(connection, id, _opts \\ []) do
-    %{}
-    |> method(:post)
-    |> url("/v1/grading/submissions/#{id}/result")
-    |> ensure_body()
-    |> Enum.into([])
-    |> (&Connection.request(connection, &1)).()
-    |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateGradingSubmissionResultResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -202,6 +139,163 @@ defmodule CrosslySellerAPI.Api.Grading do
   end
 
   @doc """
+  Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateVaultMarketGradingOrderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_vault_market_grading_order(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateVaultMarketGradingOrderResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_grading_order(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/vault-markets/grading/orders")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateVaultMarketGradingOrderResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Cancel a draft submission; its vault units go back on their shelf. A paid submission cannot be cancelled here.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.StatusResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_vault_market_grading_order_cancel(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StatusResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_grading_order_cancel(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/vault-markets/grading/orders/#{id}/cancel")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.StatusResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateVaultMarketGradingOrderPayResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_vault_market_grading_order_pay(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateVaultMarketGradingOrderPayResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_vault_market_grading_order_pay(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/vault-markets/grading/orders/#{id}/pay")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateVaultMarketGradingOrderPayResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.StatusResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_vault_market_grading_order_pay_confirm(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StatusResponse.t} | {:error, Tesla.Env.t}
+  def create_vault_market_grading_order_pay_confirm(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/vault-markets/grading/orders/#{id}/pay/confirm")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.StatusResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The grading price book: every grader, its services (per-card price, minimum cards, max declared value, turnaround) and add-ons, plus Crossly handling. The same data the dashboard prices from.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetGradingPriceBookResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_grading_price_book(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetGradingPriceBookResponse.t} | {:error, Tesla.Env.t}
+  def get_grading_price_book(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/grading/price-book")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetGradingPriceBookResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Worth grading? Raw value vs what each grade is worth at each grader, against the cost. Never predicts the grade.
 
   ## Parameters
@@ -223,6 +317,37 @@ defmodule CrosslySellerAPI.Api.Grading do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetGradingWorthResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One grading submission: its timeline, every card with its grade, cert number and photos, the costs and the tracking.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetVaultMarketGradingOrderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_vault_market_grading_order(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetVaultMarketGradingOrderResponse.t} | {:error, Tesla.Env.t}
+  def get_vault_market_grading_order(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/vault-markets/grading/orders/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetVaultMarketGradingOrderResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -318,6 +443,66 @@ defmodule CrosslySellerAPI.Api.Grading do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListGradingSubmissionsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListVaultMarketGradingCandidatesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_vault_market_grading_candidates(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListVaultMarketGradingCandidatesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_vault_market_grading_candidates(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/vault-markets/grading/candidates")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListVaultMarketGradingCandidatesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListVaultMarketGradingOrdersResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_vault_market_grading_orders(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketGradingOrdersResponse.t} | {:error, Tesla.Env.t}
+  def list_vault_market_grading_orders(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/vault-markets/grading/orders")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListVaultMarketGradingOrdersResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

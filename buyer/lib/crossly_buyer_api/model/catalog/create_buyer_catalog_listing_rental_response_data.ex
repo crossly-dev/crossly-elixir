@@ -12,20 +12,24 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalResponseData do
     :"rentalId",
     :"clientSecret",
     :"totalCents",
-    :"needsApproval"
+    :"needsApproval",
+    :"quote"
   ]
 
   @type t :: %__MODULE__{
     :"rentalId" => String.t,
     :"clientSecret" => String.t | nil,
     :"totalCents" => float(),
-    :"needsApproval" => boolean()
+    :"needsApproval" => boolean(),
+    :"quote" => CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalResponseDataQuote.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalResponseData do
-  def decode(value, _options) do
+  import CrosslyBuyerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"quote", :struct, CrosslyBuyerAPI.Model.CreateBuyerCatalogListingRentalResponseDataQuote, options)
   end
 end
 

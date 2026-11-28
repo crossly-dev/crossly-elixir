@@ -14,14 +14,14 @@ defmodule CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipe do
     :"active",
     :"createdAt",
     :"updatedAt",
-    :"note",
+    :"version",
     :"reviewedAt",
+    :"note",
+    :"members",
     :"merchantId",
     :"creatorSubjectId",
     :"outputCosmeticId",
-    :"version",
-    :"frozenAt",
-    :"members"
+    :"frozenAt"
   ]
 
   @type t :: %__MODULE__{
@@ -30,14 +30,14 @@ defmodule CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipe do
     :"active" => boolean(),
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
-    :"note" => String.t | nil,
+    :"version" => float(),
     :"reviewedAt" => DateTime.t | nil,
+    :"note" => String.t | nil,
+    :"members" => [CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipeMembers.t],
     :"merchantId" => String.t,
     :"creatorSubjectId" => String.t,
     :"outputCosmeticId" => String.t,
-    :"version" => float(),
-    :"frozenAt" => DateTime.t | nil,
-    :"members" => [CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipeMembers.t]
+    :"frozenAt" => DateTime.t | nil
   }
 end
 

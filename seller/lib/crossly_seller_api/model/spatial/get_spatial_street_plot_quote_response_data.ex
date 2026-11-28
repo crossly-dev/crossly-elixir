@@ -17,7 +17,8 @@ defmodule CrosslySellerAPI.Model.GetSpatialStreetPlotQuoteResponseData do
     :"owned",
     :"vacant",
     :"buyable",
-    :"enabled"
+    :"enabled",
+    :"claim"
   ]
 
   @type t :: %__MODULE__{
@@ -29,13 +30,16 @@ defmodule CrosslySellerAPI.Model.GetSpatialStreetPlotQuoteResponseData do
     :"owned" => boolean(),
     :"vacant" => boolean(),
     :"buyable" => boolean(),
-    :"enabled" => boolean()
+    :"enabled" => boolean(),
+    :"claim" => CrosslySellerAPI.Model.GetSpatialStreetPlotQuoteResponseDataClaim.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetSpatialStreetPlotQuoteResponseData do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"claim", :struct, CrosslySellerAPI.Model.GetSpatialStreetPlotQuoteResponseDataClaim, options)
   end
 end
 

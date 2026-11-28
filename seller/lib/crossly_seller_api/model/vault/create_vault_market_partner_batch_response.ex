@@ -20,7 +20,7 @@ defmodule CrosslySellerAPI.Model.CreateVaultMarketPartnerBatchResponse do
     :"batchId" => String.t,
     :"partnerCode" => String.t,
     :"created" => [CrosslySellerAPI.Model.CreateVaultMarketPartnerBatchResponseCreated.t],
-    :"label" => CrosslySellerAPI.Model.CreateVaultMarketPartnerBatchResponseLabel.t | nil,
+    :"label" => CrosslySellerAPI.Model.LabelUrlTrackingCode.t | nil,
     :"labelError" => String.t | nil
   }
 end
@@ -30,7 +30,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateVaultMarketPartnerBatc
   def decode(value, options) do
     value
     |> deserialize(:"created", :list, CrosslySellerAPI.Model.CreateVaultMarketPartnerBatchResponseCreated, options)
-    |> deserialize(:"label", :struct, CrosslySellerAPI.Model.CreateVaultMarketPartnerBatchResponseLabel, options)
+    |> deserialize(:"label", :struct, CrosslySellerAPI.Model.LabelUrlTrackingCode, options)
   end
 end
 

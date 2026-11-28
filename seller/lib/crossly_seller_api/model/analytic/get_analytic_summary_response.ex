@@ -9,17 +9,27 @@ defmodule CrosslySellerAPI.Model.GetAnalyticSummaryResponse do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"days",
     :"sales",
     :"revenue",
     :"fees",
-    :"days"
+    :"pendingDetailsCount",
+    :"unitsSold",
+    :"netSalesCents",
+    :"feesCents",
+    :"netProfitCents"
   ]
 
   @type t :: %__MODULE__{
+    :"days" => float(),
     :"sales" => float(),
     :"revenue" => float(),
     :"fees" => float(),
-    :"days" => float()
+    :"pendingDetailsCount" => float(),
+    :"unitsSold" => float(),
+    :"netSalesCents" => float(),
+    :"feesCents" => float(),
+    :"netProfitCents" => float() | nil
   }
 end
 

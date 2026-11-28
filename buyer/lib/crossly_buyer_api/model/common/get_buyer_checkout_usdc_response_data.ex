@@ -9,15 +9,15 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCheckoutUsdcResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"reason",
     :"available",
+    :"reason",
     :"maxCents",
     :"networks"
   ]
 
   @type t :: %__MODULE__{
-    :"reason" => String.t | nil,
     :"available" => boolean(),
+    :"reason" => String.t | nil,
     :"maxCents" => float(),
     :"networks" => [String.t]
   }

@@ -9,13 +9,13 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerListingSellerReviewsItemMedia do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"url",
-    :"kind"
+    :"kind",
+    :"url"
   ]
 
   @type t :: %__MODULE__{
-    :"url" => String.t,
-    :"kind" => String.t
+    :"kind" => String.t,
+    :"url" => String.t
   }
 end
 

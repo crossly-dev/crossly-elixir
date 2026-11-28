@@ -15,7 +15,7 @@ defmodule CrosslySellerAPI.Model.CreateAutomationRuleRunNowResponse do
 
   @type t :: %__MODULE__{
     :"success" => boolean(),
-    :"jobId" => String.t | nil
+    :"jobId" => String.t
   }
 end
 

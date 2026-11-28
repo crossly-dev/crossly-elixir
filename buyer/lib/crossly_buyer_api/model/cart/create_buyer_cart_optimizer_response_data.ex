@@ -9,20 +9,20 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCartOptimizerResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"lines",
+    :"itemsCents",
     :"shippingCents",
     :"totalCents",
-    :"lines",
     :"sellers",
-    :"itemsCents",
     :"unmatched"
   ]
 
   @type t :: %__MODULE__{
+    :"lines" => [CrosslyBuyerAPI.Model.CreateBuyerCartOptimizerResponseDataLines.t],
+    :"itemsCents" => float(),
     :"shippingCents" => float(),
     :"totalCents" => float(),
-    :"lines" => [CrosslyBuyerAPI.Model.CreateBuyerCartOptimizerResponseDataLines.t],
     :"sellers" => float(),
-    :"itemsCents" => float(),
     :"unmatched" => [String.t]
   }
 end

@@ -9,20 +9,20 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketReportResponsePrintable do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"notes",
     :"title",
     :"meta",
     :"sections",
+    :"notes",
     :"paper",
     :"table",
     :"qr"
   ]
 
   @type t :: %__MODULE__{
-    :"notes" => [String.t],
     :"title" => String.t,
     :"meta" => [String.t],
     :"sections" => [CrosslySellerAPI.Model.GetVaultMarketOrderHandlingResponseSections.t],
+    :"notes" => [String.t],
     :"paper" => String.t,
     :"table" => CrosslySellerAPI.Model.GetVaultMarketReportResponsePrintableTable.t | nil,
     :"qr" => CrosslySellerAPI.Model.GetVaultMarketReportResponsePrintableQr.t | nil

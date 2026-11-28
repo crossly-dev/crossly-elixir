@@ -25,7 +25,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketUnitStoryResponse do
   @type t :: %__MODULE__{
     :"unit" => CrosslySellerAPI.Model.GetVaultMarketUnitStoryResponseUnit.t,
     :"holder" => CrosslySellerAPI.Model.GetVaultMarketUnitStoryResponseHolder.t,
-    :"mark" => CrosslySellerAPI.Model.ListVaultMarketFeedItemMark.t,
+    :"mark" => CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark.t,
     :"viewer" => String.t,
     :"shareable" => boolean(),
     :"shareUrl" => String.t,
@@ -43,7 +43,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketUnitStoryRespo
     value
     |> deserialize(:"unit", :struct, CrosslySellerAPI.Model.GetVaultMarketUnitStoryResponseUnit, options)
     |> deserialize(:"holder", :struct, CrosslySellerAPI.Model.GetVaultMarketUnitStoryResponseHolder, options)
-    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketFeedItemMark, options)
+    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark, options)
     |> deserialize(:"badges", :list, CrosslySellerAPI.Model.GetVaultMarketUnitStoryResponseBadgesItem, options)
     |> deserialize(:"chain", :struct, CrosslySellerAPI.Model.GetVaultMarketUnitStoryResponseChain, options)
     |> deserialize(:"stats", :struct, CrosslySellerAPI.Model.GetVaultMarketUnitStoryResponseStats, options)

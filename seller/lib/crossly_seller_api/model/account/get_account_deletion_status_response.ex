@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.GetAccountDeletionStatusResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"pending" => CrosslySellerAPI.Model.GetAccountDeletionStatusResponsePending.t
+    :"pending" => CrosslySellerAPI.Model.GetAccountDeletionStatusResponsePending.t | nil
   }
 end
 

@@ -19,6 +19,7 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerVaultMarketWorthResponse do
     :"marks",
     :"costCents",
     :"pnlCents",
+    :"today",
     :"sellNow",
     :"note"
   ]
@@ -34,6 +35,7 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerVaultMarketWorthResponse do
     :"marks" => CrosslyBuyerAPI.Model.GetBuyerVaultMarketHistoryResponseNowMarks.t,
     :"costCents" => float(),
     :"pnlCents" => float(),
+    :"today" => CrosslyBuyerAPI.Model.GetBuyerVaultMarketWorthResponseToday.t,
     :"sellNow" => CrosslyBuyerAPI.Model.GetBuyerVaultMarketWorthResponseSellNow.t,
     :"note" => String.t
   }
@@ -44,6 +46,7 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerVaultMarketWorthRespo
   def decode(value, options) do
     value
     |> deserialize(:"marks", :struct, CrosslyBuyerAPI.Model.GetBuyerVaultMarketHistoryResponseNowMarks, options)
+    |> deserialize(:"today", :struct, CrosslyBuyerAPI.Model.GetBuyerVaultMarketWorthResponseToday, options)
     |> deserialize(:"sellNow", :struct, CrosslyBuyerAPI.Model.GetBuyerVaultMarketWorthResponseSellNow, options)
   end
 end

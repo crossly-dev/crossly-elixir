@@ -15,7 +15,7 @@ defmodule CrosslySellerAPI.Model.ListDropMineItemSeller do
 
   @type t :: %__MODULE__{
     :"name" => String.t,
-    :"shop" => CrosslySellerAPI.Model.NameSlug.t | nil
+    :"shop" => CrosslySellerAPI.Model.NameSlug2.t | nil
   }
 end
 
@@ -23,7 +23,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListDropMineItemSeller do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"shop", :struct, CrosslySellerAPI.Model.NameSlug, options)
+    |> deserialize(:"shop", :struct, CrosslySellerAPI.Model.NameSlug2, options)
   end
 end
 

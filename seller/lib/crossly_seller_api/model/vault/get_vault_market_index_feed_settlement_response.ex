@@ -15,7 +15,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketIndexFeedSettlementResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"index" => CrosslySellerAPI.Model.SlugName.t,
+    :"index" => CrosslySellerAPI.Model.NameSlug.t,
     :"method" => String.t,
     :"series" => [CrosslySellerAPI.Model.GetVaultMarketIndexFeedSettlementResponseSeries.t]
   }
@@ -25,7 +25,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketIndexFeedSettl
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"index", :struct, CrosslySellerAPI.Model.SlugName, options)
+    |> deserialize(:"index", :struct, CrosslySellerAPI.Model.NameSlug, options)
     |> deserialize(:"series", :list, CrosslySellerAPI.Model.GetVaultMarketIndexFeedSettlementResponseSeries, options)
   end
 end

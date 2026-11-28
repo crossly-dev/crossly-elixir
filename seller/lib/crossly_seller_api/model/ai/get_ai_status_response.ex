@@ -33,7 +33,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAiStatusResponse do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"providers", :map, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"capabilities", :struct, CrosslySellerAPI.Model.GetAiStatusResponseCapabilities, options)
     |> deserialize(:"customConfig", :struct, CrosslySellerAPI.Model.GetAiStatusResponseCustomConfig, options)
     |> deserialize(:"image", :struct, CrosslySellerAPI.Model.GetAiStatusResponseImage, options)

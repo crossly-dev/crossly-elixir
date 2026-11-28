@@ -10,6 +10,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFollowLeaderboardsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"rank",
+    :"person",
     :"returnBps",
     :"volatilityBps",
     :"riskAdjusted",
@@ -21,6 +22,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFollowLeaderboardsItem do
 
   @type t :: %__MODULE__{
     :"rank" => float(),
+    :"person" => CrosslySellerAPI.Model.ListVaultMarketFollowLeaderboardsItemPerson.t,
     :"returnBps" => float(),
     :"volatilityBps" => float(),
     :"riskAdjusted" => float(),
@@ -32,8 +34,10 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFollowLeaderboardsItem do
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketFollowLeaderboardsItem do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"person", :struct, CrosslySellerAPI.Model.ListVaultMarketFollowLeaderboardsItemPerson, options)
   end
 end
 

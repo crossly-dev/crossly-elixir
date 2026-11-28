@@ -14,7 +14,9 @@ defmodule CrosslySellerAPI.Model.UpdateSpatialSceneShopLayoutResponseDataSection
     :"position",
     :"rotationY",
     :"sign",
-    :"hidden"
+    :"hidden",
+    :"units",
+    :"holder"
   ]
 
   @type t :: %__MODULE__{
@@ -23,7 +25,9 @@ defmodule CrosslySellerAPI.Model.UpdateSpatialSceneShopLayoutResponseDataSection
     :"position" => [float()] | nil,
     :"rotationY" => float() | nil,
     :"sign" => String.t | nil,
-    :"hidden" => boolean() | nil
+    :"hidden" => boolean() | nil,
+    :"units" => float() | nil,
+    :"holder" => String.t | nil
   }
 end
 

@@ -27,9 +27,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetPricingSoldCompResponseDa
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"marketSkuId", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"condition", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"comps", :struct, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

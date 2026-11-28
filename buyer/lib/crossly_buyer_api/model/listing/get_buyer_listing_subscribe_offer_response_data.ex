@@ -9,16 +9,16 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerListingSubscribeOfferResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"priceCents",
     :"discountBps",
     :"intervals",
+    :"priceCents",
     :"subscribePriceCents"
   ]
 
   @type t :: %__MODULE__{
-    :"priceCents" => float(),
     :"discountBps" => float(),
     :"intervals" => [float()],
+    :"priceCents" => float(),
     :"subscribePriceCents" => float()
   }
 end

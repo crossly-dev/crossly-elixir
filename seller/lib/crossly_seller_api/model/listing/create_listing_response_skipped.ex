@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.CreateListingResponseSkipped do
   @derive [Poison.Encoder]
   defstruct [
     :"platform",
-    :"reason"
+    :"reason",
+    :"code"
   ]
 
   @type t :: %__MODULE__{
     :"platform" => String.t,
-    :"reason" => String.t
+    :"reason" => String.t,
+    :"code" => String.t | nil
   }
 end
 

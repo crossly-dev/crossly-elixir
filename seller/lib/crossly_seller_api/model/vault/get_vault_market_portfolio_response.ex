@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPortfolioResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"holdings",
+    :"shares",
     :"onLoan",
     :"totals"
   ]
 
   @type t :: %__MODULE__{
     :"holdings" => [CrosslySellerAPI.Model.GetVaultMarketPortfolioResponseHoldings.t],
+    :"shares" => CrosslySellerAPI.Model.GetVaultMarketPortfolioResponseShares.t,
     :"onLoan" => [CrosslySellerAPI.Model.GetVaultMarketPortfolioResponseOnLoan.t],
     :"totals" => CrosslySellerAPI.Model.GetVaultMarketPortfolioResponseTotals.t
   }
@@ -26,6 +28,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketPortfolioRespo
   def decode(value, options) do
     value
     |> deserialize(:"holdings", :list, CrosslySellerAPI.Model.GetVaultMarketPortfolioResponseHoldings, options)
+    |> deserialize(:"shares", :struct, CrosslySellerAPI.Model.GetVaultMarketPortfolioResponseShares, options)
     |> deserialize(:"onLoan", :list, CrosslySellerAPI.Model.GetVaultMarketPortfolioResponseOnLoan, options)
     |> deserialize(:"totals", :struct, CrosslySellerAPI.Model.GetVaultMarketPortfolioResponseTotals, options)
   end

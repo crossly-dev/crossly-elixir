@@ -45,10 +45,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateVaultMarketPortfolioMa
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"statusReason", :struct, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"eligibility", :struct, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginEnrollResponseOneOfEligibility, options)
-    |> deserialize(:"preview", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"current", :struct, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"account", :struct, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount, options)
     |> deserialize(:"gate", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
   end

@@ -9,23 +9,35 @@ defmodule CrosslySellerAPI.Model.CreateOrderCancelResponse do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"orderId",
+    :"platformCancel",
+    :"refund",
     :"platform",
+    :"orderId",
+    :"error",
+    :"jobId",
     :"cancelledInCrossly",
-    :"platformCancel"
+    :"commandId",
+    :"platformResult"
   ]
 
   @type t :: %__MODULE__{
-    :"orderId" => String.t,
+    :"platformCancel" => String.t,
+    :"refund" => CrosslySellerAPI.Model.CreateOrderCancelResponseRefund.t | nil,
     :"platform" => String.t,
+    :"orderId" => String.t,
+    :"error" => String.t | nil,
+    :"jobId" => String.t | nil,
     :"cancelledInCrossly" => boolean(),
-    :"platformCancel" => String.t
+    :"commandId" => String.t | nil,
+    :"platformResult" => %{optional(String.t) => AnyType} | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateOrderCancelResponse do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"refund", :struct, CrosslySellerAPI.Model.CreateOrderCancelResponseRefund, options)
   end
 end
 

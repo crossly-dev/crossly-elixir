@@ -10,6 +10,7 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerOrdersItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
+    :"orderNumber",
     :"status",
     :"buyerPaidCents",
     :"createdAt"
@@ -17,6 +18,7 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerOrdersItem do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
+    :"orderNumber" => String.t | nil,
     :"status" => String.t,
     :"buyerPaidCents" => float(),
     :"createdAt" => DateTime.t

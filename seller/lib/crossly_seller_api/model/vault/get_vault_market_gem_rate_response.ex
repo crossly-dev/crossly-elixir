@@ -31,7 +31,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketGemRateRespons
     value
     |> deserialize(:"item", :struct, CrosslySellerAPI.Model.GetVaultMarketGemRateResponseItem, options)
     |> deserialize(:"category", :struct, CrosslySellerAPI.Model.GetVaultMarketGemRateResponseCategory, options)
-    |> deserialize(:"gemFloors", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

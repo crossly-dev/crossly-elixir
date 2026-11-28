@@ -11,6 +11,7 @@ defmodule CrosslySellerAPI.Model.CreateVariationGroupResponseDataMembers do
   defstruct [
     :"listingId",
     :"axisValue",
+    :"options",
     :"sortKey",
     :"title",
     :"price",
@@ -23,6 +24,7 @@ defmodule CrosslySellerAPI.Model.CreateVariationGroupResponseDataMembers do
   @type t :: %__MODULE__{
     :"listingId" => String.t,
     :"axisValue" => String.t | nil,
+    :"options" => %{optional(String.t) => AnyType} | nil,
     :"sortKey" => float(),
     :"title" => String.t | nil,
     :"price" => String.t | nil,
@@ -34,7 +36,8 @@ defmodule CrosslySellerAPI.Model.CreateVariationGroupResponseDataMembers do
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateVariationGroupResponseDataMembers do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

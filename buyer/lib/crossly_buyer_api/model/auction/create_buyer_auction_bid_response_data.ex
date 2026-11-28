@@ -9,17 +9,17 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerAuctionBidResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"endsAt",
-    :"currentBidCents",
     :"ok",
-    :"leading"
+    :"leading",
+    :"currentBidCents",
+    :"endsAt"
   ]
 
   @type t :: %__MODULE__{
-    :"endsAt" => String.t,
-    :"currentBidCents" => float(),
     :"ok" => boolean(),
-    :"leading" => boolean()
+    :"leading" => boolean(),
+    :"currentBidCents" => float(),
+    :"endsAt" => String.t
   }
 end
 

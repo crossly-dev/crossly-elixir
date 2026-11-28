@@ -59,7 +59,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketEstimateRespon
     value
     |> deserialize(:"band68", :struct, CrosslySellerAPI.Model.LowCentsHighCents, options)
     |> deserialize(:"band95", :struct, CrosslySellerAPI.Model.LowCentsHighCents, options)
-    |> deserialize(:"detail", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

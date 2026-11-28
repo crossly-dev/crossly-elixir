@@ -11,21 +11,21 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerFeedbackPendingItem do
   defstruct [
     :"purchaseId",
     :"itemTitle",
-    :"shippedAt",
-    :"deliveredAt",
     :"imageUrl",
-    :"sellerName",
-    :"orderedAt"
+    :"deliveredAt",
+    :"shippedAt",
+    :"orderedAt",
+    :"sellerName"
   ]
 
   @type t :: %__MODULE__{
     :"purchaseId" => String.t,
     :"itemTitle" => String.t,
-    :"shippedAt" => String.t | nil,
-    :"deliveredAt" => String.t | nil,
     :"imageUrl" => String.t | nil,
-    :"sellerName" => String.t | nil,
-    :"orderedAt" => String.t | nil
+    :"deliveredAt" => String.t | nil,
+    :"shippedAt" => String.t | nil,
+    :"orderedAt" => String.t | nil,
+    :"sellerName" => String.t | nil
   }
 end
 

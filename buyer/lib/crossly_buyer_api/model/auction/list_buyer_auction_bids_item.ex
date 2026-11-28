@@ -9,14 +9,14 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerAuctionBidsItem do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"amountCents",
     :"bidder",
+    :"amountCents",
     :"placedAt"
   ]
 
   @type t :: %__MODULE__{
-    :"amountCents" => float(),
     :"bidder" => String.t,
+    :"amountCents" => float(),
     :"placedAt" => String.t | nil
   }
 end

@@ -29,7 +29,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketWidgetMarkResponse do
     :"imageUrl" => String.t | nil,
     :"condition" => String.t,
     :"gradeKey" => String.t | nil,
-    :"mark" => CrosslySellerAPI.Model.ListVaultMarketFeedItemMark.t,
+    :"mark" => CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark.t,
     :"trades30d" => float(),
     :"insufficient" => boolean(),
     :"points" => [CrosslySellerAPI.Model.GetVaultMarketWidgetMarkResponsePoints.t],
@@ -41,7 +41,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketWidgetMarkResp
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketFeedItemMark, options)
+    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark, options)
     |> deserialize(:"points", :list, CrosslySellerAPI.Model.GetVaultMarketWidgetMarkResponsePoints, options)
   end
 end

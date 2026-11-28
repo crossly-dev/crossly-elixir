@@ -27,8 +27,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetOrderCancelEligibilityRes
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"eligibleCancelReason", :list, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"failureReason", :list, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

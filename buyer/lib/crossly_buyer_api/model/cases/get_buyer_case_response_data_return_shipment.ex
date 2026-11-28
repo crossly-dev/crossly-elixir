@@ -10,24 +10,24 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataReturnShipment do
   @derive [Poison.Encoder]
   defstruct [
     :"trackingCode",
-    :"updatedAt",
-    :"status",
     :"carrier",
-    :"deliveredAt",
-    :"labelUrl",
     :"trackingUrl",
-    :"statusDetail"
+    :"labelUrl",
+    :"status",
+    :"statusDetail",
+    :"updatedAt",
+    :"deliveredAt"
   ]
 
   @type t :: %__MODULE__{
     :"trackingCode" => String.t,
-    :"updatedAt" => String.t | nil,
-    :"status" => String.t | nil,
     :"carrier" => String.t | nil,
-    :"deliveredAt" => String.t | nil,
-    :"labelUrl" => String.t | nil,
     :"trackingUrl" => String.t | nil,
-    :"statusDetail" => String.t | nil
+    :"labelUrl" => String.t | nil,
+    :"status" => String.t | nil,
+    :"statusDetail" => String.t | nil,
+    :"updatedAt" => String.t | nil,
+    :"deliveredAt" => String.t | nil
   }
 end
 

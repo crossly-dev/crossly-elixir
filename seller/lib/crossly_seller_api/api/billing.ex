@@ -43,4 +43,66 @@ defmodule CrosslySellerAPI.Api.Billing do
       { 500, %CrosslySellerAPI.Model.Error{}}
     ])
   end
+
+  @doc """
+  Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
+  Staff can let an OAuth app list above a seller's plan, counted apart from the plan's itemsPerMonth and only on the allowance's platforms. `label` is the sentence to show (12 of 10,000 managed by Infinity; ... this month via Infinity (resets Dec 1); or counts toward your plan for limitMode shared).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListBillingAppAllowancesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_billing_app_allowances(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListBillingAppAllowancesResponse.t} | {:error, Tesla.Env.t}
+  def list_billing_app_allowances(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/billing/app-allowances")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListBillingAppAllowancesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List the plans with their prices, limits and features.
+  Prices are the Stripe Prices checkout charges (whole USD). A null limit means no cap.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListBillingPlansResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_billing_plans(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListBillingPlansResponse.t} | {:error, Tesla.Env.t}
+  def list_billing_plans(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/billing/plans")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListBillingPlansResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
 end

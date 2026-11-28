@@ -17,7 +17,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketTodResponse do
     :"beneficiaries",
     :"sharesProblem",
     :"units",
-    :"claims"
+    :"claims",
+    :"vaultShares"
   ]
 
   @type t :: %__MODULE__{
@@ -29,7 +30,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketTodResponse do
     :"beneficiaries" => [CrosslySellerAPI.Model.GetVaultMarketTodResponseBeneficiaries.t],
     :"sharesProblem" => String.t | nil,
     :"units" => [CrosslySellerAPI.Model.GetVaultMarketTodResponseUnits.t],
-    :"claims" => [CrosslySellerAPI.Model.GetVaultMarketTodResponseClaims.t]
+    :"claims" => [CrosslySellerAPI.Model.GetVaultMarketTodResponseClaims.t],
+    :"vaultShares" => CrosslySellerAPI.Model.GetVaultMarketTodResponseVaultShares.t | nil
   }
 end
 
@@ -41,6 +43,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketTodResponse do
     |> deserialize(:"beneficiaries", :list, CrosslySellerAPI.Model.GetVaultMarketTodResponseBeneficiaries, options)
     |> deserialize(:"units", :list, CrosslySellerAPI.Model.GetVaultMarketTodResponseUnits, options)
     |> deserialize(:"claims", :list, CrosslySellerAPI.Model.GetVaultMarketTodResponseClaims, options)
+    |> deserialize(:"vaultShares", :struct, CrosslySellerAPI.Model.GetVaultMarketTodResponseVaultShares, options)
   end
 end
 

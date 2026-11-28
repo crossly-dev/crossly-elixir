@@ -39,7 +39,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketWidgetIndexResponse do
     :"level" => float() | nil,
     :"changeBps" => float() | nil,
     :"sinceInceptionBps" => float() | nil,
-    :"points" => [CrosslySellerAPI.Model.GetVaultMarketWidgetIndexResponsePoints.t],
+    :"points" => [CrosslySellerAPI.Model.GetVaultMarketOptionAnalyticResponseHistoricalVolSeries.t],
     :"quality" => String.t,
     :"n" => float(),
     :"members" => float(),
@@ -53,7 +53,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketWidgetIndexRes
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"points", :list, CrosslySellerAPI.Model.GetVaultMarketWidgetIndexResponsePoints, options)
+    |> deserialize(:"points", :list, CrosslySellerAPI.Model.GetVaultMarketOptionAnalyticResponseHistoricalVolSeries, options)
   end
 end
 

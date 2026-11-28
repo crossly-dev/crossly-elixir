@@ -31,7 +31,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWeb3LaunchAirdropRespo
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"txs", :struct, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

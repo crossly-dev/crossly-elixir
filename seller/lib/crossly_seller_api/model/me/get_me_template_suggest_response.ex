@@ -21,7 +21,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetMeTemplateSuggestResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"template", :struct, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

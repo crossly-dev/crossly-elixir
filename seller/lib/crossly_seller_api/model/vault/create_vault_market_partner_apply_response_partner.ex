@@ -21,7 +21,11 @@ defmodule CrosslySellerAPI.Model.CreateVaultMarketPartnerApplyResponsePartner do
     :"capCents",
     :"appliedAt",
     :"decidedAt",
-    :"decisionNote"
+    :"decisionNote",
+    :"postalCode",
+    :"hours",
+    :"services",
+    :"listed"
   ]
 
   @type t :: %__MODULE__{
@@ -37,7 +41,11 @@ defmodule CrosslySellerAPI.Model.CreateVaultMarketPartnerApplyResponsePartner do
     :"capCents" => float(),
     :"appliedAt" => String.t,
     :"decidedAt" => String.t | nil,
-    :"decisionNote" => String.t | nil
+    :"decisionNote" => String.t | nil,
+    :"postalCode" => String.t | nil,
+    :"hours" => %{optional(String.t) => AnyType} | nil,
+    :"services" => [String.t],
+    :"listed" => boolean()
   }
 end
 
@@ -45,7 +53,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateVaultMarketPartnerAppl
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"address", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

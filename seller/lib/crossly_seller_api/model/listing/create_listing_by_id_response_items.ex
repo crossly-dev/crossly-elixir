@@ -67,6 +67,8 @@ defmodule CrosslySellerAPI.Model.CreateListingByIdResponseItems do
     :"automationBlockedRuleIds",
     :"automationAssignedChainIds",
     :"automationBlockedChainIds",
+    :"workflowBlockedIds",
+    :"workflowAssignedIds",
     :"hsCode",
     :"countryOfOrigin",
     :"priceFloorCents",
@@ -77,6 +79,9 @@ defmodule CrosslySellerAPI.Model.CreateListingByIdResponseItems do
     :"source",
     :"duplicateOfListingId",
     :"clientDraftId",
+    :"attributedOauthAppId",
+    :"attributedGrantId",
+    :"quotaBucket",
     :"createdAt",
     :"updatedAt"
   ]
@@ -110,7 +115,7 @@ defmodule CrosslySellerAPI.Model.CreateListingByIdResponseItems do
     :"status" => String.t,
     :"condition" => String.t | nil,
     :"gradeKey" => String.t | nil,
-    :"grading" => CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading.t | nil,
+    :"grading" => CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading.t | nil,
     :"brand" => String.t | nil,
     :"size" => String.t | nil,
     :"material" => String.t | nil,
@@ -140,6 +145,8 @@ defmodule CrosslySellerAPI.Model.CreateListingByIdResponseItems do
     :"automationBlockedRuleIds" => [String.t],
     :"automationAssignedChainIds" => [String.t],
     :"automationBlockedChainIds" => [String.t],
+    :"workflowBlockedIds" => [String.t],
+    :"workflowAssignedIds" => [String.t],
     :"hsCode" => String.t | nil,
     :"countryOfOrigin" => String.t | nil,
     :"priceFloorCents" => float() | nil,
@@ -150,6 +157,9 @@ defmodule CrosslySellerAPI.Model.CreateListingByIdResponseItems do
     :"source" => String.t,
     :"duplicateOfListingId" => String.t | nil,
     :"clientDraftId" => String.t | nil,
+    :"attributedOauthAppId" => String.t | nil,
+    :"attributedGrantId" => String.t | nil,
+    :"quotaBucket" => String.t | nil,
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t
   }
@@ -159,7 +169,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateListingByIdResponseIte
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading, options)
+    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading, options)
   end
 end
 

@@ -10,14 +10,14 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerOfferRespondResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"status",
-    :"offerId",
-    :"redeemable"
+    :"redeemable",
+    :"offerId"
   ]
 
   @type t :: %__MODULE__{
     :"status" => String.t,
-    :"offerId" => String.t | nil,
-    :"redeemable" => boolean() | nil
+    :"redeemable" => boolean() | nil,
+    :"offerId" => String.t | nil
   }
 end
 

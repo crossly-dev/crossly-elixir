@@ -15,6 +15,7 @@ defmodule CrosslySellerAPI.Model.ListWeb3WalletsItem do
     :"label",
     :"verifiedAt",
     :"lastSyncedAt",
+    :"autoImport",
     :"createdAt"
   ]
 
@@ -25,6 +26,7 @@ defmodule CrosslySellerAPI.Model.ListWeb3WalletsItem do
     :"label" => String.t | nil,
     :"verifiedAt" => DateTime.t | nil,
     :"lastSyncedAt" => DateTime.t | nil,
+    :"autoImport" => boolean(),
     :"createdAt" => DateTime.t
   }
 end

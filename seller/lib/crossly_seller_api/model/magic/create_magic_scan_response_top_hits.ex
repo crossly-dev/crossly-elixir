@@ -16,7 +16,14 @@ defmodule CrosslySellerAPI.Model.CreateMagicScanResponseTopHits do
     :"listingUrl",
     :"origin",
     :"visualSim",
-    :"state"
+    :"agreement",
+    :"carriesIdentifier",
+    :"priceOutlier",
+    :"condition",
+    :"brand",
+    :"state",
+    :"shippingCents",
+    :"format"
   ]
 
   @type t :: %__MODULE__{
@@ -27,7 +34,14 @@ defmodule CrosslySellerAPI.Model.CreateMagicScanResponseTopHits do
     :"listingUrl" => String.t | nil,
     :"origin" => String.t,
     :"visualSim" => float() | nil,
-    :"state" => String.t
+    :"agreement" => float() | nil,
+    :"carriesIdentifier" => boolean() | nil,
+    :"priceOutlier" => boolean() | nil,
+    :"condition" => String.t | nil,
+    :"brand" => String.t | nil,
+    :"state" => String.t,
+    :"shippingCents" => float() | nil,
+    :"format" => String.t | nil
   }
 end
 

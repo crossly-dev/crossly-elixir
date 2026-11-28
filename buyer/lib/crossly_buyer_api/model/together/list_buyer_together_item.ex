@@ -9,15 +9,15 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerTogetherItem do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"code",
     :"name",
-    :"endsAt",
-    :"code"
+    :"endsAt"
   ]
 
   @type t :: %__MODULE__{
+    :"code" => String.t,
     :"name" => String.t,
-    :"endsAt" => String.t,
-    :"code" => String.t
+    :"endsAt" => String.t
   }
 end
 

@@ -10,6 +10,7 @@ defmodule CrosslySellerAPI.Model.GetCbxSubjectBalanceBySubjectIdResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"grantedBaseUnits",
+    :"fundingRestrictedBaseUnits",
     :"earnedBaseUnits",
     :"stakedBaseUnits",
     :"earnedAvailableBaseUnits",
@@ -19,6 +20,7 @@ defmodule CrosslySellerAPI.Model.GetCbxSubjectBalanceBySubjectIdResponseData do
 
   @type t :: %__MODULE__{
     :"grantedBaseUnits" => String.t,
+    :"fundingRestrictedBaseUnits" => String.t,
     :"earnedBaseUnits" => String.t,
     :"stakedBaseUnits" => String.t,
     :"earnedAvailableBaseUnits" => String.t,

@@ -12,20 +12,20 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerListingResaleValueResponseData do
     :"brand",
     :"category",
     :"medianCents",
-    :"buybackDays",
-    :"buybackCents",
     :"comps",
-    :"keepsPct"
+    :"keepsPct",
+    :"buybackCents",
+    :"buybackDays"
   ]
 
   @type t :: %__MODULE__{
     :"brand" => String.t,
     :"category" => String.t,
     :"medianCents" => float(),
-    :"buybackDays" => float(),
-    :"buybackCents" => float() | nil,
     :"comps" => float(),
-    :"keepsPct" => float() | nil
+    :"keepsPct" => float() | nil,
+    :"buybackCents" => float() | nil,
+    :"buybackDays" => float()
   }
 end
 

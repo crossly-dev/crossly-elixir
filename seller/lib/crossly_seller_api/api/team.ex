@@ -12,7 +12,7 @@ defmodule CrosslySellerAPI.Api.Team do
 
 
   @doc """
-  Accept a pending team invitation by raw token.
+  Accept a team invitation by the raw token from its link.
 
   ## Parameters
 
@@ -43,7 +43,7 @@ defmodule CrosslySellerAPI.Api.Team do
   end
 
   @doc """
-  Mint a team invitation; returns the one-time accept URL.
+  Issue a team invitation; returns the one-time accept URL (nothing is emailed).
 
   ## Parameters
 

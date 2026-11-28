@@ -16,6 +16,7 @@ defmodule CrosslySellerAPI.Model.GetHomeResponseLayout do
     :"rotationY",
     :"slot",
     :"set",
+    :"tint",
     :"item"
   ]
 
@@ -27,6 +28,7 @@ defmodule CrosslySellerAPI.Model.GetHomeResponseLayout do
     :"rotationY" => float(),
     :"slot" => float() | nil,
     :"set" => String.t | nil,
+    :"tint" => String.t | nil,
     :"item" => CrosslySellerAPI.Model.GetHomeResponseLayoutItem.t | nil
   }
 end

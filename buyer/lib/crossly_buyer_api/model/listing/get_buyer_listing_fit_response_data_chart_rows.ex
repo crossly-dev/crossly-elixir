@@ -9,14 +9,14 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerListingFitResponseDataChartRows do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"label",
     :"key",
+    :"label",
     :"inches"
   ]
 
   @type t :: %__MODULE__{
-    :"label" => String.t,
     :"key" => String.t,
+    :"label" => String.t,
     :"inches" => float()
   }
 end

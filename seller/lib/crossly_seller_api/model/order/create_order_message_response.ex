@@ -11,13 +11,17 @@ defmodule CrosslySellerAPI.Model.CreateOrderMessageResponse do
   defstruct [
     :"orderId",
     :"sent",
+    :"relayed",
+    :"commandId",
     :"platformConversationId"
   ]
 
   @type t :: %__MODULE__{
     :"orderId" => String.t,
     :"sent" => boolean(),
-    :"platformConversationId" => String.t
+    :"relayed" => boolean() | nil,
+    :"commandId" => String.t | nil,
+    :"platformConversationId" => String.t | nil
   }
 end
 

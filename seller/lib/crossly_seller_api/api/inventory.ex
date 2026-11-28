@@ -200,7 +200,8 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
-  Set / add / subtract stock across many items, syncing live listings.
+  Set / add / subtract stock across many items, or set a stock per item; syncs live listings.
+  Two bodies. {ids, mode: \"set\"|\"increase\"|\"decrease\", value, syncMarketplaces?} applies one value to every id. {mode: \"set\", items: [{id, quantity}], syncMarketplaces?} sets each item to its own quantity (1-5000 items, each id once; a repeated id, more than 5000 items, or a body mixing items with ids/value is a 400 naming both shapes). The value is the AVAILABLE stock (reserved units of open orders are kept). Stock changes at once; live listings are pushed in the background against the returned bulkJobId (anything dropping to 0 is delisted). Response: {affected, skipped, bulkJobId?}: skipped = ids that did not move (already at that number, or not yours). Send an Idempotency-Key to retry safely.
 
   ## Parameters
 
@@ -221,6 +222,37 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateInventoryBulkQuantityResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Restore archived inventory items (status returns to active, or sold_out when no stock).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateInventoryBulkRestoreResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_inventory_bulk_restore(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateInventoryBulkRestoreResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_inventory_bulk_restore(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/inventory/bulk-restore")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateInventoryBulkRestoreResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -333,10 +365,10 @@ defmodule CrosslySellerAPI.Api.Inventory do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateInventoryLabelRenameResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.UpdatedResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inventory_label_rename(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInventoryLabelRenameResponse.t} | {:error, Tesla.Env.t}
+  @spec create_inventory_label_rename(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdatedResponse.t} | {:error, Tesla.Env.t}
   def create_inventory_label_rename(connection, _opts \\ []) do
     %{}
     |> method(:post)
@@ -345,7 +377,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateInventoryLabelRenameResponse{}},
+      { 200, %CrosslySellerAPI.Model.UpdatedResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -561,10 +593,10 @@ defmodule CrosslySellerAPI.Api.Inventory do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateSpatialPropertyLeaseAcceptResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.CreateWorldMarketPlotRentResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_spatial_property_lease_accept(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSpatialPropertyLeaseAcceptResponse.t} | {:error, Tesla.Env.t}
+  @spec create_spatial_property_lease_accept(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorldMarketPlotRentResponse.t} | {:error, Tesla.Env.t}
   def create_spatial_property_lease_accept(connection, id, _opts \\ []) do
     %{}
     |> method(:post)
@@ -573,7 +605,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateSpatialPropertyLeaseAcceptResponse{}},
+      { 200, %CrosslySellerAPI.Model.CreateWorldMarketPlotRentResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -585,7 +617,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
 
   @doc """
   End a lease (owner or tenant).
-  The tenant's shop gets a free Main Street address again.
+  The tenant's showroom leaves the plot.
 
   ## Parameters
 
@@ -977,6 +1009,125 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :range (String.t): Reporting window. Default 30d. custom needs from and to.
+    - :from (String.t): YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    - :to (String.t): YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    - :compare (String.t): Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    - :cmp_from (String.t): YYYY-MM-DD. Only with compare=custom.
+    - :cmp_to (String.t): YYYY-MM-DD. Only with compare=custom.
+    - :labels (String.t): Comma-separated inventory labels (any of them).
+    - :platforms (String.t): Comma-separated platform ids.
+    - :category (String.t): Canonical main-category key.
+    - :brand (String.t): Brand name.
+    - :tz (String.t): IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    - :maturity (integer()): Days an item has to sell within to count as sold in the cohort. Default 30.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAnalyticInventoryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_analytic_inventory(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAnalyticInventoryResponse.t} | {:error, Tesla.Env.t}
+  def get_analytic_inventory(connection, opts \\ []) do
+    optional_params = %{
+      :"range" => :query,
+      :"from" => :query,
+      :"to" => :query,
+      :"compare" => :query,
+      :"cmpFrom" => :query,
+      :"cmpTo" => :query,
+      :"labels" => :query,
+      :"platforms" => :query,
+      :"category" => :query,
+      :"brand" => :query,
+      :"tz" => :query,
+      :"maturity" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/analytics/inventory")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAnalyticInventoryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - event_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetGameEventSummaryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_game_event_summary(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetGameEventSummaryResponse.t} | {:error, Tesla.Env.t}
+  def get_game_event_summary(connection, event_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/games/events/#{event_id}/summary")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetGameEventSummaryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetGameHuntBuildResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_game_hunt_build(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetGameHuntBuildResponse.t} | {:error, Tesla.Env.t}
+  def get_game_hunt_build(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/games/hunts/#{id}/build")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetGameHuntBuildResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Game leaderboards: for each of Price Guess (wins, then points), scavenger hunts (finished) and speed trades (won), the top ten this week (Monday 00:00 UTC on) under week and of all time under all -- rank, name, named, value and, for Price Guess, score. A name appears only for somebody who chose to be seen by name in Crossly World; everyone else is \"A player\" in their place.
 
   ## Parameters
@@ -1099,7 +1250,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
-  Unsold stock by age (0-7, 7-30, 30-90, 90+ days, unlisted), each bucket with a recommendation.
+  Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
 
   ## Parameters
 
@@ -1250,7 +1401,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
-  Cohort sell-through for a window (default: the 30 days ending 30 days ago) against the previous window of the same length.
+  Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 
   ## Parameters
 
@@ -1312,7 +1463,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
-  Portfolio value of unsold stock over time, oldest first (one point per nightly snapshot).
+  Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
 
   ## Parameters
 
@@ -1907,6 +2058,36 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Crossly World's pulse, aggregated with no people in it: the public world shops that made a sale today (slugs only -- never counts, amounts or buyers), the times the world's shops passed each sales milestone today (each fires a fireworks show), and what Crossly Cares took in this month against the Commons fountain's mark.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetWorldPulseResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_world_pulse(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetWorldPulseResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_world_pulse(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/world/pulse")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetWorldPulseResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your room's funnel over the last `days` (1-35, default 30): visitors (people, once a day), looks, items opened, checkouts started from the room, paid sales and revenueCents. Sales count only lines the room itself put in a cart.
 
   ## Parameters
@@ -2102,6 +2283,36 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Your scavenger hunts (spec WD6: made from Branding events, built in Crossly World), newest first: title, place slug, the event it belongs to (eventId), your discount code if it rewards one, whether it is a draft (not yet built and published), live or ended, its coins, and how many people finished.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListGameHuntMineResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_game_hunt_mine(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListGameHuntMineResponse.t} | {:error, Tesla.Env.t}
+  def list_game_hunt_mine(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/games/hunts/mine")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListGameHuntMineResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Scavenger hunts running now in Crossly World shops and pop-up stalls, ending soonest first: title, shop (name and slug -- for a hunt at a stall, the street slug, with stall.bookingId set), how many tokens, what finishing unlocks (\"10% off\" -- never the code), when it ends and how many people have finished. Optional place filters to one shop or street slug.
 
   ## Parameters
@@ -2240,6 +2451,8 @@ defmodule CrosslySellerAPI.Api.Inventory do
     - :kind (String.t): Physical goods or Web3 assets (NFTs). Omit for both.
     - :platforms (String.t): Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them.
     - :platform_mode (String.t): \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".
+    - :sku (String.t): Exact SKU match: look up the row a supplier product maps to.
+    - :updated_since (DateTime.t): Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListInventoryResponse.t} on success
@@ -2254,7 +2467,9 @@ defmodule CrosslySellerAPI.Api.Inventory do
       :"status" => :query,
       :"kind" => :query,
       :"platforms" => :query,
-      :"platformMode" => :query
+      :"platformMode" => :query,
+      :"sku" => :query,
+      :"updatedSince" => :query
     }
     %{}
     |> method(:get)

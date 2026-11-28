@@ -10,15 +10,15 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerPurchaseDeliveryResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"pickupPoint",
-    :"carrier",
     :"trackingNumber",
+    :"carrier",
     :"consolidation"
   ]
 
   @type t :: %__MODULE__{
     :"pickupPoint" => %{optional(String.t) => AnyType} | nil,
-    :"carrier" => String.t | nil,
     :"trackingNumber" => String.t | nil,
+    :"carrier" => String.t | nil,
     :"consolidation" => %{optional(String.t) => AnyType} | nil
   }
 end
@@ -27,8 +27,6 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerPurchaseDeliveryRespo
   import CrosslyBuyerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"pickupPoint", :map, CrosslyBuyerAPI.Model.AnyType, options)
-    |> deserialize(:"consolidation", :map, CrosslyBuyerAPI.Model.AnyType, options)
   end
 end
 

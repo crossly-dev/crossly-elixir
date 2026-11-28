@@ -9,13 +9,13 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerGiftFinderOptionResponseDataBudgets do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"label",
-    :"key"
+    :"key",
+    :"label"
   ]
 
   @type t :: %__MODULE__{
-    :"label" => String.t,
-    :"key" => String.t
+    :"key" => String.t,
+    :"label" => String.t
   }
 end
 

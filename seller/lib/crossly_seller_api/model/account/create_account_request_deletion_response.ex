@@ -11,13 +11,15 @@ defmodule CrosslySellerAPI.Model.CreateAccountRequestDeletionResponse do
   defstruct [
     :"id",
     :"scheduledFor",
-    :"graceDays"
+    :"graceDays",
+    :"subscriptionsEnding"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"scheduledFor" => DateTime.t,
-    :"graceDays" => float()
+    :"graceDays" => float(),
+    :"subscriptionsEnding" => float()
   }
 end
 

@@ -56,7 +56,7 @@ defmodule CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayload do
     :"description" => String.t,
     :"brand" => String.t | nil,
     :"condition" => String.t | nil,
-    :"grading" => CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading.t | nil,
+    :"grading" => CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading.t | nil,
     :"color" => String.t | nil,
     :"material" => String.t | nil,
     :"size" => String.t | nil,
@@ -99,11 +99,10 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateMagicScanSynthesizeRes
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.ListGradingSubmissionsItemGrading, options)
+    |> deserialize(:"grading", :struct, CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading, options)
     |> deserialize(:"dimensions", :struct, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadDimensions, options)
     |> deserialize(:"chosenDimensions", :struct, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadDimensions, options)
     |> deserialize(:"category", :struct, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadCategory, options)
-    |> deserialize(:"perPlatformOverrides", :map, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"sectionApplicability", :struct, CrosslySellerAPI.Model.CreateMagicScanSynthesizeResponsePayloadSectionApplicability, options)
   end
 end

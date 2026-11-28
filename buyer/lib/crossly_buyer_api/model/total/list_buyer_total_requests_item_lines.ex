@@ -9,13 +9,13 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerTotalRequestsItemLines do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"quantity",
-    :"platformListingId"
+    :"platformListingId",
+    :"quantity"
   ]
 
   @type t :: %__MODULE__{
-    :"quantity" => float(),
-    :"platformListingId" => String.t
+    :"platformListingId" => String.t,
+    :"quantity" => float()
   }
 end
 

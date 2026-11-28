@@ -15,13 +15,13 @@ defmodule CrosslySellerAPI.Model.CreateWorldSpaceResponseData do
     :"updatedAt",
     :"status",
     :"slug",
+    :"venue",
     :"hostUserId",
+    :"about",
     :"gateChain",
     :"gateContract",
     :"gateName",
-    :"venue",
-    :"membership",
-    :"about"
+    :"membership"
   ]
 
   @type t :: %__MODULE__{
@@ -31,13 +31,13 @@ defmodule CrosslySellerAPI.Model.CreateWorldSpaceResponseData do
     :"updatedAt" => DateTime.t,
     :"status" => String.t,
     :"slug" => String.t,
+    :"venue" => String.t,
     :"hostUserId" => String.t,
+    :"about" => String.t | nil,
     :"gateChain" => String.t | nil,
     :"gateContract" => String.t | nil,
     :"gateName" => String.t | nil,
-    :"venue" => String.t,
-    :"membership" => String.t,
-    :"about" => String.t | nil
+    :"membership" => String.t
   }
 end
 

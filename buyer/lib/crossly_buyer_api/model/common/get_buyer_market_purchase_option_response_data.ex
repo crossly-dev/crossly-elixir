@@ -9,15 +9,15 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerMarketPurchaseOptionResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"vaultStock",
     :"fastShipCents",
-    :"gradingRuns",
-    :"vaultStock"
+    :"gradingRuns"
   ]
 
   @type t :: %__MODULE__{
+    :"vaultStock" => boolean(),
     :"fastShipCents" => float(),
-    :"gradingRuns" => [CrosslyBuyerAPI.Model.GetBuyerMarketPurchaseOptionResponseDataGradingRuns.t],
-    :"vaultStock" => boolean()
+    :"gradingRuns" => [CrosslyBuyerAPI.Model.GetBuyerMarketPurchaseOptionResponseDataGradingRuns.t]
   }
 end
 

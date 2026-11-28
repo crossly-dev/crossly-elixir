@@ -35,7 +35,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetProductionCandidateRespon
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"box", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

@@ -23,7 +23,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetSpatialStreetResponseData
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"billboards", :list, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"buskers", :list, CrosslySellerAPI.Model.GetSpatialStreetResponseDataLifeBuskers, options)
   end
 end

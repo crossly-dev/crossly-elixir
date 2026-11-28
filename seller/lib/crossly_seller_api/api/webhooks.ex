@@ -43,7 +43,40 @@ defmodule CrosslySellerAPI.Api.Webhooks do
   end
 
   @doc """
-  Fire a synthetic test.ping delivery to one webhook.
+  Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - delivery_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWebhookDeliveryRedeliverResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_webhook_delivery_redeliver(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateWebhookDeliveryRedeliverResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_webhook_delivery_redeliver(connection, id, delivery_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/webhooks/#{id}/deliveries/#{delivery_id}/redeliver")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWebhookDeliveryRedeliverResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
 
   ## Parameters
 
@@ -127,6 +160,44 @@ defmodule CrosslySellerAPI.Api.Webhooks do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, false},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListWebhookDeliveriesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_webhook_deliveries(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWebhookDeliveriesResponse.t} | {:error, Tesla.Env.t}
+  def list_webhook_deliveries(connection, id, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/webhooks/#{id}/deliveries")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListWebhookDeliveriesResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

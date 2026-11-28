@@ -10,24 +10,24 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerTogetherResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"name",
-    :"endsAt",
     :"code",
+    :"name",
+    :"isHost",
+    :"endsAt",
     :"members",
     :"items",
-    :"messages",
-    :"isHost"
+    :"messages"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"name" => String.t,
-    :"endsAt" => String.t,
     :"code" => String.t,
+    :"name" => String.t,
+    :"isHost" => boolean(),
+    :"endsAt" => String.t,
     :"members" => [CrosslyBuyerAPI.Model.GetBuyerTogetherResponseDataMembers.t],
     :"items" => [CrosslyBuyerAPI.Model.GetBuyerTogetherResponseDataItems.t],
-    :"messages" => [CrosslyBuyerAPI.Model.GetBuyerTogetherResponseDataMessages.t],
-    :"isHost" => boolean()
+    :"messages" => [CrosslyBuyerAPI.Model.GetBuyerTogetherResponseDataMessages.t]
   }
 end
 

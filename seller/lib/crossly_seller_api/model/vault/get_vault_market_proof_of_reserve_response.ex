@@ -17,7 +17,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketProofOfReserveResponse do
 
   @type t :: %__MODULE__{
     :"latest" => CrosslySellerAPI.Model.GetVaultMarketProofOfReserveResponseLatest.t | nil,
-    :"history" => [CrosslySellerAPI.Model.GetVaultMarketProofOfReserveByDayResponse.t],
+    :"history" => [CrosslySellerAPI.Model.GetVaultMarketProofOfReserveResponseHistory.t],
     :"anchoring" => CrosslySellerAPI.Model.GetVaultMarketProofOfReserveResponseAnchoring.t,
     :"method" => CrosslySellerAPI.Model.GetVaultMarketProofOfReserveResponseMethod.t
   }
@@ -28,7 +28,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketProofOfReserve
   def decode(value, options) do
     value
     |> deserialize(:"latest", :struct, CrosslySellerAPI.Model.GetVaultMarketProofOfReserveResponseLatest, options)
-    |> deserialize(:"history", :list, CrosslySellerAPI.Model.GetVaultMarketProofOfReserveByDayResponse, options)
+    |> deserialize(:"history", :list, CrosslySellerAPI.Model.GetVaultMarketProofOfReserveResponseHistory, options)
     |> deserialize(:"anchoring", :struct, CrosslySellerAPI.Model.GetVaultMarketProofOfReserveResponseAnchoring, options)
     |> deserialize(:"method", :struct, CrosslySellerAPI.Model.GetVaultMarketProofOfReserveResponseMethod, options)
   end

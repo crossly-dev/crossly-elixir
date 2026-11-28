@@ -10,32 +10,38 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerCartSavedItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"quantity",
-    :"title",
     :"platformListingId",
-    :"sellerUserId",
     :"slug",
+    :"title",
     :"priceCents",
+    :"quantity",
     :"inStock",
     :"availableQuantity",
+    :"sellerUserId",
     :"savedAt",
+    :"thumbnail",
     :"sellerDisplayName",
-    :"thumbnail"
+    :"listingVariantId",
+    :"variantName",
+    :"needsOption"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"quantity" => float(),
-    :"title" => String.t,
     :"platformListingId" => String.t,
-    :"sellerUserId" => String.t,
     :"slug" => String.t,
+    :"title" => String.t,
     :"priceCents" => float(),
+    :"quantity" => float(),
     :"inStock" => boolean(),
     :"availableQuantity" => float(),
+    :"sellerUserId" => String.t,
     :"savedAt" => String.t,
+    :"thumbnail" => String.t | nil,
     :"sellerDisplayName" => String.t | nil,
-    :"thumbnail" => String.t | nil
+    :"listingVariantId" => String.t | nil,
+    :"variantName" => String.t | nil,
+    :"needsOption" => boolean() | nil
   }
 end
 

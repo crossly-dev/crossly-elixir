@@ -122,7 +122,9 @@ defmodule CrosslyWebhooks do
         end
       end)
 
+    # Digits only: Integer.parse/1 also takes "+5" and "-5", which are not timestamps.
     with {:ok, raw_t} <- fetch(parsed, "t"),
+         true <- Regex.match?(~r/\A[0-9]+\z/, raw_t),
          {t, ""} <- Integer.parse(raw_t),
          {:ok, v1} <- fetch(parsed, "v1"),
          true <- v1 != "" do
@@ -151,9 +153,10 @@ defmodule CrosslyWebhooks do
       :crypto.mac(:hmac, :sha256, secret, "#{timestamp}.#{raw_body}")
       |> Base.encode16(case: :lower)
 
-    # hash_equals is constant time and returns false on a length mismatch —
-    # which a truncated signature produces — rather than raising.
-    if :crypto.hash_equals(expected, provided) do
+    # :crypto.hash_equals/2 is constant time but RAISES badarg when the sizes
+    # differ, which a truncated signature produces. Checking the size first
+    # turns that crash into a clean rejection; a digest length is not secret.
+    if byte_size(expected) == byte_size(provided) and :crypto.hash_equals(expected, provided) do
       :ok
     else
       {:error,

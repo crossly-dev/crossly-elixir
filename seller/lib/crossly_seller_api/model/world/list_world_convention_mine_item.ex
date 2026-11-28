@@ -24,7 +24,11 @@ defmodule CrosslySellerAPI.Model.ListWorldConventionMineItem do
     :"revenueShareBps",
     :"tableCount",
     :"exhibitorCount",
-    :"publicSlug"
+    :"publicSlug",
+    :"tiered",
+    :"doorsOpenAt",
+    :"yourDoorsOpenAt",
+    :"doorsOpen"
   ]
 
   @type t :: %__MODULE__{
@@ -43,7 +47,11 @@ defmodule CrosslySellerAPI.Model.ListWorldConventionMineItem do
     :"revenueShareBps" => float() | nil,
     :"tableCount" => float(),
     :"exhibitorCount" => float(),
-    :"publicSlug" => String.t | nil
+    :"publicSlug" => String.t | nil,
+    :"tiered" => boolean(),
+    :"doorsOpenAt" => DateTime.t,
+    :"yourDoorsOpenAt" => String.t | nil,
+    :"doorsOpen" => boolean() | nil
   }
 end
 

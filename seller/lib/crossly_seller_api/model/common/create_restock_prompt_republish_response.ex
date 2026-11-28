@@ -21,7 +21,7 @@ defmodule CrosslySellerAPI.Model.CreateRestockPromptRepublishResponse do
     :"platforms" => [String.t],
     :"remainingPlatforms" => [String.t],
     :"jobIds" => [String.t],
-    :"bulkJobId" => String.t
+    :"bulkJobId" => String.t | nil
   }
 end
 

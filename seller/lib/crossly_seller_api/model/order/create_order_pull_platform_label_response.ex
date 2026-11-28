@@ -12,14 +12,18 @@ defmodule CrosslySellerAPI.Model.CreateOrderPullPlatformLabelResponse do
     :"url",
     :"persisted",
     :"expiresInSeconds",
-    :"provenance"
+    :"provenance",
+    :"shippingLabelUrl",
+    :"trackingNumber"
   ]
 
   @type t :: %__MODULE__{
-    :"url" => String.t,
-    :"persisted" => boolean(),
-    :"expiresInSeconds" => float(),
-    :"provenance" => String.t
+    :"url" => String.t | nil,
+    :"persisted" => boolean() | nil,
+    :"expiresInSeconds" => float() | nil,
+    :"provenance" => String.t,
+    :"shippingLabelUrl" => String.t | nil,
+    :"trackingNumber" => String.t | nil
   }
 end
 

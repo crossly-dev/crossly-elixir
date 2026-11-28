@@ -162,6 +162,39 @@ defmodule CrosslySellerAPI.Api.Reference do
   end
 
   @doc """
+  Look up a postal code: canonical shape, state and US metro areas.
+  Every country gets its canonical shape and `valid`. A US ZIP (territories normalize to country US with `territory`) also gets state, county FIPS and CBSA/CSA. `metroStatus` is known (the ZIP is mapped), unmapped (a ZIP with no metro mapping: it matches no metro rule) or no_zip.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - country (String.t): 
+  - code (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetReferencePostalResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_reference_postal(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReferencePostalResponse.t} | {:error, Tesla.Env.t}
+  def get_reference_postal(connection, country, code, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/reference/postal/#{country}/#{code}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetReferencePostalResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Search the Poshmark + Vestiaire size-system union (US/UK/EU/AU/FR/KR).
 
   ## Parameters
@@ -273,6 +306,44 @@ defmodule CrosslySellerAPI.Api.Reference do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListReferenceCountriesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Search US metro areas (CSA / CBSA) for location rules.
+  Combined Statistical Areas first, then Core-Based Statistical Areas, matched on title (or an exact code); at most 20. `q` needs 2+ characters. `meta.datasetAvailable` is false when the census dataset is not loaded, in which case no metro rule can match.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - q (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListReferenceMetrosResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_reference_metros(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListReferenceMetrosResponse.t} | {:error, Tesla.Env.t}
+  def list_reference_metros(connection, q, opts \\ []) do
+    optional_params = %{
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/reference/metros")
+    |> add_param(:query, :"q", q)
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListReferenceMetrosResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

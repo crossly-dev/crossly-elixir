@@ -12,16 +12,32 @@ defmodule CrosslySellerAPI.Model.GetInventoryAgingResponseData do
     :"buckets",
     :"worst",
     :"stuckCapitalCents",
+    :"attentionCostCents",
+    :"over90CostCents",
+    :"over90ListedValueCents",
     :"totalItems",
-    :"totalUnits"
+    :"totalUnits",
+    :"costKnownItems",
+    :"costUnknownItems",
+    :"listedValueCents",
+    :"marketValueCents",
+    :"sizeBy"
   ]
 
   @type t :: %__MODULE__{
     :"buckets" => [CrosslySellerAPI.Model.GetInventoryAgingResponseDataBuckets.t],
-    :"worst" => [CrosslySellerAPI.Model.GetInventoryAgingResponseDataWorst.t],
+    :"worst" => [CrosslySellerAPI.Model.GetAnalyticInventoryResponseDataWorst.t],
     :"stuckCapitalCents" => float(),
+    :"attentionCostCents" => float(),
+    :"over90CostCents" => float(),
+    :"over90ListedValueCents" => float(),
     :"totalItems" => float(),
-    :"totalUnits" => float()
+    :"totalUnits" => float(),
+    :"costKnownItems" => float(),
+    :"costUnknownItems" => float(),
+    :"listedValueCents" => float(),
+    :"marketValueCents" => float() | nil,
+    :"sizeBy" => String.t
   }
 end
 
@@ -30,7 +46,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetInventoryAgingResponseDat
   def decode(value, options) do
     value
     |> deserialize(:"buckets", :list, CrosslySellerAPI.Model.GetInventoryAgingResponseDataBuckets, options)
-    |> deserialize(:"worst", :list, CrosslySellerAPI.Model.GetInventoryAgingResponseDataWorst, options)
+    |> deserialize(:"worst", :list, CrosslySellerAPI.Model.GetAnalyticInventoryResponseDataWorst, options)
   end
 end
 

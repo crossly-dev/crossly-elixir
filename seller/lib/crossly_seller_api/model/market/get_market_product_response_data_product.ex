@@ -16,16 +16,16 @@ defmodule CrosslySellerAPI.Model.GetMarketProductResponseDataProduct do
     :"createdAt",
     :"status",
     :"retailCents",
-    :"categorySlug",
-    :"externalId",
     :"imageUrl",
+    :"categorySlug",
+    :"approvedByUserId",
+    :"approvedAt",
+    :"externalId",
     :"model",
     :"colorway",
     :"styleCode",
     :"releaseDate",
     :"submittedByUserId",
-    :"approvedByUserId",
-    :"approvedAt",
     :"rejectionReason",
     :"proposedVariants",
     :"verification",
@@ -59,16 +59,16 @@ defmodule CrosslySellerAPI.Model.GetMarketProductResponseDataProduct do
     :"createdAt" => DateTime.t,
     :"status" => String.t,
     :"retailCents" => float() | nil,
-    :"categorySlug" => String.t,
-    :"externalId" => String.t | nil,
     :"imageUrl" => String.t | nil,
+    :"categorySlug" => String.t,
+    :"approvedByUserId" => String.t | nil,
+    :"approvedAt" => DateTime.t | nil,
+    :"externalId" => String.t | nil,
     :"model" => String.t | nil,
     :"colorway" => String.t | nil,
     :"styleCode" => String.t | nil,
     :"releaseDate" => String.t | nil,
     :"submittedByUserId" => String.t | nil,
-    :"approvedByUserId" => String.t | nil,
-    :"approvedAt" => DateTime.t | nil,
     :"rejectionReason" => String.t | nil,
     :"proposedVariants" => [CrosslySellerAPI.Model.GetMarketProductResponseDataProductProposedVariants.t],
     :"verification" => %{optional(String.t) => AnyType},
@@ -101,8 +101,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetMarketProductResponseData
     value
     |> deserialize(:"images", :struct, CrosslySellerAPI.Model.GetMarketProductResponseDataProductImages, options)
     |> deserialize(:"proposedVariants", :list, CrosslySellerAPI.Model.GetMarketProductResponseDataProductProposedVariants, options)
-    |> deserialize(:"verification", :map, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"aiVerdict", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

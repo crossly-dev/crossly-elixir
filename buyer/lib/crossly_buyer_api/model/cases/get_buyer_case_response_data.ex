@@ -9,15 +9,15 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCaseResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"messages",
     :"case",
+    :"messages",
     :"purchase",
     :"returnShipment"
   ]
 
   @type t :: %__MODULE__{
-    :"messages" => [CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataMessages.t],
     :"case" => CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataCase.t,
+    :"messages" => [CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataMessages.t],
     :"purchase" => CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataPurchase.t | nil,
     :"returnShipment" => CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataReturnShipment.t | nil
   }
@@ -27,8 +27,8 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerCaseResponseData do
   import CrosslyBuyerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"messages", :list, CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataMessages, options)
     |> deserialize(:"case", :struct, CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataCase, options)
+    |> deserialize(:"messages", :list, CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataMessages, options)
     |> deserialize(:"purchase", :struct, CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataPurchase, options)
     |> deserialize(:"returnShipment", :struct, CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataReturnShipment, options)
   end

@@ -9,21 +9,29 @@ defmodule CrosslySellerAPI.Model.CreateInventoryBulkDeleteResponse do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"success",
     :"deleted",
-    :"bulkJobId"
+    :"deletedIds",
+    :"refused",
+    :"relayed",
+    :"bulkJobId",
+    :"success"
   ]
 
   @type t :: %__MODULE__{
-    :"success" => boolean(),
     :"deleted" => float(),
-    :"bulkJobId" => String.t
+    :"deletedIds" => [String.t],
+    :"refused" => [CrosslySellerAPI.Model.CreateInventoryBulkDeleteResponseRefused.t],
+    :"relayed" => float(),
+    :"bulkJobId" => String.t,
+    :"success" => boolean()
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateInventoryBulkDeleteResponse do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"refused", :list, CrosslySellerAPI.Model.CreateInventoryBulkDeleteResponseRefused, options)
   end
 end
 

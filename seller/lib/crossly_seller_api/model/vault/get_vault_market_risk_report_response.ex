@@ -16,6 +16,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketRiskReportResponse do
     :"lvar",
     :"stress",
     :"concentration",
+    :"counterparty",
     :"partnerDcm"
   ]
 
@@ -27,6 +28,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketRiskReportResponse do
     :"lvar" => CrosslySellerAPI.Model.GetVaultMarketRiskReportResponseLvar.t,
     :"stress" => CrosslySellerAPI.Model.GetVaultMarketRiskReportResponseStress.t,
     :"concentration" => CrosslySellerAPI.Model.GetVaultMarketRiskReportResponseConcentration.t,
+    :"counterparty" => CrosslySellerAPI.Model.GetVaultMarketRiskReportResponseCounterparty.t,
     :"partnerDcm" => CrosslySellerAPI.Model.GetVaultMarketRiskReportResponsePartnerDcm.t
   }
 end
@@ -41,6 +43,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketRiskReportResp
     |> deserialize(:"lvar", :struct, CrosslySellerAPI.Model.GetVaultMarketRiskReportResponseLvar, options)
     |> deserialize(:"stress", :struct, CrosslySellerAPI.Model.GetVaultMarketRiskReportResponseStress, options)
     |> deserialize(:"concentration", :struct, CrosslySellerAPI.Model.GetVaultMarketRiskReportResponseConcentration, options)
+    |> deserialize(:"counterparty", :struct, CrosslySellerAPI.Model.GetVaultMarketRiskReportResponseCounterparty, options)
     |> deserialize(:"partnerDcm", :struct, CrosslySellerAPI.Model.GetVaultMarketRiskReportResponsePartnerDcm, options)
   end
 end

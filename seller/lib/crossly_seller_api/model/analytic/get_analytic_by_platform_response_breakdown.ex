@@ -13,7 +13,12 @@ defmodule CrosslySellerAPI.Model.GetAnalyticByPlatformResponseBreakdown do
     :"sales",
     :"revenue",
     :"fees",
-    :"netProfit"
+    :"netProfit",
+    :"pendingDetailsCount",
+    :"netSalesCents",
+    :"feesCents",
+    :"netProfitCents",
+    :"share"
   ]
 
   @type t :: %__MODULE__{
@@ -21,7 +26,12 @@ defmodule CrosslySellerAPI.Model.GetAnalyticByPlatformResponseBreakdown do
     :"sales" => float(),
     :"revenue" => float(),
     :"fees" => float(),
-    :"netProfit" => float()
+    :"netProfit" => float(),
+    :"pendingDetailsCount" => float(),
+    :"netSalesCents" => float(),
+    :"feesCents" => float(),
+    :"netProfitCents" => float(),
+    :"share" => float()
   }
 end
 

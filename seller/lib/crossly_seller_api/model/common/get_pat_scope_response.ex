@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.GetPatScopeResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"scopes" => [CrosslySellerAPI.Model.GetPatScopeResponseScopes.t]
+    :"scopes" => [CrosslySellerAPI.Model.ListAppsItemCapabilities.t]
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetPatScopeResponse do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"scopes", :list, CrosslySellerAPI.Model.GetPatScopeResponseScopes, options)
+    |> deserialize(:"scopes", :list, CrosslySellerAPI.Model.ListAppsItemCapabilities, options)
   end
 end
 

@@ -10,22 +10,22 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerBoardsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"updatedAt",
-    :"isPublic",
-    :"itemCount",
     :"title",
+    :"isPublic",
     :"shareToken",
-    :"coverUrl"
+    :"coverUrl",
+    :"itemCount",
+    :"updatedAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"updatedAt" => String.t,
-    :"isPublic" => boolean(),
-    :"itemCount" => float(),
     :"title" => String.t,
+    :"isPublic" => boolean(),
     :"shareToken" => String.t,
-    :"coverUrl" => String.t | nil
+    :"coverUrl" => String.t | nil,
+    :"itemCount" => float(),
+    :"updatedAt" => String.t
   }
 end
 

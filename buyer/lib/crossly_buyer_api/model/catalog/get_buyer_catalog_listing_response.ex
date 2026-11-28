@@ -12,12 +12,14 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponse do
     :"slug",
     :"title",
     :"description",
+    :"descriptionBlocks",
     :"priceCents",
     :"compareAtCents",
     :"currency",
     :"status",
     :"available",
     :"quantityAvailable",
+    :"variants",
     :"condition",
     :"brand",
     :"size",
@@ -27,19 +29,22 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponse do
     :"images",
     :"sellerUsername",
     :"sellerDisplayName",
-    :"listedAt"
+    :"listedAt",
+    :"tokenGate"
   ]
 
   @type t :: %__MODULE__{
     :"slug" => String.t,
     :"title" => String.t,
     :"description" => String.t | nil,
+    :"descriptionBlocks" => [CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponseDescriptionBlocksItem.t],
     :"priceCents" => float(),
     :"compareAtCents" => float() | nil,
     :"currency" => String.t,
     :"status" => String.t,
     :"available" => boolean(),
     :"quantityAvailable" => float(),
+    :"variants" => [CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponseVariants.t] | nil,
     :"condition" => String.t | nil,
     :"brand" => String.t | nil,
     :"size" => String.t | nil,
@@ -49,13 +54,18 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponse do
     :"images" => [String.t],
     :"sellerUsername" => String.t | nil,
     :"sellerDisplayName" => String.t | nil,
-    :"listedAt" => String.t | nil
+    :"listedAt" => String.t | nil,
+    :"tokenGate" => CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponseTokenGate.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponse do
-  def decode(value, _options) do
+  import CrosslyBuyerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"descriptionBlocks", :list, CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponseDescriptionBlocksItem, options)
+    |> deserialize(:"variants", :list, CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponseVariants, options)
+    |> deserialize(:"tokenGate", :struct, CrosslyBuyerAPI.Model.GetBuyerCatalogListingResponseTokenGate, options)
   end
 end
 

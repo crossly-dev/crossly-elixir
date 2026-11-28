@@ -9,17 +9,31 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketAccountResponseGates do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"shares",
     :"custody",
     :"lending",
     :"leverage",
-    :"staking"
+    :"staking",
+    :"shares_partner",
+    :"shares_self",
+    :"options_routing",
+    :"options_venue",
+    :"prediction_partner",
+    :"prediction_self"
   ]
 
   @type t :: %__MODULE__{
+    :"shares" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
     :"custody" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
     :"lending" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
     :"leverage" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
-    :"staking" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t
+    :"staking" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
+    :"shares_partner" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
+    :"shares_self" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
+    :"options_routing" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
+    :"options_venue" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
+    :"prediction_partner" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t,
+    :"prediction_self" => CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns.t
   }
 end
 
@@ -27,10 +41,17 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketAccountRespons
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
+    |> deserialize(:"shares", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
     |> deserialize(:"custody", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
     |> deserialize(:"lending", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
     |> deserialize(:"leverage", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
     |> deserialize(:"staking", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
+    |> deserialize(:"shares_partner", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
+    |> deserialize(:"shares_self", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
+    |> deserialize(:"options_routing", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
+    |> deserialize(:"options_venue", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
+    |> deserialize(:"prediction_partner", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
+    |> deserialize(:"prediction_self", :struct, CrosslySellerAPI.Model.ListVaultMarketGradeToVaultItemGatesGradingRuns, options)
   end
 end
 

@@ -13,8 +13,10 @@ defmodule CrosslySellerAPI.Model.CreateWorkflowChainToggleResponseChain do
     :"userId",
     :"name",
     :"triggerId",
+    :"triggerConfig",
     :"isActive",
-    :"createdAt"
+    :"createdAt",
+    :"workflowId"
   ]
 
   @type t :: %__MODULE__{
@@ -22,13 +24,16 @@ defmodule CrosslySellerAPI.Model.CreateWorkflowChainToggleResponseChain do
     :"userId" => String.t,
     :"name" => String.t,
     :"triggerId" => String.t,
+    :"triggerConfig" => %{optional(String.t) => AnyType},
     :"isActive" => boolean(),
-    :"createdAt" => DateTime.t
+    :"createdAt" => DateTime.t,
+    :"workflowId" => String.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWorkflowChainToggleResponseChain do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

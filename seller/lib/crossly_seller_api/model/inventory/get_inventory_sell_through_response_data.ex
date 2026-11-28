@@ -12,14 +12,16 @@ defmodule CrosslySellerAPI.Model.GetInventorySellThroughResponseData do
     :"current",
     :"previous",
     :"comparison",
-    :"window"
+    :"window",
+    :"cohort"
   ]
 
   @type t :: %__MODULE__{
-    :"current" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThrough.t,
-    :"previous" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThrough.t,
+    :"current" => CrosslySellerAPI.Model.GetInventorySellThroughResponseDataCurrent.t,
+    :"previous" => CrosslySellerAPI.Model.GetInventorySellThroughResponseDataCurrent.t,
     :"comparison" => CrosslySellerAPI.Model.GetInventorySellThroughResponseDataComparison.t,
-    :"window" => CrosslySellerAPI.Model.GetInventorySellThroughResponseDataWindow.t
+    :"window" => CrosslySellerAPI.Model.StartEnd.t,
+    :"cohort" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThroughCohort.t
   }
 end
 
@@ -27,10 +29,11 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetInventorySellThroughRespo
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"current", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThrough, options)
-    |> deserialize(:"previous", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThrough, options)
+    |> deserialize(:"current", :struct, CrosslySellerAPI.Model.GetInventorySellThroughResponseDataCurrent, options)
+    |> deserialize(:"previous", :struct, CrosslySellerAPI.Model.GetInventorySellThroughResponseDataCurrent, options)
     |> deserialize(:"comparison", :struct, CrosslySellerAPI.Model.GetInventorySellThroughResponseDataComparison, options)
-    |> deserialize(:"window", :struct, CrosslySellerAPI.Model.GetInventorySellThroughResponseDataWindow, options)
+    |> deserialize(:"window", :struct, CrosslySellerAPI.Model.StartEnd, options)
+    |> deserialize(:"cohort", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThroughCohort, options)
   end
 end
 

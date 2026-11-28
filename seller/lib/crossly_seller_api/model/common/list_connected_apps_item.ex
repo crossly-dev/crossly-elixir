@@ -18,7 +18,8 @@ defmodule CrosslySellerAPI.Model.ListConnectedAppsItem do
     :"appDescription",
     :"homepageUrl",
     :"developerName",
-    :"developerEmail"
+    :"developerEmail",
+    :"revShareBps"
   ]
 
   @type t :: %__MODULE__{
@@ -31,7 +32,8 @@ defmodule CrosslySellerAPI.Model.ListConnectedAppsItem do
     :"appDescription" => String.t | nil,
     :"homepageUrl" => String.t | nil,
     :"developerName" => String.t | nil,
-    :"developerEmail" => String.t
+    :"developerEmail" => String.t,
+    :"revShareBps" => float() | nil
   }
 end
 

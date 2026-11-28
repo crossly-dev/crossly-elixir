@@ -28,7 +28,8 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketVaultSuggestionsItem do
     :"strength",
     :"parts",
     :"reasons",
-    :"marketPath"
+    :"marketPath",
+    :"fractionalize"
   ]
 
   @type t :: %__MODULE__{
@@ -51,7 +52,8 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketVaultSuggestionsItem do
     :"strength" => String.t,
     :"parts" => CrosslySellerAPI.Model.GetVaultMarketVaultSuggestionItemResponseSuggestionParts.t,
     :"reasons" => [String.t],
-    :"marketPath" => String.t
+    :"marketPath" => String.t,
+    :"fractionalize" => CrosslySellerAPI.Model.GetVaultMarketVaultSuggestionItemResponseSuggestionFractionalize.t | nil
   }
 end
 
@@ -63,6 +65,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketVaultSuggesti
     |> deserialize(:"instantExit", :struct, CrosslySellerAPI.Model.GetVaultMarketVaultSuggestionItemResponseSuggestionInstantExit, options)
     |> deserialize(:"vaultFee", :struct, CrosslySellerAPI.Model.GetVaultMarketVaultSuggestionItemResponseSuggestionVaultFee, options)
     |> deserialize(:"parts", :struct, CrosslySellerAPI.Model.GetVaultMarketVaultSuggestionItemResponseSuggestionParts, options)
+    |> deserialize(:"fractionalize", :struct, CrosslySellerAPI.Model.GetVaultMarketVaultSuggestionItemResponseSuggestionFractionalize, options)
   end
 end
 

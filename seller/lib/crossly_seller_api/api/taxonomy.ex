@@ -12,6 +12,37 @@ defmodule CrosslySellerAPI.Api.Taxonomy do
 
 
   @doc """
+  One canonical category and the category it maps to on each marketplace.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetCategoryByIdResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_category_by_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetCategoryByIdResponse.t} | {:error, Tesla.Env.t}
+  def get_category_by_id(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/categories/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetCategoryByIdResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Categories for a platform. Default is top-level; pass `?parent=<categoryId>` to drill down one level (supported on cookie platforms whose recipe returns flat parent_id-linked rows).
 
   ## Parameters
@@ -138,6 +169,123 @@ defmodule CrosslySellerAPI.Api.Taxonomy do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetTaxonomyRequiredFieldResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Item specifics for a canonical category: required/optional, known values, per-marketplace names.
+  Required-ness and cardinality come from the eBay category the concept maps to. `freeText` = any text is accepted; otherwise `values` are the known values (up to `valuesLimit`). `marketplaces` gives the attribute name each marketplace uses for the aspect. Send them as `itemSpecifics` on POST /v1/listings.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :values_limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListCategoryAspectsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_category_aspects(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListCategoryAspectsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_category_aspects(connection, id, opts \\ []) do
+    optional_params = %{
+      :"valuesLimit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/categories/#{id}/aspects")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListCategoryAspectsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Search or browse Crossly's canonical categories (the ids listings take as categoryId).
+  `q` matches the category name and path. `path` (e.g. \"Clothing & Shoes > Men\") limits to one branch. Without `q`, `meta.branches` lists the next level under `path` (the root when omitted) so a client can walk the tree down to a leaf.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :path (String.t): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListCategorySearchResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_category_search(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCategorySearchResponse.t} | {:error, Tesla.Env.t}
+  def list_category_search(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"path" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/categories/search")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListCategorySearchResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Search eBay for Charity organisations (the charityId an eBay listing donates to).
+  Send the chosen `charityOrgId` as `overrides.ebay.charityId` with `overrides.ebay.donationPercentage` (10-100 in steps of 5) on a listing to donate that share of the eBay sale. `q` needs at least 2 characters.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :limit (integer()): 
+    - :marketplace (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListTaxonomyEbayCharitiesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_taxonomy_ebay_charities(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListTaxonomyEbayCharitiesResponse.t} | {:error, Tesla.Env.t}
+  def list_taxonomy_ebay_charities(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"limit" => :query,
+      :"marketplace" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/taxonomy/ebay/charities")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListTaxonomyEbayCharitiesResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

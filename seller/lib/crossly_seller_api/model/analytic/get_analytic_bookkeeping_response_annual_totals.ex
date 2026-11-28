@@ -9,18 +9,26 @@ defmodule CrosslySellerAPI.Model.GetAnalyticBookkeepingResponseAnnualTotals do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"grossSales",
+    :"refunds",
     :"revenue",
     :"cogs",
     :"platformFees",
     :"shippingCosts",
+    :"mileage",
+    :"otherExpenses",
     :"netProfit"
   ]
 
   @type t :: %__MODULE__{
+    :"grossSales" => float(),
+    :"refunds" => float(),
     :"revenue" => float(),
     :"cogs" => float(),
     :"platformFees" => float(),
     :"shippingCosts" => float(),
+    :"mileage" => float(),
+    :"otherExpenses" => float(),
     :"netProfit" => float()
   }
 end

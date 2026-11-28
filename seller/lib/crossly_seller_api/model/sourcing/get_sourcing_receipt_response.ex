@@ -21,7 +21,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetSourcingReceiptResponse d
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"log", :list, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

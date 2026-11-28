@@ -14,6 +14,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketNavResponse do
     :"currency",
     :"totals",
     :"holdings",
+    :"options",
     :"policy"
   ]
 
@@ -23,6 +24,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketNavResponse do
     :"currency" => String.t,
     :"totals" => CrosslySellerAPI.Model.GetVaultMarketNavResponseTotals.t,
     :"holdings" => [CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldings.t],
+    :"options" => CrosslySellerAPI.Model.GetVaultMarketNavResponseOptions.t | nil,
     :"policy" => [String.t]
   }
 end
@@ -34,6 +36,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketNavResponse do
     |> deserialize(:"account", :struct, CrosslySellerAPI.Model.CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount, options)
     |> deserialize(:"totals", :struct, CrosslySellerAPI.Model.GetVaultMarketNavResponseTotals, options)
     |> deserialize(:"holdings", :list, CrosslySellerAPI.Model.GetVaultMarketNavResponseHoldings, options)
+    |> deserialize(:"options", :struct, CrosslySellerAPI.Model.GetVaultMarketNavResponseOptions, options)
   end
 end
 

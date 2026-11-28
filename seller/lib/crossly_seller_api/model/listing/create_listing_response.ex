@@ -12,14 +12,20 @@ defmodule CrosslySellerAPI.Model.CreateListingResponse do
     :"listing",
     :"jobs",
     :"skipped",
-    :"bulkJobId"
+    :"bulkJobId",
+    :"clientReferenceId",
+    :"existing",
+    :"warnings"
   ]
 
   @type t :: %__MODULE__{
     :"listing" => CrosslySellerAPI.Model.IdResponse.t,
     :"jobs" => [CrosslySellerAPI.Model.CreateListingResponseJobs.t],
     :"skipped" => [CrosslySellerAPI.Model.CreateListingResponseSkipped.t],
-    :"bulkJobId" => String.t | nil
+    :"bulkJobId" => String.t | nil,
+    :"clientReferenceId" => String.t | nil,
+    :"existing" => boolean() | nil,
+    :"warnings" => [CrosslySellerAPI.Model.CreateListingResponseWarnings.t] | nil
   }
 end
 
@@ -30,6 +36,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateListingResponse do
     |> deserialize(:"listing", :struct, CrosslySellerAPI.Model.IdResponse, options)
     |> deserialize(:"jobs", :list, CrosslySellerAPI.Model.CreateListingResponseJobs, options)
     |> deserialize(:"skipped", :list, CrosslySellerAPI.Model.CreateListingResponseSkipped, options)
+    |> deserialize(:"warnings", :list, CrosslySellerAPI.Model.CreateListingResponseWarnings, options)
   end
 end
 

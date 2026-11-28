@@ -10,16 +10,16 @@ defmodule CrosslySellerAPI.Model.GetWorldCapabilityWearResponseDataPicks do
   @derive [Poison.Encoder]
   defstruct [
     :"body",
-    :"legs",
     :"head",
+    :"legs",
     :"feet",
     :"back"
   ]
 
   @type t :: %__MODULE__{
     :"body" => String.t | nil,
-    :"legs" => String.t | nil,
     :"head" => String.t | nil,
+    :"legs" => String.t | nil,
     :"feet" => String.t | nil,
     :"back" => String.t | nil
   }

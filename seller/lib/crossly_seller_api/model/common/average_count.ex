@@ -4,7 +4,7 @@
 
 defmodule CrosslySellerAPI.Model.AverageCount do
   @moduledoc """
-  
+  1172 ratings: average stars (null before the first) and how many.
   """
 
   @derive [Poison.Encoder]

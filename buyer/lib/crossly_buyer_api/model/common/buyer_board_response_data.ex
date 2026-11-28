@@ -10,28 +10,28 @@ defmodule CrosslyBuyerAPI.Model.BuyerBoardResponseData do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"updatedAt",
-    :"isPublic",
-    :"description",
     :"title",
-    :"items",
+    :"description",
+    :"isPublic",
     :"shareToken",
     :"coverUrl",
+    :"ownerName",
     :"mine",
-    :"ownerName"
+    :"items",
+    :"updatedAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"updatedAt" => String.t,
-    :"isPublic" => boolean(),
-    :"description" => String.t | nil,
     :"title" => String.t,
-    :"items" => [CrosslyBuyerAPI.Model.BuyerBoardResponseDataItems.t],
+    :"description" => String.t | nil,
+    :"isPublic" => boolean(),
     :"shareToken" => String.t | nil,
     :"coverUrl" => String.t | nil,
+    :"ownerName" => String.t,
     :"mine" => boolean(),
-    :"ownerName" => String.t
+    :"items" => [CrosslyBuyerAPI.Model.BuyerBoardResponseDataItems.t],
+    :"updatedAt" => String.t
   }
 end
 

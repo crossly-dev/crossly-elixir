@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponseTop5ItemsByRevenue 
     :"platform",
     :"salePrice",
     :"netProfit",
-    :"detectedAt",
+    :"revenue",
     :"itemTitle",
     :"itemImage"
   ]
@@ -23,9 +23,9 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponseTop5ItemsByRevenue 
     :"platform" => String.t,
     :"salePrice" => float() | nil,
     :"netProfit" => float() | nil,
-    :"detectedAt" => DateTime.t,
+    :"revenue" => float(),
     :"itemTitle" => String.t | nil,
-    :"itemImage" => String.t
+    :"itemImage" => String.t | nil
   }
 end
 

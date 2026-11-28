@@ -9,13 +9,13 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerOfferResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"offer",
-    :"ok"
+    :"ok",
+    :"offer"
   ]
 
   @type t :: %__MODULE__{
-    :"offer" => CrosslyBuyerAPI.Model.CreateBuyerOfferResponseDataOffer.t,
-    :"ok" => boolean()
+    :"ok" => boolean(),
+    :"offer" => CrosslyBuyerAPI.Model.CreateBuyerOfferResponseDataOffer.t
   }
 end
 

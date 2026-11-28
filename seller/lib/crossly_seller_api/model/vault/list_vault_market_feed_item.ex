@@ -11,6 +11,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFeedItem do
   defstruct [
     :"id",
     :"at",
+    :"by",
     :"bookKey",
     :"name",
     :"label",
@@ -22,11 +23,12 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFeedItem do
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"at" => String.t,
+    :"by" => CrosslySellerAPI.Model.ListVaultMarketFeedItemBy.t,
     :"bookKey" => String.t,
     :"name" => String.t | nil,
     :"label" => String.t | nil,
     :"imageUrl" => String.t | nil,
-    :"mark" => CrosslySellerAPI.Model.ListVaultMarketFeedItemMark.t,
+    :"mark" => CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark.t,
     :"buyHref" => String.t
   }
 end
@@ -35,7 +37,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketFeedItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketFeedItemMark, options)
+    |> deserialize(:"by", :struct, CrosslySellerAPI.Model.ListVaultMarketFeedItemBy, options)
+    |> deserialize(:"mark", :struct, CrosslySellerAPI.Model.ListVaultMarketOpeningItemMark, options)
   end
 end
 

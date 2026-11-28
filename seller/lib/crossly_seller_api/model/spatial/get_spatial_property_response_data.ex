@@ -17,7 +17,7 @@ defmodule CrosslySellerAPI.Model.GetSpatialPropertyResponseData do
   @type t :: %__MODULE__{
     :"enabled" => boolean(),
     :"deeds" => [CrosslySellerAPI.Model.GetSpatialPropertyResponseDataDeeds.t],
-    :"tenancies" => [CrosslySellerAPI.Model.CreateSpatialPropertyDeedLeaseResponseData.t]
+    :"tenancies" => [CrosslySellerAPI.Model.GetSpatialPropertyResponseDataTenancies.t]
   }
 end
 
@@ -26,7 +26,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetSpatialPropertyResponseDa
   def decode(value, options) do
     value
     |> deserialize(:"deeds", :list, CrosslySellerAPI.Model.GetSpatialPropertyResponseDataDeeds, options)
-    |> deserialize(:"tenancies", :list, CrosslySellerAPI.Model.CreateSpatialPropertyDeedLeaseResponseData, options)
+    |> deserialize(:"tenancies", :list, CrosslySellerAPI.Model.GetSpatialPropertyResponseDataTenancies, options)
   end
 end
 

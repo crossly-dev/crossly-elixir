@@ -12,38 +12,50 @@ defmodule CrosslySellerAPI.Model.UpdateRentalOfferResponseData do
     :"active",
     :"createdAt",
     :"updatedAt",
+    :"quantity",
     :"platformListingId",
+    :"storefrontId",
+    :"options",
     :"sellerUserId",
     :"depositCents",
-    :"dailyCents",
-    :"weeklyCents",
     :"minDays",
     :"maxDays",
+    :"dailyCents",
+    :"weeklyCents",
     :"bufferDays",
     :"rentOnly",
-    :"requireApproval"
+    :"requireApproval",
+    :"blackoutRanges",
+    :"returnPolicy"
   ]
 
   @type t :: %__MODULE__{
     :"active" => boolean(),
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
+    :"quantity" => float(),
     :"platformListingId" => String.t,
+    :"storefrontId" => String.t | nil,
+    :"options" => %{optional(String.t) => AnyType},
     :"sellerUserId" => String.t,
     :"depositCents" => float(),
-    :"dailyCents" => float(),
-    :"weeklyCents" => float() | nil,
     :"minDays" => float(),
     :"maxDays" => float(),
+    :"dailyCents" => float(),
+    :"weeklyCents" => float() | nil,
     :"bufferDays" => float(),
     :"rentOnly" => boolean(),
-    :"requireApproval" => boolean()
+    :"requireApproval" => boolean(),
+    :"blackoutRanges" => [CrosslySellerAPI.Model.StartEnd.t],
+    :"returnPolicy" => String.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateRentalOfferResponseData do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"blackoutRanges", :list, CrosslySellerAPI.Model.StartEnd, options)
   end
 end
 

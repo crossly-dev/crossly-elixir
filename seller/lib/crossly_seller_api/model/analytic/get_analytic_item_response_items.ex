@@ -10,11 +10,16 @@ defmodule CrosslySellerAPI.Model.GetAnalyticItemResponseItems do
   @derive [Poison.Encoder]
   defstruct [
     :"saleId",
+    :"inventoryItemId",
+    :"listingId",
+    :"platformListingId",
+    :"imageUrl",
     :"platform",
     :"platformOrderId",
     :"itemTitle",
     :"itemBrand",
     :"itemSku",
+    :"detailsPending",
     :"salePrice",
     :"platformFee",
     :"shippingCost",
@@ -27,17 +32,22 @@ defmodule CrosslySellerAPI.Model.GetAnalyticItemResponseItems do
 
   @type t :: %__MODULE__{
     :"saleId" => String.t,
+    :"inventoryItemId" => String.t | nil,
+    :"listingId" => String.t | nil,
+    :"platformListingId" => String.t | nil,
+    :"imageUrl" => String.t | nil,
     :"platform" => String.t,
     :"platformOrderId" => String.t | nil,
     :"itemTitle" => String.t | nil,
     :"itemBrand" => String.t | nil,
     :"itemSku" => String.t | nil,
+    :"detailsPending" => boolean(),
     :"salePrice" => float() | nil,
     :"platformFee" => float() | nil,
     :"shippingCost" => float() | nil,
     :"costOfGoods" => float() | nil,
     :"netProfit" => float() | nil,
-    :"marginPct" => float(),
+    :"marginPct" => float() | nil,
     :"daysToSell" => float() | nil,
     :"detectedAt" => DateTime.t
   }

@@ -23,8 +23,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateCosmCosmeticUnlockResp
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"unlocksKey", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"unlocksValue", :struct, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

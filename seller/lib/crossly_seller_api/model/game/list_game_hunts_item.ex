@@ -16,18 +16,20 @@ defmodule CrosslySellerAPI.Model.ListGameHuntsItem do
     :"tokens",
     :"reward",
     :"endsAt",
-    :"finishers"
+    :"finishers",
+    :"rules"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"title" => String.t,
-    :"shop" => CrosslySellerAPI.Model.SlugName.t,
+    :"shop" => CrosslySellerAPI.Model.NameSlug.t,
     :"stall" => CrosslySellerAPI.Model.ListGameHuntsItemStall.t | nil,
     :"tokens" => float(),
     :"reward" => String.t,
     :"endsAt" => String.t,
-    :"finishers" => float()
+    :"finishers" => float(),
+    :"rules" => CrosslySellerAPI.Model.ListGameHuntsItemRules.t | nil
   }
 end
 
@@ -35,8 +37,9 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListGameHuntsItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"shop", :struct, CrosslySellerAPI.Model.SlugName, options)
+    |> deserialize(:"shop", :struct, CrosslySellerAPI.Model.NameSlug, options)
     |> deserialize(:"stall", :struct, CrosslySellerAPI.Model.ListGameHuntsItemStall, options)
+    |> deserialize(:"rules", :struct, CrosslySellerAPI.Model.ListGameHuntsItemRules, options)
   end
 end
 

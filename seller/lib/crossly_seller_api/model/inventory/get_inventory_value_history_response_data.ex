@@ -15,7 +15,7 @@ defmodule CrosslySellerAPI.Model.GetInventoryValueHistoryResponseData do
 
   @type t :: %__MODULE__{
     :"points" => [CrosslySellerAPI.Model.GetInventoryValueHistoryResponseDataPoints.t],
-    :"collectingSince" => String.t
+    :"collectingSince" => String.t | nil
   }
 end
 

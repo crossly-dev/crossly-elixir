@@ -10,34 +10,34 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerFeedbackItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
     :"rating",
+    :"createdAt",
     :"body",
-    :"ratingCommunication",
-    :"ratingShipSpeed",
-    :"ratingShipCost",
-    :"ratingAsDescribed",
+    :"revisedAt",
     :"sellerReply",
     :"sellerRepliedAt",
-    :"revisedAt",
+    :"sellerName",
     :"itemTitle",
-    :"sellerName"
+    :"ratingAsDescribed",
+    :"ratingCommunication",
+    :"ratingShipSpeed",
+    :"ratingShipCost"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
     :"rating" => float(),
+    :"createdAt" => String.t,
     :"body" => String.t | nil,
-    :"ratingCommunication" => float() | nil,
-    :"ratingShipSpeed" => float() | nil,
-    :"ratingShipCost" => float() | nil,
-    :"ratingAsDescribed" => float() | nil,
+    :"revisedAt" => String.t | nil,
     :"sellerReply" => String.t | nil,
     :"sellerRepliedAt" => String.t | nil,
-    :"revisedAt" => String.t | nil,
+    :"sellerName" => String.t | nil,
     :"itemTitle" => String.t | nil,
-    :"sellerName" => String.t | nil
+    :"ratingAsDescribed" => float() | nil,
+    :"ratingCommunication" => float() | nil,
+    :"ratingShipSpeed" => float() | nil,
+    :"ratingShipCost" => float() | nil
   }
 end
 

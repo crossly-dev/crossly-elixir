@@ -16,7 +16,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponseSalesByPlatform do
 
   @type t :: %__MODULE__{
     :"platform" => String.t,
-    :"count" => String.t,
+    :"count" => float(),
     :"revenue" => float()
   }
 end

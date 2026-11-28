@@ -12,18 +12,18 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketIndexMethodologyResponseDailyMinP
     :"custom",
     :"brand",
     :"category",
+    :"segment",
     :"curated",
-    :"composite",
-    :"segment"
+    :"composite"
   ]
 
   @type t :: %__MODULE__{
     :"custom" => float(),
     :"brand" => float(),
     :"category" => float(),
+    :"segment" => float(),
     :"curated" => float(),
-    :"composite" => float(),
-    :"segment" => float()
+    :"composite" => float()
   }
 end
 

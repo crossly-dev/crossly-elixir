@@ -10,39 +10,48 @@ defmodule CrosslySellerAPI.Model.ListAutomationRulesItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
+    :"userId",
     :"name",
+    :"isActive",
+    :"triggerType",
+    :"triggerConfig",
+    :"conditionType",
+    :"conditionConfig",
+    :"actionType",
+    :"actionConfig",
+    :"platforms",
+    :"lastRunAt",
+    :"nextRunAt",
+    :"runCount",
     :"createdAt",
     :"updatedAt",
-    :"userId",
-    :"isActive",
-    :"platforms",
-    :"nextRunAt",
-    :"lastRunAt",
-    :"triggerType",
-    :"conditionType",
-    :"actionType",
-    :"runCount"
+    :"workflowId"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
+    :"userId" => String.t,
     :"name" => String.t,
+    :"isActive" => boolean(),
+    :"triggerType" => String.t,
+    :"triggerConfig" => %{optional(String.t) => AnyType},
+    :"conditionType" => String.t | nil,
+    :"conditionConfig" => %{optional(String.t) => AnyType} | nil,
+    :"actionType" => String.t,
+    :"actionConfig" => %{optional(String.t) => AnyType},
+    :"platforms" => [String.t] | nil,
+    :"lastRunAt" => DateTime.t | nil,
+    :"nextRunAt" => DateTime.t | nil,
+    :"runCount" => float(),
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
-    :"userId" => String.t,
-    :"isActive" => boolean(),
-    :"platforms" => [String.t] | nil,
-    :"nextRunAt" => DateTime.t | nil,
-    :"lastRunAt" => DateTime.t | nil,
-    :"triggerType" => String.t,
-    :"conditionType" => String.t | nil,
-    :"actionType" => String.t,
-    :"runCount" => float()
+    :"workflowId" => String.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListAutomationRulesItem do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

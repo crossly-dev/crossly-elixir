@@ -12,7 +12,487 @@ defmodule CrosslySellerAPI.Api.Activity do
 
 
   @doc """
-  Get one action-log event by id (ownership-checked).
+  Queue an export of the Activity Log: every event (csv, ndjson, pdf) or a summary report (pdf, ndjson). Poll GET /api/v1/action-log/exports/{exportId}, then download it. Exports never contain IP addresses.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_action_log_export_request (CreateActionLogExportRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetActionLogExportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_action_log_export(Tesla.Env.client, CrosslySellerAPI.Model.CreateActionLogExportRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetActionLogExportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_action_log_export(connection, create_action_log_export_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/action-log/exports")
+    |> add_param(:body, :body, create_action_log_export_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetActionLogExportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Turn a question in words (\"failed delists on Mercari last week\") into an Activity Log search: pass the returned `q` to GET /api/v1/action-log (or the histogram and csv/ndjson exports). Nothing is run. A 404 with details.code `not_enabled` means natural-language search is off for this account.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_action_log_search_translate_request (CreateActionLogSearchTranslateRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateActionLogSearchTranslateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_action_log_search_translate(Tesla.Env.client, CrosslySellerAPI.Model.CreateActionLogSearchTranslateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateActionLogSearchTranslateResponse.t} | {:error, Tesla.Env.t}
+  def create_action_log_search_translate(connection, create_action_log_search_translate_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/action-log/search/translate")
+    |> add_param(:body, :body, create_action_log_search_translate_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateActionLogSearchTranslateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask's preselected ones. Returns the event. 409 ask_not_open when the event is not waiting.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_detected_event_event_confirm_request (CreateDetectedEventEventConfirmRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDetectedEventEventUndoResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_detected_event_event_confirm(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateDetectedEventEventConfirmRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDetectedEventEventUndoResponse.t} | {:error, Tesla.Env.t}
+  def create_detected_event_event_confirm(connection, id, create_detected_event_event_confirm_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/detected-events/events/#{id}/confirm")
+    |> add_param(:body, :body, create_detected_event_event_confirm_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDetectedEventEventUndoResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Undo what Crossly did for an event (canUndo true): every executed action's stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDetectedEventEventUndoResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_detected_event_event_undo(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDetectedEventEventUndoResponse.t} | {:error, Tesla.Env.t}
+  def create_detected_event_event_undo(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/detected-events/events/#{id}/undo")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDetectedEventEventUndoResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Create a detection rule: which detected events it applies to (filter + optional condition over any event axis) and what Crossly does then (and else). Without order it is placed most-specific-first, above the default set. Returns the stored rule with its id.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_detected_event_rule_request (CreateDetectedEventRuleRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDetectedEventRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_detected_event_rule(Tesla.Env.client, CrosslySellerAPI.Model.CreateDetectedEventRuleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateDetectedEventRuleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_detected_event_rule(connection, create_detected_event_rule_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/detected-events/rules")
+    |> add_param(:body, :body, create_detected_event_rule_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDetectedEventRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Save one rule and the whole evaluation order in one transaction: rule.id is an existing id (replace) or any new client id (create); ids is every rule id top-down, naming the rule by that id. Returns the stored rule and the list.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_detected_event_rule_place_request (CreateDetectedEventRulePlaceRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDetectedEventRulePlaceResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_detected_event_rule_place(Tesla.Env.client, CrosslySellerAPI.Model.CreateDetectedEventRulePlaceRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateDetectedEventRulePlaceResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_detected_event_rule_place(connection, create_detected_event_rule_place_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/detected-events/rules/place")
+    |> add_param(:body, :body, create_detected_event_rule_place_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDetectedEventRulePlaceResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set the evaluation order: ids top-down, defaults included (ids from the rules list). Rules are re-numbered 10, 20, 30…; a default moved above one of your rules is stored as your edit. Returns the list.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_detected_event_rule_reorder_request (CreateDetectedEventRuleReorderRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_detected_event_rule_reorder(Tesla.Env.client, CrosslySellerAPI.Model.CreateDetectedEventRuleReorderRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponse.t} | {:error, Tesla.Env.t}
+  def create_detected_event_rule_reorder(connection, create_detected_event_rule_reorder_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/detected-events/rules/reorder")
+    |> add_param(:body, :body, create_detected_event_rule_reorder_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Drop your edits of the shipped default rules (keys, or all when omitted). Returns the list.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_detected_event_rule_reset_default_request (CreateDetectedEventRuleResetDefaultRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_detected_event_rule_reset_default(Tesla.Env.client, CrosslySellerAPI.Model.CreateDetectedEventRuleResetDefaultRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponse.t} | {:error, Tesla.Env.t}
+  def create_detected_event_rule_reset_default(connection, create_detected_event_rule_reset_default_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/detected-events/rules/reset-defaults")
+    |> add_param(:body, :body, create_detected_event_rule_reset_default_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Run one event through the rules without acting: the winning rule, rules it shadowed, the trace, the guards that held actions back and the plan per target with how it would run (direct / relay / ask / skip). event needs only kind; every axis left out takes its default. rules = an unsaved draft list.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_detected_event_simulate_request (CreateDetectedEventSimulateRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDetectedEventSimulateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_detected_event_simulate(Tesla.Env.client, CrosslySellerAPI.Model.CreateDetectedEventSimulateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDetectedEventSimulateResponse.t} | {:error, Tesla.Env.t}
+  def create_detected_event_simulate(connection, create_detected_event_simulate_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/detected-events/simulate")
+    |> add_param(:body, :body, create_detected_event_simulate_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDetectedEventSimulateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What a rule edit would change: your detected events of the last days (default 30, at most 500) re-resolved against the draft rules and against the stored ones. Per event: winning rule and actions before and after, and whether it changed. Nothing runs.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_detected_event_simulate_impact_request (CreateDetectedEventSimulateImpactRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDetectedEventSimulateImpactResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_detected_event_simulate_impact(Tesla.Env.client, CrosslySellerAPI.Model.CreateDetectedEventSimulateImpactRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDetectedEventSimulateImpactResponse.t} | {:error, Tesla.Env.t}
+  def create_detected_event_simulate_impact(connection, create_detected_event_simulate_impact_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/detected-events/simulate/impact")
+    |> add_param(:body, :body, create_detected_event_simulate_impact_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDetectedEventSimulateImpactResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_email_event_confirm_request (CreateEmailEventConfirmRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateEmailEventConfirmResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_email_event_confirm(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateEmailEventConfirmRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateEmailEventConfirmResponse.t} | {:error, Tesla.Env.t}
+  def create_email_event_confirm(connection, id, create_email_event_confirm_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/email-events/#{id}/confirm")
+    |> add_param(:body, :body, create_email_event_confirm_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateEmailEventConfirmResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Dismiss an email-detected event (\"not a sale\"): closes the card without acting.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.IdStatusResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_email_event_dismiss(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.IdStatusResponse.t} | {:error, Tesla.Env.t}
+  def create_email_event_dismiss(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/email-events/#{id}/dismiss")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.IdStatusResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateEventPolicyDecisionConfirmResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_event_policy_decision_confirm(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateEventPolicyDecisionConfirmResponse.t} | {:error, Tesla.Env.t}
+  def create_event_policy_decision_confirm(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/event-policies/decisions/#{id}/confirm")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateEventPolicyDecisionConfirmResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Delete a detection rule. Deleting your edit of a default (its id, or default:<key>) brings the shipped default back; deleting a translated event-policy rule deletes that policy rule too.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_detected_event_rule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} | {:error, Tesla.Env.t}
+  def delete_detected_event_rule(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/detected-events/rules/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteStoryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Delete a rule: its cell falls back to the next scope (platform → global → the built-in default).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_event_policy_rule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} | {:error, Tesla.Env.t}
+  def delete_event_policy_rule(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/event-policies/rules/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteStoryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One Activity Log event by id, with `view` including its steps and, for bulk jobs, its children.
 
   ## Parameters
 
@@ -43,7 +523,69 @@ defmodule CrosslySellerAPI.Api.Activity do
   end
 
   @doc """
-  Distinct platforms / actions / categories present in the caller's action log (last 90 days) — powers filter dropdowns before you query.
+  The state of one Activity Log export.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - export_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetActionLogExportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_action_log_export(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetActionLogExportResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_action_log_export(connection, export_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/action-log/exports/#{export_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetActionLogExportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Download a finished Activity Log export (for 24 hours after it completes).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - export_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetActionLogExportDownloadResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_action_log_export_download(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetActionLogExportDownloadResponse.t} | {:error, Tesla.Env.t}
+  def get_action_log_export_download(connection, export_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/action-log/exports/#{export_id}/download")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetActionLogExportDownloadResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Filter options of the caller's Activity Log (last 90 days): areas with their actions and counts, the team members who acted, platforms and outcomes.
 
   ## Parameters
 
@@ -73,23 +615,96 @@ defmodule CrosslySellerAPI.Api.Activity do
   end
 
   @doc """
-  List action-log events — the semantic \"what happened\" record of every user + platform action. Filter by platform / action / category / status / source / target, and a since/until created_at window.
+  One detected event with every report of it (first + corroborations, with correlation and contradiction), the guards that held actions back, the plan and each executed action's outcome and reversibility.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetDetectedEventEventResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_detected_event_event(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetDetectedEventEventResponse.t} | {:error, Tesla.Env.t}
+  def get_detected_event_event(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/detected-events/events/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetDetectedEventEventResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app > platform > global > default). Pass platform (or appId) to see the matrix as that platform's (or app's) items see it. Also returns the rules, platforms and connected apps.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
     - :platform (String.t): 
-    - :action (String.t): 
+    - :app_id (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetEventPolicyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_event_policy(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetEventPolicyResponse.t} | {:error, Tesla.Env.t}
+  def get_event_policy(connection, opts \\ []) do
+    optional_params = %{
+      :"platform" => :query,
+      :"appId" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/event-policies")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetEventPolicyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List Activity Log events, newest first. Each event carries `view` (title, sentence, fields, failure advice, who did it) and typed `detail`. Page with `cursor`; `pagination.total` counts matches.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :platform (String.t): Platform id (`ebay`, `poshmark`, ...).
+    - :action (String.t): A canonical action key (`listing.delist`, see the public action catalog) or a legacy action word.
     - :category (String.t): 
+    - :area (String.t): A seller area: every action of that area (the grouped filter of the dashboard).
     - :status (String.t): 
     - :source (String.t): 
-    - :target_type (String.t): 
+    - :target_type (String.t): With targetId: events about that object (any of their targets).
     - :target_id (String.t): 
-    - :since (String.t): ISO lower bound (inclusive) on created_at.
-    - :until (String.t): ISO upper bound (exclusive) on created_at.
+    - :actor_user_id (String.t): Only what one team member did.
+    - :q (String.t): A search in the activity query language (`action:listing.* -outcome:failure \"free text\"`), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one.
+    - :since (DateTime.t): Inclusive lower bound on when the action happened.
+    - :until (DateTime.t): Exclusive upper bound.
+    - :at (DateTime.t): Jump to a time: the page starts at the newest event at or before it.
+    - :cursor (String.t): `pagination.nextCursor` of the previous page.
     - :limit (integer()): 
-    - :offset (integer()): 
+    - :offset (integer()): Deprecated: use cursor. offset + limit may reach at most 1000 events.
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListActionLogResponse.t} on success
@@ -101,12 +716,17 @@ defmodule CrosslySellerAPI.Api.Activity do
       :"platform" => :query,
       :"action" => :query,
       :"category" => :query,
+      :"area" => :query,
       :"status" => :query,
       :"source" => :query,
       :"targetType" => :query,
       :"targetId" => :query,
+      :"actorUserId" => :query,
+      :"q" => :query,
       :"since" => :query,
       :"until" => :query,
+      :"at" => :query,
+      :"cursor" => :query,
       :"limit" => :query,
       :"offset" => :query
     }
@@ -128,7 +748,7 @@ defmodule CrosslySellerAPI.Api.Activity do
   end
 
   @doc """
-  The outbound platform HTTP calls under an event (oldest first) — url, method, status, latency, redacted request/response bodies, proxy + recipe/hash. Answers \"what was sent / what went wrong\".
+  The outbound platform HTTP calls under an event (oldest first) — platform, operation, method, host, status, latency, error class/message, proxy + recipe id. Answers \"what was sent / what went wrong\". The URL path, request/response bodies and persisted-query hash are never returned.
 
   ## Parameters
 
@@ -149,6 +769,285 @@ defmodule CrosslySellerAPI.Api.Activity do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListActionLogCallsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Events per UTC day for the list filters (default: the last 30 days; at most 366).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :platform (String.t): Platform id (`ebay`, `poshmark`, ...).
+    - :action (String.t): A canonical action key (`listing.delist`, see the public action catalog) or a legacy action word.
+    - :category (String.t): 
+    - :area (String.t): A seller area: every action of that area (the grouped filter of the dashboard).
+    - :status (String.t): 
+    - :source (String.t): 
+    - :target_type (String.t): With targetId: events about that object (any of their targets).
+    - :target_id (String.t): 
+    - :actor_user_id (String.t): Only what one team member did.
+    - :q (String.t): A search in the activity query language (`action:listing.* -outcome:failure \"free text\"`), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one.
+    - :since (DateTime.t): Inclusive lower bound on when the action happened.
+    - :until (DateTime.t): Exclusive upper bound.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListActionLogHistogramResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_action_log_histogram(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListActionLogHistogramResponse.t} | {:error, Tesla.Env.t}
+  def list_action_log_histogram(connection, opts \\ []) do
+    optional_params = %{
+      :"platform" => :query,
+      :"action" => :query,
+      :"category" => :query,
+      :"area" => :query,
+      :"status" => :query,
+      :"source" => :query,
+      :"targetType" => :query,
+      :"targetId" => :query,
+      :"actorUserId" => :query,
+      :"q" => :query,
+      :"since" => :query,
+      :"until" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/action-log/histogram")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListActionLogHistogramResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :kinds (String.t): 
+    - :platforms (String.t): 
+    - :accounts (String.t): Comma-separated platform account ids (scope.account).
+    - :statuses (String.t): Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected
+    - :since (DateTime.t): 
+    - :cursor (String.t): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListDetectedEventEventsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_detected_event_events(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListDetectedEventEventsResponse.t} | {:error, Tesla.Env.t}
+  def list_detected_event_events(connection, opts \\ []) do
+    optional_params = %{
+      :"kinds" => :query,
+      :"platforms" => :query,
+      :"accounts" => :query,
+      :"statuses" => :query,
+      :"since" => :query,
+      :"cursor" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/detected-events/events")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListDetectedEventEventsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The seller's detection rules, top-down in the order they are evaluated (first match wins unless a rule says continue): the seller's own rules, translations of their event-policy rules (source legacy), then the shipped default set (source default, ids default:<key>; a stored edit of a default replaces it). Each rule has a filter (event kinds, platforms, accounts, apps, tags, items), an optional condition over any event axis, the actions it runs (then / else) and its guard loosenings.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListDetectedEventRulesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_detected_event_rules(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListDetectedEventRulesResponse.t} | {:error, Tesla.Env.t}
+  def list_detected_event_rules(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/detected-events/rules")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListDetectedEventRulesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List email-detected events waiting for the seller (status=needs_review): a possible sale, ended listing, cancellation or other event an email reported that was not certain enough to act on automatically.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListEmailEventsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_email_events(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListEmailEventsResponse.t} | {:error, Tesla.Env.t}
+  def list_email_events(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/email-events")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListEmailEventsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The decision log, newest first: for each detected event, what the rule or default asked for, what was done (after capability fallback and the email confidence ceiling), the rule that decided it, and the outcome (done / skipped / failed / review). Cursor-paged; filter by event, ownership, platform or outcome (outcome=review: still waiting for the seller). Kept 90 days.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :cursor (String.t): 
+    - :limit (integer()): 
+    - :event (String.t): 
+    - :ownership (String.t): 
+    - :platform (String.t): 
+    - :outcome (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListEventPolicyDecisionsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_event_policy_decisions(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListEventPolicyDecisionsResponse.t} | {:error, Tesla.Env.t}
+  def list_event_policy_decisions(connection, opts \\ []) do
+    optional_params = %{
+      :"cursor" => :query,
+      :"limit" => :query,
+      :"event" => :query,
+      :"ownership" => :query,
+      :"platform" => :query,
+      :"outcome" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/event-policies/decisions")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListEventPolicyDecisionsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Replace a detection rule. An id default:<key> stores your edit of that shipped default (delete it, or reset-defaults, to go back to the shipped one).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_detected_event_rule_request (CreateDetectedEventRuleRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateDetectedEventRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_detected_event_rule(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateDetectedEventRuleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateDetectedEventRuleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_detected_event_rule(connection, id, create_detected_event_rule_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/detected-events/rules/#{id}")
+    |> add_param(:body, :body, create_detected_event_rule_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateDetectedEventRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set what Crossly does with one kind of detected event for one kind of item: scope global (scopeValue null), platform (scopeValue = platform id) or app (scopeValue = OAuth app id, app_managed items only). Replaces the rule for the same cell and scope. The action must be one the matrix allows for that cell; import actions exist only for untracked items.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_event_policy_rule_request (UpdateEventPolicyRuleRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateEventPolicyRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_event_policy_rule(Tesla.Env.client, CrosslySellerAPI.Model.UpdateEventPolicyRuleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateEventPolicyRuleResponse.t} | {:error, Tesla.Env.t}
+  def update_event_policy_rule(connection, update_event_policy_rule_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/event-policies/rules")
+    |> add_param(:body, :body, update_event_policy_rule_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateEventPolicyRuleResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

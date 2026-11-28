@@ -10,21 +10,21 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingPriceResponseDataPriceChec
   @derive [Poison.Encoder]
   defstruct [
     :"verdict",
-    :"sales",
     :"medianCents",
-    :"days",
     :"lowCents",
     :"highCents",
+    :"sales",
+    :"days",
     :"lastSoldAt"
   ]
 
   @type t :: %__MODULE__{
     :"verdict" => String.t,
-    :"sales" => float(),
     :"medianCents" => float(),
-    :"days" => float(),
     :"lowCents" => float(),
     :"highCents" => float(),
+    :"sales" => float(),
+    :"days" => float(),
     :"lastSoldAt" => String.t
   }
 end

@@ -9,19 +9,19 @@ defmodule CrosslySellerAPI.Model.GetVaultAttestationResponseLatest do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"other",
     :"physical_count",
     :"insurance_certificate",
     :"soc1_type2",
-    :"soc2",
-    :"other"
+    :"soc2"
   ]
 
   @type t :: %__MODULE__{
-    :"physical_count" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount.t | nil,
-    :"insurance_certificate" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount.t | nil,
-    :"soc1_type2" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount.t | nil,
-    :"soc2" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount.t | nil,
-    :"other" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount.t | nil
+    :"other" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther.t | nil,
+    :"physical_count" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther.t | nil,
+    :"insurance_certificate" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther.t | nil,
+    :"soc1_type2" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther.t | nil,
+    :"soc2" => CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther.t | nil
   }
 end
 
@@ -29,11 +29,11 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultAttestationResponseL
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"physical_count", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount, options)
-    |> deserialize(:"insurance_certificate", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount, options)
-    |> deserialize(:"soc1_type2", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount, options)
-    |> deserialize(:"soc2", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount, options)
-    |> deserialize(:"other", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestPhysicalCount, options)
+    |> deserialize(:"other", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther, options)
+    |> deserialize(:"physical_count", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther, options)
+    |> deserialize(:"insurance_certificate", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther, options)
+    |> deserialize(:"soc1_type2", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther, options)
+    |> deserialize(:"soc2", :struct, CrosslySellerAPI.Model.GetVaultAttestationResponseLatestOther, options)
   end
 end
 

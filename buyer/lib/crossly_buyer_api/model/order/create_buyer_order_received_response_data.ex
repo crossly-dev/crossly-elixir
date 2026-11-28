@@ -11,15 +11,15 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerOrderReceivedResponseData do
   defstruct [
     :"ok",
     :"canReview",
-    :"buyerReceivedAt",
-    :"alreadyConfirmed"
+    :"alreadyConfirmed",
+    :"buyerReceivedAt"
   ]
 
   @type t :: %__MODULE__{
     :"ok" => boolean(),
     :"canReview" => boolean(),
-    :"buyerReceivedAt" => String.t | nil,
-    :"alreadyConfirmed" => boolean() | nil
+    :"alreadyConfirmed" => boolean() | nil,
+    :"buyerReceivedAt" => String.t | nil
   }
 end
 

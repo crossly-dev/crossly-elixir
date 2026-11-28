@@ -17,7 +17,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponseAvgSalePriceByPlatf
   @type t :: %__MODULE__{
     :"platform" => String.t,
     :"avgPrice" => float(),
-    :"count" => String.t
+    :"count" => float()
   }
 end
 

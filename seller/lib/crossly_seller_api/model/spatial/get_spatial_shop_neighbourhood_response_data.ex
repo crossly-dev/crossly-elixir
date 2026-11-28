@@ -12,8 +12,6 @@ defmodule CrosslySellerAPI.Model.GetSpatialShopNeighbourhoodResponseData do
     :"shop",
     :"home",
     :"suggested",
-    :"canMove",
-    :"move",
     :"options"
   ]
 
@@ -21,8 +19,6 @@ defmodule CrosslySellerAPI.Model.GetSpatialShopNeighbourhoodResponseData do
     :"shop" => AnyType | nil,
     :"home" => AnyType | nil,
     :"suggested" => String.t | nil,
-    :"canMove" => boolean(),
-    :"move" => AnyType | nil,
     :"options" => [CrosslySellerAPI.Model.ListNeighbourhoodsItem.t]
   }
 end
@@ -31,9 +27,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetSpatialShopNeighbourhoodR
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"shop", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"home", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"move", :struct, CrosslySellerAPI.Model.AnyType, options)
     |> deserialize(:"options", :list, CrosslySellerAPI.Model.ListNeighbourhoodsItem, options)
   end
 end

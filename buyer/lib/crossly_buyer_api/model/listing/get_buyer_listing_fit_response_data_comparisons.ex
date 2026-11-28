@@ -9,14 +9,14 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerListingFitResponseDataComparisons do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"label",
     :"refId",
+    :"label",
     :"result"
   ]
 
   @type t :: %__MODULE__{
-    :"label" => String.t,
     :"refId" => String.t,
+    :"label" => String.t,
     :"result" => CrosslyBuyerAPI.Model.GetBuyerListingFitResponseDataComparisonsResult.t
   }
 end

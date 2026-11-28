@@ -20,7 +20,7 @@ defmodule CrosslySellerAPI.Model.CreateWorldOutfitResponseDataPreset do
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"name" => String.t,
-    :"appearance" => CrosslySellerAPI.Model.ListWorldOutfitsItemAppearance.t,
+    :"appearance" => CrosslySellerAPI.Model.CreateWorldOutfitResponseDataPresetAppearance.t,
     :"items" => [%{optional(String.t) => AnyType}],
     :"createdAt" => String.t,
     :"updatedAt" => String.t
@@ -31,7 +31,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWorldOutfitResponseDat
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"appearance", :struct, CrosslySellerAPI.Model.ListWorldOutfitsItemAppearance, options)
+    |> deserialize(:"appearance", :struct, CrosslySellerAPI.Model.CreateWorldOutfitResponseDataPresetAppearance, options)
   end
 end
 

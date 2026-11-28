@@ -10,12 +10,20 @@ defmodule CrosslySellerAPI.Model.CreateOrderRefundResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"refundId",
-    :"amount"
+    :"amount",
+    :"id",
+    :"totalRefunded",
+    :"remaining",
+    :"replayed"
   ]
 
   @type t :: %__MODULE__{
     :"refundId" => String.t,
-    :"amount" => float()
+    :"amount" => float(),
+    :"id" => String.t,
+    :"totalRefunded" => float(),
+    :"remaining" => float() | nil,
+    :"replayed" => boolean()
   }
 end
 

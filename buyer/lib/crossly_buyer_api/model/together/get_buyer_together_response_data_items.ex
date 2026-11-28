@@ -10,11 +10,11 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerTogetherResponseDataItems do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"available",
-    :"title",
     :"slug",
+    :"title",
     :"priceCents",
     :"image",
+    :"available",
     :"addedBy",
     :"up",
     :"down",
@@ -23,11 +23,11 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerTogetherResponseDataItems do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"available" => boolean(),
-    :"title" => String.t | nil,
     :"slug" => String.t,
+    :"title" => String.t | nil,
     :"priceCents" => float(),
     :"image" => String.t | nil,
+    :"available" => boolean(),
     :"addedBy" => String.t,
     :"up" => float(),
     :"down" => float(),

@@ -13,8 +13,8 @@ defmodule CrosslySellerAPI.Model.GetTaxonomyRequiredFieldResponseRequiredFields 
     :"enumValues",
     :"label",
     :"key",
-    :"required",
     :"hint",
+    :"required",
     :"master",
     :"selectionOnly"
   ]
@@ -24,8 +24,8 @@ defmodule CrosslySellerAPI.Model.GetTaxonomyRequiredFieldResponseRequiredFields 
     :"enumValues" => [String.t] | nil,
     :"label" => String.t,
     :"key" => String.t,
-    :"required" => boolean(),
     :"hint" => String.t | nil,
+    :"required" => boolean(),
     :"master" => boolean(),
     :"selectionOnly" => boolean()
   }

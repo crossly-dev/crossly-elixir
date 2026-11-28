@@ -19,7 +19,7 @@ defmodule CrosslySellerAPI.Model.GetWorldCrewResponseDataMembers do
     :"userId" => String.t,
     :"name" => String.t,
     :"you" => boolean(),
-    :"room" => CrosslySellerAPI.Model.NameSlug.t | nil
+    :"room" => CrosslySellerAPI.Model.NameSlug2.t | nil
   }
 end
 
@@ -27,7 +27,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldCrewResponseDataMemb
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"room", :struct, CrosslySellerAPI.Model.NameSlug, options)
+    |> deserialize(:"room", :struct, CrosslySellerAPI.Model.NameSlug2, options)
   end
 end
 

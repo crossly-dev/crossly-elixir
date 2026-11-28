@@ -18,7 +18,7 @@ defmodule CrosslySellerAPI.Model.CreateWorldGamePackageResponseDataVersion do
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"semver" => String.t,
-    :"designVersion" => float(),
+    :"designVersion" => float() | nil,
     :"state" => String.t
   }
 end

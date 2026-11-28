@@ -28,7 +28,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketCorrelationResponse do
     :"minPairWeeks" => float(),
     :"insufficient" => boolean(),
     :"reason" => String.t | nil,
-    :"indexes" => [CrosslySellerAPI.Model.SlugName.t],
+    :"indexes" => [CrosslySellerAPI.Model.NameSlug.t],
     :"rho" => [[float()]],
     :"n" => [[float()]],
     :"asOf" => String.t
@@ -39,7 +39,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketCorrelationRes
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"indexes", :list, CrosslySellerAPI.Model.SlugName, options)
+    |> deserialize(:"indexes", :list, CrosslySellerAPI.Model.NameSlug, options)
   end
 end
 

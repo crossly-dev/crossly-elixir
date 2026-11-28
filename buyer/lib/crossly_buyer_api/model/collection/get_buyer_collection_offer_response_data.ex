@@ -9,23 +9,23 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCollectionOfferResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"pending",
+    :"portfolioId",
     :"title",
     :"lastSaleCents",
+    :"topBidCents",
     :"skuId",
-    :"portfolioId",
     :"offer",
-    :"topBidCents"
+    :"pending"
   ]
 
   @type t :: %__MODULE__{
-    :"pending" => CrosslyBuyerAPI.Model.GetBuyerCollectionOfferResponseDataPending.t | nil,
+    :"portfolioId" => String.t,
     :"title" => String.t | nil,
     :"lastSaleCents" => float() | nil,
+    :"topBidCents" => float() | nil,
     :"skuId" => String.t | nil,
-    :"portfolioId" => String.t,
     :"offer" => CrosslyBuyerAPI.Model.GetBuyerCollectionOfferResponseDataOffer.t | nil,
-    :"topBidCents" => float() | nil
+    :"pending" => CrosslyBuyerAPI.Model.GetBuyerCollectionOfferResponseDataPending.t | nil
   }
 end
 
@@ -33,8 +33,8 @@ defimpl Poison.Decoder, for: CrosslyBuyerAPI.Model.GetBuyerCollectionOfferRespon
   import CrosslyBuyerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"pending", :struct, CrosslyBuyerAPI.Model.GetBuyerCollectionOfferResponseDataPending, options)
     |> deserialize(:"offer", :struct, CrosslyBuyerAPI.Model.GetBuyerCollectionOfferResponseDataOffer, options)
+    |> deserialize(:"pending", :struct, CrosslyBuyerAPI.Model.GetBuyerCollectionOfferResponseDataPending, options)
   end
 end
 

@@ -21,7 +21,9 @@ defmodule CrosslySellerAPI.Model.GetInboxConversationMessageResponseMessages do
     :"aiUrgency",
     :"aiScamScore",
     :"aiSuggestedReply",
-    :"aiTriagedAt"
+    :"aiTriagedAt",
+    :"offerAmount",
+    :"offerStatus"
   ]
 
   @type t :: %__MODULE__{
@@ -37,7 +39,9 @@ defmodule CrosslySellerAPI.Model.GetInboxConversationMessageResponseMessages do
     :"aiUrgency" => String.t | nil,
     :"aiScamScore" => float() | nil,
     :"aiSuggestedReply" => String.t | nil,
-    :"aiTriagedAt" => DateTime.t | nil
+    :"aiTriagedAt" => DateTime.t | nil,
+    :"offerAmount" => String.t | nil,
+    :"offerStatus" => String.t | nil
   }
 end
 

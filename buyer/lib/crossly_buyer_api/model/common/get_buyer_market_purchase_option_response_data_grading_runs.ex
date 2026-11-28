@@ -10,18 +10,18 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerMarketPurchaseOptionResponseDataGradingR
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"priceCents",
+    :"graderName",
     :"tierName",
-    :"cutoffAt",
-    :"graderName"
+    :"priceCents",
+    :"cutoffAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"priceCents" => float(),
+    :"graderName" => String.t,
     :"tierName" => String.t,
-    :"cutoffAt" => String.t,
-    :"graderName" => String.t
+    :"priceCents" => float(),
+    :"cutoffAt" => String.t
   }
 end
 

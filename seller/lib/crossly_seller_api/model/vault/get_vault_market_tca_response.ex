@@ -14,6 +14,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketTcaResponse do
     :"to",
     :"summary",
     :"items",
+    :"options",
     :"note"
   ]
 
@@ -23,6 +24,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketTcaResponse do
     :"to" => String.t,
     :"summary" => CrosslySellerAPI.Model.GetVaultMarketTcaResponseSummary.t,
     :"items" => [CrosslySellerAPI.Model.GetVaultMarketTcaResponseItems.t],
+    :"options" => CrosslySellerAPI.Model.GetVaultMarketTcaResponseOptions.t,
     :"note" => String.t
   }
 end
@@ -34,6 +36,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketTcaResponse do
     |> deserialize(:"account", :struct, CrosslySellerAPI.Model.AccountIdLabel, options)
     |> deserialize(:"summary", :struct, CrosslySellerAPI.Model.GetVaultMarketTcaResponseSummary, options)
     |> deserialize(:"items", :list, CrosslySellerAPI.Model.GetVaultMarketTcaResponseItems, options)
+    |> deserialize(:"options", :struct, CrosslySellerAPI.Model.GetVaultMarketTcaResponseOptions, options)
   end
 end
 

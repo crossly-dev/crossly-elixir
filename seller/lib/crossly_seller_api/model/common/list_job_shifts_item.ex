@@ -30,7 +30,7 @@ defmodule CrosslySellerAPI.Model.ListJobShiftsItem do
     :"id" => String.t,
     :"role" => String.t,
     :"title" => String.t,
-    :"place" => CrosslySellerAPI.Model.SlugName.t,
+    :"place" => CrosslySellerAPI.Model.NameSlug.t,
     :"startsAt" => String.t,
     :"endsAt" => String.t,
     :"payCents" => float(),
@@ -49,7 +49,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListJobShiftsItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"place", :struct, CrosslySellerAPI.Model.SlugName, options)
+    |> deserialize(:"place", :struct, CrosslySellerAPI.Model.NameSlug, options)
   end
 end
 

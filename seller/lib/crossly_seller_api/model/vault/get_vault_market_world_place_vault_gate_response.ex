@@ -37,10 +37,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketWorldPlaceVaul
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"gate", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"by", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"you", :struct, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"note", :struct, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

@@ -27,6 +27,8 @@ defmodule CrosslySellerAPI.Model.ListDaoProposalsItem do
     :"talliedAt",
     :"vetoedReason",
     :"charityGoalId",
+    :"proposalKind",
+    :"params",
     :"createdAt"
   ]
 
@@ -49,12 +51,15 @@ defmodule CrosslySellerAPI.Model.ListDaoProposalsItem do
     :"talliedAt" => String.t | nil,
     :"vetoedReason" => String.t | nil,
     :"charityGoalId" => String.t | nil,
+    :"proposalKind" => String.t,
+    :"params" => %{optional(String.t) => AnyType} | nil,
     :"createdAt" => String.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListDaoProposalsItem do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
   end
 end

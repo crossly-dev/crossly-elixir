@@ -23,7 +23,7 @@ defmodule CrosslySellerAPI.Model.CreateTeamInviteResponse do
     :"role" => String.t,
     :"scopes" => [String.t],
     :"expiresAt" => String.t,
-    :"acceptUrl" => String.t
+    :"acceptUrl" => String.t | nil
   }
 end
 

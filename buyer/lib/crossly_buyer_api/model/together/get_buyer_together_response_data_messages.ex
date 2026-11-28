@@ -11,17 +11,17 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerTogetherResponseDataMessages do
   defstruct [
     :"id",
     :"name",
-    :"createdAt",
+    :"me",
     :"body",
-    :"me"
+    :"createdAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"name" => String.t,
-    :"createdAt" => String.t,
+    :"me" => boolean(),
     :"body" => String.t,
-    :"me" => boolean()
+    :"createdAt" => String.t
   }
 end
 

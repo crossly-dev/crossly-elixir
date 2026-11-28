@@ -9,15 +9,15 @@ defmodule CrosslySellerAPI.Model.GetAutomationRuleExportByIdResponseMetadata do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"tags",
+    :"author",
     :"sourceUrl",
-    :"author"
+    :"tags"
   ]
 
   @type t :: %__MODULE__{
-    :"tags" => [String.t] | nil,
+    :"author" => String.t | nil,
     :"sourceUrl" => String.t | nil,
-    :"author" => String.t | nil
+    :"tags" => [String.t] | nil
   }
 end
 

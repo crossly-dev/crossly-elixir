@@ -13,7 +13,8 @@ defmodule CrosslySellerAPI.Model.CreateStallBookResponseBookingUnits do
     :"startsAt",
     :"endsAt",
     :"cents",
-    :"externalId"
+    :"externalId",
+    :"paymentId"
   ]
 
   @type t :: %__MODULE__{
@@ -21,7 +22,8 @@ defmodule CrosslySellerAPI.Model.CreateStallBookResponseBookingUnits do
     :"startsAt" => String.t,
     :"endsAt" => String.t,
     :"cents" => float(),
-    :"externalId" => String.t | nil
+    :"externalId" => String.t | nil,
+    :"paymentId" => String.t | nil
   }
 end
 

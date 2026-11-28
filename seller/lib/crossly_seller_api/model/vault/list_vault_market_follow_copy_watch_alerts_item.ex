@@ -10,6 +10,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchAlertsItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
+    :"by",
     :"side",
     :"quantity",
     :"limitCents",
@@ -26,6 +27,7 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchAlertsItem do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
+    :"by" => CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchAlertsItemBy.t,
     :"side" => String.t,
     :"quantity" => float(),
     :"limitCents" => float() | nil,
@@ -42,8 +44,10 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchAlertsItem do
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchAlertsItem do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"by", :struct, CrosslySellerAPI.Model.ListVaultMarketFollowCopyWatchAlertsItemBy, options)
   end
 end
 

@@ -15,7 +15,10 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingShippingResponseServices d
     :"scope",
     :"costType",
     :"minDays",
-    :"maxDays"
+    :"maxDays",
+    :"carrier",
+    :"carrierService",
+    :"handlingFeeCents"
   ]
 
   @type t :: %__MODULE__{
@@ -25,7 +28,10 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingShippingResponseServices d
     :"scope" => String.t,
     :"costType" => String.t,
     :"minDays" => float() | nil,
-    :"maxDays" => float() | nil
+    :"maxDays" => float() | nil,
+    :"carrier" => String.t | nil,
+    :"carrierService" => String.t | nil,
+    :"handlingFeeCents" => float() | nil
   }
 end
 

@@ -21,6 +21,7 @@ defmodule CrosslySellerAPI.Model.GetHomeResponse do
     :"layout",
     :"guestbook",
     :"giftShelf",
+    :"pullsShelf",
     :"pinCase",
     :"vaultWall",
     :"setWall",
@@ -41,6 +42,7 @@ defmodule CrosslySellerAPI.Model.GetHomeResponse do
     :"layout" => [CrosslySellerAPI.Model.GetHomeResponseLayout.t],
     :"guestbook" => [CrosslySellerAPI.Model.GetHomeResponseGuestbook.t],
     :"giftShelf" => CrosslySellerAPI.Model.GetHomeResponseGiftShelf.t | nil,
+    :"pullsShelf" => CrosslySellerAPI.Model.GetHomeResponsePullsShelf.t | nil,
     :"pinCase" => [CrosslySellerAPI.Model.GetHomeResponsePinCase.t] | nil,
     :"vaultWall" => CrosslySellerAPI.Model.GetHomeResponseVaultWall.t | nil,
     :"setWall" => CrosslySellerAPI.Model.GetHomeResponseSetWall.t | nil,
@@ -59,6 +61,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetHomeResponse do
     |> deserialize(:"layout", :list, CrosslySellerAPI.Model.GetHomeResponseLayout, options)
     |> deserialize(:"guestbook", :list, CrosslySellerAPI.Model.GetHomeResponseGuestbook, options)
     |> deserialize(:"giftShelf", :struct, CrosslySellerAPI.Model.GetHomeResponseGiftShelf, options)
+    |> deserialize(:"pullsShelf", :struct, CrosslySellerAPI.Model.GetHomeResponsePullsShelf, options)
     |> deserialize(:"pinCase", :list, CrosslySellerAPI.Model.GetHomeResponsePinCase, options)
     |> deserialize(:"vaultWall", :struct, CrosslySellerAPI.Model.GetHomeResponseVaultWall, options)
     |> deserialize(:"setWall", :struct, CrosslySellerAPI.Model.GetHomeResponseSetWall, options)

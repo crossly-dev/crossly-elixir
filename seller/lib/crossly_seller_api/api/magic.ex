@@ -12,6 +12,133 @@ defmodule CrosslySellerAPI.Api.Magic do
 
 
   @doc """
+  Undo an automated Magic List decision, deleting its unpublished draft.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - decision_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateMagicAutoDecisionUndoResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_magic_auto_decision_undo(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMagicAutoDecisionUndoResponse.t} | {:error, Tesla.Env.t}
+  def create_magic_auto_decision_undo(connection, decision_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/magic/auto/decisions/#{decision_id}/undo")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateMagicAutoDecisionUndoResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Scan one item and match it automatically (drafts only, never publishes).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateMagicAutoItemResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_magic_auto_item(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMagicAutoItemResponse.t} | {:error, Tesla.Env.t}
+  def create_magic_auto_item(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/magic/auto/items")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateMagicAutoItemResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Score a Magic List run automatically; a confident match in auto mode becomes a draft.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - run_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateMagicAutoRunResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_magic_auto_run(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateMagicAutoRunResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_magic_auto_run(connection, run_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/magic/auto/runs/#{run_id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateMagicAutoRunResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Record a seller swipe session (kept and rejected match keys) for a Magic List run.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - run_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateMagicAutoRunSwipeResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_magic_auto_run_swipe(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateMagicAutoRunSwipeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_magic_auto_run_swipe(connection, run_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/magic/auto/runs/#{run_id}/swipes")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateMagicAutoRunSwipeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Run a Magic List image scan.
 
   ## Parameters
@@ -75,6 +202,37 @@ defmodule CrosslySellerAPI.Api.Magic do
   end
 
   @doc """
+  The seller’s Magic List automated-matching mode.
+  mode: off (every match is swiped by hand), auto (confident matches become DRAFTS on their own, never published, always undoable) or review_all (Crossly pre-marks its picks; the seller confirms). Default review_all.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetMagicAutoSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_magic_auto_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetMagicAutoSettingResponse.t} | {:error, Tesla.Env.t}
+  def get_magic_auto_setting(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/magic/auto/settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetMagicAutoSettingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Get a synthesized Magic List draft.
 
   ## Parameters
@@ -106,6 +264,37 @@ defmodule CrosslySellerAPI.Api.Magic do
   end
 
   @doc """
+  Every match decision round (automated and seller) for a Magic List run.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - run_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListMagicAutoRunDecisionsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_magic_auto_run_decisions(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMagicAutoRunDecisionsResponse.t} | {:error, Tesla.Env.t}
+  def list_magic_auto_run_decisions(connection, run_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/magic/auto/runs/#{run_id}/decisions")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListMagicAutoRunDecisionsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Recent Magic List scans for this seller.
 
   ## Parameters
@@ -126,6 +315,38 @@ defmodule CrosslySellerAPI.Api.Magic do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListMagicRecentResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set the Magic List automated-matching mode (off | auto | review_all).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_magic_auto_setting_request (UpdateMagicAutoSettingRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetMagicAutoSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_magic_auto_setting(Tesla.Env.client, CrosslySellerAPI.Model.UpdateMagicAutoSettingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetMagicAutoSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_magic_auto_setting(connection, update_magic_auto_setting_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/magic/auto/settings")
+    |> add_param(:body, :body, update_magic_auto_setting_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetMagicAutoSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

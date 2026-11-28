@@ -11,11 +11,11 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCatalogListingVideoRequestResponseDat
   defstruct [
     :"id",
     :"createdAt",
-    :"videoUrl",
     :"status",
+    :"videoUrl",
     :"platformListingId",
-    :"sellerUserId",
     :"buyerUserId",
+    :"sellerUserId",
     :"note",
     :"answeredAt",
     :"sellerNote"
@@ -24,11 +24,11 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCatalogListingVideoRequestResponseDat
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"createdAt" => DateTime.t,
-    :"videoUrl" => String.t | nil,
     :"status" => String.t,
+    :"videoUrl" => String.t | nil,
     :"platformListingId" => String.t,
-    :"sellerUserId" => String.t,
     :"buyerUserId" => String.t,
+    :"sellerUserId" => String.t,
     :"note" => String.t | nil,
     :"answeredAt" => DateTime.t | nil,
     :"sellerNote" => String.t | nil

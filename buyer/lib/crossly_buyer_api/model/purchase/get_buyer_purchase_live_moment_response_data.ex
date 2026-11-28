@@ -9,23 +9,23 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerPurchaseLiveMomentResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"status",
-    :"title",
-    :"soldAt",
-    :"sellerUserId",
-    :"replayUrl",
     :"streamId",
-    :"offsetSeconds"
+    :"title",
+    :"sellerUserId",
+    :"status",
+    :"replayUrl",
+    :"offsetSeconds",
+    :"soldAt"
   ]
 
   @type t :: %__MODULE__{
-    :"status" => String.t,
-    :"title" => String.t,
-    :"soldAt" => String.t,
-    :"sellerUserId" => String.t,
-    :"replayUrl" => String.t | nil,
     :"streamId" => String.t,
-    :"offsetSeconds" => float()
+    :"title" => String.t,
+    :"sellerUserId" => String.t,
+    :"status" => String.t,
+    :"replayUrl" => String.t | nil,
+    :"offsetSeconds" => float(),
+    :"soldAt" => String.t
   }
 end
 

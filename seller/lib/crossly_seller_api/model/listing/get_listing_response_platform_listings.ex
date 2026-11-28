@@ -11,17 +11,19 @@ defmodule CrosslySellerAPI.Model.GetListingResponsePlatformListings do
   defstruct [
     :"id",
     :"userId",
-    :"quantity",
-    :"status",
     :"platform",
-    :"errorMessage",
-    :"listingId",
-    :"marketplaceId",
     :"accountSlot",
+    :"status",
+    :"marketplaceId",
+    :"origin",
+    :"views",
+    :"favorites",
+    :"quantity",
     :"inventoryItemId",
     :"currency",
     :"delistedAt",
     :"soldAt",
+    :"listingId",
     :"platformListingId",
     :"platformListingUrl",
     :"stockLocation",
@@ -29,13 +31,22 @@ defmodule CrosslySellerAPI.Model.GetListingResponsePlatformListings do
     :"sharedAt",
     :"delistReason",
     :"lastCheckedAt",
-    :"views",
-    :"favorites",
     :"commentsCount",
+    :"impressions",
+    :"ctrBps",
+    :"viewsSemantics",
     :"lastStatsSyncedAt",
+    :"errorMessage",
+    :"delistRequestedAt",
+    :"delistRequestedReason",
+    :"delistFailedAt",
+    :"delistError",
+    :"delistErrorCode",
     :"listedPrice",
     :"crosslyPriceUsdCents",
     :"crosslyPriceFxAsOf",
+    :"bundlePromo",
+    :"storefrontId",
     :"hashtags",
     :"isDraft",
     :"scheduledPublishAt",
@@ -55,7 +66,6 @@ defmodule CrosslySellerAPI.Model.GetListingResponsePlatformListings do
     :"bestOfferAutoDeclineCents",
     :"aestheticTags",
     :"personalization",
-    :"digitalFile",
     :"tryDays",
     :"tryFeeCents",
     :"subscribeDiscountBps",
@@ -94,23 +104,27 @@ defmodule CrosslySellerAPI.Model.GetListingResponsePlatformListings do
     :"web3OrderId",
     :"verificationFailed",
     :"detailsPending",
-    :"publishedOverrides"
+    :"publishedOverrides",
+    :"delistState",
+    :"unmatchedSale"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"userId" => String.t,
-    :"quantity" => float(),
-    :"status" => String.t,
     :"platform" => String.t,
-    :"errorMessage" => String.t | nil,
-    :"listingId" => String.t,
-    :"marketplaceId" => String.t | nil,
     :"accountSlot" => float(),
+    :"status" => String.t,
+    :"marketplaceId" => String.t | nil,
+    :"origin" => String.t,
+    :"views" => float(),
+    :"favorites" => float(),
+    :"quantity" => float(),
     :"inventoryItemId" => String.t | nil,
     :"currency" => String.t | nil,
     :"delistedAt" => DateTime.t | nil,
     :"soldAt" => DateTime.t | nil,
+    :"listingId" => String.t,
     :"platformListingId" => String.t,
     :"platformListingUrl" => String.t | nil,
     :"stockLocation" => String.t,
@@ -118,13 +132,22 @@ defmodule CrosslySellerAPI.Model.GetListingResponsePlatformListings do
     :"sharedAt" => DateTime.t | nil,
     :"delistReason" => String.t | nil,
     :"lastCheckedAt" => DateTime.t | nil,
-    :"views" => float(),
-    :"favorites" => float(),
     :"commentsCount" => float(),
+    :"impressions" => float() | nil,
+    :"ctrBps" => float() | nil,
+    :"viewsSemantics" => String.t | nil,
     :"lastStatsSyncedAt" => DateTime.t | nil,
+    :"errorMessage" => String.t | nil,
+    :"delistRequestedAt" => DateTime.t | nil,
+    :"delistRequestedReason" => String.t | nil,
+    :"delistFailedAt" => DateTime.t | nil,
+    :"delistError" => String.t | nil,
+    :"delistErrorCode" => String.t | nil,
     :"listedPrice" => String.t | nil,
     :"crosslyPriceUsdCents" => float() | nil,
     :"crosslyPriceFxAsOf" => String.t | nil,
+    :"bundlePromo" => CrosslySellerAPI.Model.GetInventoryResponsePlatformListingsBundlePromo.t | nil,
+    :"storefrontId" => String.t | nil,
     :"hashtags" => [String.t] | nil,
     :"isDraft" => boolean(),
     :"scheduledPublishAt" => DateTime.t | nil,
@@ -144,7 +167,6 @@ defmodule CrosslySellerAPI.Model.GetListingResponsePlatformListings do
     :"bestOfferAutoDeclineCents" => float() | nil,
     :"aestheticTags" => [String.t] | nil,
     :"personalization" => CrosslySellerAPI.Model.GetInventoryResponsePlatformListingsPersonalization.t | nil,
-    :"digitalFile" => CrosslySellerAPI.Model.GetInventoryResponsePlatformListingsDigitalFile.t | nil,
     :"tryDays" => float() | nil,
     :"tryFeeCents" => float() | nil,
     :"subscribeDiscountBps" => float() | nil,
@@ -183,7 +205,9 @@ defmodule CrosslySellerAPI.Model.GetListingResponsePlatformListings do
     :"web3OrderId" => String.t | nil,
     :"verificationFailed" => boolean(),
     :"detailsPending" => boolean(),
-    :"publishedOverrides" => %{optional(String.t) => AnyType} | nil
+    :"publishedOverrides" => %{optional(String.t) => AnyType} | nil,
+    :"delistState" => String.t | nil,
+    :"unmatchedSale" => CrosslySellerAPI.Model.GetListingResponsePlatformListingsUnmatchedSale.t | nil
   }
 end
 
@@ -191,10 +215,10 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetListingResponsePlatformLi
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
+    |> deserialize(:"bundlePromo", :struct, CrosslySellerAPI.Model.GetInventoryResponsePlatformListingsBundlePromo, options)
     |> deserialize(:"personalization", :struct, CrosslySellerAPI.Model.GetInventoryResponsePlatformListingsPersonalization, options)
-    |> deserialize(:"digitalFile", :struct, CrosslySellerAPI.Model.GetInventoryResponsePlatformListingsDigitalFile, options)
     |> deserialize(:"measurements", :struct, CrosslySellerAPI.Model.GetInventoryResponsePlatformListingsMeasurements, options)
-    |> deserialize(:"publishedOverrides", :map, CrosslySellerAPI.Model.AnyType, options)
+    |> deserialize(:"unmatchedSale", :struct, CrosslySellerAPI.Model.GetListingResponsePlatformListingsUnmatchedSale, options)
   end
 end
 

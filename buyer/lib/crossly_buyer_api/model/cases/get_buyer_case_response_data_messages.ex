@@ -10,19 +10,19 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCaseResponseDataMessages do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
-    :"kind",
-    :"body",
     :"authorRole",
+    :"body",
+    :"kind",
+    :"createdAt",
     :"attachmentUrls"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
-    :"kind" => String.t,
-    :"body" => String.t,
     :"authorRole" => String.t,
+    :"body" => String.t,
+    :"kind" => String.t,
+    :"createdAt" => String.t,
     :"attachmentUrls" => [String.t] | nil
   }
 end

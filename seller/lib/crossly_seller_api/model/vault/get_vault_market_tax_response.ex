@@ -17,7 +17,10 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketTaxResponse do
     :"giftsOut",
     :"income",
     :"positions",
-    :"notes"
+    :"options",
+    :"notes",
+    :"shares",
+    :"predictions"
   ]
 
   @type t :: %__MODULE__{
@@ -29,7 +32,10 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketTaxResponse do
     :"giftsOut" => [CrosslySellerAPI.Model.GetVaultMarketTaxResponseGiftsOut.t],
     :"income" => CrosslySellerAPI.Model.GetVaultMarketTaxResponseIncome.t,
     :"positions" => [CrosslySellerAPI.Model.GetVaultMarketTaxResponsePositions.t],
-    :"notes" => [String.t]
+    :"options" => CrosslySellerAPI.Model.GetVaultMarketTaxResponseOptions.t | nil,
+    :"notes" => [String.t],
+    :"shares" => CrosslySellerAPI.Model.GetVaultMarketTaxResponseShares.t | nil,
+    :"predictions" => CrosslySellerAPI.Model.GetVaultMarketTaxResponsePredictions.t | nil
   }
 end
 
@@ -44,6 +50,9 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketTaxResponse do
     |> deserialize(:"giftsOut", :list, CrosslySellerAPI.Model.GetVaultMarketTaxResponseGiftsOut, options)
     |> deserialize(:"income", :struct, CrosslySellerAPI.Model.GetVaultMarketTaxResponseIncome, options)
     |> deserialize(:"positions", :list, CrosslySellerAPI.Model.GetVaultMarketTaxResponsePositions, options)
+    |> deserialize(:"options", :struct, CrosslySellerAPI.Model.GetVaultMarketTaxResponseOptions, options)
+    |> deserialize(:"shares", :struct, CrosslySellerAPI.Model.GetVaultMarketTaxResponseShares, options)
+    |> deserialize(:"predictions", :struct, CrosslySellerAPI.Model.GetVaultMarketTaxResponsePredictions, options)
   end
 end
 

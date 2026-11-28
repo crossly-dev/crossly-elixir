@@ -14,6 +14,7 @@ defmodule CrosslySellerAPI.Model.ListGameBreakUpcomingItem do
     :"product",
     :"status",
     :"startsAt",
+    :"doorsOpenAt",
     :"live",
     :"shop",
     :"buyUrl",
@@ -28,8 +29,9 @@ defmodule CrosslySellerAPI.Model.ListGameBreakUpcomingItem do
     :"product" => String.t | nil,
     :"status" => String.t,
     :"startsAt" => String.t | nil,
+    :"doorsOpenAt" => String.t | nil,
     :"live" => boolean(),
-    :"shop" => CrosslySellerAPI.Model.SlugName.t,
+    :"shop" => CrosslySellerAPI.Model.NameSlug.t,
     :"buyUrl" => String.t | nil,
     :"spotsLeft" => float(),
     :"spots" => [CrosslySellerAPI.Model.ListGameBreakUpcomingItemSpots.t],
@@ -41,7 +43,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListGameBreakUpcomingItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"shop", :struct, CrosslySellerAPI.Model.SlugName, options)
+    |> deserialize(:"shop", :struct, CrosslySellerAPI.Model.NameSlug, options)
     |> deserialize(:"spots", :list, CrosslySellerAPI.Model.ListGameBreakUpcomingItemSpots, options)
     |> deserialize(:"hits", :list, CrosslySellerAPI.Model.ListGameBreakUpcomingItemHits, options)
   end

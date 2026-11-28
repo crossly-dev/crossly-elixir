@@ -20,10 +20,10 @@ defmodule CrosslySellerAPI.Api.Account do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.DeleteDropResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.CreateAccountCancelDeletionResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_account_cancel_deletion(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteDropResponse.t} | {:error, Tesla.Env.t}
+  @spec create_account_cancel_deletion(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAccountCancelDeletionResponse.t} | {:error, Tesla.Env.t}
   def create_account_cancel_deletion(connection, _opts \\ []) do
     %{}
     |> method(:post)
@@ -32,7 +32,40 @@ defmodule CrosslySellerAPI.Api.Account do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.DeleteDropResponse{}},
+      { 200, %CrosslySellerAPI.Model.CreateAccountCancelDeletionResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Start the identity check (photo ID + selfie). Returns a Stripe-hosted URL the person completes.
+  alreadyVerified:true when there is nothing to do. Nothing is verified until a person completes the link.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_account_identity_verification_start_request (CreateAccountIdentityVerificationStartRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateWorldMatureVerifyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_account_identity_verification_start(Tesla.Env.client, CrosslySellerAPI.Model.CreateAccountIdentityVerificationStartRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateWorldMatureVerifyResponse.t} | {:error, Tesla.Env.t}
+  def create_account_identity_verification_start(connection, create_account_identity_verification_start_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/account/identity-verification/start")
+    |> add_param(:body, :body, create_account_identity_verification_start_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateWorldMatureVerifyResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -74,7 +107,38 @@ defmodule CrosslySellerAPI.Api.Account do
   end
 
   @doc """
-  Schedule account deletion after a grace period.
+  Confirm again a deletion paused because the account was in use.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAccountReconfirmDeletionResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_account_reconfirm_deletion(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAccountReconfirmDeletionResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_account_reconfirm_deletion(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/account/reconfirm-deletion")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAccountReconfirmDeletionResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Schedule account deletion after a grace period. Requires confirmEmail.
 
   ## Parameters
 
@@ -197,6 +261,36 @@ defmodule CrosslySellerAPI.Api.Account do
   end
 
   @doc """
+  What closing the account will and will not do, before you request it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAccountClosureChecklistResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_account_closure_checklist(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAccountClosureChecklistResponse.t} | {:error, Tesla.Env.t}
+  def get_account_closure_checklist(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/account/closure-checklist")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAccountClosureChecklistResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Get the currently-pending deletion request, if any.
 
   ## Parameters
@@ -217,6 +311,37 @@ defmodule CrosslySellerAPI.Api.Account do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetAccountDeletionStatusResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your identity verification: one status for the whole account, read by every feature that needs ID.
+  status is unverified, requires_input, processing, verified or canceled. requires_input with a lastError { code, reason } is a failed try the person can redo on the same link (start returns it); processing is being reviewed; neither is a decline, only canceled is. attempts counts the failed tries. ageVerified passes the age-restricted checkout gate. message is the next step in words (null once verified).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAccountIdentityVerificationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_account_identity_verification(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAccountIdentityVerificationResponse.t} | {:error, Tesla.Env.t}
+  def get_account_identity_verification(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/account/identity-verification")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAccountIdentityVerificationResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

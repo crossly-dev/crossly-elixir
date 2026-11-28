@@ -25,7 +25,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateListingMagicFillRespon
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"filled", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

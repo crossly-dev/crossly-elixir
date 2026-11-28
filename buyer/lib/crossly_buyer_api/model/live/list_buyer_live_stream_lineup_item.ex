@@ -9,24 +9,24 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerLiveStreamLineupItem do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"available",
-    :"title",
     :"platformListingId",
     :"position",
     :"slug",
+    :"title",
     :"priceCents",
     :"imageUrl",
+    :"available",
     :"pinned"
   ]
 
   @type t :: %__MODULE__{
-    :"available" => boolean(),
-    :"title" => String.t | nil,
     :"platformListingId" => String.t,
     :"position" => float(),
     :"slug" => String.t | nil,
+    :"title" => String.t | nil,
     :"priceCents" => float(),
     :"imageUrl" => String.t | nil,
+    :"available" => boolean(),
     :"pinned" => boolean()
   }
 end

@@ -10,20 +10,20 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerPartiesItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"status",
-    :"endsAt",
     :"slug",
+    :"theme",
     :"startsAt",
-    :"theme"
+    :"endsAt",
+    :"status"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"status" => String.t,
-    :"endsAt" => String.t,
     :"slug" => String.t,
+    :"theme" => String.t,
     :"startsAt" => String.t,
-    :"theme" => String.t
+    :"endsAt" => String.t,
+    :"status" => String.t
   }
 end
 

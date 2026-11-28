@@ -10,8 +10,8 @@ defmodule CrosslySellerAPI.Model.ListNeighbourhoodsItemNextEvent do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"live",
     :"title",
+    :"live",
     :"endsAt",
     :"kind",
     :"startsAt"
@@ -19,8 +19,8 @@ defmodule CrosslySellerAPI.Model.ListNeighbourhoodsItemNextEvent do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"live" => boolean(),
     :"title" => String.t,
+    :"live" => boolean(),
     :"endsAt" => String.t,
     :"kind" => String.t,
     :"startsAt" => String.t

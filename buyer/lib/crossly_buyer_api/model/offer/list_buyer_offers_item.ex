@@ -10,46 +10,46 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerOffersItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
-    :"status",
-    :"expiresAt",
-    :"isBundle",
     :"platformListingId",
     :"sellerUserId",
     :"amountCents",
-    :"expired",
+    :"status",
+    :"expiresAt",
+    :"createdAt",
     :"items",
-    :"awaitingBuyer",
+    :"isBundle",
     :"redeemable",
-    :"decidedAt",
+    :"expired",
+    :"awaitingBuyer",
+    :"platformListingIds",
+    :"listedTotalCents",
     :"message",
     :"parentOfferId",
-    :"platformListingIds",
-    :"consumedAt",
-    :"listedTotalCents",
-    :"origin"
+    :"origin",
+    :"decidedAt",
+    :"consumedAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => String.t,
-    :"status" => String.t,
-    :"expiresAt" => String.t,
-    :"isBundle" => boolean(),
     :"platformListingId" => String.t,
     :"sellerUserId" => String.t,
     :"amountCents" => float(),
-    :"expired" => boolean(),
+    :"status" => String.t,
+    :"expiresAt" => String.t,
+    :"createdAt" => String.t,
     :"items" => [CrosslyBuyerAPI.Model.ListBuyerOffersItemItems.t],
-    :"awaitingBuyer" => boolean(),
+    :"isBundle" => boolean(),
     :"redeemable" => boolean(),
-    :"decidedAt" => String.t | nil,
+    :"expired" => boolean(),
+    :"awaitingBuyer" => boolean(),
+    :"platformListingIds" => [String.t] | nil,
+    :"listedTotalCents" => float() | nil,
     :"message" => String.t | nil,
     :"parentOfferId" => String.t | nil,
-    :"platformListingIds" => [String.t] | nil,
-    :"consumedAt" => String.t | nil,
-    :"listedTotalCents" => float() | nil,
-    :"origin" => String.t | nil
+    :"origin" => String.t | nil,
+    :"decidedAt" => String.t | nil,
+    :"consumedAt" => String.t | nil
   }
 end
 

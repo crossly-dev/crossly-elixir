@@ -9,29 +9,29 @@ defmodule CrosslySellerAPI.Model.CreateSpatialSceneNodeResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"transform",
     :"id",
     :"createdAt",
     :"updatedAt",
-    :"transform",
     :"label",
     :"sort",
-    :"segment",
     :"sceneId",
     :"parentId",
-    :"unitKey"
+    :"unitKey",
+    :"segment"
   ]
 
   @type t :: %__MODULE__{
+    :"transform" => CrosslySellerAPI.Model.CreateSpatialSceneNodeResponseDataTransform.t,
     :"id" => String.t,
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
-    :"transform" => CrosslySellerAPI.Model.CreateSpatialSceneNodeResponseDataTransform.t,
     :"label" => String.t | nil,
     :"sort" => float(),
-    :"segment" => String.t | nil,
     :"sceneId" => String.t,
     :"parentId" => String.t | nil,
-    :"unitKey" => String.t
+    :"unitKey" => String.t,
+    :"segment" => String.t | nil
   }
 end
 

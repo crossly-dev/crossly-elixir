@@ -14,6 +14,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticBookkeepingResponseMonthlyPl do
     :"cogs",
     :"platformFees",
     :"shippingCosts",
+    :"otherExpenses",
     :"netProfit"
   ]
 
@@ -23,6 +24,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticBookkeepingResponseMonthlyPl do
     :"cogs" => float(),
     :"platformFees" => float(),
     :"shippingCosts" => float(),
+    :"otherExpenses" => float(),
     :"netProfit" => float()
   }
 end

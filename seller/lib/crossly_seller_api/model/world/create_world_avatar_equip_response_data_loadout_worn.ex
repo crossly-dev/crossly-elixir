@@ -31,9 +31,6 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWorldAvatarEquipRespon
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"cosmetic", :map, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"item", :map, CrosslySellerAPI.Model.AnyType, options)
-    |> deserialize(:"mark", :map, CrosslySellerAPI.Model.AnyType, options)
   end
 end
 

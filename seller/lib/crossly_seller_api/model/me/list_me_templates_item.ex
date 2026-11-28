@@ -15,6 +15,9 @@ defmodule CrosslySellerAPI.Model.ListMeTemplatesItem do
     :"createdAt",
     :"updatedAt",
     :"userId",
+    :"description",
+    :"notes",
+    :"isDefault",
     :"condition",
     :"size",
     :"material",
@@ -26,17 +29,14 @@ defmodule CrosslySellerAPI.Model.ListMeTemplatesItem do
     :"sizeSystem",
     :"color",
     :"tags",
-    :"notes",
     :"weightOz",
-    :"description",
-    :"isDefault",
     :"title",
-    :"scope",
-    :"shareToken",
     :"sortOrder",
+    :"scope",
     :"descriptionVariants",
     :"titleVariants",
-    :"defaultForCategory"
+    :"defaultForCategory",
+    :"shareToken"
   ]
 
   @type t :: %__MODULE__{
@@ -46,6 +46,9 @@ defmodule CrosslySellerAPI.Model.ListMeTemplatesItem do
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
     :"userId" => String.t,
+    :"description" => String.t | nil,
+    :"notes" => String.t | nil,
+    :"isDefault" => boolean(),
     :"condition" => String.t | nil,
     :"size" => String.t | nil,
     :"material" => String.t | nil,
@@ -57,17 +60,14 @@ defmodule CrosslySellerAPI.Model.ListMeTemplatesItem do
     :"sizeSystem" => String.t | nil,
     :"color" => String.t | nil,
     :"tags" => [String.t] | nil,
-    :"notes" => String.t | nil,
     :"weightOz" => float() | nil,
-    :"description" => String.t | nil,
-    :"isDefault" => boolean(),
     :"title" => String.t | nil,
-    :"scope" => String.t,
-    :"shareToken" => String.t | nil,
     :"sortOrder" => float(),
+    :"scope" => String.t,
     :"descriptionVariants" => [String.t] | nil,
     :"titleVariants" => [String.t] | nil,
-    :"defaultForCategory" => String.t | nil
+    :"defaultForCategory" => String.t | nil,
+    :"shareToken" => String.t | nil
   }
 end
 

@@ -10,14 +10,14 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerListingFitResponseDataChart do
   @derive [Poison.Encoder]
   defstruct [
     :"kind",
-    :"rows",
-    :"kindLabel"
+    :"kindLabel",
+    :"rows"
   ]
 
   @type t :: %__MODULE__{
     :"kind" => String.t,
-    :"rows" => [CrosslyBuyerAPI.Model.GetBuyerListingFitResponseDataChartRows.t],
-    :"kindLabel" => String.t
+    :"kindLabel" => String.t,
+    :"rows" => [CrosslyBuyerAPI.Model.GetBuyerListingFitResponseDataChartRows.t]
   }
 end
 

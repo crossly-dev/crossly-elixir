@@ -12,20 +12,24 @@ defmodule CrosslySellerAPI.Model.GetMembershipResponse do
     :"tier",
     :"active",
     :"startedAt",
-    :"endsAt"
+    :"endsAt",
+    :"benefits"
   ]
 
   @type t :: %__MODULE__{
     :"tier" => String.t | nil,
     :"active" => boolean(),
     :"startedAt" => DateTime.t | nil,
-    :"endsAt" => DateTime.t | nil
+    :"endsAt" => DateTime.t | nil,
+    :"benefits" => CrosslySellerAPI.Model.GetMembershipResponseBenefits.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetMembershipResponse do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"benefits", :struct, CrosslySellerAPI.Model.GetMembershipResponseBenefits, options)
   end
 end
 

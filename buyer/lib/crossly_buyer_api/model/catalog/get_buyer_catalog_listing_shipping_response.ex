@@ -19,8 +19,12 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingShippingResponse do
     :"destinationCountry",
     :"shipsToCountry",
     :"noShipReason",
+    :"noShipMessage",
+    :"rule",
+    :"partial",
     :"services",
     :"defaultServiceId",
+    :"calculatedAtCheckout",
     :"international",
     :"importChargesNote"
   ]
@@ -36,8 +40,12 @@ defmodule CrosslyBuyerAPI.Model.GetBuyerCatalogListingShippingResponse do
     :"destinationCountry" => String.t | nil,
     :"shipsToCountry" => boolean(),
     :"noShipReason" => String.t | nil,
+    :"noShipMessage" => String.t | nil,
+    :"rule" => %{optional(String.t) => AnyType} | nil,
+    :"partial" => boolean(),
     :"services" => [CrosslyBuyerAPI.Model.GetBuyerCatalogListingShippingResponseServices.t],
     :"defaultServiceId" => String.t | nil,
+    :"calculatedAtCheckout" => boolean() | nil,
     :"international" => CrosslyBuyerAPI.Model.GetBuyerCatalogListingShippingResponseInternational.t,
     :"importChargesNote" => boolean()
   }

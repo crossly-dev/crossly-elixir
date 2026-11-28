@@ -12,8 +12,8 @@ defmodule CrosslyBuyerAPI.Model.UpdateBuyerWishlistResponseData do
     :"shareUrl",
     :"id",
     :"name",
-    :"createdAt",
     :"isPublic",
+    :"createdAt",
     :"shareToken"
   ]
 
@@ -21,8 +21,8 @@ defmodule CrosslyBuyerAPI.Model.UpdateBuyerWishlistResponseData do
     :"shareUrl" => String.t | nil,
     :"id" => String.t,
     :"name" => String.t,
-    :"createdAt" => String.t,
     :"isPublic" => boolean(),
+    :"createdAt" => String.t,
     :"shareToken" => String.t | nil
   }
 end
