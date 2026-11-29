@@ -1791,6 +1791,42 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Check whether a listing has everything each marketplace requires before publishing.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :platforms (String.t): Comma-separated platform ids.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetListingReadinessResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_listing_readiness(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetListingReadinessResponse.t} | {:error, Tesla.Env.t}
+  def get_listing_readiness(connection, id, opts \\ []) do
+    optional_params = %{
+      :"platforms" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/#{id}/readiness")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetListingReadinessResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Check whether a SKU is already used by one of this user's items.
 
   ## Parameters

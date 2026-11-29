@@ -180,6 +180,10 @@
    "id": "listListingDiscrepancies",
    "sig": "bd06ce3d9dfa"
   },
+  "GET /v1/listings/{id}/readiness": {
+   "id": "getListingReadiness",
+   "sig": "c63fc5b19269"
+  },
   "GET /v1/orders": {
    "id": "listOrders",
    "sig": "085f6d14b9e6"
@@ -13845,7 +13849,7 @@
   "GetAccountNotificationPreferenceResponse": "25e3a2fe27d5",
   "GetAccountNotificationPreferenceResponseGroups": "3f6058568a74",
   "GetAccountSignInIdentityResponse": "8665c9562d6a",
-  "GetActionLogExportDownloadResponse": "b8d814ed7614",
+  "GetActionLogExportDownloadResponse": "004edc9baf5d",
   "GetActionLogExportResponse": "1f2ab6135858",
   "GetActionLogFacetResponse": "cd393bcf381e",
   "GetActionLogFacetResponseActors": "78f239096f12",
@@ -14414,6 +14418,8 @@
   "GetListingOfferFloorResponse": "8b4f6e6c24de",
   "GetListingPlatformRecloneResponse": "149432ddde24",
   "GetListingPlatformRecloneResponseData": "8fb2de968ce0",
+  "GetListingReadinessResponse": "f2ca8f77573b",
+  "GetListingReadinessResponsePlatforms": "305b16ed0f05",
   "GetListingResponse": "72183efbee47",
   "GetListingResponsePlatformListings": "4fd561a63a5c",
   "GetListingResponsePlatformListingsUnmatchedSale": "7b6d08c16a85",

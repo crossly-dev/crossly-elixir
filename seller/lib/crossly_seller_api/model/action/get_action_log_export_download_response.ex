@@ -16,7 +16,7 @@ defmodule CrosslySellerAPI.Model.GetActionLogExportDownloadResponse do
     :"pipeTo",
     :"tee",
     :"values",
-    :"__@asyncIterator@5986"
+    :"__@asyncIterator@5980"
   ]
 
   @type t :: %__MODULE__{
@@ -27,7 +27,7 @@ defmodule CrosslySellerAPI.Model.GetActionLogExportDownloadResponse do
     :"pipeTo" => %{optional(String.t) => AnyType},
     :"tee" => %{optional(String.t) => AnyType},
     :"values" => %{optional(String.t) => AnyType},
-    :"__@asyncIterator@5986" => %{optional(String.t) => AnyType}
+    :"__@asyncIterator@5980" => %{optional(String.t) => AnyType}
   }
 end
 
