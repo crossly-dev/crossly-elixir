@@ -12,6 +12,264 @@ defmodule CrosslySellerAPI.Api.Storefront do
 
 
   @doc """
+  Add a consignor and their first agreement (the store’s default terms unless `agreement` is sent). A Stripe Connect payout method needs their `stripeAccountId`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontConsignmentConsignorRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_consignment_consignor(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorResponse.t} | {:error, Tesla.Env.t}
+  def create_storefront_consignment_consignor(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/consignment/consignors")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A new agreement for a consignor (new terms, or their signature: `signed` + `signatureName`). Items taken in from now on use it; items already in keep the split they came in on.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontConsignmentConsignorAgreementRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorAgreementResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_consignment_consignor_agreement(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorAgreementResponse.t} | {:error, Tesla.Env.t}
+  def create_storefront_consignment_consignor_agreement(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/consignment/consignors/#{id}/agreements")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorAgreementResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Make one of your inventory items this consignor’s, on their current agreement (its sales then book their share as cost of goods).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (ListVaultMarketSupplyDeclaredValuesItem): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_consignment_consignor_item(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
+  def create_storefront_consignment_consignor_item(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/consignment/consignors/#{id}/items")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Mark money paid to a consignor (`amountCents`, at most what is owed). `method` manual (default) or stripe_connect_transfer with the `stripeTransferId` you made.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontConsignmentConsignorPayoutRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorPayoutResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_consignment_consignor_payout(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorPayoutResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_storefront_consignment_consignor_payout(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/consignment/consignors/#{id}/payouts")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorPayoutResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Accept a lot into inventory: one item per `items` entry (else `itemCount` items from the description), for `consignorId` or a new consignor from the sender. Items with photos get a Magic List AI draft (`magicDraft`, default true); nothing is published.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontConsignmentIntakeAcceptRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentIntakeAcceptResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_consignment_intake_accept(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentIntakeAcceptResponse.t} | {:error, Tesla.Env.t}
+  def create_storefront_consignment_intake_accept(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/consignment/intakes/#{id}/accept")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStorefrontConsignmentIntakeAcceptResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Decline a lot, with an optional `reason`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontConsignmentIntakeDeclineRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentIntakeDeclineResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_consignment_intake_decline(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentIntakeDeclineResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_storefront_consignment_intake_decline(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/consignment/intakes/#{id}/decline")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStorefrontConsignmentIntakeDeclineResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Settle a consigned item (by inventory item id): returned or donated (archives it), bought_out (you buy it at the floor price: their share is owed), reduced or extended (due again in 30 days).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontConsignmentItemResolveRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentItemResolveResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_consignment_item_resolve(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentItemResolveResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_storefront_consignment_item_resolve(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/consignment/items/#{id}/resolve")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStorefrontConsignmentItemResolveResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
 
   ## Parameters
@@ -116,6 +374,116 @@ defmodule CrosslySellerAPI.Api.Storefront do
   end
 
   @doc """
+  Copy new feedback from eBay and Etsy now (or just `platform`). Each result says how many were added and updated, or why it did not run (not connected, already running).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontReviewImportRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStorefrontReviewImportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_review_import(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateStorefrontReviewImportResponse.t} | {:error, Tesla.Env.t}
+  def create_storefront_review_import(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/reviews/import")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStorefrontReviewImportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Reply to a review in public (2-1000 characters). A Crossly buyer is told about your first reply; posting again edits it. A reply to imported feedback shows on Crossly only.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (BodyRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateStorefrontReviewResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_review_reply(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateStorefrontReviewResponse.t} | {:error, Tesla.Env.t}
+  def create_storefront_review_reply(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/reviews/#{id}/reply")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateStorefrontReviewResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Up to three AI drafts of a reply to a review, on your store’s AI routing (scope review-reply). Nothing is posted.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontReviewSuggestReplyRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStorefrontReviewSuggestReplyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_review_suggest_reply(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateStorefrontReviewSuggestReplyResponse.t} | {:error, Tesla.Env.t}
+  def create_storefront_review_suggest_reply(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/reviews/#{id}/suggest-reply")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStorefrontReviewSuggestReplyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
 
   ## Parameters
@@ -142,6 +510,106 @@ defmodule CrosslySellerAPI.Api.Storefront do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.StorefrontSectionResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Create a Journal post as a draft: {slug?, content?: {title, excerpt, coverImageUrl, tags, seo, sections}}. The slug comes from the title when omitted.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontSitePostRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_site_post(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_storefront_site_post(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/site/posts")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.StorefrontSitePostResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Publish a Journal post: its draft goes live at /journal/:slug, in the RSS feed and the sitemap.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_site_post_publish(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_storefront_site_post_publish(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/site/posts/#{id}/publish")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.StorefrontSitePostResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Take a Journal post down (its draft is kept).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_storefront_site_post_unpublish(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_storefront_site_post_unpublish(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/storefront/site/posts/#{id}/unpublish")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.StorefrontSitePostResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -550,10 +1018,10 @@ defmodule CrosslySellerAPI.Api.Storefront do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec delete_storefront_section(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  @spec delete_storefront_section(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
   def delete_storefront_section(connection, id, _opts \\ []) do
     %{}
     |> method(:delete)
@@ -561,7 +1029,38 @@ defmodule CrosslySellerAPI.Api.Storefront do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Delete a Journal post.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_storefront_site_post(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
+  def delete_storefront_site_post(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/storefront/site/posts/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -592,6 +1091,135 @@ defmodule CrosslySellerAPI.Api.Storefront do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetStorefrontResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One consignor: their agreements (newest = current), items (active, sold, ended, with share and due date) and payouts.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentConsignorResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_storefront_consignment_consignor(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentConsignorResponse.t} | {:error, Tesla.Env.t}
+  def get_storefront_consignment_consignor(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/consignment/consignors/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStorefrontConsignmentConsignorResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A consignor’s statement for `month` (YYYY-MM): opening owed, the month’s sales (gross and their share), buyouts and payouts, closing owed.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - month (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentConsignorStatementResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_storefront_consignment_consignor_statement(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentConsignorStatementResponse.t} | {:error, Tesla.Env.t}
+  def get_storefront_consignment_consignor_statement(connection, id, month, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/consignment/consignors/#{id}/statement")
+    |> add_param(:query, :"month", month)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStorefrontConsignmentConsignorStatementResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What waits on you: intakes to review and consigned items unsold past their agreement’s duration (each with the action the agreement names).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :limit (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentNeedsYouResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_storefront_consignment_needs_you(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentNeedsYouResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_storefront_consignment_needs_you(connection, opts \\ []) do
+    optional_params = %{
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/consignment/needs-you")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStorefrontConsignmentNeedsYouResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your store’s consignment settings: whether the public Consign with us page takes lots, whether the shop profile shows its block, the intro, and the default terms (consignor split in basis points, floor price, days kept, what happens when unsold).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_storefront_consignment_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentSettingResponse.t} | {:error, Tesla.Env.t}
+  def get_storefront_consignment_setting(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/consignment/settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStorefrontConsignmentSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -662,6 +1290,36 @@ defmodule CrosslySellerAPI.Api.Storefront do
   end
 
   @doc """
+  The store’s rating across every source (average, count, per source) and, for eBay and Etsy, whether the store can import their feedback, how many reviews were copied and when.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStorefrontReviewSummaryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_storefront_review_summary(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetStorefrontReviewSummaryResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_storefront_review_summary(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/reviews/summary")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStorefrontReviewSummaryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 
   ## Parameters
@@ -722,6 +1380,37 @@ defmodule CrosslySellerAPI.Api.Storefront do
   end
 
   @doc """
+  One Journal post: its draft, what is live, status and dates.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_storefront_site_post(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_storefront_site_post(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/site/posts/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.StorefrontSitePostResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your store's trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
 
   ## Parameters
@@ -742,6 +1431,88 @@ defmodule CrosslySellerAPI.Api.Storefront do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.StorefrontResponse3{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your consignors with items, sold and owed (cents). Filters: `q` (name, email, phone), `status` (active | archived | all), `owed` (owed | all), `page`, `pageSize` (≤ 100).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :status (String.t): 
+    - :owed (String.t): owed = something is owed to them right now.
+    - :page (float()): 
+    - :page_size (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListStorefrontConsignmentConsignorsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_storefront_consignment_consignors(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListStorefrontConsignmentConsignorsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_storefront_consignment_consignors(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"status" => :query,
+      :"owed" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/consignment/consignors")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListStorefrontConsignmentConsignorsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Lots sent through your public Consign with us page. `status` pending (default) | accepted | declined | all, `page`, `pageSize`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :page (float()): 
+    - :page_size (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListStorefrontConsignmentIntakesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_storefront_consignment_intakes(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListStorefrontConsignmentIntakesResponse.t} | {:error, Tesla.Env.t}
+  def list_storefront_consignment_intakes(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/consignment/intakes")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListStorefrontConsignmentIntakesResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -782,6 +1553,55 @@ defmodule CrosslySellerAPI.Api.Storefront do
   end
 
   @doc """
+  Your store’s reviews, Crossly and imported (eBay, Etsy), newest first. Filters: `q` (text or item), `source` (crossly | ebay | etsy | all), `rating` (1-5 | all), `reply` (needs | replied | all), `visibility` (shown | hidden | featured | all), `sort` (newest | oldest | lowest | highest), `page`, `pageSize` (≤ 100).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :source (String.t): REVIEW_SOURCES, or all.
+    - :rating (String.t): 
+    - :reply (String.t): needs = no reply yet; replied = has one.
+    - :visibility (String.t): shown = on the showcase; hidden = taken off it; featured = pinned.
+    - :sort (String.t): 
+    - :page (float()): 
+    - :page_size (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListStorefrontReviewsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_storefront_reviews(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListStorefrontReviewsResponse.t} | {:error, Tesla.Env.t}
+  def list_storefront_reviews(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"source" => :query,
+      :"rating" => :query,
+      :"reply" => :query,
+      :"visibility" => :query,
+      :"sort" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/reviews")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListStorefrontReviewsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your storefront sections in display order: kind, title, visible, config, and listing ids for listings shelves.
 
   ## Parameters
@@ -802,6 +1622,36 @@ defmodule CrosslySellerAPI.Api.Storefront do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.StorefrontResponse4{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your website's Journal posts (drafts and published), newest change first.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListStorefrontSitePostsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_storefront_site_posts(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListStorefrontSitePostsResponse.t} | {:error, Tesla.Env.t}
+  def list_storefront_site_posts(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/storefront/site/posts")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListStorefrontSitePostsResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -915,6 +1765,79 @@ defmodule CrosslySellerAPI.Api.Storefront do
   end
 
   @doc """
+  Change a consignor’s contact, payout method, notes or default split, or archive them (`archived: true`).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateStorefrontConsignmentConsignorRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_storefront_consignment_consignor(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorResponse.t} | {:error, Tesla.Env.t}
+  def update_storefront_consignment_consignor(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/storefront/consignment/consignors/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStorefrontConsignmentConsignorResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change the consignment settings: `accepting`, `showOnProfile`, `intro`, `terms` { splitBps, minPriceCents, durationDays, unsoldAction }.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateStorefrontConsignmentSettingRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_storefront_consignment_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStorefrontConsignmentSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_storefront_consignment_setting(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/storefront/consignment/settings")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStorefrontConsignmentSettingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Rename a highlight or change its cover (coverUrl null = use the first story).
 
   ## Parameters
@@ -959,7 +1882,7 @@ defmodule CrosslySellerAPI.Api.Storefront do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
-    - :body (CreateListingByIdRequest): 
+    - :body (CreateSaleBulkDeleteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.StorefrontHighlightResponse.t} on success
@@ -995,7 +1918,7 @@ defmodule CrosslySellerAPI.Api.Storefront do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
-    - :body (CreateListingByIdRequest): 
+    - :body (CreateSaleBulkDeleteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListStorefrontHighlightsResponse.t} on success
@@ -1056,6 +1979,43 @@ defmodule CrosslySellerAPI.Api.Storefront do
   end
 
   @doc """
+  Take a review off your showcase (`hidden`) or pin it to its front (`featured`). Hiding never removes a review from your public list or your rating.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateStorefrontReviewRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateStorefrontReviewResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_storefront_review(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateStorefrontReviewResponse.t} | {:error, Tesla.Env.t}
+  def update_storefront_review(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/storefront/reviews/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateStorefrontReviewResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Rename, show/hide, refill (listings shelves) or reconfigure a section.
 
   ## Parameters
@@ -1098,19 +2058,19 @@ defmodule CrosslySellerAPI.Api.Storefront do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - create_listing_by_id_request (CreateListingByIdRequest): 
+  - create_sale_bulk_delete_request (CreateSaleBulkDeleteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.StorefrontResponse4.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_storefront_section_reorder(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingByIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StorefrontResponse4.t} | {:error, Tesla.Env.t}
-  def update_storefront_section_reorder(connection, create_listing_by_id_request, _opts \\ []) do
+  @spec update_storefront_section_reorder(Tesla.Env.client, CrosslySellerAPI.Model.CreateSaleBulkDeleteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StorefrontResponse4.t} | {:error, Tesla.Env.t}
+  def update_storefront_section_reorder(connection, create_sale_bulk_delete_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/storefront/sections/reorder")
-    |> add_param(:body, :body, create_listing_by_id_request)
+    |> add_param(:body, :body, create_sale_bulk_delete_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -1209,6 +2169,43 @@ defmodule CrosslySellerAPI.Api.Storefront do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.StorefrontResponse3{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Save a Journal post's draft (complete content) and/or change its slug. Validated strictly and sanitized; buyers see nothing until you publish.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateStorefrontSitePostRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_storefront_site_post(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.StorefrontSitePostResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_storefront_site_post(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/storefront/site/posts/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.StorefrontSitePostResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

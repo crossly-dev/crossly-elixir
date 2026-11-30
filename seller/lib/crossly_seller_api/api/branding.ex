@@ -12,7 +12,7 @@ defmodule CrosslySellerAPI.Api.Branding do
 
 
   @doc """
-  Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+  Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
 
   ## Parameters
 
@@ -104,6 +104,39 @@ defmodule CrosslySellerAPI.Api.Branding do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateBrandingDropPublishResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Drop everywhere: resend one marketplace's failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop's `releases` rows show each marketplace's state. 409 before the marketplaces' turn or after the drop is over.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - platform (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateBrandingDropReleaseRetryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_branding_drop_release_retry(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBrandingDropReleaseRetryResponse.t} | {:error, Tesla.Env.t}
+  def create_branding_drop_release_retry(connection, id, platform, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/branding/drops/#{id}/releases/#{platform}/retry")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateBrandingDropReleaseRetryResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -553,6 +586,37 @@ defmodule CrosslySellerAPI.Api.Branding do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListBrandingDropBuyersResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A vault-held drop's sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListLiveStreamVaultFulfilmentResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_branding_drop_vault_fulfilment(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListLiveStreamVaultFulfilmentResponse.t} | {:error, Tesla.Env.t}
+  def list_branding_drop_vault_fulfilment(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/branding/drops/#{id}/vault-fulfilment")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListLiveStreamVaultFulfilmentResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

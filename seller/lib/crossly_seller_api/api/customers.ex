@@ -108,6 +108,39 @@ defmodule CrosslySellerAPI.Api.Customers do
   end
 
   @doc """
+  Make a single-use coupon for a customer (a quick % off, or a copy of one of your codes) and send it in the buyer's thread.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - handle (String.t): 
+  - create_customer_send_coupon_request (CreateCustomerSendCouponRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateCustomerSendCouponResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_customer_send_coupon(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateCustomerSendCouponRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateCustomerSendCouponResponse.t} | {:error, Tesla.Env.t}
+  def create_customer_send_coupon(connection, handle, create_customer_send_coupon_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/customers/#{handle}/send-coupon")
+    |> add_param(:body, :body, create_customer_send_coupon_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateCustomerSendCouponResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Cancel a queued or failed airdrop (one already sent is the member’s).
 
   ## Parameters
@@ -366,6 +399,69 @@ defmodule CrosslySellerAPI.Api.Customers do
   end
 
   @doc """
+  Issue store credit to a buyer who has bought from you: amountCents, reason (goodwill, return, loyalty_reward, gift_card), an optional note and expiry (else the store policy). Idempotency-Key makes a retry issue once.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStoreCreditResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_store_credit(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateStoreCreditResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_store_credit(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/store-credit")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStoreCreditResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Adjust a store credit balance up or down (deltaCents, never below 0) with a note. Idempotency-Key makes a retry apply once.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateStoreCreditResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_store_credit_account_adjust(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateStoreCreditResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_store_credit_account_adjust(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/store-credit/accounts/#{id}/adjust")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateStoreCreditResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Take a reward off the shelf. Perks already redeemed stay with their buyers.
 
   ## Parameters
@@ -375,10 +471,10 @@ defmodule CrosslySellerAPI.Api.Customers do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec delete_loyalty_reward(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  @spec delete_loyalty_reward(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
   def delete_loyalty_reward(connection, reward_id, _opts \\ []) do
     %{}
     |> method(:delete)
@@ -386,7 +482,7 @@ defmodule CrosslySellerAPI.Api.Customers do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -406,10 +502,10 @@ defmodule CrosslySellerAPI.Api.Customers do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec delete_loyalty_tier(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  @spec delete_loyalty_tier(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
   def delete_loyalty_tier(connection, id, _opts \\ []) do
     %{}
     |> method(:delete)
@@ -417,7 +513,7 @@ defmodule CrosslySellerAPI.Api.Customers do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -480,6 +576,43 @@ defmodule CrosslySellerAPI.Api.Customers do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetCustomerNoteResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The buyer panel for one buyer handle: lifetime orders and spend across platforms, returns, disputes, last order, loyalty tier and points, open offers, notes and VIP / Problem flags.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - handle (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :platform (String.t): The platform the buyer is on in this thread / order.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetCustomerResolveResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_customer_resolve(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetCustomerResolveResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_customer_resolve(connection, handle, opts \\ []) do
+    optional_params = %{
+      :"platform" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/customers/resolve")
+    |> add_param(:query, :"handle", handle)
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetCustomerResolveResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -612,7 +745,100 @@ defmodule CrosslySellerAPI.Api.Customers do
   end
 
   @doc """
-  List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
+  One buyer’s store credit account with its entry history: issued, spent at checkout, returned on refunds, expired and adjusted.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStoreCreditAccountResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_store_credit_account(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetStoreCreditAccountResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_store_credit_account(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/store-credit/accounts/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStoreCreditAccountResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A customer’s store credit account at your store, or null when they hold none.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - buyer_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStoreCreditCustomerResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_store_credit_customer(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetStoreCreditCustomerResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_store_credit_customer(connection, buyer_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/store-credit/customers/#{buyer_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStoreCreditCustomerResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The Crossly buyer behind a customer handle (from your Crossly orders under it) and their store credit account; nulls when the handle has no single Crossly buyer.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - handle (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStoreCreditCustomerByHandleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_store_credit_customer_by_handle(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStoreCreditCustomerByHandleResponse.t} | {:error, Tesla.Env.t}
+  def get_store_credit_customer_by_handle(connection, handle, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/store-credit/customers/by-handle/#{handle}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStoreCreditCustomerByHandleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your store credit policy: how many days newly issued credit lasts (null = never expires) and the bonus on returns refunded as credit (basis points).
 
   ## Parameters
 
@@ -620,14 +846,53 @@ defmodule CrosslySellerAPI.Api.Customers do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
+  {:ok, CrosslySellerAPI.Model.GetStoreCreditPolicyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_store_credit_policy(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStoreCreditPolicyResponse.t} | {:error, Tesla.Env.t}
+  def get_store_credit_policy(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/store-credit/policy")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStoreCreditPolicyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :search (String.t): Match on the buyer handle.
+    - :page (integer()): 
+    - :limit (integer()): Page size; values above 100 are clamped to 100.
+  ## Returns
+
   {:ok, CrosslySellerAPI.Model.ListCustomersResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_customers(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCustomersResponse.t} | {:error, Tesla.Env.t}
-  def list_customers(connection, _opts \\ []) do
+  def list_customers(connection, opts \\ []) do
+    optional_params = %{
+      :"search" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/customers")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -650,6 +915,9 @@ defmodule CrosslySellerAPI.Api.Customers do
   - opts (KeywordList): [optional] Optional parameters
     - :status (String.t): 
     - :limit (float()): 
+    - :q (String.t): 
+    - :page (float()): 
+    - :page_size (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListLoyaltyAirdropsResponse.t} on success
@@ -659,7 +927,10 @@ defmodule CrosslySellerAPI.Api.Customers do
   def list_loyalty_airdrops(connection, opts \\ []) do
     optional_params = %{
       :"status" => :query,
-      :"limit" => :query
+      :"limit" => :query,
+      :"q" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
     }
     %{}
     |> method(:get)
@@ -820,6 +1091,78 @@ defmodule CrosslySellerAPI.Api.Customers do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListLoyaltyRewardsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your store’s buyers with store credit: balance, the soonest expiry, newest movement; biggest balance first. `meta.totalCents` is the credit outstanding.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :limit (float()): 
+    - :offset (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListStoreCreditResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_store_credit(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListStoreCreditResponse.t} | {:error, Tesla.Env.t}
+  def list_store_credit(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"limit" => :query,
+      :"offset" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/store-credit")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListStoreCreditResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Flag a customer VIP and/or Problem buyer (one flag covers them on every marketplace).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - handle (String.t): 
+  - update_customer_flag_request (UpdateCustomerFlagRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateCustomerFlagRequest.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_customer_flag(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateCustomerFlagRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateCustomerFlagRequest.t} | {:error, Tesla.Env.t}
+  def update_customer_flag(connection, handle, update_customer_flag_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/customers/#{handle}/flags")
+    |> add_param(:body, :body, update_customer_flag_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateCustomerFlagRequest{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1012,6 +1355,37 @@ defmodule CrosslySellerAPI.Api.Customers do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateLoyaltyTierResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Replace the store credit policy: expiryDays (1-3650 or null) and returnBonusBps (0-5000). Applies to credit issued from now on.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStoreCreditPolicyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_store_credit_policy(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStoreCreditPolicyResponse.t} | {:error, Tesla.Env.t}
+  def update_store_credit_policy(connection, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/store-credit/policy")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStoreCreditPolicyResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

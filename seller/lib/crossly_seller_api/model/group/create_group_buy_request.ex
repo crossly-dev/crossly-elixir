@@ -11,15 +11,41 @@ defmodule CrosslySellerAPI.Model.CreateGroupBuyRequest do
   defstruct [
     :"listingSlug",
     :"tiers",
-    :"minBuyers",
-    :"days"
+    :"title",
+    :"description",
+    :"goalQty",
+    :"minQtyToProceed",
+    :"perBuyerMax",
+    :"endsAt",
+    :"days",
+    :"paymentMode",
+    :"goalMiss",
+    :"extendDays",
+    :"visibility",
+    :"visibilityTierId",
+    :"placement",
+    :"shareCopy",
+    :"shareImageUrl"
   ]
 
   @type t :: %__MODULE__{
     :"listingSlug" => String.t,
-    :"tiers" => [CrosslySellerAPI.Model.CreateGroupBuyRequestTiers.t],
-    :"minBuyers" => float(),
-    :"days" => float()
+    :"tiers" => [CrosslySellerAPI.Model.MinQtyPriceCents.t],
+    :"title" => String.t | nil,
+    :"description" => String.t | nil,
+    :"goalQty" => float() | nil,
+    :"minQtyToProceed" => float() | nil,
+    :"perBuyerMax" => float() | nil,
+    :"endsAt" => String.t | nil,
+    :"days" => float() | nil,
+    :"paymentMode" => String.t | nil,
+    :"goalMiss" => String.t | nil,
+    :"extendDays" => float() | nil,
+    :"visibility" => String.t | nil,
+    :"visibilityTierId" => String.t | nil,
+    :"placement" => CrosslySellerAPI.Model.CreateGroupBuyRequestPlacement.t | nil,
+    :"shareCopy" => String.t | nil,
+    :"shareImageUrl" => String.t | nil
   }
 end
 
@@ -27,7 +53,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateGroupBuyRequest do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.CreateGroupBuyRequestTiers, options)
+    |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.MinQtyPriceCents, options)
+    |> deserialize(:"placement", :struct, CrosslySellerAPI.Model.CreateGroupBuyRequestPlacement, options)
   end
 end
 

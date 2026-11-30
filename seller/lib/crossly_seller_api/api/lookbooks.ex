@@ -361,9 +361,9 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
-    - :status (String.t): 
     - :page (float()): 
     - :limit (float()): 
+    - :status (String.t): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListLookbookCampaignRecipientsResponse.t} on success
@@ -372,9 +372,9 @@ defmodule CrosslySellerAPI.Api.Lookbooks do
   @spec list_lookbook_campaign_recipients(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListLookbookCampaignRecipientsResponse.t} | {:error, Tesla.Env.t}
   def list_lookbook_campaign_recipients(connection, id, opts \\ []) do
     optional_params = %{
-      :"status" => :query,
       :"page" => :query,
-      :"limit" => :query
+      :"limit" => :query,
+      :"status" => :query
     }
     %{}
     |> method(:get)

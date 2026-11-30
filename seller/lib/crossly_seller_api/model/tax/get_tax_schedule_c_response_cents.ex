@@ -14,6 +14,8 @@ defmodule CrosslySellerAPI.Model.GetTaxScheduleCResponseCents do
     :"line3",
     :"line4",
     :"line5",
+    :"line6",
+    :"line7",
     :"line28",
     :"line31"
   ]
@@ -24,6 +26,8 @@ defmodule CrosslySellerAPI.Model.GetTaxScheduleCResponseCents do
     :"line3" => float(),
     :"line4" => float(),
     :"line5" => float(),
+    :"line6" => float(),
+    :"line7" => float(),
     :"line28" => float(),
     :"line31" => float()
   }

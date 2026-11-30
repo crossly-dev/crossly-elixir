@@ -147,17 +147,30 @@ defmodule CrosslySellerAPI.Api.Payout do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - platform (String.t): The platform id (e.g. ebay, poshmark).
+  - price_cents (float()): The sale price, in cents.
   - opts (KeywordList): [optional] Optional parameters
+    - :shipping_cents (float()): Shipping charged or paid, in cents.
+    - :shipping_paid_by (String.t): 
+    - :weight_oz (float()): Package weight in ounces, for platforms whose label cost depends on it.
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetPayoutEstimateResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec get_payout_estimate(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetPayoutEstimateResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def get_payout_estimate(connection, _opts \\ []) do
+  @spec get_payout_estimate(Tesla.Env.client, String.t, float(), keyword()) :: {:ok, CrosslySellerAPI.Model.GetPayoutEstimateResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_payout_estimate(connection, platform, price_cents, opts \\ []) do
+    optional_params = %{
+      :"shippingCents" => :query,
+      :"shippingPaidBy" => :query,
+      :"weightOz" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/payout/estimate")
+    |> add_param(:query, :"platform", platform)
+    |> add_param(:query, :"priceCents", price_cents)
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

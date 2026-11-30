@@ -19,7 +19,7 @@ defmodule CrosslySellerAPI.Model.GetHomeResponseGuestbook do
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"author" => CrosslySellerAPI.Model.GetHomeResponseGuestbookAuthor.t,
+    :"author" => CrosslySellerAPI.Model.NameObject.t,
     :"body" => String.t,
     :"createdAt" => String.t,
     :"mine" => boolean(),
@@ -31,7 +31,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetHomeResponseGuestbook do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"author", :struct, CrosslySellerAPI.Model.GetHomeResponseGuestbookAuthor, options)
+    |> deserialize(:"author", :struct, CrosslySellerAPI.Model.NameObject, options)
   end
 end
 

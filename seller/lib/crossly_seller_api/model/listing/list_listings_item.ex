@@ -9,6 +9,8 @@ defmodule CrosslySellerAPI.Model.ListListingsItem do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"daysListed",
+    :"stale",
     :"aiMedia",
     :"aiMediaDetected",
     :"pricing",
@@ -41,6 +43,7 @@ defmodule CrosslySellerAPI.Model.ListListingsItem do
     :"tags",
     :"gradeKey",
     :"grading",
+    :"firstListedAt",
     :"priceFloorCents",
     :"floorIsNet",
     :"weightLb",
@@ -73,13 +76,18 @@ defmodule CrosslySellerAPI.Model.ListListingsItem do
     :"soldAt",
     :"ebayAttributesEnrichedAt",
     :"duplicateOfListingId",
+    :"duplicatedFromId",
     :"clientDraftId",
     :"attributedOauthAppId",
     :"attributedGrantId",
-    :"quotaBucket"
+    :"quotaBucket",
+    :"lastPriceChangeAt",
+    :"qualityScore"
   ]
 
   @type t :: %__MODULE__{
+    :"daysListed" => float() | nil,
+    :"stale" => boolean(),
     :"aiMedia" => boolean(),
     :"aiMediaDetected" => boolean(),
     :"pricing" => CrosslySellerAPI.Model.ListListingsItemPricing.t,
@@ -112,6 +120,7 @@ defmodule CrosslySellerAPI.Model.ListListingsItem do
     :"tags" => [String.t],
     :"gradeKey" => String.t | nil,
     :"grading" => CrosslySellerAPI.Model.CreateBulkBatchItemResponseGrading.t | nil,
+    :"firstListedAt" => DateTime.t | nil,
     :"priceFloorCents" => float() | nil,
     :"floorIsNet" => boolean(),
     :"weightLb" => String.t | nil,
@@ -144,10 +153,13 @@ defmodule CrosslySellerAPI.Model.ListListingsItem do
     :"soldAt" => DateTime.t | nil,
     :"ebayAttributesEnrichedAt" => DateTime.t | nil,
     :"duplicateOfListingId" => String.t | nil,
+    :"duplicatedFromId" => String.t | nil,
     :"clientDraftId" => String.t | nil,
     :"attributedOauthAppId" => String.t | nil,
     :"attributedGrantId" => String.t | nil,
-    :"quotaBucket" => String.t | nil
+    :"quotaBucket" => String.t | nil,
+    :"lastPriceChangeAt" => DateTime.t | nil,
+    :"qualityScore" => float() | nil
   }
 end
 

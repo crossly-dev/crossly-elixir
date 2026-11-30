@@ -13,7 +13,8 @@ defmodule CrosslySellerAPI.Model.ListWebhookTypesItemFields do
     :"label",
     :"secret",
     :"required",
-    :"placeholder"
+    :"placeholder",
+    :"hint"
   ]
 
   @type t :: %__MODULE__{
@@ -21,7 +22,8 @@ defmodule CrosslySellerAPI.Model.ListWebhookTypesItemFields do
     :"label" => String.t,
     :"secret" => boolean() | nil,
     :"required" => boolean(),
-    :"placeholder" => String.t | nil
+    :"placeholder" => String.t | nil,
+    :"hint" => String.t | nil
   }
 end
 

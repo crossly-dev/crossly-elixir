@@ -10,9 +10,9 @@ defmodule CrosslySellerAPI.Model.GetWorkflowRunNodeItem do
   @derive [Poison.Encoder]
   defstruct [
     :"status",
+    :"error",
     :"startedAt",
     :"finishedAt",
-    :"error",
     :"nodeId",
     :"attempt",
     :"truncated",
@@ -29,9 +29,9 @@ defmodule CrosslySellerAPI.Model.GetWorkflowRunNodeItem do
 
   @type t :: %__MODULE__{
     :"status" => String.t,
+    :"error" => CrosslySellerAPI.Model.GetWorkflowRunNodeItemError.t | nil,
     :"startedAt" => String.t,
     :"finishedAt" => String.t | nil,
-    :"error" => CrosslySellerAPI.Model.GetWorkflowRunNodeItemError.t | nil,
     :"nodeId" => String.t,
     :"attempt" => float(),
     :"truncated" => boolean() | nil,

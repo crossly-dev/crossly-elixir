@@ -34,7 +34,9 @@ defmodule CrosslySellerAPI.Model.CreateInboxSendOfferResponseMessage do
     :"readAt",
     :"deliveryStatus",
     :"deliveryError",
-    :"automation"
+    :"automation",
+    :"automationWorkflowId",
+    :"automationRunId"
   ]
 
   @type t :: %__MODULE__{
@@ -63,7 +65,9 @@ defmodule CrosslySellerAPI.Model.CreateInboxSendOfferResponseMessage do
     :"readAt" => DateTime.t | nil,
     :"deliveryStatus" => String.t | nil,
     :"deliveryError" => String.t | nil,
-    :"automation" => String.t | nil
+    :"automation" => String.t | nil,
+    :"automationWorkflowId" => String.t | nil,
+    :"automationRunId" => String.t | nil
   }
 end
 

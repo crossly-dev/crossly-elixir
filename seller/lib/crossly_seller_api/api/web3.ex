@@ -3313,11 +3313,11 @@ defmodule CrosslySellerAPI.Api.Web3 do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :page (float()): 
+    - :limit (float()): 
     - :chain (String.t): 
     - :contract (String.t): 
     - :sort (String.t): 
-    - :page (float()): 
-    - :limit (float()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWeb3ListingsResponse.t} on success
@@ -3326,11 +3326,11 @@ defmodule CrosslySellerAPI.Api.Web3 do
   @spec list_web3_listings(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListWeb3ListingsResponse.t} | {:error, Tesla.Env.t}
   def list_web3_listings(connection, opts \\ []) do
     optional_params = %{
+      :"page" => :query,
+      :"limit" => :query,
       :"chain" => :query,
       :"contract" => :query,
-      :"sort" => :query,
-      :"page" => :query,
-      :"limit" => :query
+      :"sort" => :query
     }
     %{}
     |> method(:get)

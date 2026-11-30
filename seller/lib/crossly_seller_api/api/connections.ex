@@ -79,6 +79,107 @@ defmodule CrosslySellerAPI.Api.Connections do
   end
 
   @doc """
+  Everything Crossly runs on: the browser extension, paired computers, the seller app and print agents.
+  extension: the newest release, whether a browser is talking to Crossly now, each browser profile with its last heartbeat and build, and the cookie accounts the extension keeps signed in. desktop: the paired computers. phones: the seller-app sign-ins (null when they could not be read) and the phones with alerts on. print: the paired computers that can print.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetDeviceOverviewResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_device_overview(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetDeviceOverviewResponse.t} | {:error, Tesla.Env.t}
+  def get_device_overview(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/devices/overview")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetDeviceOverviewResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A paired computer's own controls: keep-warm accounts, backups, printing defaults.
+  Also returns what each control may choose from: the connected accounts the computer can keep signed in, its printers, the label sizes it can print, and Crossly’s defaults. A null setting follows the default.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetDeviceSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_device_setting(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetDeviceSettingResponse.t} | {:error, Tesla.Env.t}
+  def get_device_setting(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/devices/#{id}/settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetDeviceSettingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What a paired computer did: keep-warm visits, backups and print jobs, newest first.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :kind (String.t): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListDeviceActivityResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_device_activity(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ListDeviceActivityResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_device_activity(connection, id, opts \\ []) do
+    optional_params = %{
+      :"kind" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/devices/#{id}/activity")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListDeviceActivityResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Machines paired to this account, and what each can do.
   Capabilities are what the machine DECLARED it can do at pairing — print, scan_watch, browser, cookie_jar, proxy_bind, scale. A machine only declares \"scale\" when one actually answered, never on the assumption that one might.
 
@@ -133,6 +234,40 @@ defmodule CrosslySellerAPI.Api.Connections do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.UpdateDeviceResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change a paired computer's controls. Any subset; null resets a field to Crossly's default.
+  keepWarmAccountIds: null = every eligible connected account, [] = none. The computer picks the change up on its next policy refresh (within the hour); print defaults apply to the next job queued.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_device_setting_request (UpdateDeviceSettingRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateDeviceSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_device_setting(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateDeviceSettingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateDeviceSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_device_setting(connection, id, update_device_setting_request, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/devices/#{id}/settings")
+    |> add_param(:body, :body, update_device_setting_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateDeviceSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

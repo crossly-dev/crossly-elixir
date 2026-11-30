@@ -10,6 +10,7 @@ defmodule CrosslySellerAPI.Model.CreateMileageResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"miles",
+    :"legMiles",
     :"date",
     :"id",
     :"createdAt",
@@ -17,11 +18,19 @@ defmodule CrosslySellerAPI.Model.CreateMileageResponse do
     :"notes",
     :"purpose",
     :"startLocation",
-    :"endLocation"
+    :"endLocation",
+    :"clientEntryId",
+    :"roundTrip",
+    :"fromPlaceId",
+    :"toPlaceId",
+    :"sourcingLogRef",
+    :"seriesId",
+    :"occurrences"
   ]
 
   @type t :: %__MODULE__{
     :"miles" => float(),
+    :"legMiles" => float(),
     :"date" => String.t,
     :"id" => String.t,
     :"createdAt" => DateTime.t,
@@ -29,7 +38,14 @@ defmodule CrosslySellerAPI.Model.CreateMileageResponse do
     :"notes" => String.t | nil,
     :"purpose" => String.t,
     :"startLocation" => String.t | nil,
-    :"endLocation" => String.t | nil
+    :"endLocation" => String.t | nil,
+    :"clientEntryId" => String.t | nil,
+    :"roundTrip" => boolean(),
+    :"fromPlaceId" => String.t | nil,
+    :"toPlaceId" => String.t | nil,
+    :"sourcingLogRef" => String.t | nil,
+    :"seriesId" => String.t | nil,
+    :"occurrences" => float()
   }
 end
 

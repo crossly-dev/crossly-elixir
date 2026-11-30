@@ -12,8 +12,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrix do
     :"fill",
     :"account",
     :"price",
-    :"auction",
     :"follow",
+    :"auction",
     :"prediction",
     :"option_expiry",
     :"margin_call",
@@ -32,8 +32,8 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrix do
     :"fill" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
     :"account" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
     :"price" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
-    :"auction" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
     :"follow" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
+    :"auction" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
     :"prediction" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
     :"option_expiry" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
     :"margin_call" => CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill.t,
@@ -56,8 +56,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketAlertPrefRespo
     |> deserialize(:"fill", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
     |> deserialize(:"account", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
     |> deserialize(:"price", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
-    |> deserialize(:"auction", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
     |> deserialize(:"follow", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
+    |> deserialize(:"auction", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
     |> deserialize(:"prediction", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
     |> deserialize(:"option_expiry", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)
     |> deserialize(:"margin_call", :struct, CrosslySellerAPI.Model.GetVaultMarketAlertPrefResponseMatrixFill, options)

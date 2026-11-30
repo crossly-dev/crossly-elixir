@@ -21,6 +21,7 @@ defmodule CrosslySellerAPI.Model.UpdateInboxConversationResponseConversation do
     :"listingId",
     :"platformListingId",
     :"buyerUsername",
+    :"orderId",
     :"platformConversationId",
     :"buyerPlatformId",
     :"buyerAvatarUrl",
@@ -34,7 +35,10 @@ defmodule CrosslySellerAPI.Model.UpdateInboxConversationResponseConversation do
     :"platformConversationUrl",
     :"lastMessageAt",
     :"supersededAt",
-    :"isStarred"
+    :"isStarred",
+    :"assigneeUserId",
+    :"snoozedUntil",
+    :"firstUnansweredAt"
   ]
 
   @type t :: %__MODULE__{
@@ -50,6 +54,7 @@ defmodule CrosslySellerAPI.Model.UpdateInboxConversationResponseConversation do
     :"listingId" => String.t | nil,
     :"platformListingId" => String.t | nil,
     :"buyerUsername" => String.t | nil,
+    :"orderId" => String.t | nil,
     :"platformConversationId" => String.t,
     :"buyerPlatformId" => String.t | nil,
     :"buyerAvatarUrl" => String.t | nil,
@@ -63,7 +68,10 @@ defmodule CrosslySellerAPI.Model.UpdateInboxConversationResponseConversation do
     :"platformConversationUrl" => String.t | nil,
     :"lastMessageAt" => DateTime.t | nil,
     :"supersededAt" => DateTime.t | nil,
-    :"isStarred" => boolean()
+    :"isStarred" => boolean(),
+    :"assigneeUserId" => String.t | nil,
+    :"snoozedUntil" => DateTime.t | nil,
+    :"firstUnansweredAt" => DateTime.t | nil
   }
 end
 

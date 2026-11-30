@@ -13,8 +13,8 @@ defmodule CrosslySellerAPI.Model.CreateSpatialScenePlaceResponseData do
     :"createdAt",
     :"updatedAt",
     :"inventoryItemId",
-    :"nodeId",
     :"pinned",
+    :"nodeId",
     :"sceneId",
     :"inventoryUnitId",
     :"slotIndex"
@@ -25,8 +25,8 @@ defmodule CrosslySellerAPI.Model.CreateSpatialScenePlaceResponseData do
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
     :"inventoryItemId" => String.t,
-    :"nodeId" => String.t,
     :"pinned" => boolean(),
+    :"nodeId" => String.t,
     :"sceneId" => String.t,
     :"inventoryUnitId" => String.t | nil,
     :"slotIndex" => float()

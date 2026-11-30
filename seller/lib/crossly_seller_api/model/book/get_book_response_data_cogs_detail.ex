@@ -14,6 +14,8 @@ defmodule CrosslySellerAPI.Model.GetBookResponseDataCogsDetail do
     :"endingInventoryCents",
     :"derivedCogsCents",
     :"soldCogsCents",
+    :"writeOffCents",
+    :"writeOffs",
     :"soldWithoutCost",
     :"snapshotCoverage"
   ]
@@ -24,6 +26,8 @@ defmodule CrosslySellerAPI.Model.GetBookResponseDataCogsDetail do
     :"endingInventoryCents" => float() | nil,
     :"derivedCogsCents" => float() | nil,
     :"soldCogsCents" => float(),
+    :"writeOffCents" => float() | nil,
+    :"writeOffs" => float() | nil,
     :"soldWithoutCost" => float(),
     :"snapshotCoverage" => CrosslySellerAPI.Model.GetBookResponseDataCogsDetailSnapshotCoverage.t
   }

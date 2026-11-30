@@ -21,7 +21,7 @@ defmodule CrosslySellerAPI.Model.GetInventorySellThroughResponseDataComparison d
     :"pp" => float() | nil,
     :"comparable" => boolean(),
     :"reason" => String.t | nil,
-    :"delta" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSalesDelta.t
+    :"delta" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffersDelta.t
   }
 end
 
@@ -29,7 +29,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetInventorySellThroughRespo
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"delta", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSalesDelta, options)
+    |> deserialize(:"delta", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffersDelta, options)
   end
 end
 

@@ -16,7 +16,7 @@ defmodule CrosslySellerAPI.Model.GetWorldExperienceAccessLimitResponseData do
   ]
 
   @type t :: %__MODULE__{
-    :"ownerCrew" => CrosslySellerAPI.Model.IdName2.t | nil,
+    :"ownerCrew" => CrosslySellerAPI.Model.IdName.t | nil,
     :"crewId" => String.t | nil,
     :"countryMode" => String.t,
     :"countries" => [String.t]
@@ -27,7 +27,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldExperienceAccessLimi
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"ownerCrew", :struct, CrosslySellerAPI.Model.IdName2, options)
+    |> deserialize(:"ownerCrew", :struct, CrosslySellerAPI.Model.IdName, options)
   end
 end
 

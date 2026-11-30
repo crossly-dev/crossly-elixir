@@ -9,12 +9,14 @@ defmodule CrosslySellerAPI.Model.CreateInventoryUnitLookupRequest do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"code",
     :"value",
     :"namespace"
   ]
 
   @type t :: %__MODULE__{
-    :"value" => String.t,
+    :"code" => String.t | nil,
+    :"value" => String.t | nil,
     :"namespace" => String.t | nil
   }
 end

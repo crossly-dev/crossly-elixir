@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Model.ListPolicyReturnsItem do
     :"shippedAt",
     :"refundedAt",
     :"note",
+    :"sellerUserId",
+    :"receivedAt",
     :"buyerUserId",
     :"reason",
-    :"receivedAt",
     :"labelUrl",
-    :"sellerUserId",
     :"refundStripeId",
     :"purchaseId",
     :"feeCents",
     :"trackingCode",
     :"fit",
     :"refundCents",
-    :"prepaidLabel"
+    :"prepaidLabel",
+    :"refundStoreCreditCents"
   ]
 
   @type t :: %__MODULE__{
@@ -40,18 +41,19 @@ defmodule CrosslySellerAPI.Model.ListPolicyReturnsItem do
     :"shippedAt" => DateTime.t | nil,
     :"refundedAt" => DateTime.t | nil,
     :"note" => String.t | nil,
+    :"sellerUserId" => String.t,
+    :"receivedAt" => DateTime.t | nil,
     :"buyerUserId" => String.t,
     :"reason" => String.t,
-    :"receivedAt" => DateTime.t | nil,
     :"labelUrl" => String.t | nil,
-    :"sellerUserId" => String.t,
     :"refundStripeId" => String.t | nil,
     :"purchaseId" => String.t,
     :"feeCents" => float(),
     :"trackingCode" => String.t | nil,
     :"fit" => String.t | nil,
     :"refundCents" => float(),
-    :"prepaidLabel" => boolean()
+    :"prepaidLabel" => boolean(),
+    :"refundStoreCreditCents" => float() | nil
   }
 end
 

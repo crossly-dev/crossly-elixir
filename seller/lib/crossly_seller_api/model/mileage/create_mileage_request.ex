@@ -10,20 +10,32 @@ defmodule CrosslySellerAPI.Model.CreateMileageRequest do
   @derive [Poison.Encoder]
   defstruct [
     :"date",
-    :"miles",
     :"purpose",
+    :"miles",
+    :"repeatWeeklyUntil",
+    :"clientEntryId",
     :"startLocation",
     :"endLocation",
-    :"notes"
+    :"notes",
+    :"roundTrip",
+    :"fromPlaceId",
+    :"toPlaceId",
+    :"sourcingLogRef"
   ]
 
   @type t :: %__MODULE__{
     :"date" => String.t,
-    :"miles" => AnyType | nil,
     :"purpose" => String.t,
+    :"miles" => AnyType | nil,
+    :"repeatWeeklyUntil" => String.t | nil,
+    :"clientEntryId" => String.t | nil,
     :"startLocation" => String.t | nil,
     :"endLocation" => String.t | nil,
-    :"notes" => String.t | nil
+    :"notes" => String.t | nil,
+    :"roundTrip" => boolean() | nil,
+    :"fromPlaceId" => String.t | nil,
+    :"toPlaceId" => String.t | nil,
+    :"sourcingLogRef" => String.t | nil
   }
 end
 

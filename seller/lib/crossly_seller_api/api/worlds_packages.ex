@@ -331,7 +331,7 @@ defmodule CrosslySellerAPI.Api.WorldsPackages do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
-    - :archived (String.t): 
+    - :archived (boolean()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWorldPackagesResponse.t} on success

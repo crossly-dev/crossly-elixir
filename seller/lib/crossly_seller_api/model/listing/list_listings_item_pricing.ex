@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.ListListingsItemPricing do
   @derive [Poison.Encoder]
   defstruct [
     :"avgAsking",
-    :"avgSale"
+    :"avgSale",
+    :"byPlatform"
   ]
 
   @type t :: %__MODULE__{
     :"avgAsking" => CrosslySellerAPI.Model.ListListingsItemPricingAvgAsking.t | nil,
-    :"avgSale" => CrosslySellerAPI.Model.ListListingsItemPricingAvgAsking.t | nil
+    :"avgSale" => CrosslySellerAPI.Model.ListListingsItemPricingAvgAsking.t | nil,
+    :"byPlatform" => [CrosslySellerAPI.Model.ListListingsItemPricingByPlatform.t] | nil
   }
 end
 
@@ -25,6 +27,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListListingsItemPricing do
     value
     |> deserialize(:"avgAsking", :struct, CrosslySellerAPI.Model.ListListingsItemPricingAvgAsking, options)
     |> deserialize(:"avgSale", :struct, CrosslySellerAPI.Model.ListListingsItemPricingAvgAsking, options)
+    |> deserialize(:"byPlatform", :list, CrosslySellerAPI.Model.ListListingsItemPricingByPlatform, options)
   end
 end
 

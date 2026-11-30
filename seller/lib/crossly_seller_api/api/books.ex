@@ -17,22 +17,118 @@ defmodule CrosslySellerAPI.Api.Books do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_book_expense_request (CreateBookExpenseRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBookExpenseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_book_expense(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBookExpenseResponse.t} | {:error, Tesla.Env.t}
-  def create_book_expense(connection, _opts \\ []) do
+  @spec create_book_expense(Tesla.Env.client, CrosslySellerAPI.Model.CreateBookExpenseRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBookExpenseResponse.t} | {:error, Tesla.Env.t}
+  def create_book_expense(connection, create_book_expense_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/books/expenses")
-    |> ensure_body()
+    |> add_param(:body, :body, create_book_expense_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateBookExpenseResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Import expenses from CSV text (`csv`; headers date, amount, category, vendor, note). With commit false (default) answers a preview: each row with its errors and whether it repeats an expense already in the books (same date, amount and vendor) or an earlier row; commit true imports the valid new rows as source csv.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateBookExpenseImportResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_book_expense_import(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBookExpenseImportResponse.t} | {:error, Tesla.Env.t}
+  def create_book_expense_import(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/books/expenses/import")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateBookExpenseImportResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Book a pending receipt as one expense (source email, the attachment as its receipt). Fields given (date, amountCents, category, vendor, description) replace the pre-fill. Accepting twice answers the same expense.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): The receipt id (from GET /v1/books/receipt-inbox/receipts).
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateBookReceiptInboxReceiptAcceptResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_book_receipt_inbox_receipt_accept(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBookReceiptInboxReceiptAcceptResponse.t} | {:error, Tesla.Env.t}
+  def create_book_receipt_inbox_receipt_accept(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/books/receipt-inbox/receipts/#{id}/accept")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateBookReceiptInboxReceiptAcceptResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Dismiss a pending receipt: it never reaches the books.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): The receipt id (from GET /v1/books/receipt-inbox/receipts).
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateBookReceiptInboxReceiptDismissResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_book_receipt_inbox_receipt_dismiss(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBookReceiptInboxReceiptDismissResponse.t} | {:error, Tesla.Env.t}
+  def create_book_receipt_inbox_receipt_dismiss(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/books/receipt-inbox/receipts/#{id}/dismiss")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateBookReceiptInboxReceiptDismissResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -191,6 +287,105 @@ defmodule CrosslySellerAPI.Api.Books do
   end
 
   @doc """
+  Sales-tax economic nexus for your direct channels (Crossly storefront, wholesale, POS, live, your own web stores): taxable sales and transactions per ship-to state over the trailing 12 months and the calendar year to date, against the state threshold (as of 2026), with progress and status (below, approaching at 80%, over). Marketplace-facilitated sales, exempt (resale certificate) sales and sales outside the US are reported beside the totals, not in them. Money in cents. Not tax advice.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetBookNexusResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_book_nexus(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBookNexusResponse.t} | {:error, Tesla.Env.t}
+  def get_book_nexus(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/books/nexus")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetBookNexusResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your receipt inbox: the receipts+<token>@email.crossly.net address to email or forward receipts to, whether it is on, how many receipts wait, and when the last one arrived.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetBookReceiptInboxResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_book_receipt_inbox(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBookReceiptInboxResponse.t} | {:error, Tesla.Env.t}
+  def get_book_receipt_inbox(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/books/receipt-inbox")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetBookReceiptInboxResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Receipts emailed to your receipt inbox, newest first, with the pre-filled vendor, amount (cents), date, suggested Schedule C category and the attachment link. status pending (default), accepted or dismissed. Paged.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :page (integer()): 
+    - :size (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetBookReceiptInboxReceiptResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_book_receipt_inbox_receipt(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBookReceiptInboxReceiptResponse.t} | {:error, Tesla.Env.t}
+  def get_book_receipt_inbox_receipt(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"page" => :query,
+      :"size" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/books/receipt-inbox/receipts")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetBookReceiptInboxReceiptResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
 
   ## Parameters
@@ -273,18 +468,19 @@ defmodule CrosslySellerAPI.Api.Books do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_book1099k_request (UpdateBook1099kRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetBook1099kResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_book1099k(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBook1099kResponse.t} | {:error, Tesla.Env.t}
-  def update_book1099k(connection, _opts \\ []) do
+  @spec update_book1099k(Tesla.Env.client, CrosslySellerAPI.Model.UpdateBook1099kRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBook1099kResponse.t} | {:error, Tesla.Env.t}
+  def update_book1099k(connection, update_book1099k_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/books/1099k")
-    |> ensure_body()
+    |> add_param(:body, :body, update_book1099k_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -305,18 +501,19 @@ defmodule CrosslySellerAPI.Api.Books do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): The expense id.
+  - update_book_expense_request (UpdateBookExpenseRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateBookExpenseResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_book_expense(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBookExpenseResponse.t} | {:error, Tesla.Env.t}
-  def update_book_expense(connection, id, _opts \\ []) do
+  @spec update_book_expense(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateBookExpenseRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateBookExpenseResponse.t} | {:error, Tesla.Env.t}
+  def update_book_expense(connection, id, update_book_expense_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/books/expenses/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_book_expense_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -336,18 +533,19 @@ defmodule CrosslySellerAPI.Api.Books do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_book_tax_profile_request (UpdateBookTaxProfileRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetBookTaxProfileResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_book_tax_profile(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBookTaxProfileResponse.t} | {:error, Tesla.Env.t}
-  def update_book_tax_profile(connection, _opts \\ []) do
+  @spec update_book_tax_profile(Tesla.Env.client, CrosslySellerAPI.Model.UpdateBookTaxProfileRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetBookTaxProfileResponse.t} | {:error, Tesla.Env.t}
+  def update_book_tax_profile(connection, update_book_tax_profile_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/books/tax-profile")
-    |> ensure_body()
+    |> add_param(:body, :body, update_book_tax_profile_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

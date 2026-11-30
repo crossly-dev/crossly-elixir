@@ -11,16 +11,16 @@ defmodule CrosslySellerAPI.Model.CreateCosmCosmeticBuyCbxResponseDataOwnership d
   defstruct [
     :"id",
     :"acquiredAt",
-    :"cosmeticId",
     :"merchantId",
-    :"retiredAt",
     :"subjectId",
+    :"paymentRef",
+    :"cosmeticId",
+    :"retiredAt",
     :"acquiredVia",
     :"bound",
     :"paidCents",
     :"ledgerId",
     :"editionNumber",
-    :"paymentRef",
     :"retiredReason",
     :"requestRef"
   ]
@@ -28,16 +28,16 @@ defmodule CrosslySellerAPI.Model.CreateCosmCosmeticBuyCbxResponseDataOwnership d
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"acquiredAt" => DateTime.t,
-    :"cosmeticId" => String.t,
     :"merchantId" => String.t,
-    :"retiredAt" => DateTime.t | nil,
     :"subjectId" => String.t,
+    :"paymentRef" => String.t | nil,
+    :"cosmeticId" => String.t,
+    :"retiredAt" => DateTime.t | nil,
     :"acquiredVia" => String.t,
     :"bound" => boolean(),
     :"paidCents" => float() | nil,
     :"ledgerId" => String.t | nil,
     :"editionNumber" => float() | nil,
-    :"paymentRef" => String.t | nil,
     :"retiredReason" => String.t | nil,
     :"requestRef" => String.t | nil
   }

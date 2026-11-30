@@ -25,7 +25,7 @@ defmodule CrosslySellerAPI.Model.ListCustomersItem do
     :"totalSpent" => float(),
     :"avatarUrl" => String.t | nil,
     :"displayName" => String.t | nil,
-    :"bestRating" => CrosslySellerAPI.Model.ListCustomersItemBestRating.t | nil
+    :"bestRating" => CrosslySellerAPI.Model.GetCustomerResolveResponseBestRating.t | nil
   }
 end
 
@@ -33,7 +33,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListCustomersItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"bestRating", :struct, CrosslySellerAPI.Model.ListCustomersItemBestRating, options)
+    |> deserialize(:"bestRating", :struct, CrosslySellerAPI.Model.GetCustomerResolveResponseBestRating, options)
   end
 end
 

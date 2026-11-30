@@ -43,7 +43,7 @@ defmodule CrosslySellerAPI.Model.GetWorldPropertyRentalResponseData do
     :"weeksPaid" => float(),
     :"render" => CrosslySellerAPI.Model.GetWorldPropertyRentalResponseDataRender.t,
     :"photo" => CrosslySellerAPI.Model.GetWorldPropertyRentalResponseDataPhoto.t,
-    :"standing" => CrosslySellerAPI.Model.NameObject2.t | nil,
+    :"standing" => CrosslySellerAPI.Model.NameObject3.t | nil,
     :"leaseId" => String.t,
     :"plotId" => String.t,
     :"label" => String.t,
@@ -61,7 +61,7 @@ defmodule CrosslySellerAPI.Model.GetWorldPropertyRentalResponseData do
     :"rail" => String.t | nil,
     :"autopay" => boolean(),
     :"counterparty" => String.t | nil,
-    :"showroom" => CrosslySellerAPI.Model.IdName2.t | nil
+    :"showroom" => CrosslySellerAPI.Model.IdName.t | nil
   }
 end
 
@@ -73,8 +73,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldPropertyRentalRespon
     |> deserialize(:"terms", :struct, CrosslySellerAPI.Model.GetWorldPropertyRentalResponseDataTerms, options)
     |> deserialize(:"render", :struct, CrosslySellerAPI.Model.GetWorldPropertyRentalResponseDataRender, options)
     |> deserialize(:"photo", :struct, CrosslySellerAPI.Model.GetWorldPropertyRentalResponseDataPhoto, options)
-    |> deserialize(:"standing", :struct, CrosslySellerAPI.Model.NameObject2, options)
-    |> deserialize(:"showroom", :struct, CrosslySellerAPI.Model.IdName2, options)
+    |> deserialize(:"standing", :struct, CrosslySellerAPI.Model.NameObject3, options)
+    |> deserialize(:"showroom", :struct, CrosslySellerAPI.Model.IdName, options)
   end
 end
 

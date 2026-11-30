@@ -21,15 +21,15 @@ defmodule CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpis do
   ]
 
   @type t :: %__MODULE__{
-    :"netSales" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"netProfit" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"unitsSold" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"asp" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"marginRate" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"sellThroughRate" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"medianDaysToSell" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"activeListings" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"takeRate" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t
+    :"netSales" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"netProfit" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"unitsSold" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"asp" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"marginRate" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"sellThroughRate" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"medianDaysToSell" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"activeListings" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"takeRate" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t
   }
 end
 
@@ -37,15 +37,15 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAnalyticOverviewResponseD
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"netSales", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"netProfit", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"unitsSold", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"asp", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"marginRate", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"sellThroughRate", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"medianDaysToSell", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"activeListings", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"takeRate", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
+    |> deserialize(:"netSales", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"netProfit", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"unitsSold", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"asp", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"marginRate", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"sellThroughRate", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"medianDaysToSell", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"activeListings", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"takeRate", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
   end
 end
 

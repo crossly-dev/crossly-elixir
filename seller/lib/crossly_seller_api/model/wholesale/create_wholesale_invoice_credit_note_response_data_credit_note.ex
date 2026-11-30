@@ -16,10 +16,10 @@ defmodule CrosslySellerAPI.Model.CreateWholesaleInvoiceCreditNoteResponseDataCre
     :"invoiceId",
     :"note",
     :"createdByUserId",
-    :"buyerUserId",
-    :"reason",
+    :"sellerUserId",
     :"amountCents",
-    :"sellerUserId"
+    :"buyerUserId",
+    :"reason"
   ]
 
   @type t :: %__MODULE__{
@@ -30,10 +30,10 @@ defmodule CrosslySellerAPI.Model.CreateWholesaleInvoiceCreditNoteResponseDataCre
     :"invoiceId" => String.t,
     :"note" => String.t | nil,
     :"createdByUserId" => String.t | nil,
-    :"buyerUserId" => String.t,
-    :"reason" => String.t | nil,
+    :"sellerUserId" => String.t,
     :"amountCents" => float(),
-    :"sellerUserId" => String.t
+    :"buyerUserId" => String.t,
+    :"reason" => String.t | nil
   }
 end
 

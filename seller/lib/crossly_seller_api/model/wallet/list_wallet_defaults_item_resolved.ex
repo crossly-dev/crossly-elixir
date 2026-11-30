@@ -11,8 +11,8 @@ defmodule CrosslySellerAPI.Model.ListWalletDefaultsItemResolved do
   defstruct [
     :"source",
     :"label",
-    :"family",
     :"address",
+    :"family",
     :"walletId",
     :"isCrosslyWallet"
   ]
@@ -20,8 +20,8 @@ defmodule CrosslySellerAPI.Model.ListWalletDefaultsItemResolved do
   @type t :: %__MODULE__{
     :"source" => String.t,
     :"label" => String.t | nil,
-    :"family" => String.t,
     :"address" => String.t,
+    :"family" => String.t,
     :"walletId" => String.t,
     :"isCrosslyWallet" => boolean()
   }

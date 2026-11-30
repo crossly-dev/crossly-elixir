@@ -501,6 +501,42 @@ defmodule CrosslySellerAPI.Api.Funding do
   end
 
   @doc """
+  Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateFundingWaitlistRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateFundingWaitlistResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_funding_waitlist(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateFundingWaitlistResponse.t} | {:error, Tesla.Env.t}
+  def create_funding_waitlist(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/funding/waitlist")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateFundingWaitlistResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Remove a team member’s funding limit: they can no longer draw.
 
   ## Parameters

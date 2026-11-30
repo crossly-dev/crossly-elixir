@@ -22,6 +22,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticSegmentResponseDataRows do
     :"roi",
     :"aspCents",
     :"avgDiscountFromAskRate",
+    :"avgShippingCostCents",
     :"share",
     :"lowSample"
   ]
@@ -40,6 +41,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticSegmentResponseDataRows do
     :"roi" => float() | nil,
     :"aspCents" => float() | nil,
     :"avgDiscountFromAskRate" => float() | nil,
+    :"avgShippingCostCents" => float() | nil,
     :"share" => float(),
     :"lowSample" => boolean()
   }

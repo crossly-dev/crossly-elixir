@@ -622,4 +622,36 @@ defmodule CrosslySellerAPI.Api.Account do
       { 500, %CrosslySellerAPI.Model.Error{}}
     ])
   end
+
+  @doc """
+  Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_account_notification_preference2_request (UpdateAccountNotificationPreference2Request): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_account_notification_preference2(Tesla.Env.client, CrosslySellerAPI.Model.UpdateAccountNotificationPreference2Request.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse.t} | {:error, Tesla.Env.t}
+  def update_account_notification_preference2(connection, update_account_notification_preference2_request, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/account/notification-preferences")
+    |> add_param(:body, :body, update_account_notification_preference2_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
 end

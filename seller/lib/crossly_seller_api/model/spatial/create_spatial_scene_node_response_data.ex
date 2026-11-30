@@ -15,8 +15,8 @@ defmodule CrosslySellerAPI.Model.CreateSpatialSceneNodeResponseData do
     :"updatedAt",
     :"label",
     :"sort",
-    :"sceneId",
     :"parentId",
+    :"sceneId",
     :"unitKey",
     :"segment"
   ]
@@ -28,8 +28,8 @@ defmodule CrosslySellerAPI.Model.CreateSpatialSceneNodeResponseData do
     :"updatedAt" => DateTime.t,
     :"label" => String.t | nil,
     :"sort" => float(),
-    :"sceneId" => String.t,
     :"parentId" => String.t | nil,
+    :"sceneId" => String.t,
     :"unitKey" => String.t,
     :"segment" => String.t | nil
   }

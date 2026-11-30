@@ -114,18 +114,19 @@ defmodule CrosslySellerAPI.Api.PriceRules do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_price_rule_request (UpdatePriceRuleRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListPriceRulesItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_price_rule(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListPriceRulesItem.t} | {:error, Tesla.Env.t}
-  def update_price_rule(connection, _opts \\ []) do
+  @spec update_price_rule(Tesla.Env.client, CrosslySellerAPI.Model.UpdatePriceRuleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListPriceRulesItem.t} | {:error, Tesla.Env.t}
+  def update_price_rule(connection, update_price_rule_request, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/price-rules")
-    |> ensure_body()
+    |> add_param(:body, :body, update_price_rule_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -146,18 +147,19 @@ defmodule CrosslySellerAPI.Api.PriceRules do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_price_rule_by_id_request (UpdatePriceRuleByIdRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListPriceRulesItem.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_price_rule_by_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListPriceRulesItem.t} | {:error, Tesla.Env.t}
-  def update_price_rule_by_id(connection, id, _opts \\ []) do
+  @spec update_price_rule_by_id(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdatePriceRuleByIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListPriceRulesItem.t} | {:error, Tesla.Env.t}
+  def update_price_rule_by_id(connection, id, update_price_rule_by_id_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/price-rules/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_price_rule_by_id_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

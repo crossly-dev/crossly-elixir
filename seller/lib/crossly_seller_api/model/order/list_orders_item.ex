@@ -12,6 +12,7 @@ defmodule CrosslySellerAPI.Model.ListOrdersItem do
     :"appShare",
     :"trade",
     :"buyerCompany",
+    :"buyerAddress",
     :"salePrice",
     :"platformFee",
     :"taxCollected",
@@ -104,6 +105,7 @@ defmodule CrosslySellerAPI.Model.ListOrdersItem do
     :"appShare" => CrosslySellerAPI.Model.GetOrderResponseAppShare.t | nil,
     :"trade" => CrosslySellerAPI.Model.GetOrderResponseTrade.t | nil,
     :"buyerCompany" => CrosslySellerAPI.Model.GetOrderResponseBuyerCompany.t | nil,
+    :"buyerAddress" => CrosslySellerAPI.Model.GetOrderResponseBuyerAddress.t | nil,
     :"salePrice" => float() | nil,
     :"platformFee" => float() | nil,
     :"taxCollected" => float() | nil,
@@ -200,6 +202,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListOrdersItem do
     |> deserialize(:"appShare", :struct, CrosslySellerAPI.Model.GetOrderResponseAppShare, options)
     |> deserialize(:"trade", :struct, CrosslySellerAPI.Model.GetOrderResponseTrade, options)
     |> deserialize(:"buyerCompany", :struct, CrosslySellerAPI.Model.GetOrderResponseBuyerCompany, options)
+    |> deserialize(:"buyerAddress", :struct, CrosslySellerAPI.Model.GetOrderResponseBuyerAddress, options)
     |> deserialize(:"lineItems", :list, CrosslySellerAPI.Model.GetOrderResponseLineItems, options)
     |> deserialize(:"trackingHistory", :list, CrosslySellerAPI.Model.GetOrderResponseTrackingHistory, options)
   end

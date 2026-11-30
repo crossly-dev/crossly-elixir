@@ -11,13 +11,15 @@ defmodule CrosslySellerAPI.Model.CreateAiEnhanceTitleRequest do
   defstruct [
     :"title",
     :"brand",
-    :"category"
+    :"category",
+    :"templateId"
   ]
 
   @type t :: %__MODULE__{
     :"title" => String.t,
     :"brand" => String.t | nil,
-    :"category" => String.t | nil
+    :"category" => String.t | nil,
+    :"templateId" => String.t | nil
   }
 end
 

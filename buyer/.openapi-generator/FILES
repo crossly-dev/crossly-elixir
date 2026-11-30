@@ -752,6 +752,8 @@ lib/crossly_buyer_api/model/list_buyer_size_memory_prompts_item.ex
 lib/crossly_buyer_api/model/list_buyer_size_memory_prompts_response.ex
 lib/crossly_buyer_api/model/list_buyer_size_memory_sizes_item.ex
 lib/crossly_buyer_api/model/list_buyer_size_memory_sizes_response.ex
+lib/crossly_buyer_api/model/list_buyer_store_credit_item.ex
+lib/crossly_buyer_api/model/list_buyer_store_credit_response.ex
 lib/crossly_buyer_api/model/list_buyer_store_listings_item.ex
 lib/crossly_buyer_api/model/list_buyer_store_listings_response.ex
 lib/crossly_buyer_api/model/list_buyer_subscriptions_item.ex

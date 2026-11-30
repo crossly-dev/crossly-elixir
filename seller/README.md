@@ -1,6 +1,6 @@
 # CrosslySellerAPI
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (&#x60;Authorization: Bearer crossly_pat_…&#x60;) or a seller OAuth token (&#x60;crossly_oat_…&#x60;), scoped &#x60;&lt;domain&gt;:&lt;read|write&gt;&#x60;. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with &#x60;crossly_pat_&#x60;; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped &#x60;&lt;domain&gt;:&lt;read|write&gt;&#x60;. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 ### Building
 

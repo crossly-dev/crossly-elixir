@@ -174,6 +174,101 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingBulkAttachShowResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_bulk_attach_show(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingBulkAttachShowResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_listing_bulk_attach_show(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/bulk-attach-show")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingBulkAttachShowResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+  Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Starts one workflow run per kind of step (listed in `runs`, visible in the seller's Automation run history); the automation guardrails and plan limits apply to every step.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingBulkAutomationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_bulk_automation(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingBulkAutomationResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_bulk_automation(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/bulk-automation")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingBulkAutomationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+  Body `{ verb, listingIds, params, filters? }`. `verb`: `offer_likers` (params `{ percent | amountCents, base?: \"current\" | \"original\", shippingDiscount?, message?, platforms? }`: a private offer to likers, and to eBay watchers; each marketplace's minimum discount, cooldown and per-listing count apply, and no offer goes below the seller's offer floor or break-even), `share` (`{ platforms? }`), `relist` (`{ platforms?, minAgeDays? }`) or `price_drop` (`{ percent | amountCents, floorCents?, platforms? }`). Up to 500 listings. Each listing comes back with `eligible`, the `platforms` it runs on and why any copy was `skipped`; `skippedWhy` counts the reasons. Changes nothing.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAiExtractReceiptResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_bulk_automation_preview(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAiExtractReceiptResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_bulk_automation_preview(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/bulk-automation/preview")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAiExtractReceiptResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Check listing status on platforms
 
   ## Parameters
@@ -211,23 +306,55 @@ defmodule CrosslySellerAPI.Api.Listings do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - create_listing_bulk_relist_request (CreateListingBulkRelistRequest): 
+  - create_listing_bulk_crosspost_request (CreateListingBulkCrosspostRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateListingBulkDeleteResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.CreateListingBulkCrosspostResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_bulk_crosspost(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingBulkRelistRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingBulkDeleteResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_bulk_crosspost(connection, create_listing_bulk_relist_request, _opts \\ []) do
+  @spec create_listing_bulk_crosspost(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingBulkCrosspostRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingBulkCrosspostResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_bulk_crosspost(connection, create_listing_bulk_crosspost_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listings/bulk-crosspost")
-    |> add_param(:body, :body, create_listing_bulk_relist_request)
+    |> add_param(:body, :body, create_listing_bulk_crosspost_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateListingBulkDeleteResponse{}},
+      { 200, %CrosslySellerAPI.Model.CreateListingBulkCrosspostResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Preflight a bulk crosspost: which marketplaces can take the selection
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_bulk_crosspost_preflight_request (CreateListingBulkCrosspostPreflightRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingBulkCrosspostPreflightResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_bulk_crosspost_preflight(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingBulkCrosspostPreflightRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingBulkCrosspostPreflightResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_bulk_crosspost_preflight(connection, create_listing_bulk_crosspost_preflight_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/bulk-crosspost/preflight")
+    |> add_param(:body, :body, create_listing_bulk_crosspost_preflight_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingBulkCrosspostPreflightResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -334,6 +461,38 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_bulk_duplicate_request (CreateListingBulkDuplicateRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingBulkDuplicateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_bulk_duplicate(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingBulkDuplicateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingBulkDuplicateResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_bulk_duplicate(connection, create_listing_bulk_duplicate_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/bulk-duplicate")
+    |> add_param(:body, :body, create_listing_bulk_duplicate_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingBulkDuplicateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Permanently delete listings (live ones need allowLive)
 
   ## Parameters
@@ -430,6 +589,38 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Preview a bulk listing field update
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_bulk_update_preview_request (CreateListingBulkUpdatePreviewRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingBulkUpdatePreviewResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_bulk_update_preview(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingBulkUpdatePreviewRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingBulkUpdatePreviewResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_bulk_update_preview(connection, create_listing_bulk_update_preview_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/bulk-update/preview")
+    |> add_param(:body, :body, create_listing_bulk_update_preview_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingBulkUpdatePreviewResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Fetch hydrated listings by ID
 
   ## Parameters
@@ -452,6 +643,39 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateListingByIdResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Undo a change set.
+  Puts every listing of the change set back to its old values and pushes them to the marketplaces. Returns `changeSetId` (the undo, itself undoable), `reverted`, `skipped` ([{ listingId, field }]) and `bulkJobId`. 409 `change_set_already_reverted` when it was undone already; 400 `change_set_nothing_to_revert` when every field was edited again since, `change_set_revert_too_large` over 100 listings for fields other than title / description / price.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingChangeSetRevertResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_change_set_revert(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingChangeSetRevertResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_change_set_revert(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/change-sets/#{id}/revert")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingChangeSetRevertResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -530,6 +754,135 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Export listings as CSV: the listings list query as `filter`, or `listingIds`, with `columns` [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, String.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_csv_export(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, String.t} | {:error, Tesla.Env.t}
+  def create_listing_csv_export(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/csv/export")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, false},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_csv_import_commit_request (CreateListingCsvImportCommitRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingCsvImportCommitResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_csv_import_commit(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingCsvImportCommitRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingCsvImportCommitResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_csv_import_commit(connection, create_listing_csv_import_commit_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/csv/import/commit")
+    |> add_param(:body, :body, create_listing_csv_import_commit_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingCsvImportCommitResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_csv_import_commit_request (CreateListingCsvImportCommitRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingCsvImportValidateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_csv_import_validate(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingCsvImportCommitRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingCsvImportValidateResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_csv_import_validate(connection, create_listing_csv_import_commit_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/csv/import/validate")
+    |> add_param(:body, :body, create_listing_csv_import_commit_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingCsvImportValidateResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Retry a sale's failed delist on one marketplace.
+  Returns { saleId, platform, code, message }: `pending` when the delist was sent again, `already_delisted` when the listing is no longer live there. 404 `not_found` without that outcome; 409 `conflict` when it did not fail.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_listing_delist_outcome_retry_request (CreateListingDelistOutcomeRetryRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingDelistOutcomeRetryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_delist_outcome_retry(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateListingDelistOutcomeRetryRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingDelistOutcomeRetryResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_delist_outcome_retry(connection, id, create_listing_delist_outcome_retry_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/delist-outcomes/#{id}/retry")
+    |> add_param(:body, :body, create_listing_delist_outcome_retry_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingDelistOutcomeRetryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.
 
   ## Parameters
@@ -554,6 +907,39 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateListingDiscrepancyResolveResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Copy a listing into 1-50 new drafts titled like the original (no \"[COPY]\" suffix; `duplicatedFromId` links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_listing_duplicate_request (CreateListingDuplicateRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingDuplicateResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_duplicate(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateListingDuplicateRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingDuplicateResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_duplicate(connection, id, create_listing_duplicate_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/#{id}/duplicate")
+    |> add_param(:body, :body, create_listing_duplicate_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingDuplicateResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -597,6 +983,73 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Dismiss a listing issue for 7 or 30 days, or for good.
+  Returns { key, until } (until null = for good). The issue leaves the queue while it lasts.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - key (String.t): The issue key (from GET /api/v1/listings/issues).
+  - create_listing_issue_dismiss_request (CreateListingIssueDismissRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingIssueDismissResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_issue_dismiss(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateListingIssueDismissRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingIssueDismissResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_listing_issue_dismiss(connection, key, create_listing_issue_dismiss_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/issues/#{key}/dismiss")
+    |> add_param(:body, :body, create_listing_issue_dismiss_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingIssueDismissResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Run a listing issue's one-click fix.
+  delist (sold_but_live, partially_delisted), push_quantity, apply_price (the suggested price), retry_publish, check_status or link_inventory. Returns { key, verb, status, message, bulkJobId }: status `queued` (sent to the marketplace), `done` or `cleared` (nothing left to fix). 400 `manual_fix` for add_sku.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - key (String.t): The issue key (from GET /api/v1/listings/issues).
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingIssueFixResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_issue_fix(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingIssueFixResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_issue_fix(connection, key, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/issues/#{key}/fix")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingIssueFixResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
 
   ## Parameters
@@ -630,6 +1083,39 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+  Pass `listingIds` (up to 200), or describe the item with `categoryId` (master category), `brand` and `price` (major units); `platforms` narrows the marketplaces (default: every one you are connected to). Each row: `listPriceCents` (per-platform override, else your price rules), `feeCents` and `feeSource` (schedule | history | flat), `estNetCents`, your `medianDaysToSell` and 30-day `sellThrough` there over the last 365 days for that category/brand, `sampleSize`, `estimated` (the segment had fewer than 5 sales there, so your overall figures were used), `score`, `recommended` (top 3) and a plain-words `reason`. Best first. A listingIds set with none of yours is a 404.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_marketplace_fit_request (CreateListingMarketplaceFitRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingMarketplaceFitResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_marketplace_fit(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingMarketplaceFitRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingMarketplaceFitResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_marketplace_fit(connection, create_listing_marketplace_fit_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/marketplace-fit")
+    |> add_param(:body, :body, create_listing_marketplace_fit_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingMarketplaceFitResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Merge the same item listed on different marketplaces into one listing; all stay live.
 
   ## Parameters
@@ -652,6 +1138,386 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateListingMergeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan's monthly photo edits (failed photos are free). Returns a jobId to poll.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_photo_cleanup_request (CreateListingPhotoCleanupRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingPhotoCleanupResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_photo_cleanup(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingPhotoCleanupRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingPhotoCleanupResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_listing_photo_cleanup(connection, create_listing_photo_cleanup_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/photos/cleanup")
+    |> add_param(:body, :body, create_listing_photo_cleanup_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingPhotoCleanupResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - variant_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingPhotoVariantRevertResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_photo_variant_revert(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingPhotoVariantRevertResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_listing_photo_variant_revert(connection, variant_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/photos/variants/#{variant_id}/revert")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingPhotoVariantRevertResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Propose listing changes for review.
+  Exactly one of: `{ listingIds, generate: { fields: [title, description, specifics, tags], instructions? } }` (the AI writes each listing in the background: 202 with `status: generating`, poll GET /:id), `{ items: [{ listingId, field, after }] }` (fields: title, description, price, condition, brand, size, colors, tags) or `{ rows }` (a bulk-update rows body with \"set\" ops only). Values equal to the listing's are dropped; ones the store's automation guardrails stop are `blocked` with a `reason`. 400 `ai_key_required` without a usable AI key, `proposal_not_stageable` for an op that is not a \"set\".
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateListingProposalRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListingProposalResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_proposal(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListingProposalResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_proposal(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/proposals")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListingProposalResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Approve proposed changes.
+  Writes the chosen pending items (`itemIds`, or `all: true`) to the listings and pushes them to the marketplaces. An item whose listing changed since it was proposed, or that the guardrails stop, is `blocked` instead. Returns `proposal`, `applied`, `blocked`, `failed` and `changeSetId` (undo it with POST /v1/listings/change-sets/:id/revert). 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateListingProposalApplyRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingProposalApplyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_proposal_apply(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingProposalApplyResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_listing_proposal_apply(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/proposals/#{id}/apply")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingProposalApplyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Rewrite proposed changes with a new instruction.
+  The AI writes the chosen pending items (`itemIds`; none = every pending one, at most 25 listings) again following `instructions`. Each counts as one AI enhancement. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateListingProposalRegenerateRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListingProposalResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_proposal_regenerate(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListingProposalResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_proposal_regenerate(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/proposals/#{id}/regenerate")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListingProposalResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Reject proposed changes.
+  Rejects the chosen pending items (`itemIds`; none = every pending item). Nothing is written. 409 `proposal_not_ready` while the AI is still writing it; 400 `proposal_nothing_pending` when none of the items sent is still pending.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateInventoryCsvExportRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListingProposalResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_proposal_reject(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListingProposalResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_proposal_reject(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/proposals/#{id}/reject")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListingProposalResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Discard a failed publish task.
+  Moves a failed task to `done` as `discarded`; nothing is sent to the marketplace. 404 for a task that is not yours; 409 for one that is not failed or was already retried or discarded.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingPublishTaskDiscardResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_publish_task_discard(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingPublishTaskDiscardResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_publish_task_discard(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/publish-tasks/#{id}/discard")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingPublishTaskDiscardResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Retry failed publish tasks.
+  Body `{ taskIds: uuid[] (1-200), confirmOverFreeQuota? }`. Returns `{ retried: [{ taskId, bulkJobId }], skipped: [{ taskId, reason }] }`: a task that is not failed, already live on the marketplace, or refused by a plan or marketplace limit is skipped with the reason, never an error for the whole call.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_publish_task_retry_request (CreateListingPublishTaskRetryRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingPublishTaskRetryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_publish_task_retry(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingPublishTaskRetryRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingPublishTaskRetryResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_publish_task_retry(connection, create_listing_publish_task_retry_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/publish-tasks/retry")
+    |> add_param(:body, :body, create_listing_publish_task_retry_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingPublishTaskRetryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Restore a listing to an earlier version.
+  Puts the listing back to how it was before that revision: every field it or a later revision changed. 400 `revision_nothing_to_restore` when the listing already matches.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - revision_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingChangeSetRevertResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_revision_restore(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingChangeSetRevertResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_revision_restore(connection, id, revision_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/#{id}/revisions/#{revision_id}/restore")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingChangeSetRevertResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+  `verb` publish (default), delist or relist. mode `at`: every listing at `at`. mode `drip`: `perDay` a day from `startAt`, or spread across `times` (\"HH:MM\" in `tz`) each day. publish: `platforms` = where to publish (omitted = keep the ones booked); new marketplaces pass the plan, the monthly crosspost cap and the fee check (`confirmOverFreeQuota`). delist / relist: `platforms` omitted = every marketplace it is live on. Booking a listing again moves it. Returns { verb, scheduled, skipped[], firstAt, lastAt, days, message }.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_schedule_request (CreateListingScheduleRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingScheduleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_schedule(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingScheduleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingScheduleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_listing_schedule(connection, create_listing_schedule_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/schedule")
+    |> add_param(:body, :body, create_listing_schedule_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingScheduleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Turn a request in words (\"sold Nike over $50 this month\") into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in `dropped`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_listing_search_parse_request (CreateListingSearchParseRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingSearchParseResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_search_parse(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingSearchParseRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateListingSearchParseResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_listing_search_parse(connection, create_listing_search_parse_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/search/parse")
+    |> add_param(:body, :body, create_listing_search_parse_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingSearchParseResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -726,7 +1592,173 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
-  Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+  Take a listing off the scheduled queue.
+  Clears its scheduled publish (a draft stays a draft) and cancels its pending delist / relist. `verb` or `actionId` clears only that booking. Returns { listingId, cleared, message }.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_listing_unschedule_request (CreateListingUnscheduleRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingUnscheduleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_unschedule(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateListingUnscheduleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingUnscheduleResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_unschedule(connection, id, create_listing_unschedule_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/#{id}/unschedule")
+    |> add_param(:body, :body, create_listing_unschedule_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingUnscheduleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Check a listing's words against the store's word alerts.
+  Body: { title?, description?, tags?, brand?, platforms? (marketplace ids; omitted = only the rules that apply everywhere, reported as \"all\"), overrides? ({ <platform>: { title?, description?, tags?, brand? } }, checked instead for that marketplace) }. Returns `blocked` (marketplaces a block hit stops) and `results` [{ platform, blocked, reason, hits: [{ ruleId, pattern, match, field, tagIndex?, start, end, severity, note }] }]. Nothing is saved.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingWordCheckResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_word_check(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingWordCheckResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_word_check(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listings/word-check")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingWordCheckResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Add a word alert to the store.
+  Body: { platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }. A regex that matches empty text or nests repeats is a 400. Returns the rule.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingWordRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_listing_word_rule(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingWordRuleResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_word_rule(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/listing-word-rules")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingWordRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateLiveDestinationRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.LiveDestinationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_live_destination(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.LiveDestinationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_live_destination(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/live/destinations")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.LiveDestinationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.LiveDestinationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_live_destination_test(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.LiveDestinationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_live_destination_test(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/live/destinations/#{id}/test")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.LiveDestinationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); `fromVault` names those that ship from your Crossly vault.
 
   ## Parameters
 
@@ -748,6 +1780,43 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.LiveStreamResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateLiveStreamClipRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateLiveStreamClipResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_live_stream_clip(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateLiveStreamClipResponse.t} | {:error, Tesla.Env.t}
+  def create_live_stream_clip(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/live-streams/#{id}/clips")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateLiveStreamClipResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -844,6 +1913,38 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.LiveStreamResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_live_stream_next_lineup_request (CreateLiveStreamNextLineupRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateLiveStreamNextLineupResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_live_stream_next_lineup(Tesla.Env.client, CrosslySellerAPI.Model.CreateLiveStreamNextLineupRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateLiveStreamNextLineupResponse.t} | {:error, Tesla.Env.t}
+  def create_live_stream_next_lineup(connection, create_live_stream_next_lineup_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/live-streams/next/lineup")
+    |> add_param(:body, :body, create_live_stream_next_lineup_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateLiveStreamNextLineupResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1216,7 +2317,7 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
-  Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+  Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
 
   ## Parameters
 
@@ -1544,6 +2645,100 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Remove a word alert.
+  Removes the store's own rule (`deleted: true`). For a built-in it removes the store's changes, so Crossly's version applies again (`deleted: false`, `rule`).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteListingWordRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_listing_word_rule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteListingWordRuleResponse.t} | {:error, Tesla.Env.t}
+  def delete_listing_word_rule(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/listing-word-rules/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteListingWordRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Take a clip down.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - clip_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_live_clip(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
+  def delete_live_clip(connection, clip_id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/live-clips/#{clip_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Remove a simulcast destination. Refused while a live show is sending to it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_live_destination(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} | {:error, Tesla.Env.t}
+  def delete_live_destination(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/live/destinations/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteStoryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Unpin the launch from your live show. Returns `{ ok }`.
 
   ## Parameters
@@ -1584,10 +2779,10 @@ defmodule CrosslySellerAPI.Api.Listings do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec delete_rental_offer(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  @spec delete_rental_offer(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
   def delete_rental_offer(connection, platform_listing_id, _opts \\ []) do
     %{}
     |> method(:delete)
@@ -1595,7 +2790,7 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1646,10 +2841,10 @@ defmodule CrosslySellerAPI.Api.Listings do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec delete_variation_group(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  @spec delete_variation_group(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
   def delete_variation_group(connection, id, _opts \\ []) do
     %{}
     |> method(:delete)
@@ -1657,7 +2852,7 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1761,6 +2956,99 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Get a change set with its revisions.
+  The change set and up to 200 of its revisions, each with its field `diff` ({ field: { from, to } }).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetListingChangeSetResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_listing_change_set(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetListingChangeSetResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_listing_change_set(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/change-sets/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetListingChangeSetResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetListingCsvColumnResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_listing_csv_column(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetListingCsvColumnResponse.t} | {:error, Tesla.Env.t}
+  def get_listing_csv_column(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/csv/columns")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetListingCsvColumnResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Get the store's listing defaults.
+  `ai` ({ tone: neutral | friendly | professional | humorous, length: standard | concise, `fillOptionalFields`, `instructions` { title, description, condition }, `templates` [{ id, name, prompt }] }), `descriptionFooter` (appended to every published description), `marketplaceFooters` (a marketplace's own footer, instead of the store's), `defaultMarketplaces` (where a new listing starts; [] = every listable one), `photoFit` (marketplace id → crop | pad_white | pad_black: how its photos are fitted to its frame on publish; absent = as uploaded), `staleAfterDays`, `requireSku` and `version`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetListingDefaultResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_listing_default(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetListingDefaultResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_listing_default(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/listing-defaults")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetListingDefaultResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Distinct brands + categories across listings + inventory.
 
   ## Parameters
@@ -1781,6 +3069,69 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetListingFacetResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A photo cleanup's progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - job_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetListingPhotoCleanupResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_listing_photo_cleanup(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetListingPhotoCleanupResponse.t} | {:error, Tesla.Env.t}
+  def get_listing_photo_cleanup(connection, job_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/photos/cleanup/#{job_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetListingPhotoCleanupResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Get a proposal with its items.
+  Every item: the listing, the `field`, `before` (its value when proposed) and `after` (the proposed value), `status` and, when blocked or failed, the `reason`. Poll it while `status` is `generating`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListingProposalResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_listing_proposal(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListingProposalResponse.t} | {:error, Tesla.Env.t}
+  def get_listing_proposal(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/proposals/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListingProposalResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1849,6 +3200,255 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetListingSkuExistResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List the store's word alerts.
+  `rules`: [{ id, platform (a marketplace id or \"all\"), pattern, match (word | regex), fields ([] = title, description, tags and brand), severity (warn | block), note, enabled, builtIn }]. Crossly's built-ins come first with id `default:<key>`; a block-severity hit stops that marketplace's publish.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetListingWordRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_listing_word_rule(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetListingWordRuleResponse.t} | {:error, Tesla.Env.t}
+  def get_listing_word_rule(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/listing-word-rules")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetListingWordRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The store's simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported=false when this deployment's video provider cannot re-broadcast.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveDestinationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_live_destination(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLiveDestinationResponse.t} | {:error, Tesla.Env.t}
+  def get_live_destination(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/live/destinations")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveDestinationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The store's live-show defaults: the control room's preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool's starting entry rule (follow | comment + keyword | tip) and winner count.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_live_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLiveSettingResponse.t} | {:error, Tesla.Env.t}
+  def get_live_setting(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/live-settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveSettingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your shows that can still take listings (scheduled or live), soonest first. include=whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :include (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveShowUpcomingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_live_show_upcoming(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLiveShowUpcomingResponse.t} | {:error, Tesla.Env.t}
+  def get_live_show_upcoming(connection, opts \\ []) do
+    optional_params = %{
+      :"include" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/live/shows/upcoming")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveShowUpcomingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveStreamAnalyticResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_live_stream_analytic(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLiveStreamAnalyticResponse.t} | {:error, Tesla.Env.t}
+  def get_live_stream_analytic(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/live-streams/#{id}/analytics")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveStreamAnalyticResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly's chat and checkout.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveStreamDestinationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_live_stream_destination(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLiveStreamDestinationResponse.t} | {:error, Tesla.Env.t}
+  def get_live_stream_destination(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/live-streams/#{id}/destinations")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveStreamDestinationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveStreamPromoteResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_live_stream_promote(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetLiveStreamPromoteResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_live_stream_promote(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/live-streams/#{id}/promote")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveStreamPromoteResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveStreamPromoteSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_live_stream_promote_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLiveStreamPromoteSettingResponse.t} | {:error, Tesla.Env.t}
+  def get_live_stream_promote_setting(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/live-streams/promote-settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveStreamPromoteSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -2224,6 +3824,77 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStoryAnalyticResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_story_analytic(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetStoryAnalyticResponse.t} | {:error, Tesla.Env.t}
+  def get_story_analytic(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/stories/#{id}/analytics")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStoryAnalyticResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+  Soonest first. Each entry: `kind`, `source` (the exact feature, e.g. brand_drop or auction), `title`, `startsAt` / `endsAt` (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), `href` (the dashboard page that manages it) and `conflict` with `conflicts[]` ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. `meta.partial` is true when a source could not be read.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :from (String.t): Start: YYYY-MM-DD or an ISO 8601 date-time.
+    - :to (String.t): End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time.
+    - :kinds (String.t): Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListCalendarResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_calendar(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListCalendarResponse.t} | {:error, Tesla.Env.t}
+  def list_calendar(connection, opts \\ []) do
+    optional_params = %{
+      :"from" => :query,
+      :"to" => :query,
+      :"kinds" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/calendar")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListCalendarResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Who RSVPd: display name, avatar, going or interested, and when. No contact details.
 
   ## Parameters
@@ -2316,6 +3987,90 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  List change sets (edits that can be undone).
+  Every action that changed listings: `source` (editor, bulk_edit, grid, ai_improve, repricer, workflow, api, mcp, restore, revert), `rowCount` listings, the `fields` it touched, who made it (`actor.kind`: user, member, workflow, ai, api, mcp, system), `revertedAt` once undone and a `sample` of its listings. Filter with `source`. Kept 90 days. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :limit (float()): 
+    - :before (String.t): 
+    - :source (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListListingChangeSetsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_listing_change_sets(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingChangeSetsResponse.t} | {:error, Tesla.Env.t}
+  def list_listing_change_sets(connection, opts \\ []) do
+    optional_params = %{
+      :"limit" => :query,
+      :"before" => :query,
+      :"source" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/change-sets")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListListingChangeSetsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List delist outcomes: per sale, what happened on every other marketplace.
+  Sales newest first, the last 60 days by default (`from` reaches further, up to 90). Each row: `saleId`, `listingId`, `listingTitle`, `soldOn`, `detectedAt`, `qtySold`, `qtyRemaining` and `outcomes[]` ({ platform, accountSlot, code, at, error, attempt }), code one of delisted, delisted_after_offer_cancel, qty_decremented, not_listed, already_delisted, disabled_by_policy, failed_connection, failed_unexpected, pending. `status` narrows to sales with a failed outcome, one still pending, or all settled (done). Retry a failed one with POST /api/v1/listings/delist-outcomes/:saleId/retry.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :from (String.t): Only sales from this time on (ISO date or date-time).
+    - :status (String.t): 
+    - :listing_id (String.t): Only this listing's sales.
+    - :page (integer()): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListListingDelistOutcomesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_listing_delist_outcomes(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingDelistOutcomesResponse.t} | {:error, Tesla.Env.t}
+  def list_listing_delist_outcomes(connection, opts \\ []) do
+    optional_params = %{
+      :"from" => :query,
+      :"status" => :query,
+      :"listingId" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/delist-outcomes")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListListingDelistOutcomesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List detected marketplace-drift discrepancies for a listing.
 
   ## Parameters
@@ -2367,6 +4122,213 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListListingIdsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List listing issues: what needs attention across the inventory, each with a one-click fix.
+  Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :type (String.t): 
+    - :listing_id (String.t): Only this listing's issues.
+    - :page (integer()): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListListingIssuesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_listing_issues(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingIssuesResponse.t} | {:error, Tesla.Env.t}
+  def list_listing_issues(connection, opts \\ []) do
+    optional_params = %{
+      :"type" => :query,
+      :"listingId" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/issues")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListListingIssuesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List proposed listing changes.
+  Proposals waiting for review or already reviewed: `source` (ai_bulk, mcp, workflow, manual, api), `status` (generating, open, closed, failed), item `counts` by status (pending, applied, rejected, blocked, failed) and `listingCount`. Filter with `status` (open, closed, all) and `source`. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :source (String.t): 
+    - :limit (float()): 
+    - :before (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListListingProposalsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_listing_proposals(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingProposalsResponse.t} | {:error, Tesla.Env.t}
+  def list_listing_proposals(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"source" => :query,
+      :"limit" => :query,
+      :"before" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/proposals")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListListingProposalsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List publish tasks (the Publishing queue).
+  One row per listing × marketplace of a crosspost, update, delist or relist job in the last 30 days, newest first. `state`: `active` (default), `failed` or `done`. Optional `platform`, `listingId`. Keyset paging: pass `meta.nextCursor` back as `cursor`. `meta.counts` holds the total per state. Retry failed tasks with POST /v1/listings/publish-tasks/retry.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :state (String.t): 
+    - :limit (float()): 
+    - :cursor (String.t): 
+    - :platform (String.t): 
+    - :listing_id (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListListingPublishTasksResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_listing_publish_tasks(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListListingPublishTasksResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_listing_publish_tasks(connection, opts \\ []) do
+    optional_params = %{
+      :"state" => :query,
+      :"limit" => :query,
+      :"cursor" => :query,
+      :"platform" => :query,
+      :"listingId" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/publish-tasks")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListListingPublishTasksResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List a listing's revisions.
+  Each revision: `diff` ({ field: { from, to } } over title, description, price, quantity, condition, brand, size, color, tags, sku, images, category), the change set it belongs to (`changeSetId`, `source`, `label`), who made it (`actor`) and `revertedAt` when that change set was undone. Newest first, keyset-paged: pass `meta.nextBefore` as `before` for the next page; absent on the last page.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :limit (float()): 
+    - :before (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListListingRevisionsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_listing_revisions(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingRevisionsResponse.t} | {:error, Tesla.Env.t}
+  def list_listing_revisions(connection, id, opts \\ []) do
+    optional_params = %{
+      :"limit" => :query,
+      :"before" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/#{id}/revisions")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListListingRevisionsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+  Each entry: `key`, `listingId`, `title`, `imageUrl`, `listingStatus`, `verb` (publish, delist or relist), `platforms` (null = every marketplace the listing is live on when it fires), `runAt` and `actionId` (the delist / relist booking; null for a publish). Default window: now to 31 days on, at most 62 days. `meta` holds the window. Book or move with POST /api/v1/listings/schedule, clear with POST /api/v1/listings/:id/unschedule.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :from (DateTime.t): 
+    - :to (DateTime.t): 
+    - :verb (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListListingScheduledResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_listing_scheduled(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingScheduledResponse.t} | {:error, Tesla.Env.t}
+  def list_listing_scheduled(connection, opts \\ []) do
+    optional_params = %{
+      :"from" => :query,
+      :"to" => :query,
+      :"verb" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/listings/scheduled")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListListingScheduledResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -2463,6 +4425,12 @@ defmodule CrosslySellerAPI.Api.Listings do
     - :tag ([String.t]): Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate.
     - :still_live (boolean()): Only listings still active on at least one marketplace. With status=sold: sold items still buyable somewhere (a delist failed, is pending or never ran).
     - :assignee (String.t): Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+    - :sort_by (String.t): Order (default created_at). health = quality score (asc = worst first); days_listed = days since first listed (desc = stalest first); last_price_change = when the price last changed (asc = longest unchanged); likes / watchers / views = current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first).
+    - :sort_order (String.t): Default desc.
+    - :listed_days_min (integer()): Listed at least this many days.
+    - :listed_days_max (integer()): Listed at most this many days.
+    - :no_price_change_days (integer()): The price has not changed for at least this many days.
+    - :engagement_min (integer()): At least this many likes + watchers across the listing's marketplaces.
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListListingsResponse.t} on success
@@ -2480,7 +4448,13 @@ defmodule CrosslySellerAPI.Api.Listings do
       :"kind" => :query,
       :"tag" => :query,
       :"stillLive" => :query,
-      :"assignee" => :query
+      :"assignee" => :query,
+      :"sortBy" => :query,
+      :"sortOrder" => :query,
+      :"listedDaysMin" => :query,
+      :"listedDaysMax" => :query,
+      :"noPriceChangeDays" => :query,
+      :"engagementMin" => :query
     }
     %{}
     |> method(:get)
@@ -2490,6 +4464,37 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListListingsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListLiveStreamClipsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_live_stream_clips(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListLiveStreamClipsResponse.t} | {:error, Tesla.Env.t}
+  def list_live_stream_clips(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/live-streams/#{id}/clips")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListLiveStreamClipsResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -2733,6 +4738,36 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListStoryAutoResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_story_auto(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListStoryAutoResponse.t} | {:error, Tesla.Env.t}
+  def list_story_auto(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/stories/auto")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListStoryAutoResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Edit an event. Omitted fields are unchanged; null clears.
 
   ## Parameters
@@ -2805,18 +4840,19 @@ defmodule CrosslySellerAPI.Api.Listings do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_listing_request (UpdateListingRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateListingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_listing(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateListingResponse.t} | {:error, Tesla.Env.t}
-  def update_listing(connection, id, _opts \\ []) do
+  @spec update_listing(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateListingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateListingResponse.t} | {:error, Tesla.Env.t}
+  def update_listing(connection, id, update_listing_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/listings/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_listing_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -2894,6 +4930,37 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
+  Replace the store's saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateListingCsvPresetResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_listing_csv_preset(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.UpdateListingCsvPresetResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_listing_csv_preset(connection, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/listings/csv/presets")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateListingCsvPresetResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
 
   ## Parameters
@@ -2917,6 +4984,38 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.UpdateListingCustomResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Update the store's listing defaults.
+  Only the fields sent change. `ai` merges one level deep (`{ ai: { tone: \"friendly\" } }` keeps the rest); `ai.templates` (at most 10, each { id?, name, prompt }; a template without an id gets one), `marketplaceFooters`, `defaultMarketplaces` and `photoFit` (marketplace id → none | crop | pad_white | pad_black) replace the whole list or map. Unknown keys are a 400. Send `expectedVersion` to refuse a save over a newer one (409). Returns the listing defaults.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateListingDefaultResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_listing_default(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateListingDefaultResponse.t} | {:error, Tesla.Env.t}
+  def update_listing_default(connection, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/listing-defaults")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateListingDefaultResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -2951,6 +5050,112 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.UpdateListingPlatformListingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change a word alert.
+  Only the fields sent change ({ platform? (a marketplace id or \"all\", default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] = all), severity? (warn | block: a block hit stops that marketplace's publish), note?, enabled? }). A built-in (`default:<key>`) takes only `enabled` and `severity`. Returns the rule.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateListingWordRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_listing_word_rule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingWordRuleResponse.t} | {:error, Tesla.Env.t}
+  def update_listing_word_rule(connection, id, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/listing-word-rules/#{id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateListingWordRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateLiveDestinationRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.LiveDestinationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_live_destination(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.LiveDestinationResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_live_destination(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/live/destinations/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.LiveDestinationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateLiveSettingRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_live_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLiveSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_live_setting(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/live-settings")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -2998,7 +5203,44 @@ defmodule CrosslySellerAPI.Api.Listings do
   end
 
   @doc """
-  Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+  Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateLiveStreamDestinationRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveStreamDestinationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_live_stream_destination(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLiveStreamDestinationResponse.t} | {:error, Tesla.Env.t}
+  def update_live_stream_destination(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/live-streams/#{id}/destinations")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveStreamDestinationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. `fromVault` names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted = every item keeps its source): when one sells the vault ships it, you never pack it.
 
   ## Parameters
 
@@ -3021,6 +5263,79 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.UpdateLiveStreamLineupResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateLiveStreamPromoteRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveStreamPromoteResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_live_stream_promote(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetLiveStreamPromoteResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_live_stream_promote(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/live-streams/#{id}/promote")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveStreamPromoteResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateLiveStreamPromoteSettingRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLiveStreamPromoteSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_live_stream_promote_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLiveStreamPromoteSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_live_stream_promote_setting(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/live-streams/promote-settings")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLiveStreamPromoteSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -3196,6 +5511,39 @@ defmodule CrosslySellerAPI.Api.Listings do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetRentalSettingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - kind (String.t): 
+  - enabled_request (EnabledRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateStoryAutoResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_story_auto(Tesla.Env.client, String.t, CrosslySellerAPI.Model.EnabledRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateStoryAutoResponse.t} | {:error, Tesla.Env.t}
+  def update_story_auto(connection, kind, enabled_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/stories/auto/#{kind}")
+    |> add_param(:body, :body, enabled_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateStoryAutoResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

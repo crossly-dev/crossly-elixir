@@ -9,18 +9,18 @@ defmodule CrosslySellerAPI.Model.GetDetectedEventOverviewResponseDataHeadlines d
 
   @derive [Poison.Encoder]
   defstruct [
+    :"sales",
     :"listings",
     :"orders",
     :"account",
-    :"sales",
     :"buyers"
   ]
 
   @type t :: %__MODULE__{
+    :"sales" => [String.t],
     :"listings" => [String.t],
     :"orders" => [String.t],
     :"account" => [String.t],
-    :"sales" => [String.t],
     :"buyers" => [String.t]
   }
 end

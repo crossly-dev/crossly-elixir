@@ -13,7 +13,8 @@ defmodule CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseData do
     :"rows",
     :"headToHead",
     :"health",
-    :"insights"
+    :"insights",
+    :"returnReasons"
   ]
 
   @type t :: %__MODULE__{
@@ -21,7 +22,8 @@ defmodule CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseData do
     :"rows" => [CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataRows.t],
     :"headToHead" => CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataHeadToHead.t | nil,
     :"health" => CrosslySellerAPI.Model.GetAnalyticInventoryResponseDataHealth.t,
-    :"insights" => [CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsights.t]
+    :"insights" => [CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsights.t],
+    :"returnReasons" => [CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataReturnReasons.t]
   }
 end
 
@@ -34,6 +36,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAnalyticMarketplaceRespon
     |> deserialize(:"headToHead", :struct, CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataHeadToHead, options)
     |> deserialize(:"health", :struct, CrosslySellerAPI.Model.GetAnalyticInventoryResponseDataHealth, options)
     |> deserialize(:"insights", :list, CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsights, options)
+    |> deserialize(:"returnReasons", :list, CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataReturnReasons, options)
   end
 end
 

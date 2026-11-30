@@ -1274,10 +1274,10 @@ defmodule CrosslySellerAPI.Api.World do
     - :body (CreateWorldConventionPaidRequest): 
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_world_convention_paid(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  @spec create_world_convention_paid(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
   def create_world_convention_paid(connection, id, opts \\ []) do
     optional_params = %{
       :body => :body
@@ -1290,7 +1290,7 @@ defmodule CrosslySellerAPI.Api.World do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1385,10 +1385,10 @@ defmodule CrosslySellerAPI.Api.World do
     - :body (CreateWorldConventionWithdrawRequest): 
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_world_convention_withdraw(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  @spec create_world_convention_withdraw(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
   def create_world_convention_withdraw(connection, id, opts \\ []) do
     optional_params = %{
       :body => :body
@@ -1401,7 +1401,7 @@ defmodule CrosslySellerAPI.Api.World do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

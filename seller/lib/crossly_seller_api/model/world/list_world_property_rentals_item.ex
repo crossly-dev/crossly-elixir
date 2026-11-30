@@ -47,7 +47,7 @@ defmodule CrosslySellerAPI.Model.ListWorldPropertyRentalsItem do
     :"rail" => String.t | nil,
     :"autopay" => boolean(),
     :"counterparty" => String.t | nil,
-    :"showroom" => CrosslySellerAPI.Model.IdName2.t | nil
+    :"showroom" => CrosslySellerAPI.Model.IdName.t | nil
   }
 end
 
@@ -55,7 +55,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWorldPropertyRentalsItem
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"showroom", :struct, CrosslySellerAPI.Model.IdName2, options)
+    |> deserialize(:"showroom", :struct, CrosslySellerAPI.Model.IdName, options)
   end
 end
 

@@ -19,7 +19,8 @@ defmodule CrosslySellerAPI.Model.CreateInventoryCsvImportResponse do
     :"listingsCreated",
     :"skippedOverLimit",
     :"capacity",
-    :"dryRun"
+    :"dryRun",
+    :"rows"
   ]
 
   @type t :: %__MODULE__{
@@ -32,8 +33,9 @@ defmodule CrosslySellerAPI.Model.CreateInventoryCsvImportResponse do
     :"totalRows" => float(),
     :"listingsCreated" => float(),
     :"skippedOverLimit" => float(),
-    :"capacity" => CrosslySellerAPI.Model.CreateInventoryCsvImportResponseCapacity.t,
-    :"dryRun" => boolean()
+    :"capacity" => CrosslySellerAPI.Model.CreateImportCompetitorResponseCapacity.t,
+    :"dryRun" => boolean(),
+    :"rows" => [CrosslySellerAPI.Model.CreateInventoryCsvImportResponseRows.t] | nil
   }
 end
 
@@ -42,7 +44,8 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateInventoryCsvImportResp
   def decode(value, options) do
     value
     |> deserialize(:"problems", :list, CrosslySellerAPI.Model.CreateInventoryCsvImportResponseProblems, options)
-    |> deserialize(:"capacity", :struct, CrosslySellerAPI.Model.CreateInventoryCsvImportResponseCapacity, options)
+    |> deserialize(:"capacity", :struct, CrosslySellerAPI.Model.CreateImportCompetitorResponseCapacity, options)
+    |> deserialize(:"rows", :list, CrosslySellerAPI.Model.CreateInventoryCsvImportResponseRows, options)
   end
 end
 

@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.UpdateTeamMemberStoreRequest do
   @derive [Poison.Encoder]
   defstruct [
     :"permissions",
-    :"limits"
+    :"limits",
+    :"roleId"
   ]
 
   @type t :: %__MODULE__{
-    :"permissions" => [String.t],
-    :"limits" => CrosslySellerAPI.Model.TeamMemberStoreResponseDataAccessLimits.t | nil
+    :"permissions" => [String.t] | nil,
+    :"limits" => CrosslySellerAPI.Model.TeamMemberStoreResponseDataAccessLimits.t | nil,
+    :"roleId" => String.t | nil
   }
 end
 

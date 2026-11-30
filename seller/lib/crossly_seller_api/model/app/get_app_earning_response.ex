@@ -18,7 +18,7 @@ defmodule CrosslySellerAPI.Model.GetAppEarningResponse do
   @type t :: %__MODULE__{
     :"summary" => CrosslySellerAPI.Model.GetAppEarningResponseSummary.t,
     :"ledger" => [CrosslySellerAPI.Model.GetAppEarningResponseLedger.t],
-    :"store" => CrosslySellerAPI.Model.IdName2.t | nil,
+    :"store" => CrosslySellerAPI.Model.IdName.t | nil,
     :"held" => boolean()
   }
 end
@@ -29,7 +29,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAppEarningResponse do
     value
     |> deserialize(:"summary", :struct, CrosslySellerAPI.Model.GetAppEarningResponseSummary, options)
     |> deserialize(:"ledger", :list, CrosslySellerAPI.Model.GetAppEarningResponseLedger, options)
-    |> deserialize(:"store", :struct, CrosslySellerAPI.Model.IdName2, options)
+    |> deserialize(:"store", :struct, CrosslySellerAPI.Model.IdName, options)
   end
 end
 

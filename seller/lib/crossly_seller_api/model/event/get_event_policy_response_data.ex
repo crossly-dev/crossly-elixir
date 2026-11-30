@@ -19,7 +19,7 @@ defmodule CrosslySellerAPI.Model.GetEventPolicyResponseData do
     :"matrix" => [CrosslySellerAPI.Model.GetEventPolicyResponseDataMatrix.t],
     :"rules" => [CrosslySellerAPI.Model.GetEventPolicyResponseDataRules.t],
     :"platforms" => [CrosslySellerAPI.Model.GetEventPolicyResponseDataPlatforms.t],
-    :"apps" => [CrosslySellerAPI.Model.IdName.t]
+    :"apps" => [CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem.t]
   }
 end
 
@@ -30,7 +30,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetEventPolicyResponseData d
     |> deserialize(:"matrix", :list, CrosslySellerAPI.Model.GetEventPolicyResponseDataMatrix, options)
     |> deserialize(:"rules", :list, CrosslySellerAPI.Model.GetEventPolicyResponseDataRules, options)
     |> deserialize(:"platforms", :list, CrosslySellerAPI.Model.GetEventPolicyResponseDataPlatforms, options)
-    |> deserialize(:"apps", :list, CrosslySellerAPI.Model.IdName, options)
+    |> deserialize(:"apps", :list, CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem, options)
   end
 end
 

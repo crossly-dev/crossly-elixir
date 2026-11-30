@@ -16,14 +16,14 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPositionResponseAuctionsItem do
     :"reason",
     :"startedAt",
     :"priceCents",
+    :"checkedAt",
     :"tradeId",
     :"bidId",
     :"askId",
     :"vaultItemId",
     :"positionId",
     :"markCents",
-    :"settledAt",
-    :"checkedAt"
+    :"settledAt"
   ]
 
   @type t :: %__MODULE__{
@@ -34,14 +34,14 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPositionResponseAuctionsItem do
     :"reason" => String.t,
     :"startedAt" => DateTime.t,
     :"priceCents" => AnyType | nil,
+    :"checkedAt" => DateTime.t | nil,
     :"tradeId" => String.t | nil,
     :"bidId" => String.t | nil,
     :"askId" => String.t | nil,
     :"vaultItemId" => String.t | nil,
     :"positionId" => String.t,
     :"markCents" => AnyType | nil,
-    :"settledAt" => DateTime.t | nil,
-    :"checkedAt" => DateTime.t | nil
+    :"settledAt" => DateTime.t | nil
   }
 end
 

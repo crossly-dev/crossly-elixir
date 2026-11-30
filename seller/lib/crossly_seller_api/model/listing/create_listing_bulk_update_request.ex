@@ -9,19 +9,11 @@ defmodule CrosslySellerAPI.Model.CreateListingBulkUpdateRequest do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"listingIds",
-    :"updates",
-    :"allowLive",
-    :"dryRun",
-    :"filters"
+    :"rows"
   ]
 
   @type t :: %__MODULE__{
-    :"listingIds" => [String.t],
-    :"updates" => CrosslySellerAPI.Model.CreateListingBulkUpdateRequestUpdates.t,
-    :"allowLive" => boolean() | nil,
-    :"dryRun" => boolean() | nil,
-    :"filters" => CrosslySellerAPI.Model.CreateListingBulkDeleteRequestFilters.t | nil
+    :"rows" => [CrosslySellerAPI.Model.CreateListingBulkUpdateRequestRows.t]
   }
 end
 
@@ -29,8 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateListingBulkUpdateReque
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"updates", :struct, CrosslySellerAPI.Model.CreateListingBulkUpdateRequestUpdates, options)
-    |> deserialize(:"filters", :struct, CrosslySellerAPI.Model.CreateListingBulkDeleteRequestFilters, options)
+    |> deserialize(:"rows", :list, CrosslySellerAPI.Model.CreateListingBulkUpdateRequestRows, options)
   end
 end
 

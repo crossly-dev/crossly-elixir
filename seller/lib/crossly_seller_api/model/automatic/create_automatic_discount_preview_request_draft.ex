@@ -24,7 +24,7 @@ defmodule CrosslySellerAPI.Model.CreateAutomaticDiscountPreviewRequestDraft do
     :"name" => String.t,
     :"kind" => String.t,
     :"tiers" => [CrosslySellerAPI.Model.MinQtyPercentBps.t],
-    :"appliesTo" => CrosslySellerAPI.Model.CreateAutomaticDiscountRequestAppliesTo.t | nil,
+    :"appliesTo" => CrosslySellerAPI.Model.CreatePromoRuleRequestConditionsEligible.t | nil,
     :"exclusions" => CrosslySellerAPI.Model.CreateAutomaticDiscountRequestExclusions.t | nil,
     :"channels" => [CrosslySellerAPI.Model.CreateAutomaticDiscountPreviewRequestDraftChannelsItem.t] | nil,
     :"schedule" => CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesSchedule.t | nil,
@@ -38,7 +38,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateAutomaticDiscountPrevi
   def decode(value, options) do
     value
     |> deserialize(:"tiers", :list, CrosslySellerAPI.Model.MinQtyPercentBps, options)
-    |> deserialize(:"appliesTo", :struct, CrosslySellerAPI.Model.CreateAutomaticDiscountRequestAppliesTo, options)
+    |> deserialize(:"appliesTo", :struct, CrosslySellerAPI.Model.CreatePromoRuleRequestConditionsEligible, options)
     |> deserialize(:"exclusions", :struct, CrosslySellerAPI.Model.CreateAutomaticDiscountRequestExclusions, options)
     |> deserialize(:"channels", :list, CrosslySellerAPI.Model.CreateAutomaticDiscountPreviewRequestDraftChannelsItem, options)
     |> deserialize(:"schedule", :struct, CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesSchedule, options)

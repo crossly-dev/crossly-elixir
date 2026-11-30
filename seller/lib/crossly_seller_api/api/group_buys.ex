@@ -284,10 +284,10 @@ defmodule CrosslySellerAPI.Api.GroupBuys do
     - :body (UpdateGroupBuyRequest): 
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_group_buy(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateGroupBuyResponse.t} | {:error, Tesla.Env.t}
+  @spec update_group_buy(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteLiveClipResponse.t} | {:error, Tesla.Env.t}
   def update_group_buy(connection, id, opts \\ []) do
     optional_params = %{
       :body => :body
@@ -300,7 +300,7 @@ defmodule CrosslySellerAPI.Api.GroupBuys do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.UpdateGroupBuyResponse{}},
+      { 200, %CrosslySellerAPI.Model.DeleteLiveClipResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

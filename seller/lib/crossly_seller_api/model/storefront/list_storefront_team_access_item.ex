@@ -17,8 +17,10 @@ defmodule CrosslySellerAPI.Model.ListStorefrontTeamAccessItem do
     :"storefrontId",
     :"memberUserId",
     :"spendingCapCents",
+    :"updatedByUserId",
     :"limits",
-    :"updatedByUserId"
+    :"roleId",
+    :"overrides"
   ]
 
   @type t :: %__MODULE__{
@@ -30,8 +32,10 @@ defmodule CrosslySellerAPI.Model.ListStorefrontTeamAccessItem do
     :"storefrontId" => String.t | nil,
     :"memberUserId" => String.t,
     :"spendingCapCents" => float() | nil,
+    :"updatedByUserId" => String.t | nil,
     :"limits" => %{optional(String.t) => AnyType},
-    :"updatedByUserId" => String.t | nil
+    :"roleId" => String.t | nil,
+    :"overrides" => [String.t]
   }
 end
 

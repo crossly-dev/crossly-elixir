@@ -108,24 +108,58 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Adjust stock with a reason.
+  Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_inventory_adjust_request (CreateInventoryAdjustRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateInventoryAdjustResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_inventory_adjust(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateInventoryAdjustRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInventoryAdjustResponse.t} | {:error, Tesla.Env.t}
+  def create_inventory_adjust(connection, id, create_inventory_adjust_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/inventory/#{id}/adjust")
+    |> add_param(:body, :body, create_inventory_adjust_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateInventoryAdjustResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Bulk archive inventory items (soft).
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - create_listing_by_id_request (CreateListingByIdRequest): 
+  - create_sale_bulk_delete_request (CreateSaleBulkDeleteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateInventoryBulkArchiveResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inventory_bulk_archive(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingByIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInventoryBulkArchiveResponse.t} | {:error, Tesla.Env.t}
-  def create_inventory_bulk_archive(connection, create_listing_by_id_request, _opts \\ []) do
+  @spec create_inventory_bulk_archive(Tesla.Env.client, CrosslySellerAPI.Model.CreateSaleBulkDeleteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInventoryBulkArchiveResponse.t} | {:error, Tesla.Env.t}
+  def create_inventory_bulk_archive(connection, create_sale_bulk_delete_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/inventory/bulk-archive")
-    |> add_param(:body, :body, create_listing_by_id_request)
+    |> add_param(:body, :body, create_sale_bulk_delete_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -181,10 +215,10 @@ defmodule CrosslySellerAPI.Api.Inventory do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateListingBulkUpdateResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.CreateInventoryBulkLabelResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inventory_bulk_label(Tesla.Env.client, CrosslySellerAPI.Model.CreateInventoryBulkLabelRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingBulkUpdateResponse.t} | {:error, Tesla.Env.t}
+  @spec create_inventory_bulk_label(Tesla.Env.client, CrosslySellerAPI.Model.CreateInventoryBulkLabelRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateInventoryBulkLabelResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
   def create_inventory_bulk_label(connection, create_inventory_bulk_label_request, _opts \\ []) do
     %{}
     |> method(:post)
@@ -193,7 +227,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateListingBulkUpdateResponse{}},
+      { 200, %CrosslySellerAPI.Model.CreateInventoryBulkLabelResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -241,19 +275,19 @@ defmodule CrosslySellerAPI.Api.Inventory do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - create_listing_by_id_request (CreateListingByIdRequest): 
+  - create_sale_bulk_delete_request (CreateSaleBulkDeleteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateInventoryBulkRestoreResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_inventory_bulk_restore(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingByIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateInventoryBulkRestoreResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_inventory_bulk_restore(connection, create_listing_by_id_request, _opts \\ []) do
+  @spec create_inventory_bulk_restore(Tesla.Env.client, CrosslySellerAPI.Model.CreateSaleBulkDeleteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateInventoryBulkRestoreResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_inventory_bulk_restore(connection, create_sale_bulk_delete_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/inventory/bulk-restore")
-    |> add_param(:body, :body, create_listing_by_id_request)
+    |> add_param(:body, :body, create_sale_bulk_delete_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -406,6 +440,43 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+  Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateInventoryLabelPrintRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateInventoryLabelPrintResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_inventory_label_print(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInventoryLabelPrintResponse.t} | {:error, Tesla.Env.t}
+  def create_inventory_label_print(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/inventory/labels/print")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateInventoryLabelPrintResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Rename a label across every inventory item.
 
   ## Parameters
@@ -470,6 +541,77 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Move inventory items to a location.
+  Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_inventory_move_request (CreateInventoryMoveRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateInventoryMoveResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_inventory_move(Tesla.Env.client, CrosslySellerAPI.Model.CreateInventoryMoveRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInventoryMoveResponse.t} | {:error, Tesla.Env.t}
+  def create_inventory_move(connection, create_inventory_move_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/inventory/move")
+    |> add_param(:body, :body, create_inventory_move_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateInventoryMoveResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Apply a stock count as a recount.
+  Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateInventoryStockCountApplyRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateInventoryStockCountApplyResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_inventory_stock_count_apply(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateInventoryStockCountApplyResponse.t} | {:error, Tesla.Env.t}
+  def create_inventory_stock_count_apply(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/inventory/stock-counts/#{id}/apply")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateInventoryStockCountApplyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Record a serial, IMEI, or licence key against an inventory item.
   Creates the unit lazily if no `unitId` is given. Recording BEFORE the item sells is what makes the identifier usable as evidence on a return — one first recorded after a dispute opens is graded `weak` and says so.
 
@@ -504,8 +646,8 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
-  Find a unit by identifier.
-  \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
+  Find a unit by identifier, or by any scanned code.
+  \"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
 
   ## Parameters
 
@@ -527,6 +669,140 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateInventoryUnitLookupResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Create an inventory location.
+  `code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_location_request (CreateLocationRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.LocationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_location(Tesla.Env.client, CrosslySellerAPI.Model.CreateLocationRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.LocationResponse.t} | {:error, Tesla.Env.t}
+  def create_location(connection, create_location_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/locations")
+    |> add_param(:body, :body, create_location_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.LocationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Create a restock purchase order.
+  A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_restock_order_request (CreateRestockOrderRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateRestockOrderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_restock_order(Tesla.Env.client, CrosslySellerAPI.Model.CreateRestockOrderRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateRestockOrderResponse.t} | {:error, Tesla.Env.t}
+  def create_restock_order(connection, create_restock_order_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/restock-orders")
+    |> add_param(:body, :body, create_restock_order_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateRestockOrderResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Pay a restock purchase order with Crossly Funding.
+  Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_restock_order_pay_with_funding_request (CreateRestockOrderPayWithFundingRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateRestockOrderPayWithFundingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_restock_order_pay_with_funding(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateRestockOrderPayWithFundingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateRestockOrderPayWithFundingResponse.t} | {:error, Tesla.Env.t}
+  def create_restock_order_pay_with_funding(connection, id, create_restock_order_pay_with_funding_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/restock-orders/#{id}/pay-with-funding")
+    |> add_param(:body, :body, create_restock_order_pay_with_funding_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateRestockOrderPayWithFundingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Receive units of a restock purchase order into stock.
+  `lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - create_restock_order_receive_request (CreateRestockOrderReceiveRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateRestockOrderReceiveResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_restock_order_receive(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateRestockOrderReceiveRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateRestockOrderReceiveResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_restock_order_receive(connection, id, create_restock_order_receive_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/restock-orders/#{id}/receive")
+    |> add_param(:body, :body, create_restock_order_receive_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateRestockOrderReceiveResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1030,6 +1306,70 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Archive an inventory location.
+  Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.LocationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_location(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.LocationResponse.t} | {:error, Tesla.Env.t}
+  def delete_location(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/locations/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.LocationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Delete a draft restock purchase order.
+  A sent order is closed instead (409 `restock_order_locked`).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteWorldOutfitResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_restock_order(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteWorldOutfitResponse.t} | {:error, Tesla.Env.t}
+  def delete_restock_order(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/restock-orders/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteWorldOutfitResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Take your shop off a street.
   The plot goes vacant and its address may be taken by another shop. `left: false` when your shop was not on it.
 
@@ -1337,6 +1677,38 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Get an inventory kit's contents.
+  A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInventoryKitResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_inventory_kit(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetInventoryKitResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_inventory_kit(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/inventory/#{id}/kit")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInventoryKitResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List every distinct label across this user's inventory.
 
   ## Parameters
@@ -1357,6 +1729,37 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetInventoryLabelResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The store's default label template and fields, and every template.
+  What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInventoryLabelPrintSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_inventory_label_print_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetInventoryLabelPrintSettingResponse.t} | {:error, Tesla.Env.t}
+  def get_inventory_label_print_setting(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/inventory/labels/print-settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInventoryLabelPrintSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1466,6 +1869,109 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :days (float()): 
+    - :page (float()): 
+    - :page_size (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInventoryStaleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_inventory_stale(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetInventoryStaleResponse.t} | {:error, Tesla.Env.t}
+  def get_inventory_stale(connection, opts \\ []) do
+    optional_params = %{
+      :"days" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/inventory/stale")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInventoryStaleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Get a stock count with its lines.
+  One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInventoryStockCountResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_inventory_stock_count(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetInventoryStockCountResponse.t} | {:error, Tesla.Env.t}
+  def get_inventory_stock_count(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/inventory/stock-counts/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInventoryStockCountResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Get what a stock count found against the books.
+  Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInventoryStockCountVarianceResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_inventory_stock_count_variance(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetInventoryStockCountVarianceResponse.t} | {:error, Tesla.Env.t}
+  def get_inventory_stock_count_variance(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/inventory/stock-counts/#{id}/variance")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInventoryStockCountVarianceResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
 
   ## Parameters
@@ -1491,6 +1997,38 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetInventoryValueHistoryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Get what is stored in one inventory location.
+  The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetLocationContentResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_location_content(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetLocationContentResponse.t} | {:error, Tesla.Env.t}
+  def get_location_content(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/locations/#{id}/contents")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetLocationContentResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1612,6 +2150,38 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetReputationMineResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Get a restock purchase order with its lines and receipts.
+  Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetRestockOrderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_restock_order(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetRestockOrderResponse.t} | {:error, Tesla.Env.t}
+  def get_restock_order(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/restock-orders/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetRestockOrderResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -2459,6 +3029,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
     - :kind (String.t): Physical goods or Web3 assets (NFTs). Omit for both.
     - :platforms (String.t): Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them.
     - :platform_mode (String.t): \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".
+    - :kits (String.t): \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both.
     - :assignee (String.t): Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
     - :sku (String.t): Exact SKU match: look up the row a supplier product maps to.
     - :updated_since (DateTime.t): Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
@@ -2477,6 +3048,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
       :"kind" => :query,
       :"platforms" => :query,
       :"platformMode" => :query,
+      :"kits" => :query,
       :"assignee" => :query,
       :"sku" => :query,
       :"updatedSince" => :query
@@ -2535,6 +3107,52 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  List stock adjustments (the adjustments ledger).
+  Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :reason (String.t): 
+    - :from (String.t): 
+    - :to (String.t): 
+    - :item_id (String.t): 
+    - :limit (float()): 
+    - :before (String.t): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListInventoryAdjustmentsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_inventory_adjustments(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListInventoryAdjustmentsResponse.t} | {:error, Tesla.Env.t}
+  def list_inventory_adjustments(connection, opts \\ []) do
+    optional_params = %{
+      :"reason" => :query,
+      :"from" => :query,
+      :"to" => :query,
+      :"itemId" => :query,
+      :"limit" => :query,
+      :"before" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/inventory/adjustments")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListInventoryAdjustmentsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List the stock problems the holds ledger finds.
   `held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
 
@@ -2574,7 +3192,7 @@ defmodule CrosslySellerAPI.Api.Inventory do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
-    - :history (String.t): 
+    - :history (boolean()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListInventoryHoldsResponse.t} on success
@@ -2609,20 +3227,111 @@ defmodule CrosslySellerAPI.Api.Inventory do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): Exact inventory status (e.g. active, archived).
+    - :search (String.t): Matches the title or brand (case-insensitive substring).
+    - :category (String.t): Top-level category of a listing the item is on (category.main).
+    - :platform (String.t): Only items with a platform listing on this platform.
+    - :labels (String.t): Comma-separated labels; an item needs at least one of them.
+    - :kind (String.t): 'physical' or 'web3' (NFTs). Omit, or any other value, for both.
+    - :assignee (String.t): Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListListingIdsResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec list_inventory_ids(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListListingIdsResponse.t} | {:error, Tesla.Env.t}
-  def list_inventory_ids(connection, _opts \\ []) do
+  def list_inventory_ids(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"search" => :query,
+      :"category" => :query,
+      :"platform" => :query,
+      :"labels" => :query,
+      :"kind" => :query,
+      :"assignee" => :query
+    }
     %{}
     |> method(:get)
     |> url("/v1/inventory/ids")
+    |> add_optional_params(optional_params, opts)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListListingIdsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List items due a restock (at or below their reorder point).
+  Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :limit (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListInventoryReorderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_inventory_reorder(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListInventoryReorderResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_inventory_reorder(connection, opts \\ []) do
+    optional_params = %{
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/inventory/reorder")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListInventoryReorderResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List stock counts.
+  Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :limit (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListInventoryStockCountsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_inventory_stock_counts(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListInventoryStockCountsResponse.t} | {:error, Tesla.Env.t}
+  def list_inventory_stock_counts(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/inventory/stock-counts")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListInventoryStockCountsResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -2737,6 +3446,42 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  List the store's inventory locations (warehouses, zones, shelves, bins).
+  Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :archived (boolean()): true = archived locations too.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListLocationsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_locations(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListLocationsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_locations(connection, opts \\ []) do
+    optional_params = %{
+      :"archived" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/locations")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListLocationsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
 
   ## Parameters
@@ -2757,6 +3502,44 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListMainStageEventsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List restock purchase orders.
+  Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 
+    - :limit (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListRestockOrdersResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_restock_orders(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListRestockOrdersResponse.t} | {:error, Tesla.Env.t}
+  def list_restock_orders(connection, opts \\ []) do
+    optional_params = %{
+      :"status" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/restock-orders")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListRestockOrdersResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -3360,6 +4143,52 @@ defmodule CrosslySellerAPI.Api.Inventory do
   end
 
   @doc """
+  Search the identified units of your store (serials, IMEIs) across every item.
+  `q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :status (String.t): 
+    - :location_id (String.t): 
+    - :item_id (String.t): 
+    - :limit (float()): 
+    - :offset (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.SearchInventoryUnitsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec search_inventory_units(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SearchInventoryUnitsResponse.t} | {:error, Tesla.Env.t}
+  def search_inventory_units(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"status" => :query,
+      :"locationId" => :query,
+      :"itemId" => :query,
+      :"limit" => :query,
+      :"offset" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/inventory/units")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.SearchInventoryUnitsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Update an inventory item (partial).
 
   ## Parameters
@@ -3446,6 +4275,144 @@ defmodule CrosslySellerAPI.Api.Inventory do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.UpdateOrderAssigneeByIdResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set an inventory kit's contents.
+  Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_inventory_kit_request (UpdateInventoryKitRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.UpdateInventoryKitResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_inventory_kit(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateInventoryKitRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateInventoryKitResponse.t} | {:error, Tesla.Env.t}
+  def update_inventory_kit(connection, id, update_inventory_kit_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/inventory/#{id}/kit")
+    |> add_param(:body, :body, update_inventory_kit_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.UpdateInventoryKitResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set the store's default label template and fields.
+  Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInventoryLabelPrintSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_inventory_label_print_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetInventoryLabelPrintSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_inventory_label_print_setting(connection, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/inventory/labels/print-settings")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInventoryLabelPrintSettingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change an inventory location.
+  Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_location_request (UpdateLocationRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.LocationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_location(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateLocationRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.LocationResponse.t} | {:error, Tesla.Env.t}
+  def update_location(connection, id, update_location_request, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/locations/#{id}")
+    |> add_param(:body, :body, update_location_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.LocationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Update a restock purchase order, send it or close it.
+  Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateRestockOrderRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateRestockOrderResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_restock_order(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateRestockOrderResponse.t} | {:error, Tesla.Env.t}
+  def update_restock_order(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/restock-orders/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateRestockOrderResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

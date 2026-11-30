@@ -10,12 +10,16 @@ defmodule CrosslySellerAPI.Model.UpdateInboxConversationRequest do
   @derive [Poison.Encoder]
   defstruct [
     :"isRead",
-    :"status"
+    :"status",
+    :"assigneeUserId",
+    :"snoozedUntil"
   ]
 
   @type t :: %__MODULE__{
     :"isRead" => boolean() | nil,
-    :"status" => String.t | nil
+    :"status" => String.t | nil,
+    :"assigneeUserId" => String.t | nil,
+    :"snoozedUntil" => String.t | nil
   }
 end
 

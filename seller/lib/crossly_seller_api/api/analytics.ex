@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.Analytics do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_analytic_experiment_request (CreateAnalyticExperimentRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.AnalyticExperimentResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_analytic_experiment(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.AnalyticExperimentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_analytic_experiment(connection, _opts \\ []) do
+  @spec create_analytic_experiment(Tesla.Env.client, CrosslySellerAPI.Model.CreateAnalyticExperimentRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.AnalyticExperimentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_analytic_experiment(connection, create_analytic_experiment_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/analytics/experiments")
-    |> ensure_body()
+    |> add_param(:body, :body, create_analytic_experiment_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -49,18 +50,19 @@ defmodule CrosslySellerAPI.Api.Analytics do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): The experiment id (a uuid; any other id is a 404).
+  - create_analytic_experiment_declare_request (CreateAnalyticExperimentDeclareRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.AnalyticExperimentResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_analytic_experiment_declare(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.AnalyticExperimentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_analytic_experiment_declare(connection, id, _opts \\ []) do
+  @spec create_analytic_experiment_declare(Tesla.Env.client, String.t, CrosslySellerAPI.Model.CreateAnalyticExperimentDeclareRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.AnalyticExperimentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_analytic_experiment_declare(connection, id, create_analytic_experiment_declare_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/analytics/experiments/#{id}/declare")
-    |> ensure_body()
+    |> add_param(:body, :body, create_analytic_experiment_declare_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -107,6 +109,37 @@ defmodule CrosslySellerAPI.Api.Analytics do
   end
 
   @doc """
+  Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAnalyticGoalResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_analytic_goal(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAnalyticGoalResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_analytic_goal(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/analytics/goals")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAnalyticGoalResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Delete an experiment. The listings are untouched.
 
   ## Parameters
@@ -128,6 +161,158 @@ defmodule CrosslySellerAPI.Api.Analytics do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.DeleteStoryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Delete a goal.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): The goal id (a uuid; any other id is a 404).
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_analytic_goal(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} | {:error, Tesla.Env.t}
+  def delete_analytic_goal(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/analytics/goals/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteStoryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAnalyticAutomationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_analytic_automation(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAnalyticAutomationResponse.t} | {:error, Tesla.Env.t}
+  def get_analytic_automation(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/analytics/automation")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAnalyticAutomationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One workflow's automation impact with a daily series.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - workflow_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAnalyticAutomationByWorkflowIdResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_analytic_automation_by_workflow_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAnalyticAutomationByWorkflowIdResponse.t} | {:error, Tesla.Env.t}
+  def get_analytic_automation_by_workflow_id(connection, workflow_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/analytics/automation/#{workflow_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAnalyticAutomationByWorkflowIdResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAnalyticBenchmarkResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_analytic_benchmark(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAnalyticBenchmarkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_analytic_benchmark(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/analytics/benchmarks")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAnalyticBenchmarkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAnalyticBenchmarkSharingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_analytic_benchmark_sharing(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAnalyticBenchmarkSharingResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_analytic_benchmark_sharing(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/analytics/benchmarks/sharing")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAnalyticBenchmarkSharingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -354,6 +539,76 @@ defmodule CrosslySellerAPI.Api.Analytics do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetAnalyticExperimentByIdResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :scope (String.t): 'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAnalyticGoalResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_analytic_goal(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAnalyticGoalResponse.t} | {:error, Tesla.Env.t}
+  def get_analytic_goal(connection, opts \\ []) do
+    optional_params = %{
+      :"scope" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/analytics/goals")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAnalyticGoalResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :scope (String.t): 'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAnalyticGoalProgressResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_analytic_goal_progress(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAnalyticGoalProgressResponse.t} | {:error, Tesla.Env.t}
+  def get_analytic_goal_progress(connection, opts \\ []) do
+    optional_params = %{
+      :"scope" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/analytics/goals/progress")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAnalyticGoalProgressResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -617,6 +872,63 @@ defmodule CrosslySellerAPI.Api.Analytics do
   end
 
   @doc """
+  Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :range (String.t): Reporting window. Default 30d. custom needs from and to.
+    - :from (String.t): YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    - :to (String.t): YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+    - :compare (String.t): Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+    - :cmp_from (String.t): YYYY-MM-DD. Only with compare=custom.
+    - :cmp_to (String.t): YYYY-MM-DD. Only with compare=custom.
+    - :labels (String.t): Comma-separated inventory labels (any of them).
+    - :platforms (String.t): Comma-separated platform ids.
+    - :category (String.t): Canonical main-category key.
+    - :brand (String.t): Brand name.
+    - :tz (String.t): IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+    - :platform (String.t): Only this marketplace (a platform id, e.g. ebay, poshmark).
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAnalyticOfferResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_analytic_offer(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAnalyticOfferResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_analytic_offer(connection, opts \\ []) do
+    optional_params = %{
+      :"range" => :query,
+      :"from" => :query,
+      :"to" => :query,
+      :"compare" => :query,
+      :"cmpFrom" => :query,
+      :"cmpTo" => :query,
+      :"labels" => :query,
+      :"platforms" => :query,
+      :"category" => :query,
+      :"brand" => :query,
+      :"tz" => :query,
+      :"platform" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/analytics/offers")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAnalyticOfferResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
 
   ## Parameters
@@ -800,7 +1112,7 @@ defmodule CrosslySellerAPI.Api.Analytics do
     - :category (String.t): Canonical main-category key.
     - :brand (String.t): Brand name.
     - :tz (String.t): IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-    - :dim (String.t): category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+).
+    - :dim (String.t): category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
     - :sort (String.t): Default netSales.
     - :dir (String.t): Default desc.
     - :min_n (integer()): Minimum sample for a row to count as a winner or loser. Default 3.
@@ -853,7 +1165,7 @@ defmodule CrosslySellerAPI.Api.Analytics do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - dim (String.t): One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+).
+  - dim (String.t): One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
   - key (String.t): The segment key from a segments row (URL-encoded). A key with no data in scope is a 404.
   - opts (KeywordList): [optional] Optional parameters
     - :range (String.t): Reporting window. Default 30d. custom needs from and to.
@@ -1044,28 +1356,93 @@ defmodule CrosslySellerAPI.Api.Analytics do
   end
 
   @doc """
+  Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_analytic_benchmark_sharing_request (UpdateAnalyticBenchmarkSharingRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAnalyticBenchmarkSharingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_analytic_benchmark_sharing(Tesla.Env.client, CrosslySellerAPI.Model.UpdateAnalyticBenchmarkSharingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAnalyticBenchmarkSharingResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_analytic_benchmark_sharing(connection, update_analytic_benchmark_sharing_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/analytics/benchmarks/sharing")
+    |> add_param(:body, :body, update_analytic_benchmark_sharing_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAnalyticBenchmarkSharingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Rename an experiment or change its hypothesis, notes or planned end.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): The experiment id (a uuid; any other id is a 404).
+  - update_analytic_experiment_request (UpdateAnalyticExperimentRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.AnalyticExperimentResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_analytic_experiment(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.AnalyticExperimentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def update_analytic_experiment(connection, id, _opts \\ []) do
+  @spec update_analytic_experiment(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateAnalyticExperimentRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.AnalyticExperimentResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_analytic_experiment(connection, id, update_analytic_experiment_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/analytics/experiments/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_analytic_experiment_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.AnalyticExperimentResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change a goal’s target or start date, pause it (active false) or resume it.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): The goal id (a uuid; any other id is a 404).
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAnalyticGoalResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_analytic_goal(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateAnalyticGoalResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_analytic_goal(connection, id, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/analytics/goals/#{id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAnalyticGoalResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

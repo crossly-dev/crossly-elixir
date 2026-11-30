@@ -12,7 +12,7 @@ defmodule CrosslySellerAPI.Api.SavedViews do
 
 
   @doc """
-  Create a saved view preset.
+  Create a saved view in the store (private or shared, optionally pinned).
 
   ## Parameters
 
@@ -44,7 +44,7 @@ defmodule CrosslySellerAPI.Api.SavedViews do
   end
 
   @doc """
-  Delete a saved view preset.
+  Delete a saved view.
 
   ## Parameters
 
@@ -75,7 +75,7 @@ defmodule CrosslySellerAPI.Api.SavedViews do
   end
 
   @doc """
-  List the seller's saved view presets.
+  List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 
   ## Parameters
 
@@ -110,7 +110,7 @@ defmodule CrosslySellerAPI.Api.SavedViews do
   end
 
   @doc """
-  Update a saved view preset.
+  Update a saved view, or set it as your default.
 
   ## Parameters
 

@@ -39,7 +39,10 @@ defmodule CrosslySellerAPI.Model.UpdateInventoryRequest do
     :"dimensionWIn",
     :"dimensionHIn",
     :"costBasisCents",
-    :"supplier"
+    :"supplier",
+    :"reorderPoint",
+    :"parLevel",
+    :"preferredSupplier"
   ]
 
   @type t :: %__MODULE__{
@@ -73,7 +76,10 @@ defmodule CrosslySellerAPI.Model.UpdateInventoryRequest do
     :"dimensionWIn" => float() | nil,
     :"dimensionHIn" => float() | nil,
     :"costBasisCents" => float() | nil,
-    :"supplier" => CrosslySellerAPI.Model.CreateInventoryRequestSupplier.t | nil
+    :"supplier" => CrosslySellerAPI.Model.CreateInventoryRequestSupplier.t | nil,
+    :"reorderPoint" => float() | nil,
+    :"parLevel" => float() | nil,
+    :"preferredSupplier" => String.t | nil
   }
 end
 

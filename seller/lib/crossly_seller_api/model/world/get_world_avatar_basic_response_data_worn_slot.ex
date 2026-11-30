@@ -10,17 +10,17 @@ defmodule CrosslySellerAPI.Model.GetWorldAvatarBasicResponseDataWornSlot do
   @derive [Poison.Encoder]
   defstruct [
     :"top",
+    :"bottom",
     :"shoes",
     :"outer",
-    :"bottom",
     :"hat"
   ]
 
   @type t :: %__MODULE__{
     :"top" => String.t,
+    :"bottom" => String.t,
     :"shoes" => String.t,
     :"outer" => String.t,
-    :"bottom" => String.t,
     :"hat" => String.t
   }
 end

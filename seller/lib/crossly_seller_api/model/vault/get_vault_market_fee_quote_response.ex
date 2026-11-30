@@ -9,27 +9,27 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketFeeQuoteResponse do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"paidOnTop",
-    :"programs",
+    :"bookKey",
     :"side",
     :"priceCents",
     :"quantity",
     :"maker",
     :"taker",
     :"floorBps",
-    :"bookKey"
+    :"paidOnTop",
+    :"programs"
   ]
 
   @type t :: %__MODULE__{
-    :"paidOnTop" => boolean(),
-    :"programs" => CrosslySellerAPI.Model.GetVaultMarketFeeQuoteResponsePrograms.t,
+    :"bookKey" => String.t,
     :"side" => String.t,
     :"priceCents" => float(),
     :"quantity" => float(),
     :"maker" => CrosslySellerAPI.Model.GetVaultMarketFeeQuoteResponseMaker.t,
     :"taker" => CrosslySellerAPI.Model.GetVaultMarketFeeQuoteResponseMaker.t,
     :"floorBps" => float(),
-    :"bookKey" => String.t
+    :"paidOnTop" => boolean(),
+    :"programs" => CrosslySellerAPI.Model.GetVaultMarketFeeQuoteResponsePrograms.t
   }
 end
 
@@ -37,9 +37,9 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetVaultMarketFeeQuoteRespon
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"programs", :struct, CrosslySellerAPI.Model.GetVaultMarketFeeQuoteResponsePrograms, options)
     |> deserialize(:"maker", :struct, CrosslySellerAPI.Model.GetVaultMarketFeeQuoteResponseMaker, options)
     |> deserialize(:"taker", :struct, CrosslySellerAPI.Model.GetVaultMarketFeeQuoteResponseMaker, options)
+    |> deserialize(:"programs", :struct, CrosslySellerAPI.Model.GetVaultMarketFeeQuoteResponsePrograms, options)
   end
 end
 

@@ -20,9 +20,9 @@ defmodule CrosslySellerAPI.Model.ListRepriceEventsItem do
     :"floorCents",
     :"decidedAt",
     :"strategy",
+    :"newPriceCents",
     :"approval",
     :"oldPriceCents",
-    :"newPriceCents",
     :"changed",
     :"floorWasNet"
   ]
@@ -39,9 +39,9 @@ defmodule CrosslySellerAPI.Model.ListRepriceEventsItem do
     :"floorCents" => float() | nil,
     :"decidedAt" => DateTime.t | nil,
     :"strategy" => String.t,
+    :"newPriceCents" => float() | nil,
     :"approval" => String.t | nil,
     :"oldPriceCents" => float() | nil,
-    :"newPriceCents" => float() | nil,
     :"changed" => boolean(),
     :"floorWasNet" => boolean()
   }

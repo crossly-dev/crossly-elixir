@@ -3170,7 +3170,7 @@ defmodule CrosslySellerAPI.Api.Worlds do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
-    - :include_ended (String.t): 
+    - :include_ended (boolean()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListWorldExperienceEventsResponse.t} on success

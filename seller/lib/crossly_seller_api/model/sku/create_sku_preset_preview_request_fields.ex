@@ -16,7 +16,8 @@ defmodule CrosslySellerAPI.Model.CreateSkuPresetPreviewRequestFields do
     :"color",
     :"size",
     :"price",
-    :"source"
+    :"source",
+    :"location_code"
   ]
 
   @type t :: %__MODULE__{
@@ -27,7 +28,8 @@ defmodule CrosslySellerAPI.Model.CreateSkuPresetPreviewRequestFields do
     :"color" => String.t | nil,
     :"size" => String.t | nil,
     :"price" => AnyType | nil,
-    :"source" => String.t | nil
+    :"source" => String.t | nil,
+    :"location_code" => String.t | nil
   }
 end
 

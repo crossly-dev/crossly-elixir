@@ -16262,6 +16262,36 @@ defmodule CrosslySellerAPI.Api.VaultMarkets do
   end
 
   @doc """
+  Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListVaultMarketHoldingSellSourcesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_vault_market_holding_sell_sources(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListVaultMarketHoldingSellSourcesResponse.t} | {:error, Tesla.Env.t}
+  def list_vault_market_holding_sell_sources(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/vault-markets/holdings/sell-sources")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListVaultMarketHoldingSellSourcesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (`valueCents` with `valueSource` mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (`actions`). Units sold or shipped home in the last 90 days have `past: true`. `meta` carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 
   ## Parameters

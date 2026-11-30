@@ -14,6 +14,7 @@ defmodule CrosslySellerAPI.Model.CreateOrderPackScanResponse do
     :"matchedBy",
     :"title",
     :"expectedQuantity",
+    :"unit",
     :"reason",
     :"expected"
   ]
@@ -24,6 +25,7 @@ defmodule CrosslySellerAPI.Model.CreateOrderPackScanResponse do
     :"matchedBy" => String.t | nil,
     :"title" => String.t | nil,
     :"expectedQuantity" => float() | nil,
+    :"unit" => CrosslySellerAPI.Model.CreateOrderPackScanResponseOneOfUnit.t | nil,
     :"reason" => String.t | nil,
     :"expected" => CrosslySellerAPI.Model.CreateOrderPackScanResponseOneOf1Expected.t | nil
   }
@@ -33,6 +35,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateOrderPackScanResponse 
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
+    |> deserialize(:"unit", :struct, CrosslySellerAPI.Model.CreateOrderPackScanResponseOneOfUnit, options)
     |> deserialize(:"expected", :struct, CrosslySellerAPI.Model.CreateOrderPackScanResponseOneOf1Expected, options)
   end
 end

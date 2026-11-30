@@ -15,8 +15,8 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCatalogListingVideoRequestResponseDat
     :"videoUrl",
     :"platformListingId",
     :"note",
-    :"buyerUserId",
     :"sellerUserId",
+    :"buyerUserId",
     :"answeredAt",
     :"sellerNote"
   ]
@@ -28,8 +28,8 @@ defmodule CrosslyBuyerAPI.Model.CreateBuyerCatalogListingVideoRequestResponseDat
     :"videoUrl" => String.t | nil,
     :"platformListingId" => String.t,
     :"note" => String.t | nil,
-    :"buyerUserId" => String.t,
     :"sellerUserId" => String.t,
+    :"buyerUserId" => String.t,
     :"answeredAt" => DateTime.t | nil,
     :"sellerNote" => String.t | nil
   }

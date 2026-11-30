@@ -11,6 +11,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPositionResponseLoans do
   defstruct [
     :"id",
     :"status",
+    :"aprBps",
     :"closedAt",
     :"openedAt",
     :"vaultItemId",
@@ -20,7 +21,6 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPositionResponseLoans do
     :"feesPaidCents",
     :"latePenaltyPaidCents",
     :"lenderUserId",
-    :"aprBps",
     :"markCentsAtOpen",
     :"feesAccruedCents",
     :"lenderStorageCents",
@@ -33,6 +33,7 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPositionResponseLoans do
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"status" => String.t,
+    :"aprBps" => float(),
     :"closedAt" => DateTime.t | nil,
     :"openedAt" => DateTime.t,
     :"vaultItemId" => String.t,
@@ -42,7 +43,6 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketPositionResponseLoans do
     :"feesPaidCents" => float(),
     :"latePenaltyPaidCents" => float(),
     :"lenderUserId" => String.t,
-    :"aprBps" => float(),
     :"markCentsAtOpen" => float(),
     :"feesAccruedCents" => String.t,
     :"lenderStorageCents" => float(),

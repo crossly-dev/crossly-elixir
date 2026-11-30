@@ -10,12 +10,16 @@ defmodule CrosslySellerAPI.Model.CreateInboxConversationBulkRequest do
   @derive [Poison.Encoder]
   defstruct [
     :"conversationIds",
-    :"action"
+    :"action",
+    :"assigneeUserId",
+    :"snoozedUntil"
   ]
 
   @type t :: %__MODULE__{
     :"conversationIds" => [String.t],
-    :"action" => String.t
+    :"action" => String.t,
+    :"assigneeUserId" => String.t | nil,
+    :"snoozedUntil" => String.t | nil
   }
 end
 

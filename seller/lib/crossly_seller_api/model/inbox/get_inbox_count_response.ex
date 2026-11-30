@@ -11,13 +11,15 @@ defmodule CrosslySellerAPI.Model.GetInboxCountResponse do
   defstruct [
     :"unread",
     :"needsReply",
-    :"openOffers"
+    :"openOffers",
+    :"triage"
   ]
 
   @type t :: %__MODULE__{
     :"unread" => CrosslySellerAPI.Model.GetInboxCountResponseUnread.t,
     :"needsReply" => CrosslySellerAPI.Model.GetInboxCountResponseNeedsReply.t,
-    :"openOffers" => float()
+    :"openOffers" => float(),
+    :"triage" => CrosslySellerAPI.Model.GetInboxCountResponseTriage.t
   }
 end
 
@@ -27,6 +29,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetInboxCountResponse do
     value
     |> deserialize(:"unread", :struct, CrosslySellerAPI.Model.GetInboxCountResponseUnread, options)
     |> deserialize(:"needsReply", :struct, CrosslySellerAPI.Model.GetInboxCountResponseNeedsReply, options)
+    |> deserialize(:"triage", :struct, CrosslySellerAPI.Model.GetInboxCountResponseTriage, options)
   end
 end
 

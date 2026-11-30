@@ -9,6 +9,7 @@ defmodule CrosslySellerAPI.Model.GetWorkflowExportResponse do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"$schema",
     :"format",
     :"exportVersion",
     :"exportedAt",
@@ -21,6 +22,7 @@ defmodule CrosslySellerAPI.Model.GetWorkflowExportResponse do
   ]
 
   @type t :: %__MODULE__{
+    :"$schema" => String.t,
     :"format" => String.t,
     :"exportVersion" => float(),
     :"exportedAt" => String.t,

@@ -29,13 +29,14 @@ defmodule CrosslySellerAPI.Model.ListMeTemplatesItem do
     :"sizeSystem",
     :"color",
     :"tags",
+    :"sortOrder",
     :"weightOz",
     :"title",
-    :"sortOrder",
     :"scope",
     :"descriptionVariants",
     :"titleVariants",
     :"defaultForCategory",
+    :"defaultForAll",
     :"shareToken"
   ]
 
@@ -60,13 +61,14 @@ defmodule CrosslySellerAPI.Model.ListMeTemplatesItem do
     :"sizeSystem" => String.t | nil,
     :"color" => String.t | nil,
     :"tags" => [String.t] | nil,
+    :"sortOrder" => float(),
     :"weightOz" => float() | nil,
     :"title" => String.t | nil,
-    :"sortOrder" => float(),
     :"scope" => String.t,
     :"descriptionVariants" => [String.t] | nil,
     :"titleVariants" => [String.t] | nil,
     :"defaultForCategory" => String.t | nil,
+    :"defaultForAll" => boolean(),
     :"shareToken" => String.t | nil
   }
 end

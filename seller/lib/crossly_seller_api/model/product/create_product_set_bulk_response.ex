@@ -19,7 +19,7 @@ defmodule CrosslySellerAPI.Model.CreateProductSetBulkResponse do
     :"bulkJobId" => String.t | nil,
     :"listingCount" => float(),
     :"message" => String.t,
-    :"refused" => CrosslySellerAPI.Model.CreateProductSetBulkResponseRefused.t | nil
+    :"refused" => CrosslySellerAPI.Model.CreateListingBulkCrosspostResponseRefused.t | nil
   }
 end
 
@@ -27,7 +27,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateProductSetBulkResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"refused", :struct, CrosslySellerAPI.Model.CreateProductSetBulkResponseRefused, options)
+    |> deserialize(:"refused", :struct, CrosslySellerAPI.Model.CreateListingBulkCrosspostResponseRefused, options)
   end
 end
 

@@ -27,7 +27,7 @@ defmodule CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThroughCohort d
     :"n" => float(),
     :"immature" => float(),
     :"prev" => CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThroughCohortPrev.t | nil,
-    :"delta" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSalesDelta.t
+    :"delta" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffersDelta.t
   }
 end
 
@@ -37,7 +37,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAnalyticDashboardResponse
     value
     |> deserialize(:"window", :struct, CrosslySellerAPI.Model.CreateListingTagRenameRequest, options)
     |> deserialize(:"prev", :struct, CrosslySellerAPI.Model.GetAnalyticDashboardResponseSellThroughCohortPrev, options)
-    |> deserialize(:"delta", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSalesDelta, options)
+    |> deserialize(:"delta", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffersDelta, options)
   end
 end
 

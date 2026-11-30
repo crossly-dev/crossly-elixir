@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"data",
-    :"pagination"
+    :"pagination",
+    :"meta"
   ]
 
   @type t :: %__MODULE__{
     :"data" => [CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponseData.t],
-    :"pagination" => CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponsePagination.t
+    :"pagination" => CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponsePagination.t,
+    :"meta" => %{optional(String.t) => AnyType} | nil
   }
 end
 

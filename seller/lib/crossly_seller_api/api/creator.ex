@@ -154,7 +154,7 @@ defmodule CrosslySellerAPI.Api.Creator do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
-    - :include_revoked (String.t): 
+    - :include_revoked (boolean()): 
     - :experience_id (String.t): 
   ## Returns
 

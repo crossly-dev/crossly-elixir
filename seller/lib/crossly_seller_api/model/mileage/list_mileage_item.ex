@@ -14,10 +14,16 @@ defmodule CrosslySellerAPI.Model.ListMileageItem do
     :"createdAt",
     :"userId",
     :"notes",
-    :"miles",
     :"purpose",
+    :"miles",
     :"startLocation",
-    :"endLocation"
+    :"endLocation",
+    :"clientEntryId",
+    :"roundTrip",
+    :"fromPlaceId",
+    :"toPlaceId",
+    :"sourcingLogRef",
+    :"seriesId"
   ]
 
   @type t :: %__MODULE__{
@@ -26,10 +32,16 @@ defmodule CrosslySellerAPI.Model.ListMileageItem do
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
     :"notes" => String.t | nil,
-    :"miles" => String.t,
     :"purpose" => String.t,
+    :"miles" => String.t,
     :"startLocation" => String.t | nil,
-    :"endLocation" => String.t | nil
+    :"endLocation" => String.t | nil,
+    :"clientEntryId" => String.t | nil,
+    :"roundTrip" => boolean(),
+    :"fromPlaceId" => String.t | nil,
+    :"toPlaceId" => String.t | nil,
+    :"sourcingLogRef" => String.t | nil,
+    :"seriesId" => String.t | nil
   }
 end
 

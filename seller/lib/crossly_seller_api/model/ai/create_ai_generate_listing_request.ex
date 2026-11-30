@@ -14,7 +14,8 @@ defmodule CrosslySellerAPI.Model.CreateAiGenerateListingRequest do
     :"category",
     :"condition",
     :"notes",
-    :"model"
+    :"model",
+    :"templateId"
   ]
 
   @type t :: %__MODULE__{
@@ -23,7 +24,8 @@ defmodule CrosslySellerAPI.Model.CreateAiGenerateListingRequest do
     :"category" => String.t | nil,
     :"condition" => String.t | nil,
     :"notes" => String.t | nil,
-    :"model" => String.t | nil
+    :"model" => String.t | nil,
+    :"templateId" => String.t | nil
   }
 end
 

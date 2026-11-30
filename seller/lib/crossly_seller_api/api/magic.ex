@@ -343,19 +343,19 @@ defmodule CrosslySellerAPI.Api.Magic do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - update_magic_auto_setting_request (UpdateMagicAutoSettingRequest): 
+  - get_magic_auto_setting_response (GetMagicAutoSettingResponse): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetMagicAutoSettingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_magic_auto_setting(Tesla.Env.client, CrosslySellerAPI.Model.UpdateMagicAutoSettingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetMagicAutoSettingResponse.t} | {:error, Tesla.Env.t}
-  def update_magic_auto_setting(connection, update_magic_auto_setting_request, _opts \\ []) do
+  @spec update_magic_auto_setting(Tesla.Env.client, CrosslySellerAPI.Model.GetMagicAutoSettingResponse.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetMagicAutoSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_magic_auto_setting(connection, get_magic_auto_setting_response, _opts \\ []) do
     %{}
     |> method(:put)
     |> url("/v1/magic/auto/settings")
-    |> add_param(:body, :body, update_magic_auto_setting_request)
+    |> add_param(:body, :body, get_magic_auto_setting_response)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.UpdateDeviceResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"data" => CrosslySellerAPI.Model.IdName.t
+    :"data" => CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem.t
   }
 end
 
@@ -21,7 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateDeviceResponse do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.IdName, options)
+    |> deserialize(:"data", :struct, CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem, options)
   end
 end
 

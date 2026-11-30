@@ -20,7 +20,7 @@ defmodule CrosslySellerAPI.Model.ListToolboxSalesItem do
 
   @type t :: %__MODULE__{
     :"purchaseId" => String.t,
-    :"asset" => CrosslySellerAPI.Model.IdName.t,
+    :"asset" => CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem.t,
     :"grossCents" => float(),
     :"netCents" => float(),
     :"authorCents" => float(),
@@ -33,7 +33,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListToolboxSalesItem do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"asset", :struct, CrosslySellerAPI.Model.IdName, options)
+    |> deserialize(:"asset", :struct, CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem, options)
   end
 end
 

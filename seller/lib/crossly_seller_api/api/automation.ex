@@ -12,6 +12,75 @@ defmodule CrosslySellerAPI.Api.Automation do
 
 
   @doc """
+  Pause every automation of the store.
+  Runs still start and queue, but every step that shares, follows, relists, sends offers or changes prices skips with \"Paused\". `until` (ISO time) lifts the pause by itself; without it the pause holds until resumed.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateAutomationPauseRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.AutomationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_automation_pause(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.AutomationResponse.t} | {:error, Tesla.Env.t}
+  def create_automation_pause(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/automation/pause")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.AutomationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Resume the store's automations.
+  Lifts the pause.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.AutomationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_automation_resume(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.AutomationResponse.t} | {:error, Tesla.Env.t}
+  def create_automation_resume(connection, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/automation/resume")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.AutomationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Create an automation rule.
   Deprecated: automation rules are workflows now. Use /v1/workflows.
 
@@ -181,6 +250,74 @@ defmodule CrosslySellerAPI.Api.Automation do
   end
 
   @doc """
+  Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 = Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateAutomationSharingScheduleRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.AutomationSharingScheduleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_automation_sharing_schedule(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.AutomationSharingScheduleResponse.t} | {:error, Tesla.Env.t}
+  def create_automation_sharing_schedule(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/automation/sharing-schedules")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.AutomationSharingScheduleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Share now: run one round of the schedule right away (the store's automation guardrails still apply).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateAutomationSharingScheduleRunResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_automation_sharing_schedule_run(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateAutomationSharingScheduleRunResponse.t} | {:error, Tesla.Env.t}
+  def create_automation_sharing_schedule_run(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/automation/sharing-schedules/#{id}/run")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateAutomationSharingScheduleRunResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead.
 
   ## Parameters
@@ -313,6 +450,37 @@ defmodule CrosslySellerAPI.Api.Automation do
   end
 
   @doc """
+  Remove a sharing schedule. Its workflow is archived; its runs stay readable.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_automation_sharing_schedule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} | {:error, Tesla.Env.t}
+  def delete_automation_sharing_schedule(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/automation/sharing-schedules/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteStoryResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
 
   ## Parameters
@@ -344,6 +512,78 @@ defmodule CrosslySellerAPI.Api.Automation do
   end
 
   @doc """
+  What your sharing and engagement bots did, what runs next, and today's cap usage.
+  `summary`: per marketplace, how many closet / community / party shares, relists, bumps, offers sent, follows and unfollows went out in the range (`counts`), with `failed` and `skipped`. `next`: the next scheduled fires of the workflows that take those actions. `caps`: today's counters against the daily limits (`used` / `cap`). `summary.partial` is true when the range held more steps than one read covers.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :range (String.t): The window: last 24 hours, 7 days or 30 days.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAutomationActivityResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_automation_activity(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAutomationActivityResponse.t} | {:error, Tesla.Env.t}
+  def get_automation_activity(connection, opts \\ []) do
+    optional_params = %{
+      :"range" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/automation/activity")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAutomationActivityResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+  `treated`: listings shared, relisted or bumped in the range, with likes, offers and sales `per` action in the 72 hours after it (`byKind` splits share / relist / bump). `untreated`: listings live somewhere with none of those in the range, `per` listing per 72 hours. `lift` = treated ÷ untreated (null when there is nothing to compare).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :range (String.t): The window: last 24 hours, 7 days or 30 days.
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAutomationActivityOutcomeResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_automation_activity_outcome(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAutomationActivityOutcomeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_automation_activity_outcome(connection, opts \\ []) do
+    optional_params = %{
+      :"range" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/automation/activity/outcomes")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAutomationActivityOutcomeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Supported triggerType / actionType / conditionType values for automation rules.
 
   ## Parameters
@@ -364,6 +604,68 @@ defmodule CrosslySellerAPI.Api.Automation do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetAutomationCatalogResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Get the store's automation guardrails.
+  `paused` / `pausedUntil` (and `pausedNow`, whether the pause is in force), `quietHours` ({ start, end, tz, days }), `platformCaps` (the seller's own daily limits; missing = recommended), `limits` (every daily limit in force with its recommended value), and price safety: `maxSingleDropBps`, `maxDropPer30dBps`, `protectedTags`, `minMarginBps` (basis points; null = off). `timezone` is the zone days and quiet hours are counted in.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.AutomationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_automation_guardrail(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.AutomationResponse.t} | {:error, Tesla.Env.t}
+  def get_automation_guardrail(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/automation/guardrails")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.AutomationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Get today's automation usage against the daily limits.
+  One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAutomationGuardrailUsageResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_automation_guardrail_usage(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetAutomationGuardrailUsageResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_automation_guardrail_usage(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/automation/guardrails/usage")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAutomationGuardrailUsageResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -469,6 +771,37 @@ defmodule CrosslySellerAPI.Api.Automation do
   end
 
   @doc """
+  One sharing schedule.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.AutomationSharingScheduleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_automation_sharing_schedule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.AutomationSharingScheduleResponse.t} | {:error, Tesla.Env.t}
+  def get_automation_sharing_schedule(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/automation/sharing-schedules/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.AutomationSharingScheduleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
 
   ## Parameters
@@ -489,6 +822,56 @@ defmodule CrosslySellerAPI.Api.Automation do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetRepricingStrategyResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The activity tracker: every share, relist, bump, offer and follow your automations made.
+  Newest first. Each row: `at`, `platform`, `action`, `status` (done | failed | skipped), the `listingId` and `listingTitle` (or the follow `target`), `reason` + `reasonLabel` when skipped (excluded by filter, daily cap reached, likers got an offer recently…), `error` when failed, and the workflow and run.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :range (String.t): The window: last 24 hours, 7 days or 30 days.
+    - :view (String.t): Only one family of actions.
+    - :action (String.t): 
+    - :platform (String.t): A marketplace id, e.g. poshmark.
+    - :status (String.t): 
+    - :workflow_id (String.t): 
+    - :page (integer()): 
+    - :limit (integer()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListAutomationActivityEventsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_automation_activity_events(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListAutomationActivityEventsResponse.t} | {:error, Tesla.Env.t}
+  def list_automation_activity_events(connection, opts \\ []) do
+    optional_params = %{
+      :"range" => :query,
+      :"view" => :query,
+      :"action" => :query,
+      :"platform" => :query,
+      :"status" => :query,
+      :"workflowId" => :query,
+      :"page" => :query,
+      :"limit" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/automation/activity/events")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListAutomationActivityEventsResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -570,6 +953,66 @@ defmodule CrosslySellerAPI.Api.Automation do
   end
 
   @doc """
+  Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListAutomationSharingScheduleOptionsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_automation_sharing_schedule_options(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListAutomationSharingScheduleOptionsResponse.t} | {:error, Tesla.Env.t}
+  def list_automation_sharing_schedule_options(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/automation/sharing-schedules/options")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListAutomationSharingScheduleOptionsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListAutomationSharingSchedulesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_automation_sharing_schedules(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListAutomationSharingSchedulesResponse.t} | {:error, Tesla.Env.t}
+  def list_automation_sharing_schedules(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/automation/sharing-schedules")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListAutomationSharingSchedulesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Reprice decisions, newest first: applied, held at a floor, or pending approval (pending=true for only those waiting).
 
   ## Parameters
@@ -639,6 +1082,43 @@ defmodule CrosslySellerAPI.Api.Automation do
   end
 
   @doc """
+  Update the store's automation guardrails.
+  Only the fields sent change. `platformCaps` replaces the seller's own daily limits (`{ poshmark: { shares: 6000 } }`; a missing action uses the recommended limit, max 100000). `quietHours` is `{ start: \"HH:MM\", end: \"HH:MM\", tz?, days? }` (days 0 = Sunday) or null. Price safety is in basis points (2500 = 25%), null = off. Returns the guardrails.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateAutomationGuardrailRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.AutomationResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_automation_guardrail(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.AutomationResponse.t} | {:error, Tesla.Env.t}
+  def update_automation_guardrail(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:put)
+    |> url("/v1/automation/guardrails")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.AutomationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Update an automation rule (full replace).
   Deprecated: automation rules are workflows now. Use /v1/workflows.
 
@@ -662,6 +1142,43 @@ defmodule CrosslySellerAPI.Api.Automation do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetAutomationRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (UpdateAutomationSharingScheduleRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.AutomationSharingScheduleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_automation_sharing_schedule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.AutomationSharingScheduleResponse.t} | {:error, Tesla.Env.t}
+  def update_automation_sharing_schedule(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:patch)
+    |> url("/v1/automation/sharing-schedules/#{id}")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.AutomationSharingScheduleResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

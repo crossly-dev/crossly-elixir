@@ -9,17 +9,21 @@ defmodule CrosslySellerAPI.Model.UpdateLiveStreamLineupRequest do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"platformListingIds"
+    :"platformListingIds",
+    :"fromVault"
   ]
 
   @type t :: %__MODULE__{
-    :"platformListingIds" => [String.t]
+    :"platformListingIds" => [String.t],
+    :"fromVault" => [CrosslySellerAPI.Model.CreateLiveStreamRequestFromVault.t] | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.UpdateLiveStreamLineupRequest do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"fromVault", :list, CrosslySellerAPI.Model.CreateLiveStreamRequestFromVault, options)
   end
 end
 

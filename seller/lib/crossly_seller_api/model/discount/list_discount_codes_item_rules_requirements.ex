@@ -16,7 +16,8 @@ defmodule CrosslySellerAPI.Model.ListDiscountCodesItemRulesRequirements do
     :"mustFollowStore",
     :"loyaltyTierMinId",
     :"verifiedTradeBuyer",
-    :"channel"
+    :"channel",
+    :"segmentId"
   ]
 
   @type t :: %__MODULE__{
@@ -27,7 +28,8 @@ defmodule CrosslySellerAPI.Model.ListDiscountCodesItemRulesRequirements do
     :"mustFollowStore" => boolean(),
     :"loyaltyTierMinId" => String.t | nil,
     :"verifiedTradeBuyer" => boolean(),
-    :"channel" => String.t
+    :"channel" => String.t,
+    :"segmentId" => String.t | nil
   }
 end
 

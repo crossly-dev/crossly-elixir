@@ -38,6 +38,8 @@ defmodule CrosslySellerAPI.Model.CreateBrandingDropResponseDataDrop do
     :"href",
     :"linkedGroupBuy",
     :"restockListings",
+    :"releasePlatforms",
+    :"releases",
     :"createdAt",
     :"updatedAt"
   ]
@@ -72,6 +74,8 @@ defmodule CrosslySellerAPI.Model.CreateBrandingDropResponseDataDrop do
     :"href" => String.t,
     :"linkedGroupBuy" => CrosslySellerAPI.Model.ListBrandingDropsItemLinkedGroupBuy.t | nil,
     :"restockListings" => [%{optional(String.t) => AnyType}] | nil,
+    :"releasePlatforms" => [String.t],
+    :"releases" => [%{optional(String.t) => AnyType}] | nil,
     :"createdAt" => String.t,
     :"updatedAt" => String.t
   }

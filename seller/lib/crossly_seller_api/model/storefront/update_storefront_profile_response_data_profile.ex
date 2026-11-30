@@ -19,7 +19,8 @@ defmodule CrosslySellerAPI.Model.UpdateStorefrontProfileResponseDataProfile do
     :"shelves",
     :"blocks",
     :"allItems",
-    :"linkWebsite"
+    :"linkWebsite",
+    :"useSiteTracking"
   ]
 
   @type t :: %__MODULE__{
@@ -33,7 +34,8 @@ defmodule CrosslySellerAPI.Model.UpdateStorefrontProfileResponseDataProfile do
     :"shelves" => [%{optional(String.t) => AnyType}],
     :"blocks" => [%{optional(String.t) => AnyType}],
     :"allItems" => CrosslySellerAPI.Model.GetStorefrontProfileResponseDataProfileAllItems.t,
-    :"linkWebsite" => boolean()
+    :"linkWebsite" => boolean(),
+    :"useSiteTracking" => boolean()
   }
 end
 

@@ -16,14 +16,13 @@ defmodule CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponsePaginatio
 
   @type t :: %__MODULE__{
     :"limit" => float(),
-    :"nextCursor" => AnyType | nil,
+    :"nextCursor" => String.t | nil,
     :"hasMore" => boolean()
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateDetectedEventRuleReorderResponsePagination do
-  import CrosslySellerAPI.Deserializer
-  def decode(value, options) do
+  def decode(value, _options) do
     value
   end
 end

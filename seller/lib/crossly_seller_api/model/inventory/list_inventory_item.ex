@@ -45,6 +45,7 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"warehouseLocation",
     :"storageBin",
     :"storageNote",
+    :"locationId",
     :"marketSkuId",
     :"marketVariantId",
     :"gradeKey",
@@ -56,6 +57,11 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"supplier",
     :"priceFloorCents",
     :"floorIsNet",
+    :"reorderPoint",
+    :"parLevel",
+    :"preferredSupplier",
+    :"reorderAlertedAt",
+    :"isKit",
     :"acquiredAt",
     :"acquiredSource",
     :"weightLb",
@@ -66,6 +72,7 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"parcelSource",
     :"allowanceAppId",
     :"assigneeMemberId",
+    :"consignorId",
     :"category"
   ]
 
@@ -106,6 +113,7 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"warehouseLocation" => String.t | nil,
     :"storageBin" => String.t | nil,
     :"storageNote" => String.t | nil,
+    :"locationId" => String.t | nil,
     :"marketSkuId" => String.t | nil,
     :"marketVariantId" => String.t | nil,
     :"gradeKey" => String.t | nil,
@@ -117,6 +125,11 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"supplier" => CrosslySellerAPI.Model.ListInventoryItemSupplier.t | nil,
     :"priceFloorCents" => float() | nil,
     :"floorIsNet" => boolean(),
+    :"reorderPoint" => float() | nil,
+    :"parLevel" => float() | nil,
+    :"preferredSupplier" => String.t | nil,
+    :"reorderAlertedAt" => DateTime.t | nil,
+    :"isKit" => boolean(),
     :"acquiredAt" => DateTime.t | nil,
     :"acquiredSource" => String.t | nil,
     :"weightLb" => String.t | nil,
@@ -127,6 +140,7 @@ defmodule CrosslySellerAPI.Model.ListInventoryItem do
     :"parcelSource" => String.t | nil,
     :"allowanceAppId" => String.t | nil,
     :"assigneeMemberId" => String.t | nil,
+    :"consignorId" => String.t | nil,
     :"category" => CrosslySellerAPI.Model.MainSub.t | nil
   }
 end

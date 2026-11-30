@@ -103,4 +103,35 @@ defmodule CrosslySellerAPI.Api.ShareImages do
       { 500, %CrosslySellerAPI.Model.Error{}}
     ])
   end
+
+  @doc """
+  The share card (og:image) of one of yours: { kind, imageUrl, pageUrl, bucket, title, description }. The image changes only when its state bucket does (progress in tenths, tier reached, time left, sold out).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ShareImageResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_share_image_live_show(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.ShareImageResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_share_image_live_show(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/share-images/live-shows/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ShareImageResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
 end

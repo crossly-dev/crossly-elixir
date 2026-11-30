@@ -20,6 +20,7 @@ defmodule CrosslySellerAPI.Model.ListChannelAccountsItem do
     :"exclusions",
     :"capabilities",
     :"restock",
+    :"stockPush",
     :"isDefault",
     :"inherited",
     :"updatedAt"
@@ -37,6 +38,7 @@ defmodule CrosslySellerAPI.Model.ListChannelAccountsItem do
     :"exclusions" => CrosslySellerAPI.Model.ListChannelAccountsItemExclusions.t,
     :"capabilities" => CrosslySellerAPI.Model.ListChannelAccountsItemCapabilities.t,
     :"restock" => CrosslySellerAPI.Model.ListChannelAccountsItemRestock.t,
+    :"stockPush" => CrosslySellerAPI.Model.ListChannelAccountsItemStockPush.t,
     :"isDefault" => boolean(),
     :"inherited" => boolean(),
     :"updatedAt" => DateTime.t | nil
@@ -51,6 +53,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListChannelAccountsItem do
     |> deserialize(:"exclusions", :struct, CrosslySellerAPI.Model.ListChannelAccountsItemExclusions, options)
     |> deserialize(:"capabilities", :struct, CrosslySellerAPI.Model.ListChannelAccountsItemCapabilities, options)
     |> deserialize(:"restock", :struct, CrosslySellerAPI.Model.ListChannelAccountsItemRestock, options)
+    |> deserialize(:"stockPush", :struct, CrosslySellerAPI.Model.ListChannelAccountsItemStockPush, options)
   end
 end
 

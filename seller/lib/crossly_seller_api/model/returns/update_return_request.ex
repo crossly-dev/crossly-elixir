@@ -9,6 +9,9 @@ defmodule CrosslySellerAPI.Model.UpdateReturnRequest do
 
   @derive [Poison.Encoder]
   defstruct [
+    :"reasonCode",
+    :"restockingFeeCents",
+    :"refundOnReceipt",
     :"status",
     :"reason",
     :"notes",
@@ -16,6 +19,9 @@ defmodule CrosslySellerAPI.Model.UpdateReturnRequest do
   ]
 
   @type t :: %__MODULE__{
+    :"reasonCode" => String.t | nil,
+    :"restockingFeeCents" => float() | nil,
+    :"refundOnReceipt" => boolean() | nil,
     :"status" => String.t | nil,
     :"reason" => String.t | nil,
     :"notes" => String.t | nil,

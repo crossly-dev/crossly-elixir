@@ -183,23 +183,126 @@ defmodule CrosslySellerAPI.Api.Ads do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - platform (String.t): 
   - campaign_id (String.t): 
-  - update_live_stream_lineup_request (UpdateLiveStreamLineupRequest): 
+  - create_sponsored_ad_boost_remove_request (CreateSponsoredAdBoostRemoveRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_listing_ad_campaign_listing_remove(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.UpdateLiveStreamLineupRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse.t} | {:error, Tesla.Env.t}
-  def create_listing_ad_campaign_listing_remove(connection, platform, campaign_id, update_live_stream_lineup_request, _opts \\ []) do
+  @spec create_listing_ad_campaign_listing_remove(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.CreateSponsoredAdBoostRemoveRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse.t} | {:error, Tesla.Env.t}
+  def create_listing_ad_campaign_listing_remove(connection, platform, campaign_id, create_sponsored_ad_boost_remove_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/listing-ads/#{platform}/campaigns/#{campaign_id}/listings/remove")
-    |> add_param(:body, :body, update_live_stream_lineup_request)
+    |> add_param(:body, :body, create_sponsored_ad_boost_remove_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.CreateListingAdCampaignListingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - platform (String.t): 
+  - campaign_id (String.t): 
+  - create_marketplace_ad_campaign_enrol_request (CreateMarketplaceAdCampaignEnrolRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateMarketplaceAdCampaignEnrolResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_marketplace_ad_campaign_enrol(Tesla.Env.client, String.t, String.t, CrosslySellerAPI.Model.CreateMarketplaceAdCampaignEnrolRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMarketplaceAdCampaignEnrolResponse.t} | {:error, Tesla.Env.t}
+  def create_marketplace_ad_campaign_enrol(connection, platform, campaign_id, create_marketplace_ad_campaign_enrol_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/marketplace-ads/#{platform}/campaigns/#{campaign_id}/enrol")
+    |> add_param(:body, :body, create_marketplace_ad_campaign_enrol_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateMarketplaceAdCampaignEnrolResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_marketplace_ad_rule_request (CreateMarketplaceAdRuleRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.MarketplaceAdRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_marketplace_ad_rule(Tesla.Env.client, CrosslySellerAPI.Model.CreateMarketplaceAdRuleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.MarketplaceAdRuleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_marketplace_ad_rule(connection, create_marketplace_ad_rule_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/marketplace-ads/rules")
+    |> add_param(:body, :body, create_marketplace_ad_rule_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.MarketplaceAdRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateMarketplaceAdRuleRunRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateMarketplaceAdRuleRunResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_marketplace_ad_rule_run(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMarketplaceAdRuleRunResponse.t} | {:error, Tesla.Env.t}
+  def create_marketplace_ad_rule_run(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/marketplace-ads/rules/#{id}/run")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateMarketplaceAdRuleRunResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -247,19 +350,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - update_live_stream_lineup_request (UpdateLiveStreamLineupRequest): 
+  - create_sponsored_ad_boost_remove_request (CreateSponsoredAdBoostRemoveRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateSponsoredAdBoostRemoveResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_sponsored_ad_boost_remove(Tesla.Env.client, CrosslySellerAPI.Model.UpdateLiveStreamLineupRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateSponsoredAdBoostRemoveResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
-  def create_sponsored_ad_boost_remove(connection, update_live_stream_lineup_request, _opts \\ []) do
+  @spec create_sponsored_ad_boost_remove(Tesla.Env.client, CrosslySellerAPI.Model.CreateSponsoredAdBoostRemoveRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateSponsoredAdBoostRemoveResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_sponsored_ad_boost_remove(connection, create_sponsored_ad_boost_remove_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/sponsored-ads/boosts/remove")
-    |> add_param(:body, :body, update_live_stream_lineup_request)
+    |> add_param(:body, :body, create_sponsored_ad_boost_remove_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -279,18 +382,19 @@ defmodule CrosslySellerAPI.Api.Ads do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_sponsored_ad_campaign_request (CreateSponsoredAdCampaignRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.SponsoredAdCampaignResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_sponsored_ad_campaign(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SponsoredAdCampaignResponse.t} | {:error, Tesla.Env.t}
-  def create_sponsored_ad_campaign(connection, _opts \\ []) do
+  @spec create_sponsored_ad_campaign(Tesla.Env.client, CrosslySellerAPI.Model.CreateSponsoredAdCampaignRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SponsoredAdCampaignResponse.t} | {:error, Tesla.Env.t}
+  def create_sponsored_ad_campaign(connection, create_sponsored_ad_campaign_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/sponsored-ads/campaigns")
-    |> ensure_body()
+    |> add_param(:body, :body, create_sponsored_ad_campaign_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -359,6 +463,37 @@ defmodule CrosslySellerAPI.Api.Ads do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.SponsoredAdCampaignResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_marketplace_ad_rule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.DeleteStoryResponse.t} | {:error, Tesla.Env.t}
+  def delete_marketplace_ad_rule(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/marketplace-ads/rules/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.DeleteStoryResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -497,13 +632,76 @@ defmodule CrosslySellerAPI.Api.Ads do
   end
 
   @doc """
+  One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - platform (String.t): 
+  - campaign_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetMarketplaceAdCampaignResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_marketplace_ad_campaign(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetMarketplaceAdCampaignResponse.t} | {:error, Tesla.Env.t}
+  def get_marketplace_ad_campaign(connection, platform, campaign_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/marketplace-ads/#{platform}/campaigns/#{campaign_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetMarketplaceAdCampaignResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One auto-enrol rule.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.MarketplaceAdRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_marketplace_ad_rule(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.MarketplaceAdRuleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_marketplace_ad_rule(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/marketplace-ads/rules/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.MarketplaceAdRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
-    - :refresh (String.t): 
+    - :refresh (boolean()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetSponsoredAdBillingResponse.t} on success
@@ -669,7 +867,7 @@ defmodule CrosslySellerAPI.Api.Ads do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
-    - :refresh (String.t): 
+    - :refresh (boolean()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetSponsoredAdFundResponse.t} on success
@@ -821,6 +1019,169 @@ defmodule CrosslySellerAPI.Api.Ads do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListListingAdPlatformsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - platform (String.t): 
+  - campaign_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :page (float()): 
+    - :page_size (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListMarketplaceAdCampaignCandidatesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_marketplace_ad_campaign_candidates(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMarketplaceAdCampaignCandidatesResponse.t} | {:error, Tesla.Env.t}
+  def list_marketplace_ad_campaign_candidates(connection, platform, campaign_id, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/marketplace-ads/#{platform}/campaigns/#{campaign_id}/candidates")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListMarketplaceAdCampaignCandidatesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - platform (String.t): 
+  - campaign_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :status (String.t): 
+    - :page (float()): 
+    - :page_size (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListMarketplaceAdCampaignListingsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_marketplace_ad_campaign_listings(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMarketplaceAdCampaignListingsResponse.t} | {:error, Tesla.Env.t}
+  def list_marketplace_ad_campaign_listings(connection, platform, campaign_id, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"status" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/marketplace-ads/#{platform}/campaigns/#{campaign_id}/listings")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListMarketplaceAdCampaignListingsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListMarketplaceAdRulesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_marketplace_ad_rules(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListMarketplaceAdRulesResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_marketplace_ad_rules(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/marketplace-ads/rules")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListMarketplaceAdRulesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :q (String.t): 
+    - :platform (String.t): 
+    - :status (String.t): 
+    - :sort (String.t): 
+    - :days (float()): Attribution window for sales while promoted, in days.
+    - :refresh (String.t): 
+    - :page (float()): 
+    - :page_size (float()): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListMarketplaceAdsResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_marketplace_ads(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListMarketplaceAdsResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_marketplace_ads(connection, opts \\ []) do
+    optional_params = %{
+      :"q" => :query,
+      :"platform" => :query,
+      :"status" => :query,
+      :"sort" => :query,
+      :"days" => :query,
+      :"refresh" => :query,
+      :"page" => :query,
+      :"pageSize" => :query
+    }
+    %{}
+    |> method(:get)
+    |> url("/v1/marketplace-ads")
+    |> add_optional_params(optional_params, opts)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListMarketplaceAdsResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1105,6 +1466,39 @@ defmodule CrosslySellerAPI.Api.Ads do
   end
 
   @doc """
+  Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_marketplace_ad_rule_request (UpdateMarketplaceAdRuleRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.MarketplaceAdRuleResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_marketplace_ad_rule(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateMarketplaceAdRuleRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.MarketplaceAdRuleResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_marketplace_ad_rule(connection, id, update_marketplace_ad_rule_request, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/marketplace-ads/rules/#{id}")
+    |> add_param(:body, :body, update_marketplace_ad_rule_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.MarketplaceAdRuleResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
 
   ## Parameters
@@ -1175,18 +1569,19 @@ defmodule CrosslySellerAPI.Api.Ads do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
+  - update_sponsored_ad_campaign_request (UpdateSponsoredAdCampaignRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.SponsoredAdCampaignResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_sponsored_ad_campaign(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SponsoredAdCampaignResponse.t} | {:error, Tesla.Env.t}
-  def update_sponsored_ad_campaign(connection, id, _opts \\ []) do
+  @spec update_sponsored_ad_campaign(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateSponsoredAdCampaignRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.SponsoredAdCampaignResponse.t} | {:error, Tesla.Env.t}
+  def update_sponsored_ad_campaign(connection, id, update_sponsored_ad_campaign_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/sponsored-ads/campaigns/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_sponsored_ad_campaign_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

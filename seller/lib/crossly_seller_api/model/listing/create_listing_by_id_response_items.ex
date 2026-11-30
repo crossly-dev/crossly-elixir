@@ -78,12 +78,16 @@ defmodule CrosslySellerAPI.Model.CreateListingByIdResponseItems do
     :"ebayAttributesEnrichedAt",
     :"source",
     :"duplicateOfListingId",
+    :"duplicatedFromId",
     :"clientDraftId",
     :"attributedOauthAppId",
     :"attributedGrantId",
     :"quotaBucket",
     :"storefrontId",
     :"assigneeMemberId",
+    :"firstListedAt",
+    :"lastPriceChangeAt",
+    :"qualityScore",
     :"createdAt",
     :"updatedAt"
   ]
@@ -158,12 +162,16 @@ defmodule CrosslySellerAPI.Model.CreateListingByIdResponseItems do
     :"ebayAttributesEnrichedAt" => DateTime.t | nil,
     :"source" => String.t,
     :"duplicateOfListingId" => String.t | nil,
+    :"duplicatedFromId" => String.t | nil,
     :"clientDraftId" => String.t | nil,
     :"attributedOauthAppId" => String.t | nil,
     :"attributedGrantId" => String.t | nil,
     :"quotaBucket" => String.t | nil,
     :"storefrontId" => String.t | nil,
     :"assigneeMemberId" => String.t | nil,
+    :"firstListedAt" => DateTime.t | nil,
+    :"lastPriceChangeAt" => DateTime.t | nil,
+    :"qualityScore" => float() | nil,
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t
   }

@@ -14,7 +14,7 @@ defmodule CrosslySellerAPI.Model.CreateAutomationRuleImportResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"created" => [CrosslySellerAPI.Model.IdName.t],
+    :"created" => [CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem.t],
     :"errors" => [CrosslySellerAPI.Model.CreateAutomationRuleImportResponseErrors.t]
   }
 end
@@ -23,7 +23,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateAutomationRuleImportRe
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"created", :list, CrosslySellerAPI.Model.IdName, options)
+    |> deserialize(:"created", :list, CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem, options)
     |> deserialize(:"errors", :list, CrosslySellerAPI.Model.CreateAutomationRuleImportResponseErrors, options)
   end
 end

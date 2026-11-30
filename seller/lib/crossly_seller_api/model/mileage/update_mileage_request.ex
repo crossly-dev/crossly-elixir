@@ -14,7 +14,11 @@ defmodule CrosslySellerAPI.Model.UpdateMileageRequest do
     :"purpose",
     :"startLocation",
     :"endLocation",
-    :"notes"
+    :"notes",
+    :"roundTrip",
+    :"fromPlaceId",
+    :"toPlaceId",
+    :"sourcingLogRef"
   ]
 
   @type t :: %__MODULE__{
@@ -23,7 +27,11 @@ defmodule CrosslySellerAPI.Model.UpdateMileageRequest do
     :"purpose" => String.t | nil,
     :"startLocation" => String.t | nil,
     :"endLocation" => String.t | nil,
-    :"notes" => String.t | nil
+    :"notes" => String.t | nil,
+    :"roundTrip" => boolean() | nil,
+    :"fromPlaceId" => String.t | nil,
+    :"toPlaceId" => String.t | nil,
+    :"sourcingLogRef" => String.t | nil
   }
 end
 

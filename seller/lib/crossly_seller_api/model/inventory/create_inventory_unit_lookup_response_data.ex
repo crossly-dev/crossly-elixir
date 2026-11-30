@@ -9,13 +9,25 @@ defmodule CrosslySellerAPI.Model.CreateInventoryUnitLookupResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"found",
-    :"reason"
+    :"unitId",
+    :"inventoryItemId",
+    :"orderId",
+    :"status",
+    :"matchedBy",
+    :"serial",
+    :"passportCode",
+    :"found"
   ]
 
   @type t :: %__MODULE__{
-    :"found" => boolean(),
-    :"reason" => String.t
+    :"unitId" => String.t | nil,
+    :"inventoryItemId" => String.t | nil,
+    :"orderId" => String.t | nil,
+    :"status" => String.t | nil,
+    :"matchedBy" => String.t | nil,
+    :"serial" => String.t | nil,
+    :"passportCode" => String.t | nil,
+    :"found" => boolean()
   }
 end
 

@@ -12,20 +12,20 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketAlertsItem do
     :"id",
     :"createdAt",
     :"userId",
+    :"firedAt",
     :"thresholdCents",
     :"bookKey",
-    :"direction",
-    :"firedAt"
+    :"direction"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
+    :"firedAt" => DateTime.t | nil,
     :"thresholdCents" => float(),
     :"bookKey" => String.t,
-    :"direction" => String.t,
-    :"firedAt" => DateTime.t | nil
+    :"direction" => String.t
   }
 end
 

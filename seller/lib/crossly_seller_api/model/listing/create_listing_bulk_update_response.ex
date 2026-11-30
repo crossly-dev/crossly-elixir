@@ -9,21 +9,30 @@ defmodule CrosslySellerAPI.Model.CreateListingBulkUpdateResponse do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"success",
+    :"skipped",
+    :"rows",
     :"updated",
-    :"bulkJobId"
+    :"bulkJobIds",
+    :"changeSetId",
+    :"success"
   ]
 
   @type t :: %__MODULE__{
-    :"success" => boolean(),
+    :"skipped" => CrosslySellerAPI.Model.CreateListingBulkUpdateResponseSkipped.t | nil,
+    :"rows" => [CrosslySellerAPI.Model.CreateListingBulkUpdateResponseRows.t],
     :"updated" => float(),
-    :"bulkJobId" => String.t
+    :"bulkJobIds" => [String.t],
+    :"changeSetId" => String.t | nil,
+    :"success" => boolean()
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateListingBulkUpdateResponse do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"skipped", :struct, CrosslySellerAPI.Model.CreateListingBulkUpdateResponseSkipped, options)
+    |> deserialize(:"rows", :list, CrosslySellerAPI.Model.CreateListingBulkUpdateResponseRows, options)
   end
 end
 

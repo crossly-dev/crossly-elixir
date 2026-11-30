@@ -22,7 +22,8 @@ defmodule CrosslySellerAPI.Model.ListStoriesItem do
     :"position",
     :"viewCount",
     :"expiresAt",
-    :"createdAt"
+    :"createdAt",
+    :"publishAt"
   ]
 
   @type t :: %__MODULE__{
@@ -39,7 +40,8 @@ defmodule CrosslySellerAPI.Model.ListStoriesItem do
     :"position" => float(),
     :"viewCount" => float(),
     :"expiresAt" => String.t,
-    :"createdAt" => String.t
+    :"createdAt" => String.t,
+    :"publishAt" => String.t | nil
   }
 end
 

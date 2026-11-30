@@ -176,19 +176,19 @@ defmodule CrosslySellerAPI.Api.Sandbox do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - order_id_reason_request (OrderIdReasonRequest): 
+  - create_sandbox_simulate_order_cancelled_request (CreateSandboxSimulateOrderCancelledRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateSandboxSimulateOrderCancelledResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_sandbox_simulate_order_cancelled(Tesla.Env.client, CrosslySellerAPI.Model.OrderIdReasonRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSandboxSimulateOrderCancelledResponse.t} | {:error, Tesla.Env.t}
-  def create_sandbox_simulate_order_cancelled(connection, order_id_reason_request, _opts \\ []) do
+  @spec create_sandbox_simulate_order_cancelled(Tesla.Env.client, CrosslySellerAPI.Model.CreateSandboxSimulateOrderCancelledRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSandboxSimulateOrderCancelledResponse.t} | {:error, Tesla.Env.t}
+  def create_sandbox_simulate_order_cancelled(connection, create_sandbox_simulate_order_cancelled_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/sandbox/simulate/order.cancelled")
-    |> add_param(:body, :body, order_id_reason_request)
+    |> add_param(:body, :body, create_sandbox_simulate_order_cancelled_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -208,19 +208,19 @@ defmodule CrosslySellerAPI.Api.Sandbox do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - order_id_reason_request (OrderIdReasonRequest): 
+  - create_sandbox_simulate_order_cancelled_request (CreateSandboxSimulateOrderCancelledRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateSandboxSimulateOrderDeliveredResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_sandbox_simulate_order_delivered(Tesla.Env.client, CrosslySellerAPI.Model.OrderIdReasonRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSandboxSimulateOrderDeliveredResponse.t} | {:error, Tesla.Env.t}
-  def create_sandbox_simulate_order_delivered(connection, order_id_reason_request, _opts \\ []) do
+  @spec create_sandbox_simulate_order_delivered(Tesla.Env.client, CrosslySellerAPI.Model.CreateSandboxSimulateOrderCancelledRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSandboxSimulateOrderDeliveredResponse.t} | {:error, Tesla.Env.t}
+  def create_sandbox_simulate_order_delivered(connection, create_sandbox_simulate_order_cancelled_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/sandbox/simulate/order.delivered")
-    |> add_param(:body, :body, order_id_reason_request)
+    |> add_param(:body, :body, create_sandbox_simulate_order_cancelled_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

@@ -19,6 +19,7 @@ defmodule CrosslySellerAPI.Model.CreateBrandingDropPublishResponseDataConfig do
     :"promotion",
     :"fulfilment",
     :"after",
+    :"release",
     :"world"
   ]
 
@@ -33,6 +34,7 @@ defmodule CrosslySellerAPI.Model.CreateBrandingDropPublishResponseDataConfig do
     :"promotion" => CrosslySellerAPI.Model.CreateBrandingDropPublishResponseDataConfigPromotion.t,
     :"fulfilment" => CrosslySellerAPI.Model.CreateBrandingDropPublishResponseDataConfigFulfilment.t,
     :"after" => CrosslySellerAPI.Model.ListBrandingDropsItemConfigAfter.t,
+    :"release" => CrosslySellerAPI.Model.ListBrandingDropsItemConfigRelease.t,
     :"world" => CrosslySellerAPI.Model.CreateBrandingDropPublishResponseDataConfigWorld.t | nil
   }
 end
@@ -51,6 +53,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateBrandingDropPublishRes
     |> deserialize(:"promotion", :struct, CrosslySellerAPI.Model.CreateBrandingDropPublishResponseDataConfigPromotion, options)
     |> deserialize(:"fulfilment", :struct, CrosslySellerAPI.Model.CreateBrandingDropPublishResponseDataConfigFulfilment, options)
     |> deserialize(:"after", :struct, CrosslySellerAPI.Model.ListBrandingDropsItemConfigAfter, options)
+    |> deserialize(:"release", :struct, CrosslySellerAPI.Model.ListBrandingDropsItemConfigRelease, options)
     |> deserialize(:"world", :struct, CrosslySellerAPI.Model.CreateBrandingDropPublishResponseDataConfigWorld, options)
   end
 end

@@ -194,7 +194,7 @@ defmodule CrosslySellerAPI.Api.WorldsGallery do
   - connection (CrosslySellerAPI.Connection): Connection to server
   - experience_id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
-    - :body (CreateListingByIdRequest): 
+    - :body (CreateSaleBulkDeleteRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateWorldExperienceGalleryRoleResponse.t} on success

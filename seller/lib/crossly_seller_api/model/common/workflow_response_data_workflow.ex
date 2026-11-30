@@ -22,7 +22,8 @@ defmodule CrosslySellerAPI.Model.WorkflowResponseDataWorkflow do
     :"lastRunAt",
     :"lastRunStatus",
     :"triggerTypes",
-    :"nodeTypes"
+    :"nodeTypes",
+    :"managedBy"
   ]
 
   @type t :: %__MODULE__{
@@ -39,7 +40,8 @@ defmodule CrosslySellerAPI.Model.WorkflowResponseDataWorkflow do
     :"lastRunAt" => String.t | nil,
     :"lastRunStatus" => String.t | nil,
     :"triggerTypes" => [String.t],
-    :"nodeTypes" => [String.t]
+    :"nodeTypes" => [String.t],
+    :"managedBy" => String.t | nil
   }
 end
 

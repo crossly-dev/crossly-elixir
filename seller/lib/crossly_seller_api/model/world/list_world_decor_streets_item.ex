@@ -25,7 +25,7 @@ defmodule CrosslySellerAPI.Model.ListWorldDecorStreetsItem do
     :"canEdit" => boolean(),
     :"decor" => CrosslySellerAPI.Model.ListWorldDecorStreetsItemDecor.t,
     :"storeId" => String.t | nil,
-    :"store" => CrosslySellerAPI.Model.IdName2.t | nil
+    :"store" => CrosslySellerAPI.Model.IdName.t | nil
   }
 end
 
@@ -34,7 +34,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWorldDecorStreetsItem do
   def decode(value, options) do
     value
     |> deserialize(:"decor", :struct, CrosslySellerAPI.Model.ListWorldDecorStreetsItemDecor, options)
-    |> deserialize(:"store", :struct, CrosslySellerAPI.Model.IdName2, options)
+    |> deserialize(:"store", :struct, CrosslySellerAPI.Model.IdName, options)
   end
 end
 

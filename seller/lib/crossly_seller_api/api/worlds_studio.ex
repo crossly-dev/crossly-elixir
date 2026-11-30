@@ -647,7 +647,7 @@ defmodule CrosslySellerAPI.Api.WorldsStudio do
   - opts (KeywordList): [optional] Optional parameters
     - :path (String.t): 
     - :view (String.t): 
-    - :labels (String.t): 
+    - :labels (boolean()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetWorldExperiencePlaceStudioSnapshotResponse.t} on success

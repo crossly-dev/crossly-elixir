@@ -15,6 +15,8 @@ defmodule CrosslySellerAPI.Model.ListWebhookTypesItem do
     :"signs",
     :"body",
     :"hosts",
+    :"pathPattern",
+    :"urlError",
     :"fields",
     :"helpUrl"
   ]
@@ -26,6 +28,8 @@ defmodule CrosslySellerAPI.Model.ListWebhookTypesItem do
     :"signs" => boolean(),
     :"body" => String.t,
     :"hosts" => [String.t] | nil,
+    :"pathPattern" => String.t | nil,
+    :"urlError" => String.t | nil,
     :"fields" => [CrosslySellerAPI.Model.ListWebhookTypesItemFields.t],
     :"helpUrl" => String.t | nil
   }

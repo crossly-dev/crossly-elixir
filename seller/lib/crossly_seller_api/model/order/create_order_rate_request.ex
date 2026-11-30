@@ -10,6 +10,9 @@ defmodule CrosslySellerAPI.Model.CreateOrderRateRequest do
   @derive [Poison.Encoder]
   defstruct [
     :"weightOz",
+    :"insurance",
+    :"signature",
+    :"customs",
     :"presetId",
     :"lengthIn",
     :"widthIn",
@@ -18,6 +21,9 @@ defmodule CrosslySellerAPI.Model.CreateOrderRateRequest do
 
   @type t :: %__MODULE__{
     :"weightOz" => float(),
+    :"insurance" => CrosslySellerAPI.Model.CreateOrderRateRequestInsurance.t | nil,
+    :"signature" => String.t | nil,
+    :"customs" => CrosslySellerAPI.Model.CreateOrderRateRequestCustoms.t | nil,
     :"presetId" => String.t | nil,
     :"lengthIn" => float() | nil,
     :"widthIn" => float() | nil,
@@ -26,8 +32,11 @@ defmodule CrosslySellerAPI.Model.CreateOrderRateRequest do
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateOrderRateRequest do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"insurance", :struct, CrosslySellerAPI.Model.CreateOrderRateRequestInsurance, options)
+    |> deserialize(:"customs", :struct, CrosslySellerAPI.Model.CreateOrderRateRequestCustoms, options)
   end
 end
 

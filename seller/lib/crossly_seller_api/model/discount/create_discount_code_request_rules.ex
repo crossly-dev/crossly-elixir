@@ -30,7 +30,7 @@ defmodule CrosslySellerAPI.Model.CreateDiscountCodeRequestRules do
     :"spendTiers" => [CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesSpendTiers.t] | nil,
     :"fixedPriceSet" => CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesFixedPriceSet.t | nil,
     :"requirements" => CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesRequirements.t | nil,
-    :"appliesTo" => CrosslySellerAPI.Model.CreateAutomaticDiscountRequestAppliesTo.t | nil,
+    :"appliesTo" => CrosslySellerAPI.Model.CreatePromoRuleRequestConditionsEligible.t | nil,
     :"exclusions" => CrosslySellerAPI.Model.CreateAutomaticDiscountRequestExclusions.t | nil,
     :"limits" => CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesLimits.t | nil,
     :"schedule" => CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesSchedule.t | nil,
@@ -50,7 +50,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateDiscountCodeRequestRul
     |> deserialize(:"spendTiers", :list, CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesSpendTiers, options)
     |> deserialize(:"fixedPriceSet", :struct, CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesFixedPriceSet, options)
     |> deserialize(:"requirements", :struct, CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesRequirements, options)
-    |> deserialize(:"appliesTo", :struct, CrosslySellerAPI.Model.CreateAutomaticDiscountRequestAppliesTo, options)
+    |> deserialize(:"appliesTo", :struct, CrosslySellerAPI.Model.CreatePromoRuleRequestConditionsEligible, options)
     |> deserialize(:"exclusions", :struct, CrosslySellerAPI.Model.CreateAutomaticDiscountRequestExclusions, options)
     |> deserialize(:"limits", :struct, CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesLimits, options)
     |> deserialize(:"schedule", :struct, CrosslySellerAPI.Model.CreateDiscountCodeRequestRulesSchedule, options)

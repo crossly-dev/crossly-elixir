@@ -34,6 +34,7 @@ defmodule CrosslySellerAPI.Model.CreateMeTemplateRequest do
     :"platformOverrides",
     :"defaultForCategory",
     :"isDefault",
+    :"defaultForAll",
     :"extras",
     :"sortOrder"
   ]
@@ -64,6 +65,7 @@ defmodule CrosslySellerAPI.Model.CreateMeTemplateRequest do
     :"platformOverrides" => %{optional(String.t) => AnyType} | nil,
     :"defaultForCategory" => String.t | nil,
     :"isDefault" => boolean() | nil,
+    :"defaultForAll" => boolean() | nil,
     :"extras" => %{optional(String.t) => AnyType} | nil,
     :"sortOrder" => float() | nil
   }

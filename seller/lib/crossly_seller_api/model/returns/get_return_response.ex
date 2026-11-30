@@ -17,8 +17,8 @@ defmodule CrosslySellerAPI.Model.GetReturnResponse do
     :"assigneeMemberId",
     :"refundAmount",
     :"orderId",
-    :"reason",
     :"receivedAt",
+    :"reason",
     :"restockedToInventoryItemId",
     :"requestedAt",
     :"inspectedAt",
@@ -26,7 +26,17 @@ defmodule CrosslySellerAPI.Model.GetReturnResponse do
     :"inspectedIdentifier",
     :"identityCheck",
     :"restockedAt",
-    :"disputeCaseId"
+    :"disputeCaseId",
+    :"reasonCode",
+    :"restockingFeeCents",
+    :"refundOnReceipt",
+    :"refundIssuedAt",
+    :"returnLabelId",
+    :"returnLabelUrl",
+    :"returnTrackingNumber",
+    :"returnCarrier",
+    :"returnLabelCostCents",
+    :"returnLabelPurchasedAt"
   ]
 
   @type t :: %__MODULE__{
@@ -38,8 +48,8 @@ defmodule CrosslySellerAPI.Model.GetReturnResponse do
     :"assigneeMemberId" => String.t | nil,
     :"refundAmount" => String.t | nil,
     :"orderId" => String.t,
-    :"reason" => String.t | nil,
     :"receivedAt" => DateTime.t | nil,
+    :"reason" => String.t | nil,
     :"restockedToInventoryItemId" => String.t | nil,
     :"requestedAt" => DateTime.t,
     :"inspectedAt" => DateTime.t | nil,
@@ -47,7 +57,17 @@ defmodule CrosslySellerAPI.Model.GetReturnResponse do
     :"inspectedIdentifier" => String.t | nil,
     :"identityCheck" => String.t,
     :"restockedAt" => DateTime.t | nil,
-    :"disputeCaseId" => String.t | nil
+    :"disputeCaseId" => String.t | nil,
+    :"reasonCode" => String.t | nil,
+    :"restockingFeeCents" => float() | nil,
+    :"refundOnReceipt" => boolean(),
+    :"refundIssuedAt" => DateTime.t | nil,
+    :"returnLabelId" => String.t | nil,
+    :"returnLabelUrl" => String.t | nil,
+    :"returnTrackingNumber" => String.t | nil,
+    :"returnCarrier" => String.t | nil,
+    :"returnLabelCostCents" => float() | nil,
+    :"returnLabelPurchasedAt" => DateTime.t | nil
   }
 end
 

@@ -12,23 +12,28 @@ defmodule CrosslySellerAPI.Api.Returns do
 
 
   @doc """
-  Mark a return received: refunds the buyer, less the restocking or try fee you keep.
+  Mark a return received: refunds the buyer, less the restocking or try fee you keep. `refundAs: \"store_credit\"` refunds it as store credit at your store (plus your return bonus) instead of to the card.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - id (String.t): 
   - opts (KeywordList): [optional] Optional parameters
+    - :body (CreatePolicyReturnReceivedRequest): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreatePolicyReturnReceivedResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
   @spec create_policy_return_received(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreatePolicyReturnReceivedResponse.t} | {:error, Tesla.Env.t}
-  def create_policy_return_received(connection, id, _opts \\ []) do
+  def create_policy_return_received(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
     %{}
     |> method(:post)
     |> url("/v1/policy-returns/#{id}/received")
+    |> add_optional_params(optional_params, opts)
     |> ensure_body()
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
@@ -49,19 +54,19 @@ defmodule CrosslySellerAPI.Api.Returns do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - order_id_reason_request (OrderIdReasonRequest): 
+  - create_return_request (CreateReturnRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_return(Tesla.Env.client, CrosslySellerAPI.Model.OrderIdReasonRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} | {:error, Tesla.Env.t}
-  def create_return(connection, order_id_reason_request, _opts \\ []) do
+  @spec create_return(Tesla.Env.client, CrosslySellerAPI.Model.CreateReturnRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnResponse.t} | {:error, Tesla.Env.t}
+  def create_return(connection, create_return_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/returns")
-    |> add_param(:body, :body, order_id_reason_request)
+    |> add_param(:body, :body, create_return_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -146,6 +151,75 @@ defmodule CrosslySellerAPI.Api.Returns do
   end
 
   @doc """
+  Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateReturnLabelRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateReturnLabelResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_return_label(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateReturnLabelResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_return_label(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/returns/#{id}/label")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateReturnLabelResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Send a return record's label link to the buyer through the order messages.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateReturnLabelResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_return_label_send(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateReturnLabelResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_return_label_send(connection, id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/returns/#{id}/label/send")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateReturnLabelResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Get one return record.
 
   ## Parameters
@@ -167,6 +241,68 @@ defmodule CrosslySellerAPI.Api.Returns do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetReturnResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What an inspected or restocked return can do next (\"Back to selling\"): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth >= $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetReturnBackToSellingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_return_back_to_selling(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetReturnBackToSellingResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_return_back_to_selling(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/returns/#{id}/back-to-selling")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetReturnBackToSellingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetReturnRefundQuoteResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_return_refund_quote(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetReturnRefundQuoteResponse.t} | {:error, Tesla.Env.t}
+  def get_return_refund_quote(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/returns/#{id}/refund-quote")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetReturnRefundQuoteResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -218,6 +354,10 @@ defmodule CrosslySellerAPI.Api.Returns do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
+    - :status (String.t): 'open' (requested … inspected), 'closed' (restocked, damaged, resold, cancelled) or one exact status.
+    - :source (String.t): 'request': the open buyer return requests from the Crossly marketplace instead of your return records.
+    - :page (integer()): 
+    - :limit (integer()): Page size, at most 100.
     - :assignee (String.t): Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
   ## Returns
 
@@ -227,6 +367,10 @@ defmodule CrosslySellerAPI.Api.Returns do
   @spec list_returns(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListReturnsResponse.t} | {:error, Tesla.Env.t}
   def list_returns(connection, opts \\ []) do
     optional_params = %{
+      :"status" => :query,
+      :"source" => :query,
+      :"page" => :query,
+      :"limit" => :query,
       :"assignee" => :query
     }
     %{}

@@ -18,7 +18,10 @@ defmodule CrosslySellerAPI.Model.GetTeamMemberResponseDataStores do
     :"presetLabel",
     :"legacy",
     :"summary",
-    :"updatedAt"
+    :"updatedAt",
+    :"roleId",
+    :"roleName",
+    :"overrides"
   ]
 
   @type t :: %__MODULE__{
@@ -31,7 +34,10 @@ defmodule CrosslySellerAPI.Model.GetTeamMemberResponseDataStores do
     :"presetLabel" => String.t | nil,
     :"legacy" => boolean(),
     :"summary" => String.t,
-    :"updatedAt" => String.t
+    :"updatedAt" => String.t,
+    :"roleId" => String.t | nil,
+    :"roleName" => String.t | nil,
+    :"overrides" => [String.t] | nil
   }
 end
 

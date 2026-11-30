@@ -4,7 +4,7 @@
 
 defmodule CrosslySellerAPI.Model.TitleDescription do
   @moduledoc """
-  ≤ 70 / ≤ 200.
+  
   """
 
   @derive [Poison.Encoder]
@@ -14,8 +14,8 @@ defmodule CrosslySellerAPI.Model.TitleDescription do
   ]
 
   @type t :: %__MODULE__{
-    :"title" => String.t | nil,
-    :"description" => String.t | nil
+    :"title" => String.t,
+    :"description" => String.t
   }
 end
 

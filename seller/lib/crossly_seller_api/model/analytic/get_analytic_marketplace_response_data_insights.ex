@@ -14,7 +14,8 @@ defmodule CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsights do
     :"title",
     :"body",
     :"metricId",
-    :"action"
+    :"action",
+    :"subject"
   ]
 
   @type t :: %__MODULE__{
@@ -23,7 +24,8 @@ defmodule CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsights do
     :"title" => String.t,
     :"body" => String.t,
     :"metricId" => String.t | nil,
-    :"action" => CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsightsAction.t | nil
+    :"action" => CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsightsAction.t | nil,
+    :"subject" => CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsightsSubject.t | nil
   }
 end
 
@@ -32,6 +34,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAnalyticMarketplaceRespon
   def decode(value, options) do
     value
     |> deserialize(:"action", :struct, CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsightsAction, options)
+    |> deserialize(:"subject", :struct, CrosslySellerAPI.Model.GetAnalyticMarketplaceResponseDataInsightsSubject, options)
   end
 end
 

@@ -19,7 +19,8 @@ defmodule CrosslySellerAPI.Model.GetStorefrontProfileResponseDataProfile do
     :"shelves",
     :"blocks",
     :"allItems",
-    :"linkWebsite"
+    :"linkWebsite",
+    :"useSiteTracking"
   ]
 
   @type t :: %__MODULE__{
@@ -33,7 +34,8 @@ defmodule CrosslySellerAPI.Model.GetStorefrontProfileResponseDataProfile do
     :"shelves" => [CrosslySellerAPI.Model.GetStorefrontProfileResponseDataProfileShelves.t],
     :"blocks" => [CrosslySellerAPI.Model.GetStorefrontProfileResponseDataProfileBlocks.t],
     :"allItems" => CrosslySellerAPI.Model.GetStorefrontProfileResponseDataProfileAllItems.t,
-    :"linkWebsite" => boolean()
+    :"linkWebsite" => boolean(),
+    :"useSiteTracking" => boolean()
   }
 end
 

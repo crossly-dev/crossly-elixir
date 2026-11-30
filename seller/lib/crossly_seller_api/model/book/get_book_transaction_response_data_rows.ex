@@ -11,6 +11,8 @@ defmodule CrosslySellerAPI.Model.GetBookTransactionResponseDataRows do
   defstruct [
     :"id",
     :"date",
+    :"saleDate",
+    :"entry",
     :"platform",
     :"orderId",
     :"title",
@@ -29,12 +31,15 @@ defmodule CrosslySellerAPI.Model.GetBookTransactionResponseDataRows do
     :"appShareCents",
     :"taxCollectedCents",
     :"currency",
-    :"netCents"
+    :"netCents",
+    :"storeId"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
     :"date" => String.t,
+    :"saleDate" => String.t,
+    :"entry" => String.t,
     :"platform" => String.t,
     :"orderId" => String.t | nil,
     :"title" => String.t | nil,
@@ -53,7 +58,8 @@ defmodule CrosslySellerAPI.Model.GetBookTransactionResponseDataRows do
     :"appShareCents" => float(),
     :"taxCollectedCents" => float(),
     :"currency" => String.t,
-    :"netCents" => float()
+    :"netCents" => float(),
+    :"storeId" => String.t | nil
   }
 end
 

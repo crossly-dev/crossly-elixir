@@ -16,7 +16,8 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerLiveStreamLineupItem do
     :"priceCents",
     :"imageUrl",
     :"available",
-    :"pinned"
+    :"pinned",
+    :"fromVault"
   ]
 
   @type t :: %__MODULE__{
@@ -27,7 +28,8 @@ defmodule CrosslyBuyerAPI.Model.ListBuyerLiveStreamLineupItem do
     :"priceCents" => float(),
     :"imageUrl" => String.t | nil,
     :"available" => boolean(),
-    :"pinned" => boolean()
+    :"pinned" => boolean(),
+    :"fromVault" => boolean()
   }
 end
 

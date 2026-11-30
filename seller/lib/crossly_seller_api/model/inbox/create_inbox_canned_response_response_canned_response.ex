@@ -13,10 +13,10 @@ defmodule CrosslySellerAPI.Model.CreateInboxCannedResponseResponseCannedResponse
     :"name",
     :"createdAt",
     :"userId",
+    :"sortOrder",
     :"title",
     :"body",
-    :"surface",
-    :"sortOrder"
+    :"surface"
   ]
 
   @type t :: %__MODULE__{
@@ -24,10 +24,10 @@ defmodule CrosslySellerAPI.Model.CreateInboxCannedResponseResponseCannedResponse
     :"name" => String.t,
     :"createdAt" => DateTime.t,
     :"userId" => String.t,
+    :"sortOrder" => float(),
     :"title" => String.t | nil,
     :"body" => String.t,
-    :"surface" => String.t,
-    :"sortOrder" => float()
+    :"surface" => String.t
   }
 end
 

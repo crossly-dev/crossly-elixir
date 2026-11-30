@@ -35,7 +35,7 @@ defmodule CrosslySellerAPI.Model.ListWorkflowSaleActiveItem do
     :"status" => String.t,
     :"listingCount" => float(),
     :"scope" => String.t,
-    :"workflow" => CrosslySellerAPI.Model.ListWorkflowSaleActiveItemWorkflow.t | nil
+    :"workflow" => CrosslySellerAPI.Model.ListDiscountSalesItemWorkflow.t | nil
   }
 end
 
@@ -43,7 +43,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListWorkflowSaleActiveItem d
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"workflow", :struct, CrosslySellerAPI.Model.ListWorkflowSaleActiveItemWorkflow, options)
+    |> deserialize(:"workflow", :struct, CrosslySellerAPI.Model.ListDiscountSalesItemWorkflow, options)
   end
 end
 

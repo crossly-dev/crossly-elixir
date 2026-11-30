@@ -4,7 +4,7 @@
 
 defmodule CrosslySellerAPI.Model.IdName do
   @moduledoc """
-  
+  The store that owns the app and is paid what it earns (spec DV1). Null = held until a store is chosen.
   """
 
   @derive [Poison.Encoder]

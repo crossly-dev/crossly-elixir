@@ -15,10 +15,10 @@ defmodule CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipe do
     :"createdAt",
     :"updatedAt",
     :"note",
+    :"merchantId",
     :"version",
     :"reviewedAt",
     :"members",
-    :"merchantId",
     :"creatorSubjectId",
     :"outputCosmeticId",
     :"frozenAt"
@@ -31,10 +31,10 @@ defmodule CrosslySellerAPI.Model.CreateTradeBlockSetRecipeResponseRecipe do
     :"createdAt" => DateTime.t,
     :"updatedAt" => DateTime.t,
     :"note" => String.t | nil,
+    :"merchantId" => String.t,
     :"version" => float(),
     :"reviewedAt" => DateTime.t | nil,
     :"members" => [CrosslySellerAPI.Model.CreateTradeBlockEvolutionRecipeRequestInputA.t],
-    :"merchantId" => String.t,
     :"creatorSubjectId" => String.t,
     :"outputCosmeticId" => String.t,
     :"frozenAt" => DateTime.t | nil

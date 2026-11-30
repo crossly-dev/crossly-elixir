@@ -21,7 +21,7 @@ defmodule CrosslySellerAPI.Model.GetWorldExperienceNotificationReportResponseDat
     :"days" => float(),
     :"sent" => float(),
     :"suppressed" => float(),
-    :"byReason" => [CrosslySellerAPI.Model.GetWorldExperienceNotificationReportResponseDataByReason.t],
+    :"byReason" => [CrosslySellerAPI.Model.CreateListingBulkAutomationResponseDataSkippedWhy.t],
     :"byTemplate" => [CrosslySellerAPI.Model.GetWorldExperienceNotificationReportResponseDataByTemplate.t],
     :"optedIn" => float()
   }
@@ -31,7 +31,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldExperienceNotificati
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"byReason", :list, CrosslySellerAPI.Model.GetWorldExperienceNotificationReportResponseDataByReason, options)
+    |> deserialize(:"byReason", :list, CrosslySellerAPI.Model.CreateListingBulkAutomationResponseDataSkippedWhy, options)
     |> deserialize(:"byTemplate", :list, CrosslySellerAPI.Model.GetWorldExperienceNotificationReportResponseDataByTemplate, options)
   end
 end

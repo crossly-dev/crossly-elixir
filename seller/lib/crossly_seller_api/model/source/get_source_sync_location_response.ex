@@ -19,7 +19,7 @@ defmodule CrosslySellerAPI.Model.GetSourceSyncLocationResponse do
     :"platform" => String.t,
     :"label" => String.t,
     :"selectedId" => String.t | nil,
-    :"locations" => [CrosslySellerAPI.Model.IdName.t]
+    :"locations" => [CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem.t]
   }
 end
 
@@ -27,7 +27,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetSourceSyncLocationRespons
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"locations", :list, CrosslySellerAPI.Model.IdName, options)
+    |> deserialize(:"locations", :list, CrosslySellerAPI.Model.ListIntegrationLinearTeamProjectsItem, options)
   end
 end
 

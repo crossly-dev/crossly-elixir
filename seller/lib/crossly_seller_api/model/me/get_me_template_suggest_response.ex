@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.GetMeTemplateSuggestResponse do
   ]
 
   @type t :: %__MODULE__{
-    :"template" => AnyType | nil
+    :"template" => CrosslySellerAPI.Model.ListMeTemplatesItem.t
   }
 end
 
@@ -21,6 +21,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetMeTemplateSuggestResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
+    |> deserialize(:"template", :struct, CrosslySellerAPI.Model.ListMeTemplatesItem, options)
   end
 end
 

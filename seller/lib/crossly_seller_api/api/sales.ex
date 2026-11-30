@@ -17,19 +17,19 @@ defmodule CrosslySellerAPI.Api.Sales do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
-  - create_listing_by_id_request (CreateListingByIdRequest): 
+  - create_sale_bulk_delete_request (CreateSaleBulkDeleteRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateSaleBulkDeleteResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_sale_bulk_delete(Tesla.Env.client, CrosslySellerAPI.Model.CreateListingByIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSaleBulkDeleteResponse.t} | {:error, Tesla.Env.t}
-  def create_sale_bulk_delete(connection, create_listing_by_id_request, _opts \\ []) do
+  @spec create_sale_bulk_delete(Tesla.Env.client, CrosslySellerAPI.Model.CreateSaleBulkDeleteRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateSaleBulkDeleteResponse.t} | {:error, Tesla.Env.t}
+  def create_sale_bulk_delete(connection, create_sale_bulk_delete_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/sales/bulk-delete")
-    |> add_param(:body, :body, create_listing_by_id_request)
+    |> add_param(:body, :body, create_sale_bulk_delete_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

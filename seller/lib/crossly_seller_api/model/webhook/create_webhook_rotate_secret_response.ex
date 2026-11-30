@@ -10,52 +10,19 @@ defmodule CrosslySellerAPI.Model.CreateWebhookRotateSecretResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"secret",
-    :"id",
-    :"name",
-    :"createdAt",
-    :"description",
-    :"storefrontId",
-    :"kind",
-    :"enabled",
-    :"consecutiveFailures",
-    :"lastError",
-    :"lastErrorAt",
-    :"events",
-    :"url",
-    :"lastDeliveryAt",
-    :"oauthAppId",
-    :"destination",
-    :"eventDelivery",
-    :"hasBotToken",
-    :"headerNames"
+    :"rotatedAt",
+    :"previousValidUntil"
   ]
 
   @type t :: %__MODULE__{
     :"secret" => String.t,
-    :"id" => String.t,
-    :"name" => String.t | nil,
-    :"createdAt" => DateTime.t,
-    :"description" => String.t | nil,
-    :"storefrontId" => String.t | nil,
-    :"kind" => String.t,
-    :"enabled" => boolean(),
-    :"consecutiveFailures" => float(),
-    :"lastError" => String.t | nil,
-    :"lastErrorAt" => DateTime.t | nil,
-    :"events" => [String.t],
-    :"url" => String.t,
-    :"lastDeliveryAt" => DateTime.t | nil,
-    :"oauthAppId" => String.t | nil,
-    :"destination" => %{optional(String.t) => AnyType},
-    :"eventDelivery" => boolean(),
-    :"hasBotToken" => boolean(),
-    :"headerNames" => [String.t]
+    :"rotatedAt" => String.t,
+    :"previousValidUntil" => String.t
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateWebhookRotateSecretResponse do
-  import CrosslySellerAPI.Deserializer
-  def decode(value, options) do
+  def decode(value, _options) do
     value
   end
 end

@@ -204,6 +204,40 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
+  Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - account_id (String.t): A marketplace account id (browser-session account or OAuth / key connection).
+  - panel_id (String.t): The settings panel; which ones an account has depends on its marketplace.
+  - action_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateConnectionSettingActionResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_connection_setting_action(Tesla.Env.client, String.t, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateConnectionSettingActionResponse.t} | {:error, Tesla.Env.t}
+  def create_connection_setting_action(connection, account_id, panel_id, action_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/connections/#{account_id}/settings/#{panel_id}/actions/#{action_id}")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateConnectionSettingActionResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Let this store (X-Storefront-Id) use one of your marketplace accounts.
 
   ## Parameters
@@ -725,6 +759,38 @@ defmodule CrosslySellerAPI.Api.Accounts do
   end
 
   @doc """
+  One of a marketplace account's settings panels: every field's saved value, else its default.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - account_id (String.t): A marketplace account id (browser-session account or OAuth / key connection).
+  - panel_id (String.t): The settings panel; which ones an account has depends on its marketplace.
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetConnectionSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_connection_setting(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetConnectionSettingResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_connection_setting(connection, account_id, panel_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/connections/#{account_id}/settings/#{panel_id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetConnectionSettingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
 
   ## Parameters
@@ -926,6 +992,36 @@ defmodule CrosslySellerAPI.Api.Accounts do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListConnectionEmailEmailsResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListConnectionHealthResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_connection_health(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.ListConnectionHealthResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_connection_health(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/connections/health")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListConnectionHealthResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -1213,6 +1309,40 @@ defmodule CrosslySellerAPI.Api.Accounts do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.ListConnectionPolicyManagementItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - account_id (String.t): A marketplace account id (browser-session account or OAuth / key connection).
+  - panel_id (String.t): The settings panel; which ones an account has depends on its marketplace.
+  - request_body (%{optional(String.t) => map()}): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetConnectionSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_connection_setting(Tesla.Env.client, String.t, String.t, %{optional(String.t) => Map.t}, keyword()) :: {:ok, CrosslySellerAPI.Model.GetConnectionSettingResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_connection_setting(connection, account_id, panel_id, request_body, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/connections/#{account_id}/settings/#{panel_id}")
+    |> add_param(:body, :body, request_body)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetConnectionSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

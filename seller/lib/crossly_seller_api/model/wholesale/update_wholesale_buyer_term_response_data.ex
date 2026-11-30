@@ -12,8 +12,8 @@ defmodule CrosslySellerAPI.Model.UpdateWholesaleBuyerTermResponseData do
     :"id",
     :"active",
     :"createdAt",
-    :"buyerUserId",
     :"sellerUserId",
+    :"buyerUserId",
     :"netDays",
     :"creditLimitCents",
     :"discountPercentBps"
@@ -23,8 +23,8 @@ defmodule CrosslySellerAPI.Model.UpdateWholesaleBuyerTermResponseData do
     :"id" => String.t,
     :"active" => boolean(),
     :"createdAt" => DateTime.t,
-    :"buyerUserId" => String.t,
     :"sellerUserId" => String.t,
+    :"buyerUserId" => String.t,
     :"netDays" => float(),
     :"creditLimitCents" => float() | nil,
     :"discountPercentBps" => float()

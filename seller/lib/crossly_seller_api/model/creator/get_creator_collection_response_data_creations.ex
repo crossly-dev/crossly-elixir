@@ -37,7 +37,7 @@ defmodule CrosslySellerAPI.Model.GetCreatorCollectionResponseDataCreations do
     :"id" => String.t,
     :"name" => String.t,
     :"status" => String.t,
-    :"collection" => CrosslySellerAPI.Model.NameObject2.t | nil,
+    :"collection" => CrosslySellerAPI.Model.NameObject3.t | nil,
     :"rail" => String.t | nil,
     :"priceCents" => float() | nil,
     :"priceBaseUnits" => String.t | nil,
@@ -57,7 +57,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetCreatorCollectionResponse
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"collection", :struct, CrosslySellerAPI.Model.NameObject2, options)
+    |> deserialize(:"collection", :struct, CrosslySellerAPI.Model.NameObject3, options)
     |> deserialize(:"rating", :struct, CrosslySellerAPI.Model.ListCreatorCreationsItemRating, options)
     |> deserialize(:"mint", :struct, CrosslySellerAPI.Model.ListCreatorCreationsItemMint, options)
   end

@@ -10,23 +10,29 @@ defmodule CrosslySellerAPI.Model.CreateWorkflowImportRequest do
   @derive [Poison.Encoder]
   defstruct [
     :"graph",
+    :"$schema",
     :"format",
     :"exportVersion",
+    :"exportedAt",
     :"name",
     :"description",
     :"tags",
     :"templateId",
+    :"stripped",
     :"document"
   ]
 
   @type t :: %__MODULE__{
     :"graph" => AnyType | nil,
+    :"$schema" => String.t | nil,
     :"format" => String.t | nil,
     :"exportVersion" => float() | nil,
+    :"exportedAt" => String.t | nil,
     :"name" => String.t | nil,
     :"description" => String.t | nil,
     :"tags" => [String.t] | nil,
     :"templateId" => String.t | nil,
+    :"stripped" => [String.t] | nil,
     :"document" => CrosslySellerAPI.Model.CreateWorkflowImportRequestOneOf.t | nil
   }
 end

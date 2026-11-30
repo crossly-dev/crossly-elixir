@@ -14,7 +14,8 @@ defmodule CrosslySellerAPI.Model.ListTeamInvitesItemStores do
     :"storeName",
     :"permissions",
     :"limits",
-    :"summary"
+    :"summary",
+    :"roleId"
   ]
 
   @type t :: %__MODULE__{
@@ -23,7 +24,8 @@ defmodule CrosslySellerAPI.Model.ListTeamInvitesItemStores do
     :"storeName" => String.t,
     :"permissions" => [String.t],
     :"limits" => CrosslySellerAPI.Model.TeamMemberStoreResponseDataAccessLimits.t,
-    :"summary" => String.t
+    :"summary" => String.t,
+    :"roleId" => String.t | nil
   }
 end
 

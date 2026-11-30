@@ -23,7 +23,7 @@ defmodule CrosslySellerAPI.Model.GetCreatorCollectionPerkResponseData do
     :"perks" => [CrosslySellerAPI.Model.GetCreatorCollectionPerkResponseDataPerksItem.t],
     :"editable" => boolean(),
     :"reason" => String.t | nil,
-    :"notices" => [CrosslySellerAPI.Model.GetCreatorCollectionPerkResponseDataNotices.t]
+    :"notices" => [CrosslySellerAPI.Model.CreateListingBulkCrosspostResponseRefusedError.t]
   }
 end
 
@@ -32,7 +32,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetCreatorCollectionPerkResp
   def decode(value, options) do
     value
     |> deserialize(:"perks", :list, CrosslySellerAPI.Model.GetCreatorCollectionPerkResponseDataPerksItem, options)
-    |> deserialize(:"notices", :list, CrosslySellerAPI.Model.GetCreatorCollectionPerkResponseDataNotices, options)
+    |> deserialize(:"notices", :list, CrosslySellerAPI.Model.CreateListingBulkCrosspostResponseRefusedError, options)
   end
 end
 

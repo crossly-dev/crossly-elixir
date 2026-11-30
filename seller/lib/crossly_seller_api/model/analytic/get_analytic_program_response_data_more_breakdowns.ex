@@ -11,13 +11,15 @@ defmodule CrosslySellerAPI.Model.GetAnalyticProgramResponseDataMoreBreakdowns do
   defstruct [
     :"title",
     :"columns",
-    :"rows"
+    :"rows",
+    :"rowLinks"
   ]
 
   @type t :: %__MODULE__{
     :"title" => String.t,
     :"columns" => [%{optional(String.t) => AnyType}],
-    :"rows" => [%{optional(String.t) => AnyType}]
+    :"rows" => [%{optional(String.t) => AnyType}],
+    :"rowLinks" => [String.t] | nil
   }
 end
 

@@ -57,7 +57,7 @@ defmodule CrosslySellerAPI.Model.GetCreatorCollectionResponseDataLaunch do
     :"royaltyBps" => float(),
     :"platformBps" => float(),
     :"phase" => String.t,
-    :"creator" => CrosslySellerAPI.Model.NameObject.t,
+    :"creator" => CrosslySellerAPI.Model.NameObject2.t,
     :"card" => boolean(),
     :"allowlist" => boolean(),
     :"revealed" => boolean(),
@@ -72,7 +72,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetCreatorCollectionResponse
   def decode(value, options) do
     value
     |> deserialize(:"holderGate", :struct, CrosslySellerAPI.Model.ContractName, options)
-    |> deserialize(:"creator", :struct, CrosslySellerAPI.Model.NameObject, options)
+    |> deserialize(:"creator", :struct, CrosslySellerAPI.Model.NameObject2, options)
   end
 end
 

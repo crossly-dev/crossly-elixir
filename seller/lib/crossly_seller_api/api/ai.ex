@@ -640,6 +640,36 @@ defmodule CrosslySellerAPI.Api.AI do
   end
 
   @doc """
+  Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetAiKeyResolutionResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_ai_key_resolution(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetAiKeyResolutionResponse.t} | {:error, Tesla.Env.t}
+  def get_ai_key_resolution(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/ai/keys/resolution")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetAiKeyResolutionResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Static catalog of supported AI providers.
 
   ## Parameters

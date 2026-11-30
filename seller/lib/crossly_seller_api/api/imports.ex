@@ -44,6 +44,38 @@ defmodule CrosslySellerAPI.Api.Imports do
   end
 
   @doc """
+  Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_import_competitor_request (CreateImportCompetitorRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateImportCompetitorResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_import_competitor(Tesla.Env.client, CrosslySellerAPI.Model.CreateImportCompetitorRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateImportCompetitorResponse.t} | {:error, Tesla.Env.t}
+  def create_import_competitor(connection, create_import_competitor_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/imports/competitor")
+    |> add_param(:body, :body, create_import_competitor_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateImportCompetitorResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Get one import job.
 
   ## Parameters

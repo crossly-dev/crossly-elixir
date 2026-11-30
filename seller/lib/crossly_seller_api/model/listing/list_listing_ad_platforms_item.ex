@@ -25,7 +25,7 @@ defmodule CrosslySellerAPI.Model.ListListingAdPlatformsItem do
     :"supported" => boolean(),
     :"track" => String.t,
     :"programs" => [CrosslySellerAPI.Model.ListListingAdPlatformsItemPrograms.t],
-    :"verbs" => CrosslySellerAPI.Model.ListListingAdPlatformsItemVerbs.t,
+    :"verbs" => CrosslySellerAPI.Model.GetMarketplaceAdCampaignResponseDataVerbs.t,
     :"uxPath" => String.t | nil,
     :"note" => String.t | nil
   }
@@ -36,7 +36,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.ListListingAdPlatformsItem d
   def decode(value, options) do
     value
     |> deserialize(:"programs", :list, CrosslySellerAPI.Model.ListListingAdPlatformsItemPrograms, options)
-    |> deserialize(:"verbs", :struct, CrosslySellerAPI.Model.ListListingAdPlatformsItemVerbs, options)
+    |> deserialize(:"verbs", :struct, CrosslySellerAPI.Model.GetMarketplaceAdCampaignResponseDataVerbs, options)
   end
 end
 

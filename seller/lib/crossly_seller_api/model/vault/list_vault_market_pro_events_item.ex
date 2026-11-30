@@ -14,9 +14,9 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketProEventsItem do
     :"kind",
     :"quantity",
     :"orderId",
+    :"detail",
     :"priceCents",
     :"tradeId",
-    :"detail",
     :"seq"
   ]
 
@@ -26,9 +26,9 @@ defmodule CrosslySellerAPI.Model.ListVaultMarketProEventsItem do
     :"kind" => String.t,
     :"quantity" => float() | nil,
     :"orderId" => String.t,
+    :"detail" => %{optional(String.t) => AnyType} | nil,
     :"priceCents" => float() | nil,
     :"tradeId" => String.t | nil,
-    :"detail" => %{optional(String.t) => AnyType} | nil,
     :"seq" => float()
   }
 end

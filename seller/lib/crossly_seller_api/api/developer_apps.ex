@@ -17,18 +17,19 @@ defmodule CrosslySellerAPI.Api.DeveloperApps do
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_developer_app_request (CreateDeveloperAppRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.CreateDeveloperAppResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_developer_app(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDeveloperAppResponse.t} | {:error, Tesla.Env.t}
-  def create_developer_app(connection, _opts \\ []) do
+  @spec create_developer_app(Tesla.Env.client, CrosslySellerAPI.Model.CreateDeveloperAppRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateDeveloperAppResponse.t} | {:error, Tesla.Env.t}
+  def create_developer_app(connection, create_developer_app_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/developer/apps")
-    |> ensure_body()
+    |> add_param(:body, :body, create_developer_app_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -694,18 +695,19 @@ defmodule CrosslySellerAPI.Api.DeveloperApps do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - app_id (String.t): 
+  - update_developer_app_request (UpdateDeveloperAppRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.UpdateDeveloperAppResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_developer_app(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateDeveloperAppResponse.t} | {:error, Tesla.Env.t}
-  def update_developer_app(connection, app_id, _opts \\ []) do
+  @spec update_developer_app(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateDeveloperAppRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateDeveloperAppResponse.t} | {:error, Tesla.Env.t}
+  def update_developer_app(connection, app_id, update_developer_app_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/developer/apps/#{app_id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_developer_app_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

@@ -8485,6 +8485,36 @@ defmodule CrosslyBuyerAPI.Api.Buyer do
   end
 
   @doc """
+  Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+
+  ## Parameters
+
+  - connection (CrosslyBuyerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslyBuyerAPI.Model.ListBuyerStoreCreditResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_buyer_store_credit(Tesla.Env.client, keyword()) :: {:ok, CrosslyBuyerAPI.Model.ListBuyerStoreCreditResponse.t} | {:ok, CrosslyBuyerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def list_buyer_store_credit(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/buyer/store-credit")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslyBuyerAPI.Model.ListBuyerStoreCreditResponse{}},
+      { 400, %CrosslyBuyerAPI.Model.Error{}},
+      { 401, %CrosslyBuyerAPI.Model.Error{}},
+      { 403, %CrosslyBuyerAPI.Model.Error{}},
+      { 404, %CrosslyBuyerAPI.Model.Error{}},
+      { 429, %CrosslyBuyerAPI.Model.Error{}},
+      { 500, %CrosslyBuyerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 
   ## Parameters

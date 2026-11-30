@@ -4,7 +4,7 @@
 
 defmodule CrosslySellerAPI.Model.CreateInventoryRequestCategory do
   @moduledoc """
-  
+  Deprecated and ignored: an inventory item has no category (it is a listing fact). Set it on the listing.
   """
 
   @derive [Poison.Encoder]

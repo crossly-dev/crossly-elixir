@@ -75,6 +75,36 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
   end
 
   @doc """
+  Get the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetChannelAccountDefaultResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_channel_account_default(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetChannelAccountDefaultResponse.t} | {:error, Tesla.Env.t}
+  def get_channel_account_default(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/channel-accounts/defaults")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetChannelAccountDefaultResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Get one platform account's inventory and restock settings in the store.
 
   ## Parameters
@@ -198,7 +228,39 @@ defmodule CrosslySellerAPI.Api.ChannelInventory do
   end
 
   @doc """
-  Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+  Set the store's channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_channel_account_default_request (UpdateChannelAccountDefaultRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetChannelAccountDefaultResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_channel_account_default(Tesla.Env.client, CrosslySellerAPI.Model.UpdateChannelAccountDefaultRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetChannelAccountDefaultResponse.t} | {:error, Tesla.Env.t}
+  def update_channel_account_default(connection, update_channel_account_default_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/channel-accounts/defaults")
+    |> add_param(:body, :body, update_channel_account_default_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetChannelAccountDefaultResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null = the store default) in the store (merge write).
 
   ## Parameters
 

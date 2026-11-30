@@ -12,17 +12,21 @@ defmodule CrosslySellerAPI.Model.GetBookResponseData do
     :"year",
     :"firstSaleYear",
     :"period",
+    :"method",
     :"range",
     :"prevRange",
     :"kpis",
     :"pnl",
+    :"programs",
     :"monthly",
     :"byMarketplace",
+    :"byStore",
     :"cogsDetail",
     :"mileage",
     :"expensesTotals",
     :"estimatedTax",
     :"salesTax",
+    :"liabilities",
     :"health"
   ]
 
@@ -30,17 +34,21 @@ defmodule CrosslySellerAPI.Model.GetBookResponseData do
     :"year" => float(),
     :"firstSaleYear" => float() | nil,
     :"period" => String.t,
+    :"method" => String.t,
     :"range" => CrosslySellerAPI.Model.GetBookExpenseResponseDataRange.t,
     :"prevRange" => CrosslySellerAPI.Model.CreateListingTagRenameRequest.t,
     :"kpis" => CrosslySellerAPI.Model.GetBookResponseDataKpis.t,
     :"pnl" => CrosslySellerAPI.Model.GetBookResponseDataPnl.t,
+    :"programs" => CrosslySellerAPI.Model.GetBookResponseDataPrograms.t | nil,
     :"monthly" => [CrosslySellerAPI.Model.GetBookResponseDataMonthly.t],
     :"byMarketplace" => [CrosslySellerAPI.Model.GetBookResponseDataByMarketplace.t],
+    :"byStore" => [CrosslySellerAPI.Model.GetBookResponseDataByStore.t] | nil,
     :"cogsDetail" => CrosslySellerAPI.Model.GetBookResponseDataCogsDetail.t,
     :"mileage" => CrosslySellerAPI.Model.GetBookResponseDataMileage.t,
     :"expensesTotals" => [CrosslySellerAPI.Model.GetBookResponseDataExpensesTotals.t],
     :"estimatedTax" => CrosslySellerAPI.Model.GetBookResponseDataEstimatedTax.t,
     :"salesTax" => CrosslySellerAPI.Model.GetBookResponseDataSalesTax.t,
+    :"liabilities" => CrosslySellerAPI.Model.GetBookResponseDataLiabilities.t | nil,
     :"health" => CrosslySellerAPI.Model.GetBookResponseDataHealth.t
   }
 end
@@ -53,13 +61,16 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetBookResponseData do
     |> deserialize(:"prevRange", :struct, CrosslySellerAPI.Model.CreateListingTagRenameRequest, options)
     |> deserialize(:"kpis", :struct, CrosslySellerAPI.Model.GetBookResponseDataKpis, options)
     |> deserialize(:"pnl", :struct, CrosslySellerAPI.Model.GetBookResponseDataPnl, options)
+    |> deserialize(:"programs", :struct, CrosslySellerAPI.Model.GetBookResponseDataPrograms, options)
     |> deserialize(:"monthly", :list, CrosslySellerAPI.Model.GetBookResponseDataMonthly, options)
     |> deserialize(:"byMarketplace", :list, CrosslySellerAPI.Model.GetBookResponseDataByMarketplace, options)
+    |> deserialize(:"byStore", :list, CrosslySellerAPI.Model.GetBookResponseDataByStore, options)
     |> deserialize(:"cogsDetail", :struct, CrosslySellerAPI.Model.GetBookResponseDataCogsDetail, options)
     |> deserialize(:"mileage", :struct, CrosslySellerAPI.Model.GetBookResponseDataMileage, options)
     |> deserialize(:"expensesTotals", :list, CrosslySellerAPI.Model.GetBookResponseDataExpensesTotals, options)
     |> deserialize(:"estimatedTax", :struct, CrosslySellerAPI.Model.GetBookResponseDataEstimatedTax, options)
     |> deserialize(:"salesTax", :struct, CrosslySellerAPI.Model.GetBookResponseDataSalesTax, options)
+    |> deserialize(:"liabilities", :struct, CrosslySellerAPI.Model.GetBookResponseDataLiabilities, options)
     |> deserialize(:"health", :struct, CrosslySellerAPI.Model.GetBookResponseDataHealth, options)
   end
 end

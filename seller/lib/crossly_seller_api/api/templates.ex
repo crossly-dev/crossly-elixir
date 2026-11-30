@@ -44,6 +44,44 @@ defmodule CrosslySellerAPI.Api.Templates do
   end
 
   @doc """
+  Apply a template to many listings.
+  Writes the template into each listing in `ids` (up to 500, the caller's own). `mode` fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (`bulkJobId`); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateMeTemplateApplyBulkRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateMeTemplateApplyBulkResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_me_template_apply_bulk(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.CreateMeTemplateApplyBulkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_me_template_apply_bulk(connection, id, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/me/templates/#{id}/apply-bulk")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateMeTemplateApplyBulkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Bulk-create templates from an exported payload.
   Accepts one template object or an array of them. Entries that fail validation are SKIPPED rather than failing the batch — an import is usually someone else's export, and rejecting fifty good templates over one bad row helps nobody. The response reports how many landed, so a short count is visible rather than silent.
 
@@ -239,7 +277,7 @@ defmodule CrosslySellerAPI.Api.Templates do
   end
 
   @doc """
-  The seller's default template for a category.
+  The seller's default template for a category (no category: the default for all new listings).
   Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
 
   ## Parameters

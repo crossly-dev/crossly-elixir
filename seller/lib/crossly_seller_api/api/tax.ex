@@ -12,7 +12,7 @@ defmodule CrosslySellerAPI.Api.Tax do
 
 
   @doc """
-  Create a mileage entry.
+  Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
 
   ## Parameters
 
@@ -44,6 +44,74 @@ defmodule CrosslySellerAPI.Api.Tax do
   end
 
   @doc """
+  Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+    - :body (CreateMileageFromSourcingRequest): 
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.CreateMileageFromSourcingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_mileage_from_sourcing(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMileageFromSourcingResponse.t} | {:error, Tesla.Env.t}
+  def create_mileage_from_sourcing(connection, opts \\ []) do
+    optional_params = %{
+      :body => :body
+    }
+    %{}
+    |> method(:post)
+    |> url("/v1/mileage/from-sourcing")
+    |> add_optional_params(optional_params, opts)
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.CreateMileageFromSourcingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_mileage_place_request (CreateMileagePlaceRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListMileagePlacesItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_mileage_place(Tesla.Env.client, CrosslySellerAPI.Model.CreateMileagePlaceRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMileagePlacesItem.t} | {:error, Tesla.Env.t}
+  def create_mileage_place(connection, create_mileage_place_request, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/mileage/places")
+    |> add_param(:body, :body, create_mileage_place_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListMileagePlacesItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Delete a mileage entry.
 
   ## Parameters
@@ -65,6 +133,102 @@ defmodule CrosslySellerAPI.Api.Tax do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.OkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Delete a saved mileage place.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.OkResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec delete_mileage_place(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.OkResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def delete_mileage_place(connection, id, _opts \\ []) do
+    %{}
+    |> method(:delete)
+    |> url("/v1/mileage/places/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.OkResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  One saved mileage place.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListMileagePlacesItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_mileage_place(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMileagePlacesItem.t} | {:error, Tesla.Env.t}
+  def get_mileage_place(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/mileage/places/#{id}")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListMileagePlacesItem{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - from_place_id (String.t): 
+  - to_place_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetMileagePlaceRouteResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_mileage_place_route(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetMileagePlaceRouteResponse.t} | {:error, Tesla.Env.t}
+  def get_mileage_place_route(connection, from_place_id, to_place_id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/mileage/places/route")
+    |> add_param(:query, :"fromPlaceId", from_place_id)
+    |> add_param(:query, :"toPlaceId", to_place_id)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetMileagePlaceRouteResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -225,6 +389,36 @@ defmodule CrosslySellerAPI.Api.Tax do
   end
 
   @doc """
+  List saved mileage places (home first).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListMileagePlacesResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec list_mileage_places(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMileagePlacesResponse.t} | {:error, Tesla.Env.t}
+  def list_mileage_places(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/mileage/places")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListMileagePlacesResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Where Crossly collects sales tax today (its active Stripe Tax registrations).
 
   ## Parameters
@@ -296,7 +490,7 @@ defmodule CrosslySellerAPI.Api.Tax do
   end
 
   @doc """
-  Update a mileage entry.
+  Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
 
   ## Parameters
 
@@ -306,10 +500,10 @@ defmodule CrosslySellerAPI.Api.Tax do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
-  {:ok, CrosslySellerAPI.Model.CreateMileageResponse.t} on success
+  {:ok, CrosslySellerAPI.Model.UpdateMileageResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_mileage(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateMileageRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.CreateMileageResponse.t} | {:error, Tesla.Env.t}
+  @spec update_mileage(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateMileageRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.UpdateMileageResponse.t} | {:error, Tesla.Env.t}
   def update_mileage(connection, id, update_mileage_request, _opts \\ []) do
     %{}
     |> method(:patch)
@@ -318,7 +512,40 @@ defmodule CrosslySellerAPI.Api.Tax do
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
-      { 200, %CrosslySellerAPI.Model.CreateMileageResponse{}},
+      { 200, %CrosslySellerAPI.Model.UpdateMileageResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Update a saved mileage place.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_mileage_place_request (UpdateMileagePlaceRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.ListMileagePlacesItem.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_mileage_place(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateMileagePlaceRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.ListMileagePlacesItem.t} | {:error, Tesla.Env.t}
+  def update_mileage_place(connection, id, update_mileage_place_request, _opts \\ []) do
+    %{}
+    |> method(:patch)
+    |> url("/v1/mileage/places/#{id}")
+    |> add_param(:body, :body, update_mileage_place_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.ListMileagePlacesItem{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

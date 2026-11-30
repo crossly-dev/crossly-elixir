@@ -29,7 +29,7 @@ defmodule CrosslySellerAPI.Model.CreateListingBulkResponseData do
     :"jobs" => [AnyType] | nil,
     :"skipped" => [AnyType] | nil,
     :"warnings" => [AnyType] | nil,
-    :"error" => CrosslySellerAPI.Model.CreateListingBulkResponseDataError.t | nil
+    :"error" => CrosslySellerAPI.Model.CreateListingBulkDuplicateResponseResultsError.t | nil
   }
 end
 
@@ -37,7 +37,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateListingBulkResponseDat
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"error", :struct, CrosslySellerAPI.Model.CreateListingBulkResponseDataError, options)
+    |> deserialize(:"error", :struct, CrosslySellerAPI.Model.CreateListingBulkDuplicateResponseResultsError, options)
   end
 end
 

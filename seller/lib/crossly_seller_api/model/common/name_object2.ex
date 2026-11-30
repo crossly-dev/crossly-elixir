@@ -4,7 +4,7 @@
 
 defmodule CrosslySellerAPI.Model.NameObject2 do
   @moduledoc """
-  A card → its set; any creation → a launch that uses it.
+  
   """
 
   @derive [Poison.Encoder]
@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.NameObject2 do
   ]
 
   @type t :: %__MODULE__{
-    :"name" => String.t
+    :"name" => String.t | nil
   }
 end
 

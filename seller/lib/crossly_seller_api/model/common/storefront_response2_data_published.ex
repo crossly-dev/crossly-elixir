@@ -16,6 +16,7 @@ defmodule CrosslySellerAPI.Model.StorefrontResponse2DataPublished do
     :"footer",
     :"popup",
     :"seo",
+    :"tracking",
     :"pages",
     :"templates"
   ]
@@ -28,6 +29,7 @@ defmodule CrosslySellerAPI.Model.StorefrontResponse2DataPublished do
     :"footer" => CrosslySellerAPI.Model.StorefrontResponse3DataDraftFooter.t,
     :"popup" => CrosslySellerAPI.Model.StorefrontResponse3DataDraftPopup.t,
     :"seo" => CrosslySellerAPI.Model.StorefrontResponse3DataDraftSeo.t,
+    :"tracking" => CrosslySellerAPI.Model.StorefrontResponse2DataDraftTracking.t,
     :"pages" => [%{optional(String.t) => AnyType}],
     :"templates" => CrosslySellerAPI.Model.StorefrontResponse2DataDraftTemplates.t
   }
@@ -43,6 +45,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.StorefrontResponse2DataPubli
     |> deserialize(:"footer", :struct, CrosslySellerAPI.Model.StorefrontResponse3DataDraftFooter, options)
     |> deserialize(:"popup", :struct, CrosslySellerAPI.Model.StorefrontResponse3DataDraftPopup, options)
     |> deserialize(:"seo", :struct, CrosslySellerAPI.Model.StorefrontResponse3DataDraftSeo, options)
+    |> deserialize(:"tracking", :struct, CrosslySellerAPI.Model.StorefrontResponse2DataDraftTracking, options)
     |> deserialize(:"templates", :struct, CrosslySellerAPI.Model.StorefrontResponse2DataDraftTemplates, options)
   end
 end

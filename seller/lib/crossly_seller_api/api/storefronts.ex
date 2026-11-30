@@ -12,23 +12,56 @@ defmodule CrosslySellerAPI.Api.Storefronts do
 
 
   @doc """
+  Dismiss one step of the store's setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - step_id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetSetupStoreResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec create_setup_store_dismiss(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetSetupStoreResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def create_setup_store_dismiss(connection, step_id, _opts \\ []) do
+    %{}
+    |> method(:post)
+    |> url("/v1/setup/store/#{step_id}/dismiss")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetSetupStoreResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
 
   ## Parameters
 
   - connection (CrosslySellerAPI.Connection): Connection to server
+  - create_storefront_request (CreateStorefrontRequest): 
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.StorefrontResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec create_storefront(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StorefrontResponse.t} | {:error, Tesla.Env.t}
-  def create_storefront(connection, _opts \\ []) do
+  @spec create_storefront(Tesla.Env.client, CrosslySellerAPI.Model.CreateStorefrontRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StorefrontResponse.t} | {:error, Tesla.Env.t}
+  def create_storefront(connection, create_storefront_request, _opts \\ []) do
     %{}
     |> method(:post)
     |> url("/v1/storefronts")
-    |> ensure_body()
+    |> add_param(:body, :body, create_storefront_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
@@ -359,6 +392,36 @@ defmodule CrosslySellerAPI.Api.Storefronts do
   end
 
   @doc """
+  What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetHubCapabilityResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_hub_capability(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetHubCapabilityResponse.t} | {:error, Tesla.Env.t}
+  def get_hub_capability(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/hub/capabilities")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetHubCapabilityResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   A Hub section's setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
 
   ## Parameters
@@ -380,6 +443,67 @@ defmodule CrosslySellerAPI.Api.Storefronts do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.GetHubSetupResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  The store's setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; `complete` once every required step is done or dismissed.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetSetupStoreResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_setup_store(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetSetupStoreResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_setup_store(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/setup/store")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetSetupStoreResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  A store's brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null = not set) and effective (the kit with unset logo/colours filled from the store's theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetStorefrontBrandKitResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_storefront_brand_kit(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetStorefrontBrandKitResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_storefront_brand_kit(connection, id, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/storefronts/#{id}/brand-kit")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStorefrontBrandKitResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},
@@ -643,7 +767,7 @@ defmodule CrosslySellerAPI.Api.Storefronts do
 
   - connection (CrosslySellerAPI.Connection): Connection to server
   - opts (KeywordList): [optional] Optional parameters
-    - :include_archived (String.t): 
+    - :include_archived (boolean()): 
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListStorefrontsResponse.t} on success
@@ -672,7 +796,7 @@ defmodule CrosslySellerAPI.Api.Storefronts do
   end
 
   @doc """
-  Rename a store. Never changes the slug or your @handle.
+  Change a store's brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
 
   ## Parameters
 
@@ -681,15 +805,48 @@ defmodule CrosslySellerAPI.Api.Storefronts do
   - opts (KeywordList): [optional] Optional parameters
   ## Returns
 
+  {:ok, CrosslySellerAPI.Model.GetStorefrontBrandKitResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_storefront_brand_kit(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.GetStorefrontBrandKitResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def update_storefront_brand_kit(connection, id, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/storefronts/#{id}/brand-kit")
+    |> ensure_body()
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetStorefrontBrandKitResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Rename a store. Never changes the slug or your @handle.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - id (String.t): 
+  - update_storefront_by_id_request (UpdateStorefrontByIdRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
   {:ok, CrosslySellerAPI.Model.StorefrontResponse.t} on success
   {:error, Tesla.Env.t} on failure
   """
-  @spec update_storefront_by_id(Tesla.Env.client, String.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StorefrontResponse.t} | {:error, Tesla.Env.t}
-  def update_storefront_by_id(connection, id, _opts \\ []) do
+  @spec update_storefront_by_id(Tesla.Env.client, String.t, CrosslySellerAPI.Model.UpdateStorefrontByIdRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.StorefrontResponse.t} | {:error, Tesla.Env.t}
+  def update_storefront_by_id(connection, id, update_storefront_by_id_request, _opts \\ []) do
     %{}
     |> method(:patch)
     |> url("/v1/storefronts/#{id}")
-    |> ensure_body()
+    |> add_param(:body, :body, update_storefront_by_id_request)
     |> Enum.into([])
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([

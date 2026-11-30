@@ -14,6 +14,7 @@ defmodule CrosslySellerAPI.Model.GetTeamMemberResponseData do
     :"canRemove",
     :"manageable",
     :"isSelf",
+    :"governance",
     :"id",
     :"memberUserId",
     :"email",
@@ -31,6 +32,7 @@ defmodule CrosslySellerAPI.Model.GetTeamMemberResponseData do
     :"canRemove" => boolean(),
     :"manageable" => %{optional(String.t) => AnyType},
     :"isSelf" => boolean(),
+    :"governance" => CrosslySellerAPI.Model.GetTeamMemberGovernanceResponseData.t,
     :"id" => String.t,
     :"memberUserId" => String.t,
     :"email" => String.t | nil,
@@ -48,6 +50,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetTeamMemberResponseData do
   def decode(value, options) do
     value
     |> deserialize(:"addableStores", :list, CrosslySellerAPI.Model.GetTeamMemberResponseDataAddableStores, options)
+    |> deserialize(:"governance", :struct, CrosslySellerAPI.Model.GetTeamMemberGovernanceResponseData, options)
     |> deserialize(:"stores", :list, CrosslySellerAPI.Model.GetTeamMemberResponseDataStores, options)
   end
 end

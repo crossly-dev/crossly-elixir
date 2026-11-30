@@ -19,6 +19,7 @@ defmodule CrosslySellerAPI.Model.CreateBrandingDropResponseDataDropConfig do
     :"promotion",
     :"fulfilment",
     :"after",
+    :"release",
     :"world"
   ]
 
@@ -33,6 +34,7 @@ defmodule CrosslySellerAPI.Model.CreateBrandingDropResponseDataDropConfig do
     :"promotion" => %{optional(String.t) => AnyType},
     :"fulfilment" => %{optional(String.t) => AnyType},
     :"after" => %{optional(String.t) => AnyType},
+    :"release" => %{optional(String.t) => AnyType},
     :"world" => %{optional(String.t) => AnyType} | nil
   }
 end

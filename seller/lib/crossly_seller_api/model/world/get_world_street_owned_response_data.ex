@@ -30,7 +30,7 @@ defmodule CrosslySellerAPI.Model.GetWorldStreetOwnedResponseData do
     :"id" => String.t,
     :"slug" => String.t,
     :"name" => String.t,
-    :"store" => CrosslySellerAPI.Model.IdName2.t | nil,
+    :"store" => CrosslySellerAPI.Model.IdName.t | nil,
     :"admission" => String.t,
     :"theme" => String.t | nil,
     :"themes" => [CrosslySellerAPI.Model.GetWorldStreetOwnedResponseDataThemes.t],
@@ -48,7 +48,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetWorldStreetOwnedResponseD
   def decode(value, options) do
     value
     |> deserialize(:"street", :struct, CrosslySellerAPI.Model.ListSpatialStreetMineItem, options)
-    |> deserialize(:"store", :struct, CrosslySellerAPI.Model.IdName2, options)
+    |> deserialize(:"store", :struct, CrosslySellerAPI.Model.IdName, options)
     |> deserialize(:"themes", :list, CrosslySellerAPI.Model.GetWorldStreetOwnedResponseDataThemes, options)
     |> deserialize(:"tenants", :list, CrosslySellerAPI.Model.GetWorldStreetOwnedResponseDataTenantsItem, options)
     |> deserialize(:"applications", :list, CrosslySellerAPI.Model.GetSpatialStreetAdmissionResponseDataToDecide, options)

@@ -30,7 +30,7 @@ defmodule CrosslySellerAPI.Model.GetProfileResponseDataDraft do
     :"contact" => CrosslySellerAPI.Model.GetProfileResponseDataDraftContact.t,
     :"sources" => CrosslySellerAPI.Model.GetProfileResponseDataDraftSources.t,
     :"share" => CrosslySellerAPI.Model.GetProfileResponseDataDraftShare.t,
-    :"seo" => CrosslySellerAPI.Model.TitleDescription.t,
+    :"seo" => CrosslySellerAPI.Model.TitleDescription2.t,
     :"privacy" => CrosslySellerAPI.Model.GetProfileResponseDataDraftPrivacy.t
   }
 end
@@ -45,7 +45,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetProfileResponseDataDraft 
     |> deserialize(:"contact", :struct, CrosslySellerAPI.Model.GetProfileResponseDataDraftContact, options)
     |> deserialize(:"sources", :struct, CrosslySellerAPI.Model.GetProfileResponseDataDraftSources, options)
     |> deserialize(:"share", :struct, CrosslySellerAPI.Model.GetProfileResponseDataDraftShare, options)
-    |> deserialize(:"seo", :struct, CrosslySellerAPI.Model.TitleDescription, options)
+    |> deserialize(:"seo", :struct, CrosslySellerAPI.Model.TitleDescription2, options)
     |> deserialize(:"privacy", :struct, CrosslySellerAPI.Model.GetProfileResponseDataDraftPrivacy, options)
   end
 end

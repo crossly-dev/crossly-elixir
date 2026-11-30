@@ -9,16 +9,16 @@ defmodule CrosslySellerAPI.Model.GetVaultMarketFollowSharingResponseSharing do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"orders",
     :"sales",
+    :"orders",
     :"leaderboard",
     :"deposits",
     :"hallLoans"
   ]
 
   @type t :: %__MODULE__{
-    :"orders" => boolean(),
     :"sales" => boolean(),
+    :"orders" => boolean(),
     :"leaderboard" => boolean(),
     :"deposits" => boolean(),
     :"hallLoans" => boolean()

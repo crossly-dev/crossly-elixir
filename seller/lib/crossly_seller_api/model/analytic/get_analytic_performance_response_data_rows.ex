@@ -34,7 +34,8 @@ defmodule CrosslySellerAPI.Model.GetAnalyticPerformanceResponseDataRows do
     :"costKnown",
     :"detailsPending",
     :"lastActivityAt",
-    :"healthScore"
+    :"healthScore",
+    :"sellProbability"
   ]
 
   @type t :: %__MODULE__{
@@ -63,7 +64,8 @@ defmodule CrosslySellerAPI.Model.GetAnalyticPerformanceResponseDataRows do
     :"costKnown" => boolean(),
     :"detailsPending" => boolean(),
     :"lastActivityAt" => String.t | nil,
-    :"healthScore" => float()
+    :"healthScore" => float(),
+    :"sellProbability" => float() | nil
   }
 end
 

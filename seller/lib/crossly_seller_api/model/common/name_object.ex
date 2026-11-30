@@ -13,7 +13,7 @@ defmodule CrosslySellerAPI.Model.NameObject do
   ]
 
   @type t :: %__MODULE__{
-    :"name" => String.t | nil
+    :"name" => String.t
   }
 end
 

@@ -14,7 +14,9 @@ defmodule CrosslySellerAPI.Model.CreateLiveStreamRequest do
     :"description",
     :"coverImageUrl",
     :"category",
-    :"platformListingIds"
+    :"platformListingIds",
+    :"fromVault",
+    :"promote"
   ]
 
   @type t :: %__MODULE__{
@@ -23,13 +25,18 @@ defmodule CrosslySellerAPI.Model.CreateLiveStreamRequest do
     :"description" => String.t | nil,
     :"coverImageUrl" => String.t | nil,
     :"category" => String.t | nil,
-    :"platformListingIds" => [String.t] | nil
+    :"platformListingIds" => [String.t] | nil,
+    :"fromVault" => [CrosslySellerAPI.Model.CreateLiveStreamRequestFromVault.t] | nil,
+    :"promote" => CrosslySellerAPI.Model.UpdateLiveStreamPromoteRequest.t | nil
   }
 end
 
 defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateLiveStreamRequest do
-  def decode(value, _options) do
+  import CrosslySellerAPI.Deserializer
+  def decode(value, options) do
     value
+    |> deserialize(:"fromVault", :list, CrosslySellerAPI.Model.CreateLiveStreamRequestFromVault, options)
+    |> deserialize(:"promote", :struct, CrosslySellerAPI.Model.UpdateLiveStreamPromoteRequest, options)
   end
 end
 

@@ -19,13 +19,13 @@ defmodule CrosslySellerAPI.Model.GetBookResponseDataKpis do
   ]
 
   @type t :: %__MODULE__{
-    :"netSales" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"netProfit" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"marginRate" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"grossSales" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"refunds" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"grossProfit" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t,
-    :"setAside" => CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales.t
+    :"netSales" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"netProfit" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"marginRate" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"grossSales" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"refunds" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"grossProfit" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t,
+    :"setAside" => CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers.t
   }
 end
 
@@ -33,13 +33,13 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetBookResponseDataKpis do
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"netSales", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"netProfit", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"marginRate", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"grossSales", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"refunds", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"grossProfit", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
-    |> deserialize(:"setAside", :struct, CrosslySellerAPI.Model.GetAnalyticOverviewResponseDataKpisNetSales, options)
+    |> deserialize(:"netSales", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"netProfit", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"marginRate", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"grossSales", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"refunds", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"grossProfit", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
+    |> deserialize(:"setAside", :struct, CrosslySellerAPI.Model.GetAnalyticOfferResponseDataKpisOffers, options)
   end
 end
 

@@ -22,7 +22,7 @@ defmodule CrosslySellerAPI.Model.CreateStorefrontSitePreviewResponseDataPage do
     :"slug" => String.t,
     :"title" => String.t,
     :"visible" => boolean(),
-    :"seo" => CrosslySellerAPI.Model.CreateStorefrontSitePreviewResponseDataPageSeo.t | nil,
+    :"seo" => CrosslySellerAPI.Model.TitleDescription.t | nil,
     :"sections" => [AnyType]
   }
 end
@@ -31,7 +31,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.CreateStorefrontSitePreviewR
   import CrosslySellerAPI.Deserializer
   def decode(value, options) do
     value
-    |> deserialize(:"seo", :struct, CrosslySellerAPI.Model.CreateStorefrontSitePreviewResponseDataPageSeo, options)
+    |> deserialize(:"seo", :struct, CrosslySellerAPI.Model.TitleDescription, options)
   end
 end
 

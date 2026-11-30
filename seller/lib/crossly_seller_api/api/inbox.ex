@@ -76,7 +76,7 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
-  Bulk mark read / mark unread / soft-delete conversations.
+  Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 
   ## Parameters
 
@@ -468,6 +468,36 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
+  Who a conversation can be assigned to: the account owner and every active teammate.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInboxAssigneeResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_inbox_assignee(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.GetInboxAssigneeResponse.t} | {:ok, CrosslySellerAPI.Model.Error.t} | {:error, Tesla.Env.t}
+  def get_inbox_assignee(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/inbox/assignees")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInboxAssigneeResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
   List canned responses in the seller's order.
 
   ## Parameters
@@ -589,7 +619,37 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
-  List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+  Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInboxSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec get_inbox_setting(Tesla.Env.client, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetInboxSettingResponse.t} | {:error, Tesla.Env.t}
+  def get_inbox_setting(connection, _opts \\ []) do
+    %{}
+    |> method(:get)
+    |> url("/v1/inbox/settings")
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInboxSettingResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 
   ## Parameters
 
@@ -598,6 +658,8 @@ defmodule CrosslySellerAPI.Api.Inbox do
     - :page (integer()): 
     - :limit (integer()): 
     - :filter (String.t): unread | needs_reply (services/inbox/attention.ts). Omit for all.
+    - :assignee (String.t): me (the caller) | none (unassigned) | a user id.
+    - :snoozed (boolean()): true = only threads snoozed until later. Otherwise snoozed threads are left out until they wake.
   ## Returns
 
   {:ok, CrosslySellerAPI.Model.ListInboxResponse.t} on success
@@ -608,7 +670,9 @@ defmodule CrosslySellerAPI.Api.Inbox do
     optional_params = %{
       :"page" => :query,
       :"limit" => :query,
-      :"filter" => :query
+      :"filter" => :query,
+      :"assignee" => :query,
+      :"snoozed" => :query
     }
     %{}
     |> method(:get)
@@ -729,7 +793,7 @@ defmodule CrosslySellerAPI.Api.Inbox do
   end
 
   @doc """
-  Mark read / change status / close conversation.
+  Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
 
   ## Parameters
 
@@ -752,6 +816,38 @@ defmodule CrosslySellerAPI.Api.Inbox do
     |> (&Connection.request(connection, &1)).()
     |> evaluate_response([
       { 200, %CrosslySellerAPI.Model.UpdateInboxConversationResponse{}},
+      { 400, %CrosslySellerAPI.Model.Error{}},
+      { 401, %CrosslySellerAPI.Model.Error{}},
+      { 403, %CrosslySellerAPI.Model.Error{}},
+      { 404, %CrosslySellerAPI.Model.Error{}},
+      { 429, %CrosslySellerAPI.Model.Error{}},
+      { 500, %CrosslySellerAPI.Model.Error{}}
+    ])
+  end
+
+  @doc """
+  Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+
+  ## Parameters
+
+  - connection (CrosslySellerAPI.Connection): Connection to server
+  - update_inbox_setting_request (UpdateInboxSettingRequest): 
+  - opts (KeywordList): [optional] Optional parameters
+  ## Returns
+
+  {:ok, CrosslySellerAPI.Model.GetInboxSettingResponse.t} on success
+  {:error, Tesla.Env.t} on failure
+  """
+  @spec update_inbox_setting(Tesla.Env.client, CrosslySellerAPI.Model.UpdateInboxSettingRequest.t, keyword()) :: {:ok, CrosslySellerAPI.Model.Error.t} | {:ok, CrosslySellerAPI.Model.GetInboxSettingResponse.t} | {:error, Tesla.Env.t}
+  def update_inbox_setting(connection, update_inbox_setting_request, _opts \\ []) do
+    %{}
+    |> method(:put)
+    |> url("/v1/inbox/settings")
+    |> add_param(:body, :body, update_inbox_setting_request)
+    |> Enum.into([])
+    |> (&Connection.request(connection, &1)).()
+    |> evaluate_response([
+      { 200, %CrosslySellerAPI.Model.GetInboxSettingResponse{}},
       { 400, %CrosslySellerAPI.Model.Error{}},
       { 401, %CrosslySellerAPI.Model.Error{}},
       { 403, %CrosslySellerAPI.Model.Error{}},

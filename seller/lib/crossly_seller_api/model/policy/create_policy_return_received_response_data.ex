@@ -9,11 +9,13 @@ defmodule CrosslySellerAPI.Model.CreatePolicyReturnReceivedResponseData do
 
   @derive [Poison.Encoder]
   defstruct [
-    :"refundCents"
+    :"refundCents",
+    :"storeCreditCents"
   ]
 
   @type t :: %__MODULE__{
-    :"refundCents" => float()
+    :"refundCents" => float(),
+    :"storeCreditCents" => float() | nil
   }
 end
 

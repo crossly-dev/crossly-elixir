@@ -10,12 +10,14 @@ defmodule CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"channels",
-    :"groups"
+    :"groups",
+    :"schedule"
   ]
 
   @type t :: %__MODULE__{
     :"channels" => [CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponseChannelsItem.t],
-    :"groups" => [CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponseGroups.t]
+    :"groups" => [CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponseGroups.t],
+    :"schedule" => CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponseSchedule.t | nil
   }
 end
 
@@ -25,6 +27,7 @@ defimpl Poison.Decoder, for: CrosslySellerAPI.Model.GetAccountNotificationPrefer
     value
     |> deserialize(:"channels", :list, CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponseChannelsItem, options)
     |> deserialize(:"groups", :list, CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponseGroups, options)
+    |> deserialize(:"schedule", :struct, CrosslySellerAPI.Model.GetAccountNotificationPreferenceResponseSchedule, options)
   end
 end
 

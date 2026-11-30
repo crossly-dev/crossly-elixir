@@ -10,12 +10,16 @@ defmodule CrosslySellerAPI.Model.CreateSourcingReceiptResponse do
   @derive [Poison.Encoder]
   defstruct [
     :"ok",
-    :"count"
+    :"count",
+    :"loggedAt",
+    :"sourcingLogRef"
   ]
 
   @type t :: %__MODULE__{
     :"ok" => boolean(),
-    :"count" => float()
+    :"count" => float(),
+    :"loggedAt" => String.t,
+    :"sourcingLogRef" => String.t
   }
 end
 

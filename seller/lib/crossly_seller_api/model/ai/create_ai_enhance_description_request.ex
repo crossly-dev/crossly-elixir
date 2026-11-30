@@ -14,7 +14,8 @@ defmodule CrosslySellerAPI.Model.CreateAiEnhanceDescriptionRequest do
     :"brand",
     :"condition",
     :"category",
-    :"platformStyle"
+    :"platformStyle",
+    :"templateId"
   ]
 
   @type t :: %__MODULE__{
@@ -23,7 +24,8 @@ defmodule CrosslySellerAPI.Model.CreateAiEnhanceDescriptionRequest do
     :"brand" => String.t | nil,
     :"condition" => String.t | nil,
     :"category" => String.t | nil,
-    :"platformStyle" => String.t | nil
+    :"platformStyle" => String.t | nil,
+    :"templateId" => String.t | nil
   }
 end
 

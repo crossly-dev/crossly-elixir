@@ -15,6 +15,7 @@ defmodule CrosslySellerAPI.Model.ListBulkBatchesItem do
     :"userId",
     :"status",
     :"lastError",
+    :"stage",
     :"startedAt",
     :"finishedAt",
     :"totalItems",
@@ -24,7 +25,6 @@ defmodule CrosslySellerAPI.Model.ListBulkBatchesItem do
     :"vertical",
     :"preset",
     :"identifyRoute",
-    :"stage",
     :"destinations",
     :"resolvedItems"
   ]
@@ -36,6 +36,7 @@ defmodule CrosslySellerAPI.Model.ListBulkBatchesItem do
     :"userId" => String.t,
     :"status" => String.t,
     :"lastError" => String.t | nil,
+    :"stage" => String.t,
     :"startedAt" => DateTime.t | nil,
     :"finishedAt" => DateTime.t | nil,
     :"totalItems" => float(),
@@ -45,7 +46,6 @@ defmodule CrosslySellerAPI.Model.ListBulkBatchesItem do
     :"vertical" => String.t,
     :"preset" => String.t | nil,
     :"identifyRoute" => String.t,
-    :"stage" => String.t,
     :"destinations" => [String.t],
     :"resolvedItems" => float()
   }

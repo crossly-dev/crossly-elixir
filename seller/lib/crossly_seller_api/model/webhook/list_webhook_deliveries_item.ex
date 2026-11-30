@@ -10,34 +10,36 @@ defmodule CrosslySellerAPI.Model.ListWebhookDeliveriesItem do
   @derive [Poison.Encoder]
   defstruct [
     :"id",
-    :"createdAt",
-    :"userId",
-    :"status",
-    :"deliveredAt",
-    :"lastError",
-    :"attempts",
-    :"lastAttemptAt",
-    :"eventId",
     :"webhookId",
+    :"userId",
     :"eventName",
+    :"eventId",
+    :"status",
+    :"attempts",
     :"lastStatusCode",
-    :"redeliveryOf"
+    :"lastError",
+    :"durationMs",
+    :"redeliveryOf",
+    :"createdAt",
+    :"lastAttemptAt",
+    :"deliveredAt"
   ]
 
   @type t :: %__MODULE__{
     :"id" => String.t,
-    :"createdAt" => DateTime.t,
-    :"userId" => String.t,
-    :"status" => String.t,
-    :"deliveredAt" => DateTime.t | nil,
-    :"lastError" => String.t | nil,
-    :"attempts" => float(),
-    :"lastAttemptAt" => DateTime.t | nil,
-    :"eventId" => String.t,
     :"webhookId" => String.t,
+    :"userId" => String.t,
     :"eventName" => String.t,
+    :"eventId" => String.t,
+    :"status" => String.t,
+    :"attempts" => float(),
     :"lastStatusCode" => float() | nil,
-    :"redeliveryOf" => String.t | nil
+    :"lastError" => String.t | nil,
+    :"durationMs" => float() | nil,
+    :"redeliveryOf" => String.t | nil,
+    :"createdAt" => DateTime.t,
+    :"lastAttemptAt" => DateTime.t | nil,
+    :"deliveredAt" => DateTime.t | nil
   }
 end
 

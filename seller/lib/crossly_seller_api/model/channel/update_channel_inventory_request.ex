@@ -16,7 +16,8 @@ defmodule CrosslySellerAPI.Model.UpdateChannelInventoryRequest do
     :"excludedListingIds",
     :"excludedCategories",
     :"excludedSetIds",
-    :"autoRepublish"
+    :"autoRepublish",
+    :"stockPush"
   ]
 
   @type t :: %__MODULE__{
@@ -27,7 +28,8 @@ defmodule CrosslySellerAPI.Model.UpdateChannelInventoryRequest do
     :"excludedListingIds" => [String.t] | nil,
     :"excludedCategories" => [String.t] | nil,
     :"excludedSetIds" => [String.t] | nil,
-    :"autoRepublish" => boolean() | nil
+    :"autoRepublish" => boolean() | nil,
+    :"stockPush" => String.t | nil
   }
 end
 
