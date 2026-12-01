@@ -11,12 +11,16 @@ defmodule CrosslyBuyerAPI.Model.ErrorError do
   defstruct [
     :"code",
     :"message",
+    :"retryable",
+    :"docsUrl",
     :"details"
   ]
 
   @type t :: %__MODULE__{
     :"code" => String.t,
     :"message" => String.t,
+    :"retryable" => boolean() | nil,
+    :"docsUrl" => String.t | nil,
     :"details" => AnyType | nil
   }
 end
